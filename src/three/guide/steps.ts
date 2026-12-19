@@ -1,7 +1,8 @@
 import * as THREE from "three"
 
 import { COOLER_NUTS, HOLES, RAM_X, SOCKET } from "../board"
-import { MOUNT, PSU_HOLES, SLOT_TOP } from "../parts"
+import { MOUNT, SLOT_TOP } from "../case"
+import { PSU_HOLES } from "../parts"
 
 import { CASE_AT, HX, HY, HZ, type World } from "./world"
 

@@ -135,6 +135,8 @@ export const rotor = (
     cap = true,
     /** Beleuchteter Lüfter: milchige Blätter statt schwarzer */
     lit = false,
+    /** Schlichte graue Nabe statt Kupferring */
+    grey = false,
   } = {}
 ): Rotor => {
   const item = new THREE.Group()
@@ -173,7 +175,7 @@ export const rotor = (
     add(
       item,
       new THREE.TorusGeometry(r * 0.79, 0.025, 8, 56),
-      m.copper,
+      grey ? m.black : m.copper,
       0,
       0,
       d + 0.02
@@ -182,7 +184,7 @@ export const rotor = (
       item,
       r * 1.2,
       r * 1.2,
-      sign(null, "#d4793f"),
+      grey ? sign(null, "#5f6a6d", "#8b9597") : sign(null, "#d4793f"),
       [0, 0, d + 0.045],
       [0, 0, 0],
       {
@@ -235,7 +237,13 @@ const arrow = (
  * auf der Seite mit den Streben (-z) aus. Ob er schiebt oder zieht, hängt nur
  * davon ab, welche Seite zum Kühler zeigt.
  */
-export const fan = (m: Materials, size = 12, speed = 4.5) => {
+export const fan = (
+  m: Materials,
+  size = 12,
+  speed = 4.5,
+  /** Einfacher Lüfter ohne Licht, mit weniger Blättern und ohne Gummiecken */
+  { plain = false } = {}
+) => {
   const group = new THREE.Group()
   const [s, d] = [size / 2, 2.5]
   const throat = size * 0.468
@@ -270,10 +278,11 @@ export const fan = (m: Materials, size = 12, speed = 4.5) => {
   add(group, new THREE.LatheGeometry(duct, 72), m.black, 0, 0, 0, UP)
   // Das leuchtet: je ein milchiger Ring auf beiden Seiten, in den Rahmen
   // eingelassen. Sein Licht streift die Blattspitzen, die Nabe bleibt dunkel.
-  for (const [side, r, w] of [
+  const rings = [
     [1, throat + 0.08, 0.34],
     [-1, throat + 0.16, 0.22],
-  ] as const) {
+  ] as const
+  for (const [side, r, w] of plain ? [] : rings) {
     const band = [
       [r, -0.1],
       [r, 0.03],
@@ -318,6 +327,7 @@ export const fan = (m: Materials, size = 12, speed = 4.5) => {
       y,
       -d / 2 + 0.3
     )
+    if (plain) continue
     const pad = roundRect(-0.68, -0.68, 1.36, 1.36, 0.3) as THREE.Shape
     pad.holes.push(hole(0, 0, 0.34))
     for (const z of [d / 2 - 0.02, -d / 2 - 0.1])
@@ -416,9 +426,12 @@ export const fan = (m: Materials, size = 12, speed = 4.5) => {
     )
   }
   const blades = rotor(m, throat - 0.07, {
-    depth: 1.75,
+    blades: plain ? 7 : 9,
+    depth: plain ? 1.55 : 1.75,
+    hub: plain ? 0.4 : 0.35,
     speed,
-    lit: true,
+    lit: !plain,
+    grey: plain,
   })
   blades.item.position.z = 0.24
   group.add(blades.item)

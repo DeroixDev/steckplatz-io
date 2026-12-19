@@ -1,8 +1,10 @@
 import { type RefObject, useEffect, useRef, useState } from "react"
 
+import { describe } from "@/data/builds-3d"
 import { PARTS_3D } from "@/data/parts-3d"
 
-import type { PartId } from "@/three/pc"
+import type { Climate } from "@/three/airflow"
+import type { PartId, PcBuild } from "@/three/pc"
 
 export type PcSettings = {
   selected: PartId | null
@@ -14,10 +16,13 @@ export type PcSettings = {
   spinning: boolean
   /** Licht im Raum, aus bleibt nur die Beleuchtung des PCs */
   studio: boolean
+  /** Strömungslinien zeigen, solange der PC läuft */
+  airy: boolean
+  build: PcBuild
 }
 
 type Api = {
-  apply: (settings: PcSettings) => void
+  apply: (settings: PcSettings) => Climate
   look: (yaw: number, pitch: number) => void
   zoom: (factor: number) => void
   /** Im Vollbild gehören Mausrad und zwei Finger dem Modell statt der Seite */
@@ -43,7 +48,7 @@ const start = async (
 
   const { renderer, scene, camera, key, rim, fill } = createStage(canvas)
   const room = [key, rim, fill].map((lamp) => ({ lamp, full: lamp.intensity }))
-  const pc = createPc(initial)
+  const pc = createPc(initial, initial.build)
   scene.add(pc.root)
 
   const controls = new OrbitControls(camera, canvas)
@@ -83,7 +88,7 @@ const start = async (
       goal.distance = (radius * 1.06) / (tan * Math.min(1, camera.aspect))
     } else {
       goal.focus.set(0, 0, settings.explode * 17)
-      const radius = 31 + settings.explode * 15
+      const radius = pc.reach() + settings.explode * 15
       goal.distance =
         (radius * 1.04) / (tan * Math.min(1, camera.aspect * 1.12))
     }
@@ -133,6 +138,10 @@ const start = async (
       renderer.shadowMap.needsUpdate = true
     }
 
+    // Getauschte Teile gleiten herein
+    const arriving = pc.settle(calm ? 9 : dt)
+    if (arriving) renderer.shadowMap.needsUpdate = true
+
     focus.lerp(goal.focus, ease)
     distance += (goal.distance * zoom - distance) * ease
     if (flight) {
@@ -156,6 +165,7 @@ const start = async (
 
     const settling =
       moving ||
+      arriving ||
       !!flight ||
       Math.abs(goal.distance * zoom - distance) > 0.05 ||
       focus.distanceTo(goal.focus) > 0.02
@@ -282,8 +292,14 @@ const start = async (
   return {
     apply: (next) => {
       const changed = next.selected !== settings.selected
+      const rebuilt = next.build !== settings.build
       settings = next
       pc.setTheme(next)
+      pc.setAir(next.airy)
+      if (rebuilt) {
+        pc.setBuild(next.build)
+        renderer.shadowMap.needsUpdate = true
+      }
       if (changed) {
         explode = next.selected ? 0 : next.explode
         pc.setExplode(explode)
@@ -293,7 +309,7 @@ const start = async (
         focus.copy(goal.focus)
         distance = goal.distance * (calm ? 1 : 1.35)
         const part = PARTS_3D.find(({ id }) => id === next.selected)
-        const [yaw, pitch] = part?.view ?? [32, 12]
+        const [yaw, pitch] = part ? describe(part, next.build).view : [32, 12]
         if (part) {
           // Von der Seite hereindrehen statt einfach umzuschalten
           offset.theta = rad(yaw - (calm ? 0 : 70))
@@ -303,6 +319,7 @@ const start = async (
         renderer.shadowMap.needsUpdate = true
       } else aim()
       wake()
+      return pc.climate()
     },
     look: (yaw, pitch) => {
       flight = { yaw, pitch }
@@ -337,6 +354,10 @@ export const usePcScene = (
   onPick: (id: PartId) => void
 ) => {
   const [state, setState] = useState<"laden" | "bereit" | "fehler">("laden")
+  const [values, setValues] = useState<{
+    now: Climate
+    before: Climate | null
+  } | null>(null)
   const api = useRef<Api | null>(null)
   const latest = useRef({ settings, onPick })
   latest.current = { settings, onPick }
@@ -350,7 +371,10 @@ export const usePcScene = (
       .then((created) => {
         if (stopped) return created.dispose()
         api.current = created
-        created.apply(latest.current.settings)
+        setValues({
+          now: created.apply(latest.current.settings),
+          before: null,
+        })
         setState("bereit")
       })
       .catch(() => {
@@ -363,10 +387,24 @@ export const usePcScene = (
     }
   }, [ref])
 
-  const { selected, explode, light, glow, spinning, studio } = settings
+  const { selected, explode, light, glow, spinning, studio, airy, build } =
+    settings
   useEffect(() => {
-    api.current?.apply({ selected, explode, light, glow, spinning, studio })
-  }, [selected, explode, light, glow, spinning, studio])
+    const now = api.current?.apply({
+      selected,
+      explode,
+      light,
+      glow,
+      spinning,
+      studio,
+      airy,
+      build,
+    })
+    if (now)
+      setValues((old) =>
+        old?.now === now ? old : { now, before: old?.now ?? null }
+      )
+  }, [selected, explode, light, glow, spinning, studio, airy, build])
 
-  return { state, api }
+  return { state, api, values }
 }

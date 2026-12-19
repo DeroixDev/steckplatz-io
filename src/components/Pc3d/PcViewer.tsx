@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useDeferredValue, useEffect, useRef, useState } from "react"
 import {
   Fan,
   Lightbulb,
@@ -17,12 +17,14 @@ import { ButtonLink } from "@/components/ui/buttons/Button"
 
 import { cn } from "@/lib/utils/cn"
 
+import { describe, FIRST_BUILD } from "@/data/builds-3d"
 import { PARTS_3D } from "@/data/parts-3d"
 
+import BuildPanel from "./BuildPanel"
 import { usePcScene } from "./usePcScene"
 
 import { useFullView } from "@/hooks/useFullView"
-import type { PartId } from "@/three/pc"
+import type { PartId, PcBuild } from "@/three/pc"
 
 const GLOWS: [label: string, color: string | null][] = [
   ["Türkis", "#35e0c8"],
@@ -51,14 +53,24 @@ const PcViewer = () => {
   const [glow, setGlow] = useState<string | null>(GLOWS[0][1])
   const [spinning, setSpinning] = useState(false)
   const [studio, setStudio] = useState(true)
-  const { state, api } = usePcScene(
+  const [airy, setAiry] = useState(true)
+  const [build, setBuild] = useState<PcBuild>(FIRST_BUILD)
+  /** Im Vollbild ist Platz für eins von beiden: umbauen oder Teile ansehen */
+  const [mode, setMode] = useState<"umbauen" | "teile">("umbauen")
+  // Erst die Auswahl zeigen, dann das Modell umbauen
+  const built = useDeferredValue(build)
+  const { state, api, values } = usePcScene(
     canvas,
-    { selected, explode, light, glow, spinning, studio },
-    setSelected
+    { selected, explode, light, glow, spinning, studio, airy, build: built },
+    (id) => {
+      setSelected(id)
+      setMode("teile")
+    }
   )
   const [full, setFull] = useState(false)
   useFullView(root, full, () => setFull(false))
-  const part = PARTS_3D.find(({ id }) => id === selected)
+  const picked = PARTS_3D.find(({ id }) => id === selected)
+  const part = picked && describe(picked, build)
 
   useEffect(() => {
     api.current?.setFree(full)
@@ -69,6 +81,28 @@ const PcViewer = () => {
     full
       ? "border-white/25 hover:bg-white/15"
       : "hover:border-primary hover:text-primary"
+  )
+
+  const flowing = airy && spinning
+  const buildPanel = (
+    <BuildPanel
+      build={build}
+      onBuild={(next) => {
+        setSelected(null)
+        setBuild(next)
+      }}
+      values={values}
+      airy={flowing}
+      onAir={() => {
+        setAiry(!flowing)
+        if (!flowing) {
+          setSpinning(true)
+          setSelected(null)
+          setExplode(0)
+        }
+      }}
+      dark={full}
+    />
   )
 
   const partChips = (
@@ -160,33 +194,65 @@ const PcViewer = () => {
         )}
       >
         {full && (
-          <div
-            role="group"
-            aria-label="Bauteil auswählen"
-            className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 md:justify-center [@media(max-height:500px)]:flex-wrap [@media(max-height:500px)]:justify-start"
-          >
-            <button
-              type="button"
-              aria-pressed={!selected}
-              onClick={() => setSelected(null)}
-              className={cn(
-                chip,
-                "shrink-0",
-                selected
-                  ? "border-white/25 hover:bg-white/15"
-                  : "border-transparent bg-white text-[#12282b]"
-              )}
+          <div className="mx-auto flex w-full max-w-3xl flex-col gap-2">
+            <div
+              role="group"
+              aria-label="Bereich"
+              className="flex gap-1 self-center rounded-full bg-white/10 p-1"
             >
-              Ganzer PC
-            </button>
-            {partChips}
+              {(["umbauen", "teile"] as const).map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={mode === id}
+                  onClick={() => {
+                    setMode(id)
+                    if (id === "umbauen") setSelected(null)
+                  }}
+                  className={cn(
+                    "min-h-9 cursor-pointer rounded-full px-4 text-sm font-bold transition-colors focus-visible:outline-4 focus-visible:outline-primary-hover",
+                    mode === id
+                      ? "bg-white text-[#12282b]"
+                      : "text-white/80 hover:text-white"
+                  )}
+                >
+                  {id === "umbauen" ? "Umbauen" : "Teile ansehen"}
+                </button>
+              ))}
+            </div>
+            {mode === "umbauen" ? (
+              buildPanel
+            ) : (
+              <div
+                role="group"
+                aria-label="Bauteil auswählen"
+                className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4"
+              >
+                <button
+                  type="button"
+                  aria-pressed={!selected}
+                  onClick={() => setSelected(null)}
+                  className={cn(
+                    chip,
+                    "shrink-0",
+                    selected
+                      ? "border-white/25 hover:bg-white/15"
+                      : "border-transparent bg-white text-[#12282b]"
+                  )}
+                >
+                  Ganzer PC
+                </button>
+                {partChips}
+              </div>
+            )}
           </div>
         )}
         <div
           className={cn(
             "flex min-h-14 items-center gap-2",
             full &&
-              "mx-auto w-full max-w-3xl [@media(max-height:500px)]:flex-wrap"
+              "mx-auto w-full max-w-3xl [@media(max-height:500px)]:sticky [@media(max-height:500px)]:bottom-0 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:bg-[#0a1618] [@media(max-height:500px)]:pt-1",
+            full && part && "[@media(max-height:500px)]:flex-wrap"
           )}
         >
           {part && !full ? (
@@ -208,7 +274,13 @@ const PcViewer = () => {
               {part.task}
             </p>
           ) : (
-            <label className="me-2 flex min-w-0 flex-1 items-center gap-3 text-sm font-bold [@media(max-height:500px)]:basis-full">
+            <label
+              className={cn(
+                "me-2 flex min-w-0 flex-1 items-center gap-x-3 text-sm font-bold max-sm:flex-col max-sm:items-start",
+                full &&
+                  "[@media(max-height:500px)]:flex-col [@media(max-height:500px)]:items-start"
+              )}
+            >
               <span className="shrink-0">Auseinander</span>
               <input
                 type="range"
@@ -222,7 +294,11 @@ const PcViewer = () => {
           )}
           <button
             type="button"
-            className={cn(tool, !full && "max-sm:hidden")}
+            className={cn(
+              tool,
+              !(full && part) && "max-sm:hidden",
+              full && !part && "[@media(max-height:500px)]:hidden"
+            )}
             aria-label="Weiter weg"
             onClick={() => api.current?.zoom(1.25)}
           >
@@ -230,7 +306,11 @@ const PcViewer = () => {
           </button>
           <button
             type="button"
-            className={cn(tool, !full && "max-sm:hidden")}
+            className={cn(
+              tool,
+              !(full && part) && "max-sm:hidden",
+              full && !part && "[@media(max-height:500px)]:hidden"
+            )}
             aria-label="Näher heran"
             onClick={() => api.current?.zoom(0.8)}
           >
@@ -244,8 +324,8 @@ const PcViewer = () => {
                 "border-transparent bg-primary-action text-white hover:bg-primary-action hover:text-white",
               full && part && "max-sm:hidden"
             )}
-            aria-label="Lüfter und Luftstrom"
-            title="Lüfter und Luftstrom"
+            aria-label="PC einschalten"
+            title={spinning ? "PC ausschalten" : "PC einschalten"}
             aria-pressed={spinning}
             onClick={() => setSpinning(!spinning)}
           >
@@ -291,6 +371,29 @@ const PcViewer = () => {
         </div>
       </div>
 
+      {!full && (
+        <section
+          aria-label="Umbauen"
+          className="flex flex-col gap-3 border-b px-5 pt-3 pb-5 md:px-8"
+        >
+          {buildPanel}
+          <details className="text-sm text-body-medium">
+            <summary className="min-h-11 cursor-pointer content-center font-bold">
+              Grobe Schätzung bei Volllast, keine Messung
+            </summary>
+            <p className="m-0 max-w-3xl pb-2">
+              Gerechnet wird eine einfache Wärmebilanz: 22 °C im Raum, 125 W für
+              die CPU, je nach Karte 160 bis 320 W für die Grafik. Dazu kommt,
+              wie viel Luft die Lüfter durch Front, Boden oder Radiator
+              schaffen. Echte Werte hängen von deinen Teilen, den Lüfterkurven
+              und dem Raum ab. Zum Vergleichen taugt es: Tausch ein Teil, und du
+              siehst, in welche Richtung es geht. Die Farbe der Linien zeigt,
+              wie warm die Luft dort ist, von Blau für kühl bis Rot für heiß.
+            </p>
+          </details>
+        </section>
+      )}
+
       <div
         className={cn(
           "gap-8 p-5 md:p-8 lg:grid-cols-[1fr_20rem]",
@@ -333,11 +436,12 @@ const PcViewer = () => {
               </div>
             ) : (
               <div className="flex flex-col gap-3">
-                <h2 className="m-0 text-3xl font-black">Schau dich um</h2>
+                <h2 className="m-0 text-3xl font-black">Teile ansehen</h2>
                 <p className="m-0 text-lg text-body-medium">
                   Zieh am PC, um ihn zu drehen. Tipp ein Teil an, um es einzeln
                   zu sehen, oder schieb den Regler und zieh alles auseinander.
-                  Das Lüfter-Symbol schaltet den PC ein und zeigt den Luftstrom, die Glühbirne macht das Licht im Raum aus.
+                  Das Lüfter-Symbol schaltet den PC ein, die Glühbirne macht das
+                  Licht im Raum aus.
                 </p>
               </div>
             )}
@@ -365,7 +469,7 @@ const PcViewer = () => {
             </div>
           </fieldset>
           <fieldset className="m-0 border-0 p-0">
-            <legend className="mb-2 text-sm font-bold">Gehäuse</legend>
+            <legend className="mb-2 text-sm font-bold">Gehäusefarbe</legend>
             <div className="flex gap-2">
               {[false, true].map((value) => (
                 <button

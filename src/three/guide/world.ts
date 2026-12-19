@@ -11,21 +11,17 @@ import {
   SOCKET,
   ssd,
 } from "../board"
+import { CASE, MOUNT, SLOT_PITCH, SLOT_TOP, tower } from "../case"
 import type { Rotor } from "../fans"
 import { box, type Materials, plate, screw, setGlow, shapeOf } from "../kit"
 import {
   type CableId,
   cables,
   type CableState,
-  CASE,
   cooler,
   gpu,
-  MOUNT,
   psu,
   PSU_HOLES,
-  SLOT_PITCH,
-  SLOT_TOP,
-  tower,
 } from "../parts"
 
 import { ghost, type Glow } from "./highlight"

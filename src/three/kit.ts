@@ -123,6 +123,8 @@ export const createMaterials = () => {
     rubber: std({ color: "#090b0c", roughness: 0.95 }),
     /** Innenseite des Lüfterkanals */
     duct: std({ color: "#0b0e0f", roughness: 0.5, side: THREE.BackSide }),
+    /** Schwarz lackierte Lamellen im Radiator */
+    coil: std({ color: "#20272a", roughness: 0.6, metalness: 0.5 }),
     slot: std({ color: "#1a1e21", roughness: 0.45, metalness: 0.05 }),
     anthracite: std({
       color: "#434b50",

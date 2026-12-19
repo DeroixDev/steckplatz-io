@@ -73,13 +73,22 @@ Für einen neuen Artikel kommt in `banners.ts` ein Eintrag `<bereich>-<artikel>`
 | `ports.ts`           | Buchsen und die passenden Aussparungen der Blende                             |
 | `film.ts`            | Schutzfolien, die sich beim Abziehen aufrollen                                |
 | `cable.ts`           | Kabelbündel, deren Verlauf sich in jedem Bild neu legen lässt                 |
-| `pc.ts`              | setzt alles für die Seite 3D-PC zusammen                                      |
+| `case.ts`            | baut ein Gehäuse aus einem Maßblatt (`CaseSpec`), dazu die Anschlussblende    |
+| `cases.ts`           | die sechs Maßblätter: je zwei für mATX, ATX und E-ATX                         |
+| `boards.ts`          | leitet mATX und E-ATX vom ATX-Board ab                                        |
+| `cards.ts`           | die vier Grafikkarten                                                         |
+| `coolers.ts`         | flacher Luftkühler und AIO, der Radiator richtet sich nach dem Gehäuse        |
+| `routes.ts`          | passt die Kabelwege an Gehäuse und Karte an                                   |
+| `airflow.ts`         | Strömungslinien und die Schätzung von Luftmenge und Temperatur                |
+| `pc.ts`              | setzt die gewählte Zusammenstellung für die Seite 3D-PC zusammen              |
 | `guide/world.ts`     | Werkstatt: alle Teile auf der Arbeitsplatte, Parkplätze, Werkzeug, Übergänge  |
 | `guide/steps.ts`     | die Schritte: Blickwinkel, Bewegungen, Nummern                                |
 | `guide/player.ts`    | zeichnet einen Schritt zu einer Sekunde, blendet Schritte über, findet Griffe |
 | `guide/highlight.ts` | Leuchtender Umriss um das Teil, auf das es gerade ankommt                     |
 
 Es gibt eine Werkstatt für alle Schritte. Was ein Schritt nicht einbaut, liegt an seinem Platz auf der Platte. Beim Wechsel wandern Teile und Kamera von der alten in die neue Lage, deshalb gibt es keine Schnitte. Die Kamera wechselt innerhalb eines Schritts nur, wenn in `camera` ein zweiter Eintrag steht. Das ist für Stellen gedacht, die sonst verdeckt wären.
+
+Umbauen gibt es nur auf der Seite 3D-PC, die Bauanleitung nutzt immer dasselbe ATX-Gehäuse. Namen und Texte der Auswahl stehen in `src/data/builds-3d.ts`. Temperatur und Luftmenge kommen aus `climateOf` in `airflow.ts`. Das ist eine einfache Wärmebilanz mit angenommenen Wattzahlen und Lüfterwerten, sie taugt zum Vergleichen und nicht als Messwert. Die Annahmen stehen oben in der Datei.
 
 Licht: `setGlow` in `kit.ts` regelt alles, was am PC leuchtet. Das sind die Ringe in den Lüfterrahmen, der Streifen an der Grafikkarte, die Leisten am RAM, an der Anschlussabdeckung und am Gehäuse. Lüfterblätter leuchten nicht selbst, sie fangen das Licht des Rings an den Spitzen ein. Die Debug-LEDs auf dem Board steuert `post`.
 
