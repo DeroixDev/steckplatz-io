@@ -92,20 +92,30 @@ export const createMaterials = () => {
     /** Gehäuseblech, Farbe folgt der Auswahl */
     shell: std({ color: "#15191b", roughness: 0.52, metalness: 0.35 }),
     inner: std({ color: "#101416", roughness: 0.62, metalness: 0.3 }),
-    black: std({ color: "#0e1113", roughness: 0.6, metalness: 0.15 }),
+    black: std({ color: "#15191c", roughness: 0.6, metalness: 0.15 }),
     /** Verkleidung der Grafikkarte */
-    shroud: std({ color: "#1d2326", roughness: 0.4, metalness: 0.55 }),
+    shroud: std({ color: "#272e32", roughness: 0.4, metalness: 0.35 }),
     psu: std({ color: "#14181a", roughness: 0.75, metalness: 0.3 }),
     cable: std({ color: "#171b1d", roughness: 0.85 }),
     cableAccent: std({ color: "#c96a33", roughness: 0.8 }),
+    pad: std({ color: "#9aa5b1", roughness: 0.9 }),
+    /** Schutzfolie, bläulich durchscheinend */
+    foil: new THREE.MeshPhysicalMaterial({
+      color: "#4aa3ff",
+      transparent: true,
+      opacity: 0.55,
+      roughness: 0.15,
+      side: THREE.DoubleSide,
+    }),
+    paste: std({ color: "#5c666c", roughness: 0.4, metalness: 0.1 }),
     rubber: std({ color: "#090b0c", roughness: 0.95 }),
     /** Innenseite des Lüfterkanals */
     duct: std({ color: "#0b0e0f", roughness: 0.5, side: THREE.BackSide }),
     slot: std({ color: "#1a1e21", roughness: 0.45, metalness: 0.05 }),
     anthracite: std({
-      color: "#33393d",
+      color: "#434b50",
       roughness: 0.42,
-      metalness: 0.85,
+      metalness: 0.6,
       roughnessMap: brush,
     }),
     alu: std({
@@ -578,6 +588,59 @@ export const fan = (m: Materials, size = 12, speed = 4.5) => {
   blades.item.position.z = 0.1
   group.add(blades.item)
   return { group, rotor: blades }
+}
+
+/** Einzelne Linsenkopfschraube, Spitze zeigt nach -z, Kopfauflage bei z = 0 */
+export const screw = (m: Materials, r = 0.34, length = 0.7) => {
+  const g = new THREE.Group()
+  const up: [number, number, number] = [Math.PI / 2, 0, 0]
+  add(
+    g,
+    new THREE.CylinderGeometry(r * 0.82, r, 0.12, 28),
+    m.steel,
+    0,
+    0,
+    0.06,
+    up
+  )
+  add(
+    g,
+    new THREE.SphereGeometry(
+      r * 0.84,
+      24,
+      8,
+      0,
+      Math.PI * 2,
+      0,
+      Math.PI / 2
+    ).scale(1, 0.28, 1),
+    m.steel,
+    0,
+    0,
+    0.12,
+    up
+  )
+  add(
+    g,
+    new THREE.CylinderGeometry(r * 0.42, r * 0.42, length, 16),
+    m.steel,
+    0,
+    0,
+    -length / 2,
+    up
+  )
+  repeat(
+    g,
+    new THREE.TorusGeometry(r * 0.44, r * 0.07, 6, 18),
+    m.steel,
+    Array.from(
+      { length: Math.round(length / 0.09) },
+      (_, i): [number, number, number] => [0, 0, -0.06 - i * 0.09]
+    )
+  )
+  add(g, box(r * 1.05, r * 0.24, 0.06, 0), m.rubber, 0, 0, 0.12 + r * 0.2)
+  add(g, box(r * 0.24, r * 1.05, 0.06, 0), m.rubber, 0, 0, 0.12 + r * 0.2)
+  return g
 }
 
 export const screwHeads = (

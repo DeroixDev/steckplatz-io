@@ -2,10 +2,9 @@
 
 import { useState } from "react"
 import { ArrowLeft } from "lucide-react"
-import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import { ChevronNext } from "@/components/Chevron"
-import Illustration from "@/components/Illustration"
+import StepStage from "@/components/Guide/StepStage"
 import { Button, ButtonLink } from "@/components/ui/buttons/Button"
 import { Section, SectionHeader, SectionTag } from "@/components/ui/section"
 
@@ -28,7 +27,6 @@ const STEPS: [id: string, action: string][] = [
 
 const BuildSimulator = () => {
   const [index, setIndex] = useState(0)
-  const reduceMotion = useReducedMotion()
   const [id] = STEPS[index]
   const step = BUILD_STEPS.find((entry) => entry.id === id)!
   const next = STEPS[index + 1]
@@ -50,25 +48,13 @@ const BuildSimulator = () => {
       </div>
 
       <div className="grid w-full max-w-6xl overflow-hidden rounded-3xl border bg-background shadow-lg lg:grid-cols-[3fr_2fr]">
-        <div className="relative aspect-3/2 overflow-hidden bg-background-highlight lg:aspect-auto lg:min-h-128">
-          <AnimatePresence initial={false}>
-            <motion.div
-              key={id}
-              className="absolute inset-0"
-              initial={reduceMotion ? false : { opacity: 0, scale: 1.04 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.35 }}
-            >
-              <Illustration
-                scene={step.scene}
-                alt={step.title}
-                cover
-                className="size-full"
-              />
-            </motion.div>
-          </AnimatePresence>
-        </div>
+        <StepStage
+          key={id}
+          id={id}
+          title={step.title}
+          legend={step.legend}
+          className="lg:aspect-auto lg:min-h-128"
+        />
 
         <div className="flex flex-col p-6 md:p-8">
           <div

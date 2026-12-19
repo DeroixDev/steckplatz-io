@@ -23,7 +23,7 @@ Der Einschalter verbindet nur kurz zwei Pins. So findest du heraus, ob er schuld
 2. Berühr mit einem Schraubendreher die beiden freien Pins für eine halbe Sekunde.
 3. Startet der PC, ist der Taster oder sein Kabel das Problem.
 
-<Figure scene="bau-frontpanel" alt="Nahaufnahme der Frontpanel-Leiste am Mainboard" caption="Punkt 1 ist der Einschalter. Die Belegung deines Boards steht im Handbuch." />
+<Figure step="frontpanel" caption="Punkt 1 ist der Einschalter. Die Belegung deines Boards steht im Handbuch." />
 
 Als Übergang kannst du den Stecker des Reset-Tasters auf die Pins des Einschalters setzen und damit starten.
 

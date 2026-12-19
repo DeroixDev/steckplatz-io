@@ -12,7 +12,7 @@ Startet der Aufbau auf dem Karton und später im Gehäuse nicht mehr, liegt es a
 
 ## Aufbau auf dem Karton {#aufbau-auf-dem-karton}
 
-<Figure scene="bau-board-auf-karton" alt="Bestücktes Mainboard liegt auf seinem Karton" caption="Der Karton isoliert. Die Antistatiktüte gehört nicht unter das Board, ihre Außenseite kann leiten." />
+<Figure step="board-auf-karton" caption="Der Karton isoliert. Die Antistatiktüte gehört nicht unter das Board, ihre Außenseite kann leiten." />
 
 Das brauchst du:
 
@@ -41,7 +41,7 @@ Der Einschalter am Gehäuse macht nichts anderes, als zwei Pins kurz zu verbinde
 2. Steck das Netzkabel ein und stell den Schalter am Netzteil auf I.
 3. Berühr mit der Spitze eines Schraubendrehers beide Pins gleichzeitig, etwa eine halbe Sekunde.
 
-<Figure scene="bau-frontpanel" alt="Nahaufnahme der Frontpanel-Leiste am Mainboard" caption="Hier sitzen die beiden Pins. Punkt 1 ist der Einschalter." />
+<Figure step="frontpanel" caption="Hier sitzen die beiden Pins. Punkt 1 ist der Einschalter." />
 
 Auf der Leiste liegen nur wenige Volt an, für dich ist das ungefährlich. Rutsch aber nicht auf andere Pins ab. Manche Boards haben einen eigenen Startknopf, dann nimm den.
 

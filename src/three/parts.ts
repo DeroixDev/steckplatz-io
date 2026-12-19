@@ -30,22 +30,44 @@ export const cooler = (m: Materials) => {
   add(g, box(4.4, 4.2, 0.9, 0.12), m.copper, 0, 0, 0.45)
   add(g, box(4.6, 4, 0.8, 0.15), m.alu, 0, 0, 1.25)
   add(g, box(1.4, 9.6, 0.35, 0.1), m.steel, 0, 0, 1.75)
-  for (const y of [-4.2, 4.2]) {
+  // Federschrauben, durch Bohrungen in den Lamellen erreichbar
+  const screws = [-4.2, 4.2].map((y) => {
+    const item = new THREE.Group()
+    item.position.set(0, y, 1.92)
+    const up: P3 = [Math.PI / 2, 0, 0]
     add(
-      g,
-      new THREE.CylinderGeometry(0.42, 0.42, 0.7, 24),
+      item,
+      new THREE.CylinderGeometry(0.36, 0.36, 0.34, 24),
       m.nickel,
       0,
-      y,
-      2.2,
-      [Math.PI / 2, 0, 0]
+      0,
+      0.86,
+      up
     )
-    add(g, new THREE.CylinderGeometry(0.3, 0.3, 1.2, 20), m.steel, 0, y, 1.2, [
-      Math.PI / 2,
+    add(item, box(0.46, 0.11, 0.05, 0), m.rubber, 0, 0, 1.03)
+    add(item, box(0.11, 0.46, 0.05, 0), m.rubber, 0, 0, 1.03)
+    add(
+      item,
+      new THREE.CylinderGeometry(0.16, 0.16, 1.9, 16),
+      m.steel,
       0,
       0,
-    ])
-  }
+      0,
+      up
+    )
+    for (let i = 0; i < 5; i++)
+      add(
+        item,
+        new THREE.TorusGeometry(0.27, 0.045, 8, 24),
+        m.steel,
+        0,
+        0,
+        0.08 + i * 0.14,
+        [0.14, 0, 0]
+      )
+    g.add(item)
+    return item
+  })
   const [low, high, count] = [3.1, 14.4, 48]
   // Lamelle mit eingezogenen Kanten, wie sie Türme für den Luftstrom haben
   const outline = shapeOf([
@@ -70,6 +92,7 @@ export const cooler = (m: Materials) => {
     [-2.15, -2.6],
     [-2.5, -3.4],
   ])
+  for (const y of [-4.2, 4.2]) outline.holes.push(hole(0, y, 0.44))
   repeat(
     g,
     plate(outline, 0.05, 0),
@@ -119,19 +142,20 @@ export const cooler = (m: Materials) => {
       add(g, new THREE.SphereGeometry(0.3, 20, 12), m.nickel, x, y, high + 0.75)
   }
   // Vorderer Lüfter saugt von der Gehäusefront, hinterer zieht nach hinten
-  for (const [x, z] of [
-    [3.9, 9.1],
-    [-3.9, 9.1],
-  ]) {
+  const front = new THREE.Group()
+  for (const [x, parent] of [
+    [3.9, front],
+    [-3.9, g],
+  ] as const) {
     const f = fan(m, 12, 6)
     f.group.rotation.y = Math.PI / 2
-    f.group.position.set(x, 0, z)
-    g.add(f.group)
+    f.group.position.set(x, 0, 9.1)
+    parent.add(f.group)
     rotors.push(f.rotor)
   }
   for (const y of [-5.9, 5.9])
     add(
-      g,
+      front,
       tube(
         [
           [5.1, y, 5],
@@ -145,7 +169,14 @@ export const cooler = (m: Materials) => {
       ),
       m.nickel
     )
-  return { group: g, rotors }
+  g.add(front)
+  // Schutzfolie auf der Bodenplatte
+  const foil = new THREE.Group()
+  add(foil, box(4.5, 4.4, 0.02, 0), m.foil, 0, 0, -0.02)
+  add(foil, box(1.2, 0.9, 0.02, 0), m.foil, 1.5, -2.6, -0.02)
+  foil.visible = false
+  g.add(foil)
+  return { group: g, rotors, front, screws, foil }
 }
 
 /**
@@ -346,18 +377,18 @@ export const gpu = (m: Materials) => {
   const bracket = roundRect(-1.2, -0.7, 12.9, 5.4, 0.1) as THREE.Shape
   for (const x of [1.2, 3.6, 6])
     bracket.holes.push(
-      roundRect(x, 0, 1.65, 0.55, 0.06, new THREE.Path()) as THREE.Path
+      roundRect(x, 0.85, 1.65, 0.55, 0.06, new THREE.Path()) as THREE.Path
     )
   bracket.holes.push(
-    roundRect(8.4, 0, 1.5, 0.55, 0.1, new THREE.Path()) as THREE.Path
+    roundRect(8.4, 0.85, 1.5, 0.55, 0.1, new THREE.Path()) as THREE.Path
   )
   for (let i = 0; i < 11; i++)
     bracket.holes.push(
       roundRect(
         0.8 + i * 0.88,
-        1.6,
+        2.6,
         0.5,
-        2.4,
+        1.1,
         0.1,
         new THREE.Path()
       ) as THREE.Path
@@ -375,7 +406,7 @@ export const gpu = (m: Materials) => {
     g,
     box(1.2, 1.75, 0.65, 0.04),
     m.slot,
-    [2.45, 4.85, 7.25, 9.6].map((y): P3 => [0.55, y, 0.28])
+    [2.45, 4.85, 7.25, 9.6].map((y): P3 => [0.55, y, 1.13])
   )
   return { group: g, rotors }
 }
@@ -556,6 +587,9 @@ export const tower = (m: Materials) => {
   const [X, Y, Z] = [CASE.x, CASE.y, CASE.z]
   const [hx, hy, hz] = [X / 2, Y / 2, Z / 2]
 
+  const lid = new THREE.Group()
+  const shelf = new THREE.Group()
+  g.add(lid, shelf)
   // Deckel und Boden als Rahmen mit Wabenblech
   for (const s of [1, -1]) {
     const frame = roundRect(
@@ -575,16 +609,24 @@ export const tower = (m: Materials) => {
         new THREE.Path()
       ) as THREE.Path
     )
-    add(g, plate(frame, 0.7, 0.14), m.shell, 0, s * hy + (s > 0 ? 0.7 : 0), 0, [
-      Math.PI / 2,
+    add(
+      s > 0 ? lid : g,
+      plate(frame, 0.7, 0.14),
+      m.shell,
       0,
+      s * hy + (s > 0 ? 0.7 : 0),
       0,
-    ])
-    add(g, perforated(X - 6.8, Z - 3.8), m.mesh, -1.1, s * hy + s * 0.25, 0, [
-      Math.PI / 2,
+      [Math.PI / 2, 0, 0]
+    )
+    add(
+      s > 0 ? lid : g,
+      perforated(X - 6.8, Z - 3.8),
+      m.mesh,
+      -1.1,
+      s * hy + s * 0.25,
       0,
-      0,
-    ])
+      [Math.PI / 2, 0, 0]
+    )
   }
   // Front: Säulen, Wabenblech, darunter drei Lüfter
   for (const z of [-hz + 0.6, hz - 0.6])
@@ -627,20 +669,13 @@ export const tower = (m: Materials) => {
   )
   rear.holes.push(hole(3.6, hy - 11.4, 5.7))
   rear.holes.push(
-    roundRect(
-      -hz + 2.4,
-      -hy + 0.9,
-      15.4,
-      9,
-      0.2,
-      new THREE.Path()
-    ) as THREE.Path
+    roundRect(-7.4, -hy + 1.7, 13, 7.2, 0.2, new THREE.Path()) as THREE.Path
   )
   for (let i = 0; i < 7; i++)
     rear.holes.push(
       roundRect(
         -hz + 3.6,
-        hy - 24.4 - i * 2.05,
+        hy - 23.4 - i * 2.05,
         11.4,
         1.45,
         0.1,
@@ -662,12 +697,31 @@ export const tower = (m: Materials) => {
     g,
     box(0.12, 1.5, 11.8, 0.03),
     m.steel,
-    [0, 3, 4, 5, 6].map((i): P3 => [-hx, hy - 23.7 - i * 2.05, -hz + 9.3])
+    [2, 3, 4, 5, 6].map((i): P3 => [-hx, hy - 22.7 - i * 2.05, -hz + 9.3])
   )
+  // Die beiden Slotblenden, die der Grafikkarte weichen
+  const covers = [0, 1].map((i) => {
+    const item = new THREE.Group()
+    item.position.set(-hx, hy - 22.7 - i * 2.05, -hz + 9.3)
+    add(item, box(0.12, 1.5, 11.8, 0.03), m.steel)
+    add(item, box(1.1, 1.5, 0.12, 0.03), m.steel, 0.5, 0, 5.9)
+    item.visible = false
+    g.add(item)
+    return item
+  })
   // Anschlussblende des Boards
-  add(g, box(0.1, 15.9, 4.4, 0.04), m.steel, -hx + 0.2, hy - 13.4, -hz + 5.4)
+  const shield = new THREE.Group()
+  g.add(shield)
+  add(
+    shield,
+    box(0.1, 15.9, 4.4, 0.04),
+    m.steel,
+    -hx + 0.2,
+    hy - 13.4,
+    -hz + 5.4
+  )
   repeat(
-    g,
+    shield,
     box(0.2, 1.3, 0.55, 0.02),
     m.blue,
     [0, 1, 3, 4].flatMap((i) =>
@@ -675,13 +729,13 @@ export const tower = (m: Materials) => {
     )
   )
   repeat(
-    g,
+    shield,
     box(0.2, 1.3, 1.3, 0.02),
     m.rubber,
     [2, 5].map((i): P3 => [-hx + 0.05, hy - 7 - i * 2, -hz + 4.6])
   )
   repeat(
-    g,
+    shield,
     new THREE.CylinderGeometry(0.3, 0.3, 0.2, 20),
     m.gold,
     [0, 1].map((i): P3 => [-hx + 0.05, hy - 19.6, -hz + 4.2 + i * 1.2]),
@@ -747,13 +801,15 @@ export const tower = (m: Materials) => {
     ),
     [Math.PI / 2, 0, 0]
   )
-  add(g, box(X - 0.6, Y - 0.6, 0.15, 0.05), m.shell, 0, 0, -hz - 0.05)
+  const backPanel = new THREE.Group()
+  add(backPanel, box(X - 0.6, Y - 0.6, 0.15, 0.05), m.shell, 0, 0, -hz - 0.05)
+  g.add(backPanel)
 
   // Netzteilabdeckung, Vorderseite abnehmbar
-  add(g, box(X - 4.6, 0.2, Z - 3.1, 0.05), m.inner, -2, -hy + 10.6, 1.4)
+  add(shelf, box(X - 4.6, 0.2, Z - 3.1, 0.05), m.inner, -2, -hy + 10.6, 1.4)
   for (let i = 0; i < 12; i++)
     add(
-      g,
+      shelf,
       box(0.5, 0.04, 8, 0.02),
       m.rubber,
       -hx + 6 + i * 1.1,
@@ -823,7 +879,7 @@ export const tower = (m: Materials) => {
 
   // Oben vorn: Einschalter mit Lichtring und Anschlüsse
   add(
-    g,
+    lid,
     new THREE.CylinderGeometry(0.75, 0.75, 0.25, 40),
     m.steel,
     hx - 1.2,
@@ -831,7 +887,7 @@ export const tower = (m: Materials) => {
     hz - 2.4
   )
   add(
-    g,
+    lid,
     new THREE.TorusGeometry(0.82, 0.07, 10, 48),
     m.glow,
     hx - 1.2,
@@ -840,10 +896,10 @@ export const tower = (m: Materials) => {
     [Math.PI / 2, 0, 0]
   )
   for (const z of [hz - 5, hz - 7])
-    add(g, box(0.55, 0.06, 1.35, 0.02), m.rubber, hx - 1.2, hy + 0.71, z)
-  add(g, box(0.36, 0.06, 0.95, 0.02), m.rubber, hx - 1.2, hy + 0.71, hz - 8.8)
+    add(lid, box(0.55, 0.06, 1.35, 0.02), m.rubber, hx - 1.2, hy + 0.71, z)
+  add(lid, box(0.36, 0.06, 0.95, 0.02), m.rubber, hx - 1.2, hy + 0.71, hz - 8.8)
   add(
-    g,
+    lid,
     new THREE.CylinderGeometry(0.2, 0.2, 0.06, 20),
     m.rubber,
     hx - 1.2,
@@ -856,12 +912,27 @@ export const tower = (m: Materials) => {
     add(g, box(5, 1.6, Z - 1.4, 0.4), m.shell, x, -hy - 1.5, 0)
     add(g, box(4.6, 0.25, Z - 1.8, 0.1), m.rubber, x, -hy - 2.35, 0)
   }
-  return { group: g, glass, cover, rotors }
+  return {
+    group: g,
+    glass,
+    cover,
+    rotors,
+    covers,
+    shield,
+    backPanel,
+    lid,
+    shelf,
+  }
 }
 
 /** Gesleevte Stromkabel mit Kämmen, im Koordinatensystem des Gehäuses */
 export const cables = (m: Materials) => {
   const g = new THREE.Group()
+  const [atx, eps, gpu] = [0, 1, 2].map(() => {
+    const part = new THREE.Group()
+    g.add(part)
+    return part
+  })
   const [hx, hy, hz] = [CASE.x / 2, CASE.y / 2, CASE.z / 2]
   const at = (x: number, y: number, z: number): P3 => [
     -hx + 1.6 + x,
@@ -875,7 +946,7 @@ export const cables = (m: Materials) => {
       const y = -9 + (i - 5.5) * 0.42
       const lift = 2.4 + row * 0.5
       add(
-        g,
+        atx,
         tube(
           [
             at(22.8 + row * 0.42, y, 1.7),
@@ -891,14 +962,14 @@ export const cables = (m: Materials) => {
         sleeve(i)
       )
     }
-  add(g, box(1.15, 5.4, 1.1, 0.06), m.slot, ...at(23, -9, 1.55))
-  add(g, box(0.3, 5.5, 0.9, 0.08), m.black, ...at(24.6, -9, 2.85))
+  add(atx, box(1.15, 5.4, 1.1, 0.06), m.slot, ...at(23, -9, 1.55))
+  add(atx, box(0.3, 5.5, 0.9, 0.08), m.black, ...at(24.6, -9, 2.85))
   // CPU-Strom oben
   for (let i = 0; i < 8; i++) {
     const x = 4.9 + ((i % 4) - 1.5) * 0.42
     const row = Math.floor(i / 4)
     add(
-      g,
+      eps,
       tube(
         [
           at(x, -0.75 - row * 0.42, 1.7),
@@ -913,14 +984,14 @@ export const cables = (m: Materials) => {
       sleeve(i % 4)
     )
   }
-  add(g, box(1.95, 1.1, 1, 0.06), m.slot, ...at(4.9, -0.95, 1.5))
+  add(eps, box(1.95, 1.1, 1, 0.06), m.slot, ...at(4.9, -0.95, 1.5))
   // Grafikkarte: zwölf Adern in weitem Bogen nach unten
   for (let i = 0; i < 12; i++) {
     const x = 15.1 + (i % 6) * 0.36
     const row = Math.floor(i / 6)
     const d = row * 0.4
     add(
-      g,
+      gpu,
       tube(
         [
           at(x, -17.95 - d, 13.4),
@@ -928,7 +999,9 @@ export const cables = (m: Materials) => {
           at(x + 1.4, -19.4 - d * 1.6, 16.6 - d * 0.4),
           at(x + 3.4, -24, 16.6 - d),
           at(x + 4.2, -29.5, 15.8 - d),
-          at(x + 4.4, -33.6, 15.2 - d),
+          at(x + 4.2, -34.4, 14.6 - d),
+          at(x + 2.6, -37.6, 12.4 - d),
+          at(x - 0.6, -38.6, 11.4 - d),
         ],
         0.16,
         50
@@ -936,7 +1009,7 @@ export const cables = (m: Materials) => {
       sleeve(i % 6)
     )
   }
-  add(g, box(2.4, 0.95, 1.3, 0.06), m.slot, ...at(16, -18.15, 13.6))
-  add(g, box(2.5, 0.35, 1.1, 0.08), m.black, ...at(19.4, -24, 16.35))
-  return g
+  add(gpu, box(2.4, 0.95, 1.3, 0.06), m.slot, ...at(16, -18.15, 13.6))
+  add(gpu, box(2.5, 0.35, 1.1, 0.08), m.black, ...at(19.4, -24, 16.35))
+  return { group: g, atx, eps, gpu }
 }

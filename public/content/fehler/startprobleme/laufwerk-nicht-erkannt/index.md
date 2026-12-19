@@ -17,7 +17,7 @@ Fehlt die SSD dort, schalt aus, zieh das Netzkabel und geh so vor:
 3. Bei SATA-Laufwerken beide Kabel tauschen, Strom und Daten.
 4. Das BIOS aktualisieren, falls die SSD neuer ist als das Board.
 
-<Figure scene="bau-ssd-einbauen" alt="M.2-SSD mit Kühlkörper über ihrem Slot" caption="Bei Punkt 1 müssen die Kontakte ganz im Slot stecken." />
+<Figure step="ssd-einbauen" caption="Bei Punkt 1 müssen die Kontakte ganz im Slot stecken." />
 
 ## Geteilte Anschlüsse {#geteilte-anschluesse}
 

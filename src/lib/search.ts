@@ -54,7 +54,7 @@ export const getSearchIndex = (): SearchEntry[] => [
   })),
   {
     href: "/bauanleitung/",
-    title: "Bebilderte Bauanleitung",
+    title: "3D-Bauanleitung",
     group: "Seiten",
     context: "Schritt für Schritt",
     keywords: "zusammenbauen anleitung bilder",

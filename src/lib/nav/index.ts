@@ -30,7 +30,7 @@ const FEATURED: Record<SectionKey, NavFeatured> = {
   },
   bauen: {
     eyebrow: "Bild für Bild",
-    label: "Bebilderte Bauanleitung",
+    label: "3D-Bauanleitung",
     description: "Jeder Handgriff aus dem passenden Blickwinkel.",
     href: "/bauanleitung/",
   },
@@ -128,7 +128,7 @@ export const NAVIGATION: NavSections = {
           { label: "PC in 3D", href: "/3d-pc/" },
           { label: "PC-Planer", href: "/planer/" },
           { label: "Fehlerfinder", href: "/fehlerfinder/" },
-          { label: "Bebilderte Bauanleitung", href: "/bauanleitung/" },
+          { label: "3D-Bauanleitung", href: "/bauanleitung/" },
           { label: "Preisentwicklung", href: "/preise/" },
         ],
       },

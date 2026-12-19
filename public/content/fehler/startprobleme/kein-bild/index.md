@@ -17,7 +17,7 @@ Warte beim ersten Start bis zu zehn Minuten. Das Board lernt den Arbeitsspeicher
 
 ## Das richtige Monitorkabel am richtigen Anschluss {#monitorkabel}
 
-<Figure scene="bau-anschliessen" alt="Rückseite eines PCs: Punkt 1 zeigt den Anschluss der Grafikkarte, Punkt 2 den Bildausgang des Mainboards" caption="1 ist richtig, 2 ist falsch: Mit eingebauter Grafikkarte gehört das Kabel nach unten an die Karte." />
+<Figure step="anschliessen" caption="1 ist richtig, 2 ist falsch: Mit eingebauter Grafikkarte gehört das Kabel nach unten an die Karte." />
 
 Prüf außerdem, ob am Monitor der passende Eingang gewählt ist, und teste ein zweites Kabel.
 

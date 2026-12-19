@@ -36,7 +36,7 @@ const GOALS = [
     Icon: Hammer,
     color: "bg-primary/15 text-primary",
     title: "Die Teile liegen vor mir",
-    target: "Bebilderte Bauanleitung",
+    target: "3D-Bauanleitung",
   },
   {
     href: "/fehlerfinder/",

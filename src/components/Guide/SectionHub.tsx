@@ -52,7 +52,7 @@ const SPOTLIGHT: Record<
   },
   bauen: {
     href: "/bauanleitung/",
-    title: "Die bebilderte Bauanleitung",
+    title: "Die 3D-Bauanleitung",
     text: "Jeder Handgriff als Bild, immer aus dem Winkel, aus dem du es am besten siehst. Ideal am Tablet neben dem offenen Gehäuse.",
     cta: "Bauanleitung öffnen",
     scene: "bau-kuehler-aufsetzen",

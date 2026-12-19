@@ -1,15 +1,11 @@
-import type { SceneName } from "@/components/Illustration"
-
 /**
- * Die bebilderte Bauanleitung. `legend` gehört zu den Nummern im Bild, die
- * Reihenfolge entspricht also den Markierungen der Szene in
- * src/illustrations/scenes.ts.
+ * Die Bauanleitung. Zu jeder `id` gehört eine Animation gleichen Namens in
+ * src/three/guide/steps.ts. `legend` erklärt die Nummern, die dort erscheinen.
  */
 export type BuildStep = {
   id: string
-  scene: SceneName
   title: string
-  /** Blickwinkel, erscheint als kleine Marke am Bild */
+  /** Blickwinkel, steht neben der Schrittzahl */
   view: string
   text: string
   legend: string[]
@@ -37,7 +33,6 @@ export const BUILD_PHASES: BuildPhase[] = [
     steps: [
       {
         id: "teile",
-        scene: "bau-teile",
         title: "Alle Teile bereitlegen",
         view: "Überblick",
         text: "Leg alle Teile aus und vergleiche sie mit deiner Bestellung. Wirf noch keine Verpackung weg, du brauchst sie im Garantiefall und gleich als Unterlage.",
@@ -57,7 +52,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "board-auf-karton",
-        scene: "bau-board-auf-karton",
         title: "Mainboard auf den Karton legen",
         view: "Schräg von oben",
         text: "Die ersten Bauteile setzt du außerhalb des Gehäuses ein, da hast du Platz und Licht. Der Mainboard-Karton ist dafür die ideale, nicht leitende Unterlage.",
@@ -80,7 +74,6 @@ export const BUILD_PHASES: BuildPhase[] = [
     steps: [
       {
         id: "sockel-oeffnen",
-        scene: "bau-sockel-oeffnen",
         title: "CPU-Sockel öffnen",
         view: "Nahaufnahme Sockel",
         text: "Drück den Hebel leicht nach unten und zur Seite, dann schwenkst du ihn ganz nach oben. Jetzt lässt sich der Metallrahmen aufklappen.",
@@ -91,7 +84,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "cpu-einsetzen",
-        scene: "bau-cpu-einsetzen",
         title: "CPU einlegen",
         view: "Von vorne oben",
         text: "Auf der CPU und am Sockel gibt es je eine kleine Dreiecksmarkierung. Bring beide zur Deckung und lass die CPU senkrecht in den Sockel sinken. Sie liegt von selbst richtig, ganz ohne Druck.",
@@ -102,7 +94,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "sockel-schliessen",
-        scene: "bau-sockel-schliessen",
         title: "Sockel verriegeln",
         view: "Von rechts",
         text: "Klapp den Rahmen über die CPU und führ den Hebel zurück, bis er unter der Haltenase einrastet. Der Widerstand dabei ist spürbar und normal. Eine Plastikabdeckung springt dabei meist von selbst ab.",
@@ -112,7 +103,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "ram-slots",
-        scene: "bau-ram-slots",
         title: "Die richtigen RAM-Slots finden",
         view: "Draufsicht",
         text: "Bei zwei Riegeln nimmst du fast immer den zweiten und den vierten Slot, gezählt von der CPU aus. Nur so laufen beide im Dual-Channel-Modus. Das Handbuch zeigt die Belegung für dein Board.",
@@ -125,7 +115,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "ram-einbauen",
-        scene: "bau-ram-einbauen",
         title: "RAM einsetzen",
         view: "Seitlich, entlang der Slots",
         text: "Die Kerbe in der Kontaktleiste passt nur in einer Richtung. Setz den Riegel gerade auf und drück an beiden Enden gleichmäßig, bis die Klammern hörbar einrasten.",
@@ -138,7 +127,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "ssd-einbauen",
-        scene: "bau-ssd-einbauen",
         title: "M.2-SSD einbauen",
         view: "Explosionsansicht",
         text: "Nimm den Kühlkörper ab. Schieb die SSD leicht schräg in den Slot, drück sie flach herunter und befestige sie. Danach kommt der Kühlkörper wieder drauf.",
@@ -153,7 +141,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "kuehler-halterung",
-        scene: "bau-kuehler-halterung",
         title: "Kühlerhalterung montieren",
         view: "Fast senkrecht von oben",
         text: "Jeder Kühler bringt eigene Haltebügel mit. Schraub sie links und rechts vom Sockel fest. Bei manchen Boards muss die Rückplatte von hinten festgehalten werden, damit sie nicht herausfällt.",
@@ -166,7 +153,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "kuehler-unterseite",
-        scene: "bau-kuehler-unterseite",
         title: "Kühlerboden prüfen",
         view: "Von unten",
         text: "Dreh den Kühler um und zieh die Schutzfolie von der Bodenplatte ab. Die Fläche muss sauber und fettfrei sein, also nicht mehr anfassen.",
@@ -178,7 +164,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "waermeleitpaste",
-        scene: "bau-waermeleitpaste",
         title: "Wärmeleitpaste auftragen",
         view: "Nahaufnahme CPU",
         text: "Ein erbsengroßer Klecks in die Mitte reicht. Der Anpressdruck verteilt ihn. Die Paste füllt nur winzige Unebenheiten zwischen CPU und Kühler.",
@@ -188,7 +173,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "kuehler-aufsetzen",
-        scene: "bau-kuehler-aufsetzen",
         title: "Kühler aufsetzen",
         view: "Flach von der Seite",
         text: "Setz den Kühler gerade von oben auf und dreh beide Schrauben abwechselnd mit je ein bis zwei Umdrehungen an. So verteilt sich der Druck gleichmäßig.",
@@ -199,7 +183,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "kuehler-luefter",
-        scene: "bau-kuehler-luefter",
         title: "Lüfter anklemmen und anschließen",
         view: "Von hinten rechts",
         text: "Klemm den Lüfter an den Turm, sodass er die Luft Richtung Gehäuserückseite bläst. Das Kabel gehört auf den Anschluss CPU_FAN.",
@@ -221,7 +204,6 @@ export const BUILD_PHASES: BuildPhase[] = [
     steps: [
       {
         id: "gehaeuse-vorbereiten",
-        scene: "bau-gehaeuse-vorbereiten",
         title: "Gehäuse vorbereiten",
         view: "Draufsicht ins liegende Gehäuse",
         text: "Nimm beide Seitenteile ab und leg das Gehäuse flach hin. Kontrollier, ob die Abstandshalter genau dort sitzen, wo dein Mainboard Löcher hat.",
@@ -236,7 +218,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "io-blende",
-        scene: "bau-io-blende",
         title: "Anschlussblende einsetzen",
         view: "Aus dem Gehäuseinneren",
         text: "Die Blende wird von innen in die Öffnung gedrückt, bis alle vier Ecken einrasten. Bei vielen aktuellen Boards ist sie fest montiert, dann entfällt der Schritt.",
@@ -249,7 +230,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "mainboard-einsetzen",
-        scene: "bau-mainboard-einsetzen",
         title: "Mainboard einsetzen",
         view: "Schräg ins offene Gehäuse",
         text: "Senk das Board leicht schräg ab, mit den Anschlüssen voran in die Blende. Dann legst du es auf die Abstandshalter. Alle Löcher müssen über einem Gewinde liegen.",
@@ -262,7 +242,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "mainboard-verschrauben",
-        scene: "bau-mainboard-verschrauben",
         title: "Mainboard verschrauben",
         view: "Draufsicht mit Reihenfolge",
         text: "Dreh zuerst alle Schrauben locker ein und zieh sie dann in der gezeigten Reihenfolge handfest an. Handfest heißt: anliegend, nicht angeknallt.",
@@ -275,7 +254,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "netzteil-einbauen",
-        scene: "bau-netzteil-einbauen",
         title: "Netzteil einsetzen",
         view: "Von der Unterseite des Gehäuses",
         text: "Steck bei einem modularen Netzteil vorher die benötigten Kabel an. Der Lüfter zeigt zum Gehäuseboden, wenn dort ein Lüftungsgitter mit Staubfilter sitzt.",
@@ -286,7 +264,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "netzteil-verschrauben",
-        scene: "bau-netzteil-verschrauben",
         title: "Netzteil festschrauben",
         view: "Rückseite",
         text: "Vier Schrauben halten das Netzteil an der Rückwand. Setz alle an, bevor du die erste festziehst.",
@@ -306,7 +283,6 @@ export const BUILD_PHASES: BuildPhase[] = [
     steps: [
       {
         id: "strom-mainboard",
-        scene: "bau-strom-mainboard",
         title: "24-Pin-Strom fürs Mainboard",
         view: "Nahaufnahme rechte Boardkante",
         text: "Der breiteste Stecker versorgt das Board. Richte den Clip zur Nase an der Buchse aus und drück kräftig, bis er einrastet. Stütz das Board dabei mit der anderen Hand.",
@@ -315,7 +291,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "strom-cpu",
-        scene: "bau-strom-cpu",
         title: "8-Pin-Strom für die CPU",
         view: "Von der Oberkante aus",
         text: "Der CPU-Stecker sitzt oben links am Board und wird gern vergessen. Ohne ihn drehen zwar die Lüfter, aber es kommt kein Bild. Verleg das Kabel am besten vor dem Einbau des Mainboards.",
@@ -329,7 +304,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "frontpanel",
-        scene: "bau-frontpanel",
         title: "Frontpanel anschließen",
         view: "Makro auf die Stiftleiste",
         text: "Taster und LEDs des Gehäuses hängen an winzigen Einzelsteckern. Welcher wohin gehört, steht im Handbuch unter F_PANEL oder JFP1. Üblich ist diese Anordnung:",
@@ -344,7 +318,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "grafikkarte-einbauen",
-        scene: "bau-grafikkarte-einbauen",
         title: "Grafikkarte einsetzen",
         view: "Schräg ins Gehäuse",
         text: "Entfern die Slotblenden auf Höhe des obersten langen PCIe-Slots. Setz die Karte gerade auf und drück sie hinein, bis die Raste klickt. Dann am Slotblech verschrauben.",
@@ -357,7 +330,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "grafikkarte-strom",
-        scene: "bau-grafikkarte-strom",
         title: "Grafikkarte mit Strom versorgen",
         view: "Nahaufnahme Oberkante der Karte",
         text: "Je nach Karte sind es ein bis drei 8-Pin-Stecker oder ein 12V-2x6-Stecker wie hier. Drück ihn vollständig ein, es darf kein Spalt bleiben.",
@@ -368,7 +340,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "kabelmanagement",
-        scene: "bau-kabelmanagement",
         title: "Kabel ordnen",
         view: "Rückseite des Mainboard-Trägers",
         text: "Führ die Kabel durch die Öffnungen nach hinten und bündel sie mit Klettband. Vorne bleibt der Luftstrom frei und hinten geht die Seitenwand noch zu.",
@@ -389,7 +360,6 @@ export const BUILD_PHASES: BuildPhase[] = [
     steps: [
       {
         id: "anschliessen",
-        scene: "bau-anschliessen",
         title: "Monitor richtig anschließen",
         view: "Rückseite des fertigen PCs",
         text: "Das Monitorkabel gehört an die Grafikkarte, nicht ans Mainboard. Danach Netzkabel einstecken und den Schalter am Netzteil auf I stellen.",
@@ -402,7 +372,6 @@ export const BUILD_PHASES: BuildPhase[] = [
       },
       {
         id: "einschalten",
-        scene: "bau-einschalten",
         title: "Der erste Start",
         view: "Fertiger Arbeitsplatz",
         text: "Drück den Einschalter und warte. Beim ersten Start lernt das Board den Arbeitsspeicher an, das kann mehrere Minuten dauern. Der Bildschirm bleibt so lange schwarz. Danach erscheint das BIOS.",

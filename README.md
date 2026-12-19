@@ -1,6 +1,6 @@
 # Steckplatz
 
-PC-Building-Guide: kaufen, bauen, Fehler finden. Dazu eine bebilderte Bauanleitung, ein Fehlerfinder, Quizfragen, ein Glossar und ein News-Bereich.
+PC-Building-Guide: kaufen, bauen, Fehler finden. Dazu eine Bauanleitung mit 3D-Animationen, ein Fehlerfinder, Quizfragen, ein Glossar und ein News-Bereich.
 
 Name, Claim und Adresse stehen in `src/lib/constants.ts`. Wortmarke und Zeichen zeichnet `scripts/marke.py`, es schreibt `src/components/Brand/paths.ts` und `app/icon.svg`. Header, Footer, Favicon und die Aufdrucke auf den 3D-Teilen nutzen dieselben Pfade. `favicon.ico`, `apple-icon.png` und `og.png` sind daraus exportiert.
 

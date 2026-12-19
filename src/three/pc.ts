@@ -55,12 +55,12 @@ export const createPc = (theme: Theme) => {
   const shell = tower(m)
   rotors.push(...shell.rotors)
   const { glass, cover } = shell
-  const wires = cables(m)
+  const wires = cables(m).group
   glass.userData.part = cover.userData.part = wires.userData.part = "gehaeuse"
   root.add(glass, cover, wires)
   place("gehaeuse", shell.group, new THREE.Vector3(), [0, 0, 0])
 
-  place("mainboard", mainboard(m), at(0, 0, 0), [0, 0, 15])
+  place("mainboard", mainboard(m).group, at(0, 0, 0), [0, 0, 15])
   place("cpu", cpu(m), at(SOCKET[0], SOCKET[1], 0.5), [0, 0, 22])
 
   const tall = cooler(m)
@@ -88,7 +88,7 @@ export const createPc = (theme: Theme) => {
   place(
     "netzteil",
     power.group,
-    new THREE.Vector3(-HX + 8.1, -HY + 5.3, 0.3),
+    new THREE.Vector3(-HX + 7.8, -HY + 5.3, -0.9),
     [-2, -8, 34]
   )
 

@@ -11,8 +11,8 @@ import { BUILD_PHASES, BUILD_STEPS } from "@/data/build-steps"
 
 export const metadata = getMetadata({
   path: "/bauanleitung/",
-  title: "Bebilderte Bauanleitung",
-  description: `Einen PC selbst bauen in ${BUILD_STEPS.length} bebilderten Schritten, vom Auspacken bis zum ersten Start.`,
+  title: "Bauanleitung in 3D",
+  description: `Einen PC selbst bauen in ${BUILD_STEPS.length} animierten 3D-Schritten, vom Auspacken bis zum ersten Start.`,
 })
 
 const Page = () => (
@@ -20,8 +20,8 @@ const Page = () => (
     <HubHero
       scene="bauen"
       breadcrumbs={{ path: "/bauanleitung/" }}
-      title="PC bauen, Bild für Bild"
-      description={`${BUILD_STEPS.length} Schritte vom Karton bis zum ersten Bild. Die Nummern in den Bildern zeigen dir, worauf es ankommt.`}
+      title="PC bauen, Schritt für Schritt"
+      description={`${BUILD_STEPS.length} Schritte vom Karton bis zum ersten Bild, jeder als 3D-Animation. Tipp auf eine Nummer und du siehst genau die Stelle, auf die es ankommt.`}
       buttons={[
         { href: "#teile", content: "Los geht's" },
         { href: "/bauen/", content: "Alle Artikel" },
@@ -34,6 +34,11 @@ const Page = () => (
       <main className="min-w-0 flex-1 px-4 py-10 lg:p-0">
         <MainArticle className="max-w-4xl space-y-24">
           <BuildResume />
+          <p className="text-body-medium">
+            Die Kamera führt dich durch jeden Schritt. Du kannst jederzeit
+            anhalten, zurückspulen und den Blick selbst drehen. Für freie Sicht
+            sind Gehäuseteile manchmal ausgeblendet.
+          </p>
           {BUILD_PHASES.map(({ id, title, description, steps }, i) => (
             <section key={id} id={id} className="scroll-mt-28 space-y-8">
               <header className="space-y-2">

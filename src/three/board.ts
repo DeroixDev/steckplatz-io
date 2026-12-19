@@ -12,6 +12,7 @@ import {
   random,
   repeat,
   roundRect,
+  screw,
   screwHeads,
   shapeOf,
   sign,
@@ -31,7 +32,7 @@ const T = 0.16
 export const SOCKET: [number, number] = [10.6, -8]
 export const RAM_X = [17.3, 18.25, 19.2, 20.15]
 export const SLOT_Y = -18
-const HOLES: [number, number][] = [0.95, 15.6, 23.4].flatMap((x) =>
+export const HOLES: [number, number][] = [0.95, 15.6, 23.4].flatMap((x) =>
   [-0.95, -16.4, -29.5].map((y): [number, number] => [x, y])
 )
 
@@ -229,11 +230,12 @@ export const mainboard = (m: Materials) => {
     m.steel,
     HOLES.map(([x, y]): P3 => [x, y, T + 0.01])
   )
-  screwHeads(
-    g,
-    m,
-    HOLES.map(([x, y]): P3 => [x, y, T + 0.1])
-  )
+  const screws = HOLES.map(([x, y]) => {
+    const item = screw(m)
+    item.position.set(x, y, T + 0.02)
+    g.add(item)
+    return item
+  })
 
   // Anschlussblock an der Rückwand mit Abdeckung
   const io: P3[] = []
@@ -356,40 +358,107 @@ export const mainboard = (m: Materials) => {
   // Sockel mit Rahmen und Hebel
   const [sx, sy] = SOCKET
   add(g, box(6.4, 6.6, 0.4, 0.08), m.slot, sx, sy, T + 0.2)
-  const frame = roundRect(-3, -3.1, 6, 6.2, 0.25) as THREE.Shape
-  frame.holes.push(
-    roundRect(-1.95, -1.95, 3.9, 3.9, 0.15, new THREE.Path()) as THREE.Path
+  const pinSpots: P3[] = []
+  for (let i = 0; i < 30; i++)
+    for (let j = 0; j < 30; j++)
+      if (Math.abs(i - 14.5) > 5 || Math.abs(j - 14.5) > 5)
+        pinSpots.push([
+          sx + (i - 14.5) * 0.125,
+          sy + (j - 14.5) * 0.125,
+          T + 0.43,
+        ])
+  repeat(g, box(0.05, 0.075, 0.06, 0), m.gold, pinSpots)
+  // Rand, in den die CPU sinkt, mit Dreieck an der Einbauecke
+  const rim = roundRect(-2.35, -2.35, 4.7, 4.7, 0.2) as THREE.Shape
+  rim.holes.push(
+    roundRect(-2.02, -2.02, 4.04, 4.04, 0.1, new THREE.Path()) as THREE.Path
   )
-  add(g, plate(frame, 0.16, 0.03), m.steel, sx, sy, T + 0.5)
+  add(g, plate(rim, 0.14, 0.02), m.slot, sx, sy, T + 0.39)
   add(
     g,
+    plate(
+      shapeOf([
+        [-2.32, -2.32],
+        [-2.0, -2.32],
+        [-2.32, -2.0],
+      ]),
+      0.02,
+      0
+    ),
+    m.gold,
+    sx,
+    sy,
+    T + 0.53
+  )
+
+  // Halterahmen, klappt um seine obere Kante auf
+  const frame = new THREE.Group()
+  frame.position.set(sx, sy + 3, T + 0.56)
+  const ring = roundRect(-3, -6.1, 6, 6.2, 0.25) as THREE.Shape
+  ring.holes.push(
+    roundRect(-1.72, -4.72, 3.44, 3.44, 0.15, new THREE.Path()) as THREE.Path
+  )
+  add(frame, plate(ring, 0.16, 0.03), m.steel, 0, 0, 0)
+  add(frame, box(1.3, 0.7, 0.12, 0.04), m.steel, 1.9, -6.3, 0.06)
+  for (const x of [-2.1, 2.1])
+    add(
+      frame,
+      new THREE.CylinderGeometry(0.16, 0.16, 1.2, 16),
+      m.steel,
+      x,
+      0.06,
+      0.06,
+      [0, 0, Math.PI / 2]
+    )
+  decal(frame, 2.6, 0.34, wordmark("#4b5459"), [0, -0.62, 0.175])
+  g.add(frame)
+  // Schwarze Schutzkappe, sitzt ab Werk im Rahmen
+  const cap = new THREE.Group()
+  cap.position.set(0, -3, 0.12)
+  add(cap, box(3.9, 3.9, 0.22, 0.08), m.black, 0, 0, 0.05)
+  for (let i = 0; i < 5; i++)
+    add(cap, box(2.4, 0.1, 0.06, 0.02), m.rubber, 0, -0.5 + i * 0.25, 0.18)
+  add(cap, box(1.2, 0.5, 0.16, 0.05), m.black, 0, -2.05, 0.1)
+  cap.visible = false
+  frame.add(cap)
+
+  // Hebel, dreht um seine Achse neben dem Rahmen
+  const lever = new THREE.Group()
+  lever.position.set(sx + 3.35, sy + 2.9, 0.62)
+  add(
+    lever,
     tube(
       [
-        [sx + 3.25, sy + 2.9, 0.6],
-        [sx + 3.25, sy - 2.8, 0.6],
-        [sx + 2.6, sy - 3.25, 0.6],
-        [sx + 1.8, sy - 3.25, 0.6],
+        [-0.9, 0, 0],
+        [-0.1, 0, 0],
+        [0, -0.12, 0],
+        [0, -5.5, 0.02],
+        [0.1, -6, 0.1],
+        [0.5, -6.3, 0.12],
+        [0.9, -6.3, 0.12],
       ],
-      0.08,
-      30,
-      0.1
+      0.085,
+      60,
+      0.15
     ),
     m.nickel
   )
+  g.add(lever)
+  add(g, box(0.3, 0.5, 0.5, 0.06), m.steel, sx + 3.6, sy - 1.9, T + 0.3)
   screwHeads(
     g,
     m,
     [
-      [-2.6, 2.7],
-      [2.6, 2.7],
-      [-2.6, -2.7],
-      [2.6, -2.7],
-    ].map(([x, y]): P3 => [sx + x, sy + y, T + 0.72]),
+      [-3.5, 2.7],
+      [-3.5, -2.7],
+    ].map(([x, y]): P3 => [sx + x, sy + y, T + 0.08]),
     [0, 0, 0],
     0.24
   )
 
   // RAM-Steckplätze mit Klammern
+  /** Je Slot die obere und untere Klammer, gedreht um die x-Achse */
+  const latches: [THREE.Group, THREE.Group][] = []
   for (const [i, x] of RAM_X.entries()) {
     add(
       g,
@@ -400,10 +469,36 @@ export const mainboard = (m: Materials) => {
       T + 0.31
     )
     add(g, box(0.16, 12.9, 0.04, 0), m.rubber, x, -8.9, T + 0.63)
-    for (const y of [-1.85, -15.95])
-      add(g, box(0.5, 0.55, 1.15, 0.08), m.white, x, y, T + 0.6)
+    latches.push(
+      [-1.85, -15.95].map((y, end) => {
+        const latch = new THREE.Group()
+        latch.position.set(x, y, T + 0.1)
+        add(latch, box(0.5, 0.55, 1.25, 0.08), m.white, 0, 0, 0.55)
+        add(
+          latch,
+          box(0.5, 0.34, 0.22, 0.06),
+          m.white,
+          0,
+          end ? 0.3 : -0.3,
+          1.2
+        )
+        g.add(latch)
+        return latch
+      }) as [THREE.Group, THREE.Group]
+    )
   }
 
+  // Oberer M.2-Steckplatz mit Abstandshalter am anderen Ende
+  add(g, box(0.75, 2.4, 0.55, 0.05), m.slot, 5.35, -15.4, T + 0.28)
+  add(
+    g,
+    new THREE.CylinderGeometry(0.3, 0.3, 0.36, 6),
+    m.gold,
+    13.8,
+    -15.4,
+    T + 0.18,
+    [Math.PI / 2, 0, 0]
+  )
   // Grafikslot mit Metallmantel, darunter zweiter Slot
   for (const [y, armored] of [
     [SLOT_Y, true],
@@ -538,7 +633,7 @@ export const mainboard = (m: Materials) => {
       T + 0.035,
     ])
   )
-  return g
+  return { group: g, frame, cap, lever, latches, screws }
 }
 
 export const cpu = (m: Materials) => {
@@ -681,8 +776,15 @@ export const ram = (m: Materials) => {
   for (const x of [-0.31, 0.31]) {
     const r: P3 =
       x > 0 ? [Math.PI / 2, Math.PI / 2, 0] : [Math.PI / 2, -Math.PI / 2, 0]
-    decal(g, 4.8, 0.62, label("DDR5  32 GB", "#e9efef", 0.86), [x, 3, 1.85], r)
-    decal(g, 3, 0.36, label("6000 MT/s", "#e08a52", 0.86), [x, 3.6, 1.25], r)
+    decal(g, 5.2, 0.62, wordmark("#e9efef"), [x, 2.2, 2.15], r)
+    decal(
+      g,
+      3.6,
+      0.34,
+      label("DDR5-6000  32 GB", "#e08a52", 0.86),
+      [x, 2.2, 1.4],
+      r
+    )
     for (let i = 0; i < 5; i++)
       add(
         g,
@@ -728,10 +830,14 @@ export const ssd = (m: Materials) => {
       ctx.fillStyle = "#0f5f59"
       ctx.fillRect(0, 0, w, h)
       ctx.fillStyle = "#fff"
-      ctx.font = `800 ${h * 0.34}px Inter, Helvetica, Arial, sans-serif`
-      ctx.fillText("NVMe 2 TB", w * 0.05, h * 0.46)
-      ctx.font = `500 ${h * 0.16}px Inter, Helvetica, Arial, sans-serif`
-      ctx.fillText("M.2 2280  PCIe 5.0 x4", w * 0.05, h * 0.74)
+      ctx.save()
+      ctx.translate(w * 0.05, h * 0.12)
+      wordmark("#ffffff")(ctx, w * 0.62, h * 0.3)
+      ctx.restore()
+      ctx.font = `800 ${h * 0.24}px Inter, Helvetica, Arial, sans-serif`
+      ctx.fillText("2 TB", w * 0.05, h * 0.7)
+      ctx.font = `500 ${h * 0.14}px Inter, Helvetica, Arial, sans-serif`
+      ctx.fillText("NVMe  M.2 2280  PCIe 5.0 x4", w * 0.05, h * 0.9)
     },
     [1.3, 0, 0.17],
     [0, 0, 0],
@@ -751,6 +857,12 @@ export const ssd = (m: Materials) => {
   add(sink, box(1.3, 2.4, 0.5, 0.06), m.copper, 3.7, 0, 0.36)
   decal(sink, 1.1, 0.5, label("M.2", "#1a1208", 0.95), [3.7, 0, 0.62])
   screwHeads(sink, m, [[3.7, -0.8, 0.66]], [0, 0, 0], 0.2)
+  // Wärmeleitpad und Schutzfolie an der Unterseite
+  add(sink, box(6.6, 2, 0.1, 0.02), m.pad, -0.6, 0, -0.04)
+  const foil = new THREE.Group()
+  add(foil, box(7.4, 2.2, 0.02, 0), m.foil, -0.3, 0, -0.1)
+  foil.visible = false
+  sink.add(foil)
   g.add(sink)
-  return { group: g, sink }
+  return { group: g, stick, sink, foil }
 }
