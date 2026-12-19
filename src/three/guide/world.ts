@@ -12,9 +12,11 @@ import {
   ssd,
 } from "../board"
 import type { Rotor } from "../fans"
-import { box, type Materials, screw } from "../kit"
+import { box, type Materials, plate, screw, setGlow, shapeOf } from "../kit"
 import {
+  type CableId,
   cables,
+  type CableState,
   CASE,
   cooler,
   gpu,
@@ -26,6 +28,7 @@ import {
   tower,
 } from "../parts"
 
+import { ghost, type Glow } from "./highlight"
 import {
   airArrow,
   badge,
@@ -35,11 +38,12 @@ import {
   driver,
   fanLead,
   keyboard,
+  LEADS,
   monitor,
   mouse,
   panelPlug,
   powerCord,
-  rearLoom,
+  strapSet,
   syringe,
   videoPlug,
 } from "./props"
@@ -73,6 +77,27 @@ type Values = {
   sinkFilm: number
   coolerFilm: number
   glow: number
+  /** Selbsttest auf dem Board, siehe `postPanel` */
+  post: number
+  /** Kabel hinter dem Träger: 0 hängen in Schlaufen, 1 sind gebündelt */
+  tidy: number
+} & Record<`${CableId}${"Grow" | "Feed" | "Plug"}`, number>
+const CABLES = ["atx", "eps", "gpu"] as const
+const START: Values = {
+  sinkFilm: 0,
+  coolerFilm: 0,
+  glow: 0,
+  tidy: 0,
+  post: 0,
+  atxGrow: 0,
+  atxFeed: 0,
+  atxPlug: 0,
+  epsGrow: 0,
+  epsFeed: 0,
+  epsPlug: 0,
+  gpuGrow: 0,
+  gpuFeed: 0,
+  gpuPlug: 0,
 }
 
 const quat = (x: number, y = 0, z = 0) =>
@@ -110,7 +135,13 @@ export const createWorld = (m: Materials) => {
   const homes = new Map<Actor, Pose>()
   const parks = new Map<Actor, Park>()
   const parked = new Set<Actor>()
-  const values: Values = { sinkFilm: 0, coolerFilm: 0, glow: 0 }
+  const values: Values = { ...START }
+  /** Was gerade hervorgehoben wird, jeder Schritt füllt das neu */
+  const glows: Glow[] = []
+  const glow = (power: number, ...items: Actor[]) => {
+    if (power > 0.01)
+      for (const item of items) glows.push({ item, power, skip: parked })
+  }
 
   const actor = <T extends Actor>(
     parent: THREE.Object3D,
@@ -171,6 +202,7 @@ export const createWorld = (m: Materials) => {
   rotors.push(...tall.rotors)
   const tower_ = actor(rig, tall.group, [SX, SY, 0.93])
   part(tall.front)
+  tall.clips.forEach((item) => part(item))
   part(tall.foil, true)
   tall.screws.forEach((item) => part(item))
 
@@ -193,7 +225,7 @@ export const createWorld = (m: Materials) => {
   const bracketScrews = [1, 2, 3, 0].map((i) =>
     actor(rig, screw(m, 0.36, 0.9), [...COOLER_NUTS[i], 1.56])
   )
-  const lead = actor(rig, fanLead(m), [14.58, -1, 0.3])
+  const leads = LEADS.map(({ at, way }) => actor(rig, fanLead(m, way), at))
   const hints = [RAM_X[1], RAM_X[3]].map((x) =>
     actor(rig, new THREE.Mesh(box(0.8, 13.8, 1.5, 0.1), s.hint), [
       x,
@@ -251,8 +283,12 @@ export const createWorld = (m: Materials) => {
     return actor(pc, item, [-HX - 0.26, PSU_AT[1] + y, PSU_AT[2] + z])
   })
   const looms = cables(m)
-  actor(pc, looms.group, [0, 0, 0], true)
-  ;[looms.atx, looms.eps, looms.gpu].forEach((item) => part(item, false))
+  pc.add(looms.group)
+  const cable = (id: CableId, { grow, feed, plug }: CableState) => {
+    values[`${id}Grow`] = grow
+    values[`${id}Feed`] = feed
+    values[`${id}Plug`] = plug
+  }
   const card = gpu(m)
   rotors.push(...card.rotors)
   card.group.rotation.x = Math.PI / 2
@@ -268,9 +304,10 @@ export const createWorld = (m: Materials) => {
       -HZ + 15.34,
     ])
   )
-  const back = rearLoom(m, s, [HX, HY, HZ])
-  const rear = actor(pc, back.group)
-  back.ties.forEach((item) => part(item))
+  const straps = strapSet(m, s)
+  straps.group.position.set(...MOUNT)
+  pc.add(straps.group)
+  straps.ties.forEach((item) => part(item, false))
   const portY = MOUNT[1] + SLOT_Y - 0.55
   const video = actor(pc, videoPlug(m, s), [-HX - 0.45, portY, MOUNT[2] + 3.6])
   const cord = actor(pc, powerCord(m), [-HX - 1.2, PSU_AT[1] - 2.75, 3.2])
@@ -280,6 +317,46 @@ export const createWorld = (m: Materials) => {
     item.rotation.y = -Math.PI / 2
     homes.get(item)!.quaternion.copy(item.quaternion)
   }
+
+  // ---------- Stellen, die nur als Umriss aufleuchten
+  const spot = (
+    parent: THREE.Object3D,
+    geometry: THREE.BufferGeometry,
+    at: P3 = [0, 0, 0]
+  ) => {
+    const item = ghost(geometry)
+    item.position.set(...at)
+    parent.add(item)
+    return item
+  }
+  const corner = (k: number) =>
+    plate(
+      shapeOf([
+        [0, 0],
+        [k, 0],
+        [0, k],
+      ]),
+      0.03,
+      0
+    )
+  const spots = {
+    cpuCorner: spot(chip, corner(0.5), [-1.98, -1.98, 0.14]),
+    socketCorner: spot(rig, corner(0.42), [SX - 2.34, SY - 2.34, 0.55]),
+    posts: new THREE.Group(),
+    slotLatch: spot(rig, box(0.9, 0.9, 1.3, 0.1), [15.35, -18, 0.85]),
+    button: spot(shell.lid, new THREE.CylinderGeometry(0.95, 0.95, 0.3, 40), [
+      HX - 1.2,
+      HY + 0.8,
+      HZ - 2.4,
+    ]),
+  }
+  pc.add(spots.posts)
+  for (const [x, y] of HOLES)
+    spot(
+      spots.posts,
+      new THREE.CylinderGeometry(0.36, 0.36, 0.5, 6).rotateX(Math.PI / 2),
+      [MOUNT[0] + x, MOUNT[1] + y, MOUNT[2] - 0.22]
+    )
 
   // ---------- Rundherum
   const packing = actor(space, carton(s), [0, 0, -8], true)
@@ -337,7 +414,8 @@ export const createWorld = (m: Materials) => {
       item.visible = home.visible
     }
     parked.clear()
-    Object.assign(values, { sinkFilm: 0, coolerFilm: 0, glow: 0 })
+    Object.assign(values, START)
+    glows.length = 0
     tilt(0)
     bench()
   }
@@ -473,6 +551,14 @@ export const createWorld = (m: Materials) => {
     }
   }
 
+  /** Kurzes Aufleuchten ab `from` */
+  const flash = (t: number, from: number, hold = 0.35) => {
+    const k = t - from
+    if (k < -0.15 || k > hold + 1.1) return 0
+    if (k < 0.1) return (k + 0.15) / 0.25
+    return k < hold ? 1 : Math.max(0, 1 - (k - hold) / 1.1) ** 1.5
+  }
+
   type Job = {
     from: number
     to: number
@@ -535,10 +621,12 @@ export const createWorld = (m: Materials) => {
         position: from.position
           .clone()
           .lerp(rest.position, go)
-          .add(new THREE.Vector3(0, Math.sin(go * Math.PI) * 16, 0)),
+          .add(new THREE.Vector3(0, Math.sin(go * Math.PI) * arc, 0)),
         quaternion: from.quaternion.clone().slerp(rest.quaternion, go),
       }
     }
+    // Kurz aufleuchten, sobald eine Schraube sitzt
+    for (const { item, to } of jobs) if (item) glow(flash(t, to), item)
     tool.visible = true
     setWorld(tool, pose.position, pose.quaternion)
     tool.rotateZ(spin)
@@ -567,8 +655,17 @@ export const createWorld = (m: Materials) => {
     drive.foil.visible = values.sinkFilm < 0.995
     tall.peel(values.coolerFilm)
     tall.foil.visible = values.coolerFilm < 0.995
-    m.glow.emissiveIntensity = 1.15 * values.glow
-    m.blade.emissiveIntensity = 0.12 * values.glow
+    for (const id of CABLES) {
+      const state = {
+        grow: values[`${id}Grow`],
+        feed: values[`${id}Feed`],
+        plug: values[`${id}Plug`],
+      }
+      looms[id].group.visible = state.grow > 0.001
+      if (state.grow > 0.001) looms[id].set(state, values.tidy)
+    }
+    setGlow(m, values.glow)
+    model.post(Math.round(values.post))
   }
 
   const snapshot = (): Snapshot => ({
@@ -664,7 +761,12 @@ export const createWorld = (m: Materials) => {
     setWorld,
     getWorld,
     packing,
-    socket: { frame: model.frame, lever: model.lever, cap: model.cap },
+    socket: {
+      frame: model.frame,
+      lever: model.lever,
+      cap: model.cap,
+      catcher: model.catcher,
+    },
     latches: model.latches,
     boardScrews: model.screws,
     cpu: chip,
@@ -674,13 +776,16 @@ export const createWorld = (m: Materials) => {
     cooler: tower_,
     coolerFan: tall.front,
     coolerScrews: tall.screws,
+    clips: tall.clips,
+    sinkFoil: drive.foil,
+    coolerFoil: tall.foil,
     ram: sticks,
     stick: drive.stick,
     sink: drive.sink,
     m2Screw,
     brackets,
     bracketScrews,
-    lead,
+    leads,
     hints,
     plugs,
     arrows,
@@ -692,14 +797,19 @@ export const createWorld = (m: Materials) => {
     covers: shell.covers,
     psu: supply,
     psuScrews: supplyScrews,
-    atx: looms.atx,
-    eps: looms.eps,
-    gpuCable: looms.gpu,
+    cable,
+    cablePlugs: {
+      atx: looms.atx.plug,
+      eps: looms.eps.plug,
+      gpu: looms.gpu.plug,
+    },
+    glows,
+    glow,
+    flash,
+    spots,
     gpu: graphics,
     cardScrews,
-    rear,
-    runs: back.runs,
-    ties: back.ties,
+    ties: straps.ties,
     video,
     cord,
     good,

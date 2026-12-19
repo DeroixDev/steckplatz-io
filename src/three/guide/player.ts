@@ -3,6 +3,7 @@ import * as THREE from "three"
 import { applyTheme, createMaterials, tileable } from "../kit"
 import { createStage } from "../stage"
 
+import { createHighlight, type Glow } from "./highlight"
 import { type CameraKey, FANS_FROM, MOTIONS } from "./steps"
 import { createWorld, type Snapshot } from "./world"
 
@@ -56,6 +57,7 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
   const world = createWorld(m)
   scene.add(world.space)
   scene.add(key.target)
+  const highlight = createHighlight(renderer)
 
   let id = Object.keys(MOTIONS)[0]
   const eye = new THREE.Spherical()
@@ -161,6 +163,16 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
     }
     renderer.shadowMap.needsUpdate = shadows
     renderer.render(scene, camera)
+    const fade = before ? Math.max(0, blend * 3 - 2) : 1
+    highlight.draw(
+      scene,
+      camera,
+      [
+        ...world.glows.map((glow) => ({ ...glow, power: glow.power * fade })),
+        // Am Anfang zeigt ein zarter Umriss, welches Teil sich bewegen lässt
+        ...(!before && t < 0.02 ? [{ item: first()?.item, power: 0.6 }] : []),
+      ].filter((glow): glow is Glow => !!glow.item)
+    )
   }
 
   const marks = (t: number): MarkView[] =>
@@ -197,11 +209,15 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
   const trace = () => {
     const known = paths.get(id)
     if (known) return known
-    const items = world.actors.filter((item) => !still.has(item))
+    const items = [
+      ...world.actors.filter((item) => !still.has(item)),
+      ...Object.values(world.cablePlugs),
+    ]
     const middle = new Map<THREE.Object3D, THREE.Vector3>()
     const list: Path[] = items.map((item) => ({ item, points: [] }))
     for (let i = 0; i <= SAMPLES; i++) {
       pose((i / SAMPLES) * MOTIONS[id].duration)
+      world.apply()
       for (const { item, points } of list) {
         item.updateWorldMatrix(true, false)
         let local = middle.get(item)
@@ -264,8 +280,11 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
   }
 
   /** Wo man am Anfang anfassen kann: das Teil, das sich zuerst bewegt */
-  const handle = (): { x: number; y: number } | null => {
-    let best: Grip | null = null
+  const first = () => {
+    let best: { item: THREE.Object3D; line: Grip } | null = null as {
+      item: THREE.Object3D
+      line: Grip
+    } | null
     let soonest = Infinity
     let most = 0
     for (const path of trace()) {
@@ -281,10 +300,14 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
       if (from < soonest - 2 || (from <= soonest + 2 && way > most * 1.02)) {
         soonest = Math.min(from, soonest)
         most = way
-        best = line
+        best = { item: path.item, line }
       }
     }
-    return best && best[0]
+    return best
+  }
+  const handle = (): { x: number; y: number } | null => {
+    const best = first()
+    return best && best.line[0]
   }
 
   return {
@@ -295,7 +318,7 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
     grip,
     handle,
     /** Lüfter laufen und Luft strömt, auch wenn die Zeit steht */
-    alive: (t: number) => t > (FANS_FROM[id] ?? Infinity),
+    alive: (t: number) => t > (FANS_FROM[id] ?? Infinity) || spin > 0.02,
     /** `flow`: vom jetzigen Bild aus weiterbewegen statt umzuschalten */
     show: (next: string, flow = false) => {
       before = flow

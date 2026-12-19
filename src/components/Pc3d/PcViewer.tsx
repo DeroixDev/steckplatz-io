@@ -1,7 +1,16 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Fan, Maximize, Minimize, Minus, Plus, RotateCw } from "lucide-react"
+import {
+  Fan,
+  Lightbulb,
+  LightbulbOff,
+  Maximize,
+  Minimize,
+  Minus,
+  Plus,
+  RotateCw,
+} from "lucide-react"
 
 import Illustration from "@/components/Illustration"
 import { ButtonLink } from "@/components/ui/buttons/Button"
@@ -41,9 +50,10 @@ const PcViewer = () => {
   const [light, setLight] = useState(false)
   const [glow, setGlow] = useState<string | null>(GLOWS[0][1])
   const [spinning, setSpinning] = useState(false)
+  const [studio, setStudio] = useState(true)
   const { state, api } = usePcScene(
     canvas,
-    { selected, explode, light, glow, spinning },
+    { selected, explode, light, glow, spinning, studio },
     setSelected
   )
   const [full, setFull] = useState(false)
@@ -100,12 +110,19 @@ const PcViewer = () => {
     >
       <div
         className={cn(
-          "relative bg-[radial-gradient(circle_at_50%_42%,#2b5557,#12282b_55%,#0a1618)]",
+          "relative bg-[#040809]",
           full
             ? "min-h-0 min-w-0 flex-1"
             : "h-[56svh] max-h-176 min-h-96 md:h-[68svh]"
         )}
       >
+        <div
+          aria-hidden
+          className={cn(
+            "absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,#2b5557,#12282b_55%,#0a1618)] transition-opacity duration-700",
+            !studio && "opacity-0"
+          )}
+        />
         <canvas
           ref={canvas}
           aria-label={
@@ -115,7 +132,7 @@ const PcViewer = () => {
           }
           role="img"
           className={cn(
-            "block size-full cursor-grab transition-opacity duration-700 active:cursor-grabbing",
+            "relative block size-full cursor-grab transition-opacity duration-700 active:cursor-grabbing",
             state === "bereit" ? "opacity-100" : "opacity-0"
           )}
         />
@@ -238,6 +255,26 @@ const PcViewer = () => {
             type="button"
             className={cn(
               tool,
+              !studio &&
+                "border-transparent bg-primary-action text-white hover:bg-primary-action hover:text-white"
+            )}
+            aria-label="Licht im Raum"
+            title={
+              studio ? "Licht im Raum ausschalten" : "Licht im Raum einschalten"
+            }
+            aria-pressed={studio}
+            onClick={() => setStudio(!studio)}
+          >
+            {studio ? (
+              <Lightbulb className="size-5" />
+            ) : (
+              <LightbulbOff className="size-5" />
+            )}
+          </button>
+          <button
+            type="button"
+            className={cn(
+              tool,
               full &&
                 "border-transparent bg-white text-[#12282b] hover:bg-white/85"
             )}
@@ -300,8 +337,7 @@ const PcViewer = () => {
                 <p className="m-0 text-lg text-body-medium">
                   Zieh am PC, um ihn zu drehen. Tipp ein Teil an, um es einzeln
                   zu sehen, oder schieb den Regler und zieh alles auseinander.
-                  Das Lüfter-Symbol zeigt, wie die Luft durch das Gehäuse
-                  strömt.
+                  Das Lüfter-Symbol schaltet den PC ein und zeigt den Luftstrom, die Glühbirne macht das Licht im Raum aus.
                 </p>
               </div>
             )}

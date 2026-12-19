@@ -1,9 +1,20 @@
 import * as THREE from "three"
 
-import { airArrow, createWorkshopMaterials } from "./guide/props"
+import {
+  airArrow,
+  createWorkshopMaterials,
+  fanLead,
+  LEADS,
+} from "./guide/props"
 import { cpu, mainboard, ram, RAM_X, SLOT_Y, SOCKET, ssd } from "./board"
 import type { Rotor } from "./fans"
-import { applyTheme, createMaterials, type Theme, tileable } from "./kit"
+import {
+  applyTheme,
+  createMaterials,
+  setGlow,
+  type Theme,
+  tileable,
+} from "./kit"
 import { cables, CASE, cooler, gpu, MOUNT, psu, tower } from "./parts"
 
 export type PartId =
@@ -51,12 +62,14 @@ export const createPc = (theme: Theme) => {
   const shell = tower(m)
   rotors.push(...shell.rotors)
   const { glass, cover } = shell
+  // Hat seinen Ursprung an der Board-Ecke, wie das Mainboard selbst
   const wires = cables(m).group
   glass.userData.part = cover.userData.part = wires.userData.part = "gehaeuse"
   root.add(glass, cover, wires)
   place("gehaeuse", shell.group, new THREE.Vector3(), [0, 0, 0])
 
-  place("mainboard", mainboard(m).group, at(0, 0, 0), [0, 0, 15])
+  const board = mainboard(m)
+  place("mainboard", board.group, at(0, 0, 0), [0, 0, 15])
   place("cpu", cpu(m), at(SOCKET[0], SOCKET[1], 0.5), [0, 0, 22])
 
   const tall = cooler(m)
@@ -93,20 +106,34 @@ export const createPc = (theme: Theme) => {
     [-2, -8, 34]
   )
 
-  // Schein der Beleuchtung auf Board und Wände
+  for (const { at: plug, way } of LEADS) {
+    const lead = fanLead(m, way)
+    lead.position.set(...plug)
+    wires.add(lead)
+  }
+
+  // Licht, das die Ringe, die Karte und der RAM auf ihre Umgebung werfen.
+  // Es sitzt dort, wo etwas leuchtet, und nirgends sonst.
   const shine = (
     [
-      [HX - 6, 12, 2],
-      [HX - 6, -2, 2],
-      [-2, 14, 6],
-    ] as const
-  ).map(([x, y, z]) => {
-    const light = new THREE.PointLight(theme.glow ?? "#000", 0, 46, 1.4)
-    light.position.set(x, y, z)
+      ...shell.rotors.map(({ item }): [THREE.Vector3, number] => {
+        item.updateWorldMatrix(true, false)
+        const spot = item.getWorldPosition(new THREE.Vector3())
+        spot.x += spot.x > 0 ? -3.5 : 3.5
+        return [spot, 1]
+      }),
+      [at(SOCKET[0] + 8, SOCKET[1], 10), 0.9],
+      [new THREE.Vector3(6, MOUNT[1] + SLOT_Y + 3, 8), 0.5],
+    ] as [THREE.Vector3, number][]
+  ).map(([spot, share]) => {
+    const light = new THREE.PointLight(theme.glow ?? "#000", 0, 34, 1.6)
+    light.position.copy(spot)
     root.add(light)
-    return light
+    return { light, share }
   })
   let glow = theme.glow
+  /** 0 Studiolicht an, 1 nur noch die Beleuchtung des PCs */
+  let dark = 0
 
   // Luftstrom: vorn kühl hinein, hinten warm hinaus
   const paint = createWorkshopMaterials()
@@ -137,15 +164,15 @@ export const createPc = (theme: Theme) => {
       return { ...lane, item, phase: i / 3 + (lane.y % 3) * 0.09 }
     })
   )
-  let windy = false
+  let windy = 0
   let clock = 0
   const blow = () => {
     for (const { item, x, y, z, phase } of lanes) {
-      item.visible = windy && !solo && explode < 0.02
+      item.visible = windy > 0.04 && !solo && explode < 0.02
       const run = (((clock * 0.45 + phase) % 1) + 1) % 1
       item.position.set(x - run * 16, y, z)
       item.scale.setScalar(
-        1.7 * Math.max(0.01, Math.min(1, run * 4, (1 - run) * 4))
+        1.7 * Math.max(0.01, windy * Math.min(1, run * 4, (1 - run) * 4))
       )
     }
   }
@@ -167,9 +194,11 @@ export const createPc = (theme: Theme) => {
       group.visible = !solo || solo === id
     wires.visible = !solo && e < 0.02
     glass.visible = (!solo || solo === "gehaeuse") && e < 0.75
-    for (const light of shine) {
+    setGlow(m, glow ? 1 : 0, dark)
+    for (const { light, share } of shine) {
+      const base = m.shell.metalness < 0.1 ? 26 : 70
       light.intensity =
-        glow && !solo ? (m.shell.metalness < 0.1 ? 60 : 150) * (1 - e * 0.7) : 0
+        glow && !solo ? share * base * (1 + dark * 1.1) * (1 - e * 0.7) : 0
       if (glow) light.color.set(glow)
     }
     cover.visible = (!solo || solo === "gehaeuse") && e < 0.6
@@ -193,14 +222,19 @@ export const createPc = (theme: Theme) => {
       solo = id
       layout()
     },
-    setAir: (on: boolean) => {
-      windy = on
+    /** Drehzahl von 0 bis 1 und Zeit seit dem letzten Bild */
+    run: (rate: number, seconds: number) => {
+      windy = rate
+      for (const { item, speed } of rotors)
+        item.rotation.z += speed * 2.2 * rate * seconds
+      clock += seconds * rate
       blow()
     },
-    spin: (seconds: number) => {
-      for (const { item, speed } of rotors) item.rotation.z += speed * seconds
-      clock += seconds
-      blow()
+    /** Selbsttest auf dem Board: 0 aus, 1 bis 4 Prüfstufe, 5 läuft */
+    setPost: board.post,
+    setDark: (value: number) => {
+      dark = value
+      layout()
     },
     dispose: () => {
       root.traverse((item) => {

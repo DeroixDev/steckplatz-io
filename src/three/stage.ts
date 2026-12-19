@@ -73,5 +73,5 @@ export const createStage = (canvas: HTMLCanvasElement) => {
   // Schatten ändern sich nur, wenn Teile wandern, nicht bei jedem Bild
   renderer.shadowMap.autoUpdate = false
   renderer.shadowMap.needsUpdate = true
-  return { renderer, scene, camera, key, rim }
+  return { renderer, scene, camera, key, rim, fill }
 }

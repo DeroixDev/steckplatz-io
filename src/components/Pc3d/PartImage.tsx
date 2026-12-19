@@ -6,12 +6,12 @@ const SIZES = {
   explosion: [960, 857],
   gehaeuse: [876, 960],
   grafikkarte: [960, 523],
-  kuehler: [896, 892],
+  kuehler: [929, 896],
   mainboard: [722, 960],
   netzteil: [960, 681],
   pc: [900, 960],
   ram: [329, 960],
-  ssd: [766, 530],
+  ssd: [765, 530],
 } as const
 
 export type PartImageName = keyof typeof SIZES

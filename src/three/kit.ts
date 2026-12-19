@@ -82,6 +82,25 @@ const mesh = () =>
     false
   )
 
+/** Verlauf über den Radius: u = 0 innen, u = 1 außen */
+const radial = (stops: [at: number, light: number][]) => {
+  const map = paint(
+    128,
+    4,
+    (ctx, w, h) => {
+      const fade = ctx.createLinearGradient(0, 0, w, 0)
+      for (const [at, light] of stops) {
+        const v = Math.round(light * 255)
+        fade.addColorStop(at, `rgb(${v},${v},${v})`)
+      }
+      ctx.fillStyle = fade
+      ctx.fillRect(0, 0, w, h)
+    },
+    false
+  )
+  return map
+}
+
 export const createMaterials = () => {
   const brush = brushed()
   brush.wrapS = brush.wrapT = THREE.RepeatWrapping
@@ -149,11 +168,46 @@ export const createMaterials = () => {
       emissiveIntensity: 1.15,
       roughness: 0.4,
     }),
-    /** Milchige Lüfterblätter, die das Licht aufnehmen */
+    /** Lichtsaum um den Ring, hellt auf, was dahinter liegt */
+    halo: new THREE.MeshBasicMaterial({
+      color: "#35e0c8",
+      map: radial([
+        [0, 0],
+        [0.35, 0.1],
+        [0.62, 0.5],
+        [0.71, 0.75],
+        [0.82, 0.4],
+        [0.92, 0.08],
+        [1, 0],
+      ]),
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      toneMapped: false,
+    }),
+    /** Dunkle Lüfterblätter ohne Licht, etwa an Grafikkarte und Netzteil */
+    vane: std({
+      color: "#171c1f",
+      roughness: 0.42,
+      metalness: 0.1,
+      side: THREE.DoubleSide,
+    }),
+    /**
+     * Milchige Blätter beleuchteter Lüfter. Sie leuchten nicht selbst, sondern
+     * fangen das Licht des Rings ein: außen hell, zur Nabe hin dunkel.
+     */
     blade: new THREE.MeshPhysicalMaterial({
-      color: "#1b2023",
+      color: "#20272a",
       emissive: "#35e0c8",
-      emissiveIntensity: 0.05,
+      emissiveIntensity: 0.42,
+      emissiveMap: radial([
+        [0, 0],
+        [0.45, 0.04],
+        [0.75, 0.2],
+        [0.92, 0.55],
+        [1, 1],
+      ]),
       roughness: 0.34,
       metalness: 0.05,
       clearcoat: 0.5,
@@ -182,6 +236,14 @@ export const createMaterials = () => {
 
 export type Materials = ReturnType<typeof createMaterials>
 
+/** Helligkeit der Beleuchtung: 0 aus, 1 an. `dark` verstärkt sie im Dunkeln */
+export const setGlow = (m: Materials, power: number, dark = 0) => {
+  m.glow.emissiveIntensity = (1.15 + dark * 0.75) * power
+  m.blade.emissiveIntensity = (0.42 + dark * 0.5) * power
+  m.halo.opacity = (0.34 + dark * 0.5) * power
+  m.halo.visible = m.halo.opacity > 0.01
+}
+
 export const applyTheme = (m: Materials, { light, glow }: Theme) => {
   for (const key of ["shell", "mesh"] as const)
     m[key].color.set(light ? "#dde2e2" : "#15191b")
@@ -191,6 +253,7 @@ export const applyTheme = (m: Materials, { light, glow }: Theme) => {
   m.glow.emissive.set(glow ?? "#000000")
   m.glow.color.set(glow ? "#0b2b2b" : "#8f9a9c")
   m.blade.emissive.set(glow ?? "#000000")
+  m.halo.color.set(glow ?? "#000000")
 }
 
 // ---------- Formen

@@ -71,7 +71,7 @@ export const BUILD_PHASES: BuildPhase[] = [
       {
         id: "sockel-oeffnen",
         title: "CPU-Sockel öffnen",
-        text: "Drück den Hebel leicht nach unten und zur Seite, dann schwenkst du ihn ganz nach oben. Jetzt lässt sich der Metallrahmen aufklappen.",
+        text: "Der Hebel klemmt unter der Nase eines kleinen Haltefußes. Drück ihn nach unten, schieb ihn seitlich darunter hervor und schwenk ihn ganz nach oben. Jetzt lässt sich der Metallrahmen aufklappen.",
         legend: ["Sockelhebel", "Halterahmen", "Kontaktfeld, niemals berühren"],
         warning:
           "Die Kontakte im Sockel sind haarfein. Ein verbogener Kontakt kann das Board unbrauchbar machen.",
@@ -89,8 +89,11 @@ export const BUILD_PHASES: BuildPhase[] = [
       {
         id: "sockel-schliessen",
         title: "Sockel verriegeln",
-        text: "Klapp den Rahmen über die CPU und führ den Hebel zurück, bis er unter der Haltenase einrastet. Der Widerstand dabei ist spürbar und normal. Eine Plastikabdeckung springt dabei meist von selbst ab.",
-        legend: ["Hebel unter der Haltenase", "Rahmen liegt rundum auf"],
+        text: "Klapp den Rahmen über die CPU, drück den Hebel herunter und hak ihn wieder unter die Nase des Haltefußes. Der Widerstand dabei ist spürbar und normal. Eine Plastikabdeckung springt dabei meist von selbst ab.",
+        legend: [
+          "Hebel hakt unter der Nase des Haltefußes",
+          "Rahmen liegt rundum auf",
+        ],
         tip: "Heb die Plastikabdeckung auf. Manche Händler verlangen sie bei einer Reklamation.",
         href: `${Z}/cpu-einsetzen/`,
       },
@@ -170,8 +173,9 @@ export const BUILD_PHASES: BuildPhase[] = [
       {
         id: "kuehler-luefter",
         title: "Lüfter anklemmen und anschließen",
-        text: "Klemm den Lüfter an den Turm, sodass er die Luft Richtung Gehäuserückseite bläst. Das Kabel gehört auf den Anschluss CPU_FAN.",
+        text: "Setz den Lüfter so an den Turm, dass er die Luft Richtung Gehäuserückseite bläst. Zieh die Drahtbügel über die Lamellen, bis sie in die Rille springen. Das Kabel gehört auf CPU_FAN, ein zweiter Lüfter auf CPU_OPT.",
         legend: [
+          "Drahtbügel rastet in die Rille der Lamellen ein",
           "Anschluss CPU_FAN, vier Pins mit Führungsnase",
           "Luft strömt durch den Turm nach hinten",
         ],

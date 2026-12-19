@@ -12,6 +12,7 @@ import {
   label,
   type Line,
   type Materials,
+  paint,
   plate,
   random,
   repeat,
@@ -29,6 +30,8 @@ import { port, type PortKind } from "./ports"
 type P2 = [number, number]
 type P3 = [number, number, number]
 const UP: P3 = [Math.PI / 2, 0, 0]
+const path = (x: number, y: number, w: number, h: number, r = 0.1) =>
+  roundRect(x, y, w, h, r, new THREE.Path()) as THREE.Path
 
 /**
  * Mainboard im ATX-Maß. Ursprung ist die Ecke oben an der Rückwand, x zeigt
@@ -40,6 +43,9 @@ const T = 0.16
 /** Lage der Board-Ecke im Gehäuse, gemessen von der Ecke oben hinten */
 export const BOARD_AT: P3 = [0.5, -3.6, 3.4]
 export const SOCKET: P2 = [10.6, -8]
+/** Abstand des Sockelhebels von der Sockelmitte, Haltefuß vom Drehpunkt */
+const LEVER_X = 3.72
+export const CATCH = 4.5
 export const RAM_X = [17.3, 18.25, 19.2, 20.15]
 export const SLOT_Y = -18
 /** Befestigungspunkte nach ATX-Norm, dieselben nutzt der Träger im Gehäuse */
@@ -220,9 +226,9 @@ const BUNDLES: [points: P2[], count: number, color?: string][] = [
   [
     [
       [17.4, -27],
-      [17.4, -27.8],
-      [16.2, -28.4],
-      [15.6, -28.9],
+      [17.4, -27.6],
+      [15.6, -28.2],
+      [14.8, -28.9],
     ],
     6,
   ],
@@ -264,8 +270,8 @@ const BUNDLES: [points: P2[], count: number, color?: string][] = [
   ],
   [
     [
-      [22.8, -14.8],
-      [22.8, -19.6],
+      [21.8, -14.8],
+      [21.8, -19.6],
     ],
     9,
     TRACE_DIM,
@@ -342,7 +348,6 @@ const face = (g: THREE.Object3D, m: Materials) => {
   }
   grid(6.5, -2.15, 8, 3)
   grid(15.5, -12.6, 4, 7)
-  grid(21.9, -2.6, 5, 8)
   grid(4.6, -16.9, 6, 3)
   grid(14.9, -20.6, 4, 9)
   grid(5, -24, 20, 2)
@@ -387,6 +392,8 @@ const face = (g: THREE.Object3D, m: Materials) => {
   const print = createPrint()
   const put = print.text
   put("CPU_FAN", 14.1, -1.5, 0.2)
+  for (const [i, text] of POST_LEDS.entries())
+    put(text, 22.95, -2.36 - i * 0.42, 0.2, { align: "right" })
   put("CPU_OPT", 12.5, -1.5, 0.2)
   put("EPS12V_1", 3.9, -1.82, 0.2)
   put("EPS12V_2", 6.1, -1.82, 0.2)
@@ -405,9 +412,9 @@ const face = (g: THREE.Object3D, m: Materials) => {
   put("+PLED-  +PWR-", 20.5, -30.02, 0.15, { align: "center", weight: 600 })
   put("HD_AUDIO", 1.7, -28.6, 0.2)
   put("F_USB2_1", 12.45, -28.6, 0.2)
-  put("F_USB2_2", 14.95, -28.6, 0.2)
+  put("F_USB2_2", 14.25, -28.6, 0.2)
   put("SYS_FAN1", 9.75, -29.85, 0.18)
-  put("F_USB5", 22, -16.9, 0.2, { align: "center", turn: Math.PI / 2 })
+  put("F_USB5", 22.45, -15.9, 0.2, { align: "center", turn: Math.PI / 2 })
   put("SATA6G", 22.5, -22.4, 0.2, { align: "center", turn: Math.PI / 2 })
   put("BIOS", 14.2, -23.2, 0.18)
   put("2.5G", 4.6, -20.3, 0.18)
@@ -690,8 +697,8 @@ const smd = (g: THREE.Object3D, m: Materials) => {
   }
   const { SX, SY } = { SX: SOCKET[0], SY: SOCKET[1] }
   for (const s of [-1, 1]) {
-    row("c", SX - 2.6, SY + s * 3.62 - 0.02, 0.3, 0, 18)
-    row("c", SX + s * 3.62 + (s > 0 ? 0.05 : 0), SY - 2, 0, 0.3, 12, true)
+    row("c", SX - 2.6, SY + s * 4 - 0.02, 0.3, 0, 18)
+    if (s < 0) row("c", SX - 3.72, SY - 2, 0, 0.3, 12, true)
   }
   row("r", 14.2, -2.6, 0, -0.22, 6)
   row("c", 14.75, -2.6, 0, -0.22, 6)
@@ -729,6 +736,120 @@ const smd = (g: THREE.Object3D, m: Materials) => {
     repeat(g, box(o ? h * 0.9 : 0.045, o ? 0.045 : h, 0.072, 0), m.tin, ends[o])
   }
 }
+
+/** Anzeigen für den Selbsttest, in der Reihenfolge, in der das Board prüft */
+export const POST_LEDS = ["CPU", "DRAM", "VGA", "BOOT"]
+const POST_COLORS = ["#ff3b30", "#ffc233", "#f4f8ff", "#3ddc84"]
+const POST_CODES = ["", "15", "49", "d6", "A2"]
+
+/**
+ * Vier Debug-LEDs und eine zweistellige Anzeige am Boardrand. Beim Start
+ * leuchten sie nacheinander, danach zeigt die Anzeige die CPU-Temperatur.
+ */
+const postPanel = (g: THREE.Object3D, m: Materials) => {
+  const lamps = POST_COLORS.map((color, i) => {
+    const y = -2.36 - i * 0.42
+    const lamp = new THREE.MeshStandardMaterial({
+      color: "#8b9394",
+      emissive: color,
+      emissiveIntensity: 0,
+      roughness: 0.35,
+    })
+    add(g, box(0.36, 0.2, 0.07, 0.02), m.slot, 23.35, y, T + 0.035)
+    add(g, box(0.2, 0.15, 0.09, 0.03), lamp, 23.35, y, T + 0.06)
+    const shine = new THREE.Mesh(
+      new THREE.CircleGeometry(0.55, 32),
+      new THREE.MeshBasicMaterial({
+        color,
+        map: spark(),
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        toneMapped: false,
+      })
+    )
+    shine.position.set(23.35, y, T + 0.14)
+    shine.visible = false
+    g.add(shine)
+    return { lamp, shine }
+  })
+  add(g, box(1.5, 1, 0.34, 0.04), m.slot, 22.6, -5.05, T + 0.17)
+  const canvas = document.createElement("canvas")
+  canvas.width = 264
+  canvas.height = 176
+  const map = new THREE.CanvasTexture(canvas)
+  map.colorSpace = THREE.SRGBColorSpace
+  const screen = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.32, 0.88),
+    new THREE.MeshBasicMaterial({ map, toneMapped: false })
+  )
+  screen.position.set(22.6, -5.05, T + 0.352)
+  g.add(screen)
+  // Segmente a bis g als Bits, dazu die Zeichen, die hier vorkommen
+  const SEGMENTS: Record<string, number> = {
+    "1": 6,
+    "2": 91,
+    "3": 79,
+    "4": 102,
+    "5": 109,
+    "6": 125,
+    "8": 127,
+    "9": 111,
+    A: 119,
+    d: 94,
+  }
+  const BARS = [
+    [22, 10, 56, 14],
+    [76, 20, 14, 62],
+    [76, 92, 14, 62],
+    [22, 150, 56, 14],
+    [10, 92, 14, 62],
+    [10, 20, 14, 62],
+    [22, 80, 56, 14],
+  ]
+  let shown = "?"
+  const write = (text: string) => {
+    if (text === shown) return
+    shown = text
+    const ctx = canvas.getContext("2d")!
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    ctx.fillStyle = "#0a0606"
+    ctx.fillRect(0, 0, 264, 176)
+    for (const slot of [0, 1]) {
+      ctx.setTransform(1, 0, -0.08, 1, 34 + slot * 110, 0)
+      const bits = SEGMENTS[text[slot]] ?? 0
+      BARS.forEach(([x, y, w, h], i) => {
+        ctx.fillStyle = bits & (1 << i) ? "#ff5a36" : "#1d100e"
+        ctx.fillRect(x, y, w, h)
+      })
+    }
+    map.needsUpdate = true
+  }
+  write("")
+  /** 0 aus, 1 bis 4 prüft die jeweilige Stufe, 5 läuft */
+  return (stage: number) => {
+    lamps.forEach(({ lamp, shine }, i) => {
+      const on = stage === i + 1
+      lamp.emissiveIntensity = on ? 2.4 : 0
+      shine.visible = on
+      shine.material.opacity = on ? 0.8 : 0
+    })
+    write(stage === 5 ? "38" : (POST_CODES[stage] ?? ""))
+  }
+}
+
+/** Runder Lichtfleck */
+let spot: THREE.Texture | null = null
+const spark = () =>
+  (spot ??= paint(64, 64, (ctx, w) => {
+    const fade = ctx.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2)
+    fade.addColorStop(0, "#fff")
+    fade.addColorStop(0.25, "#777")
+    fade.addColorStop(1, "#000")
+    ctx.fillStyle = fade
+    ctx.fillRect(0, 0, w, w)
+  }))
 
 export const mainboard = (m: Materials) => {
   const g = new THREE.Group()
@@ -770,6 +891,9 @@ export const mainboard = (m: Materials) => {
     add(g, plate(nut as THREE.Shape, 0.12, 0.02, 24), m.nickel, x, y, T)
   }
 
+  const lit = new THREE.Group()
+  const post = postPanel(lit, m)
+
   // ---------- Anschlüsse nach außen
   for (const { kind, u, v } of IO_PORTS) {
     const item = port(m, kind, 2.3)
@@ -788,7 +912,7 @@ export const mainboard = (m: Materials) => {
       [4.1, 2.9],
       [4.1, 0],
     ]),
-    14.45,
+    14.2,
     0.07
   )
   add(g, cover, m.anthracite, 0, -1.75, T, UP)
@@ -1010,29 +1134,84 @@ export const mainboard = (m: Materials) => {
   cap.visible = false
   frame.add(cap)
 
+  // Grundblech des Halters: trägt Scharnier, Lager und Haltefuß
+  const base = roundRect(-3.5, -3.75, 7.9, 7.55, 0.3) as THREE.Shape
+  base.holes.push(path(-3.22, -3.32, 6.44, 6.64, 0.1))
+  add(g, plate(base, 0.06, 0.015), m.steel, sx, sy, T)
+  // Lageraugen: hier drehen Rahmen und Hebel
+  const loop = new THREE.Shape().absarc(0, 0, 0.2, 0, Math.PI * 2, false)
+  ;(loop as THREE.Shape).holes.push(hole(0, 0, 0.1))
+  const eye = plate(loop as THREE.Shape, 0.12, 0.02, 24).applyMatrix4(
+    new THREE.Matrix4().makeRotationY(Math.PI / 2)
+  )
+  for (const x of [-2.85, -1.35, 1.35, 2.75, 3.12]) {
+    const y = x > 2.5 ? 2.9 : 3.06
+    const z = 0.62
+    add(g, eye.clone(), m.steel, sx + x - 0.06, sy + y, z)
+    add(
+      g,
+      box(0.12, 0.3, z - T - 0.12, 0.02),
+      m.steel,
+      sx + x,
+      sy + y,
+      (z + T) / 2 - 0.06
+    )
+  }
+
   // Hebel, dreht um seine Achse neben dem Rahmen
   const lever = new THREE.Group()
-  lever.position.set(sx + 3.35, sy + 2.9, 0.62)
+  lever.position.set(sx + LEVER_X, sy + 2.9, 0.62)
   add(
     lever,
     tube(
       [
-        [-0.9, 0, 0],
-        [-0.1, 0, 0],
-        [0, -0.12, 0],
-        [0, -5.5, 0.02],
-        [0.1, -6, 0.1],
-        [0.5, -6.3, 0.12],
-        [0.9, -6.3, 0.12],
+        [-0.75, 0, 0],
+        [-0.12, 0, 0],
+        [0, -0.14, 0],
+        [0, -5.5, 0],
+        [0.1, -5.95, 0.08],
+        [0.5, -6.25, 0.12],
+        [0.95, -6.25, 0.12],
       ],
       0.085,
-      60,
+      70,
       0.15
     ),
     m.nickel
   )
+  // Griff mit Kunststoffkappe
+  add(
+    lever,
+    new THREE.CapsuleGeometry(0.15, 0.55, 8, 18),
+    m.black,
+    0.85,
+    -6.25,
+    0.12,
+    [0, 0, Math.PI / 2]
+  )
   g.add(lever)
-  add(g, box(0.3, 0.5, 0.5, 0.06), m.steel, sx + 3.6, sy - 1.9, T + 0.3)
+
+  // Haltefuß: steht innen neben dem Hebel, die Nase greift von oben über ihn
+  // und ist außen nach unten gebogen. Der Hebel muss also unter ihr hindurch.
+  const catcher = new THREE.Group()
+  catcher.position.set(sx + LEVER_X, sy + 2.9 - CATCH, 0)
+  const hook = shapeOf([
+    [-0.34, T],
+    [-0.34, 0.8],
+    [-0.28, 0.86],
+    [0.2, 0.86],
+    [0.3, 0.8],
+    [0.36, 0.66],
+    [0.29, 0.63],
+    [0.22, 0.745],
+    [0.16, 0.775],
+    [-0.2, 0.775],
+    [-0.24, 0.73],
+    [-0.24, T],
+  ])
+  add(catcher, plate(hook, 0.7, 0.02), m.steel, 0, 0.35, 0, UP)
+  add(catcher, box(0.5, 1.1, 0.07, 0.02), m.steel, -0.2, 0, T + 0.045)
+  g.add(catcher)
   screwHeads(
     g,
     m,
@@ -1230,12 +1409,12 @@ export const mainboard = (m: Materials) => {
   pins(g, m, 20, -29.2, 5, 2, { skip: [4] })
   pins(g, m, 1.8, -29.2, 5, 2, { skip: [8] })
   pins(g, m, 12.5, -29.2, 5, 2, { skip: [9] })
-  pins(g, m, 15, -29.2, 5, 2, { skip: [9] })
+  pins(g, m, 14.3, -29.2, 5, 2, { skip: [9] })
   pins(g, m, 14.2, -1, 4, 1, { wall: true })
   pins(g, m, 12.6, -1, 4, 1, { wall: true })
   pins(g, m, 9.8, -29.2, 4, 1, { wall: true })
   pins(g, m, 5.6, -29.4, 4, 1, { skip: [2] })
-  pins(g, m, 22.3, -14.9, 2, 10, { shroud: true })
+  pins(g, m, 21.6, -14.9, 2, 10, { shroud: true })
 
   // SATA, liegend am Rand, mit L-förmiger Nut
   for (const y of [-20.4, -22, -23.6, -25.2].slice(0, 4)) {
@@ -1343,8 +1522,10 @@ export const mainboard = (m: Materials) => {
   compact(lever)
   latches.flat().forEach((item) => compact(item))
   screws.forEach((item) => compact(item))
-  compact(g, [frame, lever, ...latches.flat(), ...screws])
-  return { group: g, frame, cap, lever, latches, screws }
+  compact(catcher)
+  compact(g, [frame, lever, catcher, ...latches.flat(), ...screws])
+  g.add(lit)
+  return { group: g, frame, cap, lever, catcher, latches, screws, post }
 }
 
 /** Prozessor: Platine mit Kerben, Metalldeckel mit acht Füßen */
@@ -1692,17 +1873,17 @@ export const ssd = (m: Materials) => {
     -1.2,
     0
   )
-  add(sink, box(1.3, 2.42, 0.5, 0.06), m.copper, 3.7, 0, 0.58)
+  add(sink, box(1.3, 2.58, 0.62, 0.06), m.copper, 3.7, 0, 0.58)
   decal(
     sink,
     1.1,
     0.5,
     label("M.2", "#1a1208", 0.95),
-    [3.7, 0.15, 0.835],
+    [3.7, 0.15, 0.9],
     [0, 0, 0],
     { density: 260 }
   )
-  screwHeads(sink, m, [[3.7, -0.75, 0.84]], [0, 0, 0], 0.2)
+  screwHeads(sink, m, [[3.7, -0.75, 0.9]], [0, 0, 0], 0.2)
   // Wärmeleitpad und Schutzfolie an der Unterseite
   add(sink, box(6.9, 2.05, 0.1, 0.02), m.pad, -0.6, 0, -0.04)
   const foil = film(6.9, 2.05, 1.1)

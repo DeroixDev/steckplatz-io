@@ -1,6 +1,7 @@
 import * as THREE from "three"
 
 import { BOARD_AT, HOLES, IO_PORTS, TO_REAR } from "./board"
+import { blendStops, bundle, type Stop } from "./cable"
 import { fan, fanTag, type Rotor, rotor } from "./fans"
 import { film } from "./film"
 import {
@@ -111,8 +112,16 @@ export const cooler = (m: Materials) => {
   const [low, high, count] = [3.1, 14.4, 52]
   const outline = shapeOf([
     [-2.5, -5.8],
+    [-2.14, -5.92],
+    [-2.06, -5.64],
+    [-1.8, -5.64],
+    [-1.72, -6.06],
     [-1.6, -6.1],
     [1.6, -6.1],
+    [1.72, -6.06],
+    [1.8, -5.64],
+    [2.06, -5.64],
+    [2.14, -5.92],
     [2.5, -5.8],
     [2.5, -3.4],
     [2.15, -2.6],
@@ -121,8 +130,16 @@ export const cooler = (m: Materials) => {
     [2.15, 2.6],
     [2.5, 3.4],
     [2.5, 5.8],
+    [2.14, 5.92],
+    [2.06, 5.64],
+    [1.8, 5.64],
+    [1.72, 6.06],
     [1.6, 6.1],
     [-1.6, 6.1],
+    [-1.72, 6.06],
+    [-1.8, 5.64],
+    [-2.06, 5.64],
+    [-2.14, 5.92],
     [-2.5, 5.8],
     [-2.5, 3.4],
     [-2.15, 2.6],
@@ -226,32 +243,47 @@ export const cooler = (m: Materials) => {
     // Oben auf dem Rahmen: schiebt oder zieht, mit Pfeil in Luftrichtung
     fanTag(parent, `${text}  ‹`, [x, 4.2, 15.06], [0, 0, 0])
   }
-  // Drahtbügel: greifen in die Schraublöcher und hinter die Lamellen
-  const clip = (parent: THREE.Object3D, s: 1 | -1) => {
-    for (const y of [-1, 1])
+  // Drahtbügel: Die Enden stecken drehbar in den Schraublöchern des Rahmens,
+  // das gerade Mittelstück rastet in die Rille der Lamellen ein.
+  const clip = (parent: THREE.Object3D, s: 1 | -1) =>
+    [-1, 1].map((y) => {
+      const item = new THREE.Group()
+      const [px, py] = [s * 5.2, y * 5.25]
+      item.position.set(px, py, 9.1)
+      const half: P3[] = [
+        [s * 4.3, 5.25, 5.25],
+        [s * 5.1, 5.25, 5.25],
+        [s * 5.22, 5.4, 5.2],
+        [s * 5.2, 6.05, 5],
+        [s * 4.9, 6.28, 4.6],
+        [s * 4.1, 6.34, 3.9],
+        [s * 2.9, 6.26, 3.3],
+        [s * 2.2, 6, 2.9],
+        [s * 1.93, 5.75, 2.5],
+      ]
+      const local = ([x, v, z]: P3, side: number): P3 => [
+        x - px,
+        y * v - py,
+        side * z,
+      ]
       add(
-        parent,
+        item,
         tube(
           [
-            [s * 5.12, y * 5.25, 3.85],
-            [s * 5.2, y * 5.9, 4],
-            [s * 4.6, y * 6.25, 4.6],
-            [s * 2.9, y * 6.3, 5.6],
-            [s * 1.9, y * 6.2, 7],
-            [s * 1.9, y * 6.2, 11.2],
-            [s * 2.9, y * 6.3, 12.6],
-            [s * 4.6, y * 6.25, 13.6],
-            [s * 5.2, y * 5.9, 14.2],
-            [s * 5.12, y * 5.25, 14.35],
+            ...half.map((q) => local(q, -1)),
+            ...half.map((q) => local(q, 1)).reverse(),
           ],
-          0.06,
-          70,
+          0.065,
+          120,
           0.3
         ),
         m.nickel
       )
-  }
-  clip(front, 1)
+      compact(item)
+      parent.add(item)
+      return item
+    })
+  const clips = clip(front, 1)
   clip(g, -1)
   g.add(front)
   // Schutzfolie auf der Kontaktfläche
@@ -263,9 +295,18 @@ export const cooler = (m: Materials) => {
   holder.visible = false
   g.add(holder)
   const spin = rotors.map(({ item }) => item)
-  compact(front, spin)
+  compact(front, [...spin, ...clips])
   compact(g, [front, holder, ...screws, ...spin])
-  return { group: g, rotors, front, screws, foil: holder, peel: foil.peel }
+  return {
+    group: g,
+    rotors,
+    front,
+    /** Drehen um ihre z-Achse: 0 eingerastet, nach außen geschwenkt offen */
+    clips,
+    screws,
+    foil: holder,
+    peel: foil.peel,
+  }
 }
 
 /** Abstand der Kartenplätze nach ATX */
@@ -640,7 +681,7 @@ export const psu = (m: Materials) => {
     new THREE.CylinderGeometry(6.5, 6.5, 0.1, 72),
     m.rubber,
     0,
-    -h / 2 - 0.02,
+    -h / 2 + 0.02,
     0
   )
   add(
@@ -1279,8 +1320,8 @@ export const tower = (m: Materials) => {
     0.2
   ) as THREE.Shape
   const grommets: [number, number, number, number][] = [
-    [bx + 25.9, by - 12.4, 2, 9.6],
-    [bx + 25.9, by - 25.8, 2, 9.6],
+    [bx + 25.9, by - 15.4, 2, 12.6],
+    [bx + 25.9, by - 25.8, 2, 8.8],
     [bx + 3.1, by + 0.5, 6.6, 1.7],
   ]
   for (const [x, y, w, h] of grommets) tray.holes.push(path(x, y, w, h, 0.8))
@@ -1288,7 +1329,7 @@ export const tower = (m: Materials) => {
   tray.holes.push(path(bx + 5, by - 14, 11.2, 11.8, 1))
   // Ösen für Kabelbinder
   for (const [x, y] of [
-    [26.2, -14.6],
+    [26.2, -16.65],
     [26.2, -28],
     [11, -30.6],
     [19, -30.6],
@@ -1377,7 +1418,6 @@ export const tower = (m: Materials) => {
   ) as THREE.Shape
   for (let i = 0; i < 12; i++)
     top.holes.push(path(-hx + 5.6 + i * 1.1, -hz + 9, 0.55, 8, 0.26))
-  top.holes.push(path(-hx + 21, -hz + 4.2, 6, 2.2, 0.8))
   add(shelf, plate(top, 0.15, 0.03), m.inner, 0, -hy + 10.72, 0, UP)
   const front = roundRect(
     -hx + 0.4,
@@ -1519,124 +1559,253 @@ const thumb = (
   return g
 }
 
-/** Gesleevte Stromkabel mit Kämmen, im Koordinatensystem des Gehäuses */
+// ---------- Stromkabel
+
+/** Wie weit ein Kabel verlegt ist */
+export type CableState = {
+  /** Hinterer Strang, 0 noch nicht da, 1 bis zur Durchführung gelegt */
+  grow: number
+  /** Vorderes Ende, 0 steckt in der Durchführung, 1 schwebt über der Buchse */
+  feed: number
+  /** 0 schwebt über der Buchse, 1 sitzt */
+  plug: number
+}
+type Plan = {
+  cols: number
+  /** Vom Netzteil hinter dem Träger entlang bis in die Durchführung */
+  rear: Stop[]
+  /** Aus der Durchführung zur Buchse, der letzte Punkt liegt am Stecker */
+  front: Stop[]
+  /** Bogen, den der Stecker auf dem Weg zur Buchse nimmt */
+  arc: P3
+  /** Gehäuse des Steckers: Breite, Tiefe, Höhe */
+  plug: P3
+  combs: number[]
+}
+
+/** Alle Maße im Koordinatensystem des Boards, wie `BOARD_AT` sie setzt */
+const PLANS: Record<"atx" | "eps" | "gpu", Plan> = {
+  // 24 Adern, rechts neben dem Board nach vorn
+  atx: {
+    cols: 12,
+    rear: [
+      { at: [15.2, -35.55, 2], side: [0, 0, 1], wide: 0.95, deep: 5 },
+      { at: [16.6, -35.5, 2], side: [0, 0, 1], wide: 0.9, deep: 2.4 },
+      { at: [19, -35, 1.1], side: [0.4, 0, 0.9], wide: 0.85 },
+      { at: [21.4, -32.4, -1.5], side: [0.95, -0.1, 0.3], wide: 0.85 },
+      { at: [22.1, -27, -1.95], side: [1, 0, 0], wide: 0.85 },
+      { at: [22.1, -17, -1.95], side: [1, 0, 0], wide: 0.85 },
+      { at: [23, -11.6, -1.95], side: [0.8, -0.6, 0], wide: 0.85 },
+      { at: [25.2, -9.3, -1.85], side: [0.15, -1, 0], wide: 0.85 },
+      { at: [26.85, -9, -0.7], side: [0, -1, 0], wide: 0.85 },
+    ],
+    front: [
+      { at: [26.9, -9, 0.9], side: [0, -1, 0], wide: 0.85 },
+      { at: [26.2, -9, 2.9], side: [0, -1, 0], wide: 0.9 },
+      { at: [24.5, -9, 3.9], side: [0, -1, 0], wide: 0.95 },
+      { at: [23.15, -9, 3.5], side: [0, -1, 0] },
+      { at: [23, -9, 2.2], side: [0, -1, 0] },
+    ],
+    arc: [1.2, 0, 2],
+    plug: [5.36, 1.15, 1.1],
+    combs: [0.8],
+  },
+  // 8 Adern: hinter dem Netzteil nach links, oben über die Kante
+  eps: {
+    cols: 4,
+    rear: [
+      { at: [15.2, -34.6, 7.1], side: [0, 0, 1] },
+      { at: [16.6, -34.6, 6.9], side: [0, 0.3, 0.95] },
+      { at: [17.9, -34, 3.2], side: [0, 1, 0.1] },
+      { at: [16, -33.3, -1.6], side: [0, 1, 0] },
+      { at: [10.5, -32.2, -2.05], side: [0.15, 1, 0] },
+      { at: [4.8, -29, -2.05], side: [0.75, 0.65, 0] },
+      { at: [2.9, -23, -1.95], side: [1, 0, 0] },
+      { at: [2.9, -8, -1.95], side: [1, 0, 0] },
+      { at: [4.3, -1.4, -1.95], side: [1, 0, 0] },
+      { at: [4.9, 1.2, -0.9], side: [1, 0, 0] },
+    ],
+    front: [
+      { at: [4.9, 1.45, 0.9], side: [1, 0, 0] },
+      { at: [4.9, 1.05, 2.7], side: [1, 0, 0] },
+      { at: [4.9, 0, 3.5], side: [1, 0, 0] },
+      { at: [4.9, -0.82, 3.1], side: [1, 0, 0] },
+      { at: [4.9, -0.95, 2.1], side: [1, 0, 0] },
+    ],
+    arc: [0, 0.8, 1.6],
+    plug: [1.95, 1.1, 1],
+    combs: [],
+  },
+  // 12 Adern: durch die Wand neben dem Board und über die Kartenkante
+  gpu: {
+    cols: 6,
+    rear: [
+      { at: [15.2, -34.6, 10.1], side: [0, 0, 1] },
+      { at: [17.2, -34.7, 10], side: [0, 0, 1], wide: 0.9 },
+      { at: [23, -35.2, 6.6], side: [0.45, 0, 0.9], wide: 0.85 },
+      { at: [28.2, -34.2, 0.4], side: [0.85, 0, 0.5], wide: 0.85 },
+      { at: [30.2, -29.5, -1.9], side: [1, 0, 0], wide: 0.85 },
+      { at: [30.3, -19.5, -1.95], side: [1, 0, 0], wide: 0.85 },
+      { at: [29.7, -15.4, -1.95], side: [0.75, 0.65, 0], wide: 0.85 },
+      { at: [28.2, -13.8, -1.85], side: [0.15, 1, 0], wide: 0.85 },
+      { at: [26.9, -13.7, -0.7], side: [0, 1, 0], wide: 0.85 },
+    ],
+    front: [
+      { at: [26.85, -13.7, 1.2], side: [0, 1, 0], wide: 0.85 },
+      { at: [26.3, -13.7, 6.5], side: [-0.12, 1, 0], wide: 0.9 },
+      { at: [24.4, -14.1, 12.4], side: [-0.4, 0.9, 0.1], wide: 0.9 },
+      { at: [21, -15.9, 16.3], side: [-0.75, 0.66, 0], wide: 0.95 },
+      { at: [18.2, -18.1, 16.9], side: [-0.98, 0.2, 0] },
+      { at: [17.3, -18.95, 14.6], side: [-1, 0, 0] },
+    ],
+    arc: [1.5, 2.6, 2.4],
+    plug: [2.3, 1.2, 1.2],
+    combs: [0.72, 0.86],
+  },
+}
+export type CableId = keyof typeof PLANS
+
+/** Hebt den Stecker zum Einstecken an */
+const HOVER = 2.6
+
+/**
+ * Gesleevte Stromkabel, vom Anschluss am Netzteil bis zum Stecker ein Strang.
+ * `set` legt sie in jede Zwischenlage, `tidy` zieht die Schlaufen hinter dem
+ * Träger glatt.
+ */
 export const cables = (m: Materials) => {
   const g = new THREE.Group()
-  const [atx, eps, gpu] = [0, 1, 2].map(() => {
-    const part = new THREE.Group()
-    g.add(part)
-    return part
-  })
-  const at = (x: number, y: number, z: number): P3 => [
-    MOUNT[0] + x,
-    MOUNT[1] + y,
-    MOUNT[2] + z,
-  ]
-  const sleeve = (i: number) => (i % 4 === 1 ? m.cableAccent : m.cable)
-  // 24 Pins nach rechts in die Durchführung
-  for (let i = 0; i < 12; i++)
-    for (const row of [0, 1]) {
-      const y = -9 + (i - 5.5) * 0.42
-      const squeeze = -9 + (i - 5.5) * 0.36
-      const lift = 2.4 + row * 0.5
+  g.position.set(...MOUNT)
+  const build = (id: CableId) => {
+    const { cols, rear, front, arc, plug: size, combs } = PLANS[id]
+    const group = new THREE.Group()
+    const steps = (rear.length + front.length) * 7
+    const wires = bundle({
+      cols,
+      rows: 2,
+      gap: 0.4,
+      radius: 0.165,
+      steps,
+      accent: (c) => c % 4 === 1,
+      materials: [m.cable, m.cableAccent],
+    })
+    group.add(wires.group)
+    // Stecker am Netzteil
+    const [first] = rear
+    for (const y of id === "atx" ? [0.95, -0.95] : [0]) {
+      const w = id === "atx" ? 3.9 : cols * 0.42 + 0.2
       add(
-        atx,
-        tube(
-          [
-            at(22.8 + row * 0.42, y, 1.7),
-            at(22.9 + row * 0.45, y, lift),
-            at(25 + row * 0.2, y, lift + 0.1),
-            at(26.55 + row * 0.35, squeeze, 0.6),
-            at(26.75 + row * 0.3, squeeze, -1.4),
-          ],
-          0.17,
-          30,
-          0.5
-        ),
-        sleeve(i)
+        group,
+        box(1, 1.06, w, 0.05),
+        m.slot,
+        15.2,
+        first.at[1] + y,
+        first.at[2]
+      )
+      add(
+        group,
+        box(0.7, 0.12, 0.7, 0.03),
+        m.slot,
+        15.1,
+        first.at[1] + y + 0.6,
+        first.at[2]
       )
     }
-  add(atx, box(1.15, 5.36, 1.1, 0.06), m.slot, ...at(23, -9, 1.75))
-  for (let i = 0; i < 12; i++)
-    add(
-      atx,
-      box(1.17, 0.03, 0.9, 0),
-      m.rubber,
-      ...at(23, -9 + (i - 5.5) * 0.42 + 0.21, 1.75)
-    )
-  // Rastclip auf der linken Seite
-  add(atx, box(0.14, 1.2, 1.3, 0.04), m.slot, ...at(22.22, -9, 1.75))
-  add(atx, box(0.3, 1, 0.16, 0.04), m.slot, ...at(22.3, -9, 1.2))
-  add(atx, box(0.3, 5.5, 0.9, 0.08), m.black, ...at(24.6, -9, 2.75))
-  // CPU-Strom oben
-  for (let i = 0; i < 8; i++) {
-    const x = 4.9 + ((i % 4) - 1.5) * 0.42
-    const row = Math.floor(i / 4)
-    add(
-      eps,
-      tube(
-        [
-          at(x, -0.75 - row * 0.42, 1.7),
-          at(x, -0.5 - row * 0.4, 2.4 + row * 0.4),
-          at(x, 0.8, 2.2 + row * 0.45),
-          at(x, 1.35 + row * 0.2, 0.6),
-          at(x, 1.4, -1.4),
+    // Stecker am Bauteil: x entlang der Pins, z zeigt von der Buchse weg
+    const plug = new THREE.Group()
+    const [w, d, h] = size
+    add(plug, box(w, d, h, 0.06), m.slot)
+    for (let i = 1; i < cols; i++)
+      add(
+        plug,
+        box(0.03, d + 0.02, h - 0.2, 0),
+        m.rubber,
+        (i - cols / 2) * 0.42,
+        0,
+        0
+      )
+    // Rastclip: Wippe mit Griff oben und Haken unten
+    const c = Math.min(1.2, w * 0.45)
+    add(plug, box(c, 0.13, h + 0.25, 0.04), m.slot, 0, -d / 2 - 0.17, 0.05)
+    add(plug, box(c, 0.2, 0.2, 0.03), m.slot, 0, -d / 2 - 0.06, 0.08)
+    add(plug, box(c, 0.26, 0.15, 0.04), m.slot, 0, -d / 2 - 0.1, -h / 2 - 0.02)
+    if (id !== "atx")
+      decal(
+        plug,
+        w * 0.78,
+        0.3,
+        label(id === "eps" ? "CPU" : "12V-2x6  600 W", "#c4cfd1", 0.8),
+        [0, d / 2 + 0.012, 0.05],
+        [-Math.PI / 2, 0, Math.PI],
+        { density: 260 }
+      )
+    compact(plug)
+    group.add(plug)
+    const holders = combs.map((t) => {
+      const item = new THREE.Group()
+      const n = cols * 0.38 + 0.15
+      add(item, box(n, 1.02, 0.28, 0.08), m.black)
+      compact(item)
+      group.add(item)
+      return { item, t }
+    })
+    g.add(group)
+
+    // Schlaufen, die vor dem Bündeln hinter dem Träger hängen
+    const slack = rear.map((stop, i): Stop => {
+      const k = Math.sin((i / (rear.length - 1)) * Math.PI)
+      const wave = Math.sin(i * 2.1 + cols) * 2.6 * k
+      const behind = stop.at[2] < -1
+      return {
+        ...stop,
+        at: [
+          stop.at[0] + (behind ? wave : 0),
+          stop.at[1] + (behind ? Math.cos(i * 1.7) * 1.2 * k : 0),
+          stop.at[2] - (behind ? 0.25 * k : 0),
         ],
-        0.17,
-        28
-      ),
-      sleeve(i % 4)
-    )
+        wide: (stop.wide ?? 1) * (1 + 0.5 * k),
+      }
+    })
+    const hole = rear[rear.length - 1]
+    const tucked = front.map((_, i): Stop => ({
+      ...hole,
+      at: [hole.at[0], hole.at[1], hole.at[2] + 0.12 * (i + 1)],
+    }))
+    const share = (rear.length - 1) / (rear.length + front.length - 1)
+    let key = ""
+    const set = ({ grow, feed, plug: seated }: CableState, tidy: number) => {
+      const next = [grow, feed, seated, tidy].map((v) => v.toFixed(4)).join()
+      if (next === key) return
+      key = next
+      const raised = front.map((stop, i): Stop => {
+        const k = Math.min(1, (i + 1) / (front.length - 1))
+        const lift = HOVER * (1 - seated) * k * k
+        const bow = Math.sin(feed * Math.PI) * (i / (front.length - 1))
+        return {
+          ...stop,
+          at: [
+            stop.at[0] + arc[0] * bow,
+            stop.at[1] + arc[1] * bow,
+            stop.at[2] + lift + arc[2] * bow,
+          ],
+        }
+      })
+      wires.lay([
+        ...blendStops(slack, rear, tidy),
+        ...blendStops(tucked, raised, feed),
+      ])
+      // Solange das Ende in der Durchführung steckt, ist vorn nichts zu sehen
+      wires.grow(feed > 0.001 ? 1 : share * grow)
+      wires.seat(plug, 1, -h / 2 + 0.05)
+      plug.visible = feed > 0.02
+      for (const { item, t } of holders) {
+        wires.seat(item, t)
+        item.visible = feed > 0.6
+        item.scale.setScalar(Math.min(1, Math.max(0.01, (feed - 0.6) * 4)))
+      }
+    }
+    set({ grow: 1, feed: 1, plug: 1 }, 1)
+    return { group, plug, set }
   }
-  add(eps, box(1.95, 1.1, 1, 0.06), m.slot, ...at(4.9, -0.95, 1.7))
-  for (let i = 0; i < 4; i++)
-    add(
-      eps,
-      box(0.03, 1.12, 0.8, 0),
-      m.rubber,
-      ...at(4.9 + (i - 1.5) * 0.42 + 0.21, -0.95, 1.7)
-    )
-  add(eps, box(0.9, 0.14, 1.2, 0.04), m.slot, ...at(4.9, -1.66, 1.7))
-  add(eps, box(0.8, 0.28, 0.14, 0.04), m.slot, ...at(4.9, -1.6, 1.16))
-  // Grafikkarte: zwölf Adern in weitem Bogen nach unten
-  const X0 = 16.45
-  for (let i = 0; i < 12; i++) {
-    const x = X0 + (i % 6) * 0.34
-    const row = Math.floor(i / 6)
-    const d = row * 0.38
-    add(
-      gpu,
-      tube(
-        [
-          at(x, -18.75 - d, 14.1),
-          at(x, -18.75 - d, 15.6),
-          at(x + 1.4, -20.2 - d * 1.5, 16.6 - d * 0.4),
-          at(x + 3.4, -24.6, 16.6 - d),
-          at(x + 4.2, -29.5, 15.8 - d),
-          at(x + 4.2, -34.4, 14.6 - d),
-          at(x + 2.6, -37.6, 12.4 - d),
-          at(x - 0.6, -38.6, 11.4 - d),
-        ],
-        0.155,
-        56
-      ),
-      sleeve(i % 6)
-    )
-  }
-  add(gpu, box(2.3, 1.2, 1.2, 0.06), m.slot, ...at(17.3, -18.95, 14.1))
-  add(gpu, box(0.9, 0.14, 1.4, 0.04), m.slot, ...at(17.3, -18.28, 14.2))
-  decal(
-    gpu,
-    1.7,
-    0.3,
-    label("12V-2x6  600 W", "#c4cfd1", 0.8),
-    at(17.3, -19.56, 14.2),
-    UP,
-    { density: 260 }
-  )
-  add(gpu, box(2.5, 0.35, 1.1, 0.08), m.black, ...at(20.75, -24.6, 16.35))
-  compact(atx)
-  compact(eps)
-  compact(gpu)
-  return { group: g, atx, eps, gpu }
+  return { group: g, atx: build("atx"), eps: build("eps"), gpu: build("gpu") }
 }

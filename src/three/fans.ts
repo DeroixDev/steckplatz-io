@@ -42,6 +42,7 @@ const bladeGeometry = (
 ) => {
   const [nr, nc] = [11, 8]
   const position: number[] = []
+  const uv: number[] = []
   const index: number[] = []
   const at = new THREE.Vector3()
   const [ru, sv, normal] = [0, 1, 2].map(() => new THREE.Vector3())
@@ -82,6 +83,7 @@ const bladeGeometry = (
             (1.25 - 0.5 * t)
           at.addScaledVector(normal, (side * thick) / 2)
           position.push(at.x, at.y, at.z)
+          uv.push(t, s)
         }
     const size = (nr + 1) * (nc + 1)
     const quad = (
@@ -114,6 +116,7 @@ const bladeGeometry = (
     "position",
     new THREE.Float32BufferAttribute(position, 3)
   )
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2))
   geometry.setIndex(index)
   geometry.computeVertexNormals()
   return geometry
@@ -130,6 +133,8 @@ export const rotor = (
     ring = false,
     speed = 5,
     cap = true,
+    /** Beleuchteter Lüfter: milchige Blätter statt schwarzer */
+    lit = false,
   } = {}
 ): Rotor => {
   const item = new THREE.Group()
@@ -141,7 +146,7 @@ export const rotor = (
       depth,
       hand: speed < 0 ? -1 : 1,
     }),
-    m.blade
+    lit ? m.blade : m.vane
   )
   // Nabe mit gerundeter Kante zur Ansaugseite
   const d = depth * 0.5
@@ -198,7 +203,7 @@ export const rotor = (
         ].map(([x, y]) => new THREE.Vector2(x, y)),
         84
       ),
-      m.blade,
+      m.vane,
       0,
       0,
       0,
@@ -234,6 +239,7 @@ export const fan = (m: Materials, size = 12, speed = 4.5) => {
   const group = new THREE.Group()
   const [s, d] = [size / 2, 2.5]
   const throat = size * 0.468
+  const halos = new THREE.Group()
   const spots: [number, number][] = [-1, 1].flatMap((x) =>
     [-1, 1].map((y): [number, number] => [
       x * 5.25 * (size / 12),
@@ -262,14 +268,44 @@ export const fan = (m: Materials, size = 12, speed = 4.5) => {
     [throat + 0.26, d / 2 - 0.02],
   ].map(([x, y]) => new THREE.Vector2(x, y))
   add(group, new THREE.LatheGeometry(duct, 72), m.black, 0, 0, 0, UP)
-  add(
-    group,
-    new THREE.TorusGeometry(throat + 0.22, 0.07, 6, 84),
-    m.glow,
-    0,
-    0,
-    d / 2 - 0.03
-  )
+  // Das leuchtet: je ein milchiger Ring auf beiden Seiten, in den Rahmen
+  // eingelassen. Sein Licht streift die Blattspitzen, die Nabe bleibt dunkel.
+  for (const [side, r, w] of [
+    [1, throat + 0.08, 0.34],
+    [-1, throat + 0.16, 0.22],
+  ] as const) {
+    const band = [
+      [r, -0.1],
+      [r, 0.03],
+      [r + 0.05, 0.07],
+      [r + w - 0.05, 0.07],
+      [r + w, 0.03],
+      [r + w, -0.1],
+    ].map(([x, y]) => new THREE.Vector2(x, side * y))
+    if (side < 0) band.reverse()
+    add(
+      group,
+      new THREE.LatheGeometry(band, 96),
+      m.glow,
+      0,
+      0,
+      side * (d / 2),
+      UP
+    )
+    // Saum: u läuft von innen nach außen über den Ring
+    const [r0, r1] = [r - 1.7, r + w + 0.6]
+    const rim = new THREE.RingGeometry(r0, r1, 72, 1)
+    const { position, uv } = rim.attributes
+    for (let i = 0; i < uv.count; i++)
+      uv.setXY(
+        i,
+        (Math.hypot(position.getX(i), position.getY(i)) - r0) / (r1 - r0),
+        0.5
+      )
+    const halo = new THREE.Mesh(rim, m.halo)
+    halo.position.z = side * (d / 2 + 0.14)
+    halos.add(halo)
+  }
   // Schraubdome und Gummiecken gegen Vibration
   for (const [x, y] of spots) {
     const dome = new THREE.Shape().absarc(0, 0, 0.5, 0, Math.PI * 2, false)
@@ -379,10 +415,15 @@ export const fan = (m: Materials, size = 12, speed = 4.5) => {
       { density: 180 }
     )
   }
-  const blades = rotor(m, throat - 0.07, { depth: 1.75, speed })
+  const blades = rotor(m, throat - 0.07, {
+    depth: 1.75,
+    speed,
+    lit: true,
+  })
   blades.item.position.z = 0.24
   group.add(blades.item)
   compact(group, [blades.item])
+  group.add(halos)
   return { group, rotor: blades }
 }
 

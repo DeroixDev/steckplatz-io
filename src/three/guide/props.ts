@@ -8,6 +8,7 @@ import {
   type Materials,
   plate,
   repeat,
+  roundRect,
   shapeOf,
   sign,
   tube,
@@ -53,49 +54,272 @@ export const createWorkshopMaterials = () => {
 }
 export type Workshop = ReturnType<typeof createWorkshopMaterials>
 
-/** Schraubendreher, Spitze im Ursprung, Griff nach +z */
+type Radius = (angle: number) => number
+/** Körper aus Querschnitten entlang z, jeder mit eigener Form */
+const loft = (
+  rows: [z: number, r: Radius][],
+  segments = 72,
+  from = 0,
+  sweep = Math.PI * 2
+) => {
+  const position: number[] = []
+  const index: number[] = []
+  const n = segments + 1
+  rows.forEach(([z, r], i) => {
+    for (let k = 0; k < n; k++) {
+      const a = from + (k / segments) * sweep
+      position.push(Math.cos(a) * r(a), Math.sin(a) * r(a), z)
+      if (!i || !k) continue
+      const p = i * n + k
+      index.push(p - n - 1, p - n, p, p - n - 1, p, p - 1)
+    }
+  })
+  const geometry = new THREE.BufferGeometry()
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(position, 3)
+  )
+  geometry.setIndex(index)
+  geometry.computeVertexNormals()
+  // Naht schließen: erste und letzte Spalte teilen sich die Richtung
+  if (sweep > 6.28) {
+    const { normal } = geometry.attributes
+    for (let i = 0; i < rows.length; i++) {
+      const [p, q] = [i * n, i * n + segments]
+      const sum = new THREE.Vector3(
+        normal.getX(p) + normal.getX(q),
+        normal.getY(p) + normal.getY(q),
+        normal.getZ(p) + normal.getZ(q)
+      ).normalize()
+      normal.setXYZ(p, sum.x, sum.y, sum.z)
+      normal.setXYZ(q, sum.x, sum.y, sum.z)
+    }
+  }
+  return geometry
+}
+const round =
+  (r: number): Radius =>
+  () =>
+    r
+
+/** Griffkörper: Halbmesser und Ausprägung der sechs Griffmulden je Höhe */
+const GRIP: [z: number, r: number, lobes: number][] = [
+  [15.35, 0.84, 0],
+  [15.9, 0.83, 0.01],
+  [16.6, 0.95, 0.035],
+  [17.6, 1.2, 0.06],
+  [18.8, 1.41, 0.075],
+  [20, 1.49, 0.08],
+  [21.2, 1.47, 0.08],
+  [22.2, 1.37, 0.07],
+  [22.9, 1.22, 0.04],
+  [23.3, 1.06, 0.015],
+]
+const gripAt = (z: number): [r: number, lobes: number] => {
+  let i = 0
+  while (i < GRIP.length - 2 && z > GRIP[i + 1][0]) i++
+  const [p, q] = [GRIP[i], GRIP[i + 1]]
+  const k = THREE.MathUtils.smoothstep(z, p[0], q[0])
+  return [p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k]
+}
+const grip = (z: number, extra = 0): Radius => {
+  const [r, lobes] = gripAt(z)
+  return (a) => r * (1 + lobes * Math.cos(a * 6)) + extra
+}
+const steps = (from: number, to: number, n: number) =>
+  Array.from({ length: n + 1 }, (_, i) => from + ((to - from) * i) / n)
+
+/**
+ * Kreuzschlitz-Schraubendreher PH2 mit 125er Klinge. Spitze im Ursprung, Griff
+ * nach +z. Griff aus hartem Kern und weichen Griffflächen auf den Kanten.
+ */
 export const driver = (m: Materials, s: Workshop) => {
   const g = new THREE.Group()
-  add(g, new THREE.CylinderGeometry(0.09, 0.2, 0.5, 4), m.steel, 0, 0, 0.25, [
-    -Math.PI / 2,
-    0,
-    0,
-  ])
+  const core = new THREE.MeshPhysicalMaterial({
+    color: "#e0702b",
+    roughness: 0.3,
+    clearcoat: 0.6,
+    clearcoatRoughness: 0.25,
+  })
+  const soft = new THREE.MeshStandardMaterial({
+    color: "#20272a",
+    roughness: 0.88,
+  })
+  const tip = new THREE.MeshStandardMaterial({
+    color: "#4b5256",
+    roughness: 0.42,
+    metalness: 0.9,
+  })
+  // Spitze: vier Flügel, die zum stumpfen Ende hin zusammenlaufen
+  const flute =
+    (r: number, deep: number): Radius =>
+    (a) =>
+      r * (1 - deep * Math.pow(Math.abs(Math.sin(a * 2)), 0.8))
   add(
     g,
-    new THREE.CylinderGeometry(0.24, 0.24, 13.6, 24),
+    loft(
+      [
+        [0, round(0.005)],
+        [0, flute(0.1, 0.42)],
+        [0.06, flute(0.125, 0.46)],
+        [0.3, flute(0.235, 0.52)],
+        [0.46, flute(0.29, 0.42)],
+        [0.62, flute(0.3, 0.2)],
+        [0.8, round(0.3)],
+        [2.05, round(0.3)],
+      ],
+      64
+    ),
+    tip
+  )
+  // Blanke Klinge mit Magnetring und Sechskant kurz vor dem Griff
+  add(
+    g,
+    new THREE.CylinderGeometry(0.296, 0.296, 11.1, 36),
     m.nickel,
     0,
     0,
-    7.2,
+    7.6,
     UP
   )
+  add(
+    g,
+    new THREE.CylinderGeometry(0.315, 0.315, 0.22, 36),
+    m.copper,
+    0,
+    0,
+    2.2,
+    UP
+  )
+  add(
+    g,
+    new THREE.CylinderGeometry(0.46, 0.46, 0.95, 6),
+    m.nickel,
+    0,
+    0,
+    12.9,
+    UP
+  )
+  decal(
+    g,
+    2.6,
+    0.34,
+    label("PH2 x 125", "#5b666a", 0.82),
+    [0, -0.304, 9.4],
+    [Math.PI / 2, Math.PI / 2, 0],
+    { density: 260 }
+  )
+
   const turn = new THREE.Group()
-  const profile = [
-    [0.01, 13.6],
-    [0.62, 13.6],
-    [0.85, 14],
-    [0.85, 14.6],
-    [0.68, 15.1],
-    [0.95, 15.9],
-    [1.35, 17],
-    [1.42, 20],
-    [1.3, 22.6],
-    [0.95, 23.6],
-    [0.01, 23.9],
-  ].map(([x, y]) => new THREE.Vector2(x, y))
-  add(turn, new THREE.LatheGeometry(profile, 40), s.grip, 0, 0, 0, UP)
+  // Kragen und Daumenmulde
+  add(
+    turn,
+    loft(
+      (
+        [
+          [13.3, 0.01],
+          [13.3, 0.55],
+          [13.36, 0.62],
+          [13.9, 0.74],
+          [14.3, 0.96],
+          [14.5, 1.03],
+          [14.72, 1.03],
+          [14.9, 0.96],
+          [15.1, 0.86],
+          [15.36, 0.84],
+        ] as const
+      ).map(([z, r]): [number, Radius] => [z, round(r)]),
+      60
+    ),
+    s.print
+  )
+  add(
+    turn,
+    loft(
+      steps(15.35, 23.3, 48).map((z): [number, Radius] => [z, grip(z)]),
+      108
+    ),
+    core
+  )
+  // Weiche Flächen auf den sechs Kanten, quer geriffelt, an den Enden versenkt
+  const half = 0.235
   for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * Math.PI * 2
+    const middle = (i / 6) * Math.PI * 2
     add(
       turn,
-      box(0.5, 0.16, 5, 0.07),
-      m.rubber,
-      Math.cos(a) * 1.36,
-      Math.sin(a) * 1.36,
-      19.4,
-      [0, 0, a + Math.PI / 2]
+      loft(
+        steps(16.3, 22.5, 124).map((z): [number, Radius] => {
+          const ends = Math.min(1, (z - 16.3) * 3, (22.5 - z) * 3)
+          const rib = 0.02 * Math.sin((z - 16.3) * 20)
+          return [
+            z,
+            (a) => {
+              const side = Math.min(1, (1 - Math.abs(a - middle) / half) * 5)
+              return grip(
+                z,
+                -0.03 +
+                  0.085 * Math.min(ends, side) +
+                  rib * Math.min(ends, side)
+              )(a)
+            },
+          ]
+        }),
+        18,
+        middle - half,
+        half * 2
+      ),
+      soft
     )
+  }
+  // Kappe am Ende mit Kupferring und Zeichen
+  add(
+    turn,
+    loft(
+      (
+        [
+          [23.28, 1.06],
+          [23.5, 1.02],
+          [23.78, 0.86],
+          [23.9, 0.64],
+          [23.92, 0.01],
+        ] as const
+      ).map(([z, r]): [number, Radius] => [z, round(r)]),
+      60
+    ),
+    s.print
+  )
+  add(
+    turn,
+    new THREE.TorusGeometry(1.065, 0.045, 10, 60),
+    m.copper,
+    0,
+    0,
+    23.29
+  )
+  decal(
+    turn,
+    0.85,
+    0.85,
+    sign(null, "#e0702b", "#f1f4f4"),
+    [0, 0, 23.932],
+    [0, 0, 0],
+    { density: 260 }
+  )
+  // Schriftzug in zwei gegenüberliegenden Mulden
+  for (const a of [Math.PI / 6, (Math.PI * 7) / 6]) {
+    const holder = new THREE.Group()
+    holder.rotation.z = a
+    const [r, lobes] = gripAt(20.1)
+    decal(
+      holder,
+      3.3,
+      0.4,
+      wordmark("#ffffff", "#0b3f3b"),
+      [r * (1 - lobes) + 0.045, 0, 20.1],
+      [0, Math.PI / 2, 0],
+      { density: 240 }
+    )
+    turn.add(holder)
   }
   g.add(turn)
   return { group: g, turn }
@@ -227,31 +451,49 @@ export const bracket = (m: Materials) => {
   return g
 }
 
-/** Lüfterkabel mit vierpoligem Stecker, Stecker sitzt bei [0, 0, 0] */
-export const fanLead = (m: Materials) => {
+/** Lüfterkabel: Stecker im Ursprung, von dort flach zum Rahmen des Lüfters */
+export const fanLead = (m: Materials, way: P3[]) => {
   const g = new THREE.Group()
   add(g, box(1.15, 0.5, 0.9, 0.06), m.black, 0, 0, 0.62)
   add(g, box(0.5, 0.12, 0.7, 0.03), m.black, 0, -0.3, 0.6)
   for (let i = 0; i < 4; i++) {
-    const x = (i - 1.5) * 0.22
+    const x = (i - 1.5) * 0.17
     add(
       g,
       tube(
         [
-          [x, 0, 1],
-          [x, 0, 1.9],
-          [x - 0.3, -0.7, 2.9],
-          [x * 0.5 - 0.6, -1.6, 3.8],
-          [x * 0.5 - 0.6, -2.1, 5],
+          [x * 1.3, 0, 0.95],
+          [x * 1.3, 0, 1.7],
+          ...way.map(([a, b, c]): P3 => [a + x, b, c]),
         ],
         0.075,
-        26
+        44
       ),
       i === 1 ? m.cableAccent : m.cable
     )
   }
   return g
 }
+/** Vorderer Lüfter an CPU_FAN, hinterer an CPU_OPT, Lage im Boardmaß */
+export const LEADS: { at: P3; way: P3[] }[] = [
+  {
+    at: [14.58, -1, 0.3],
+    way: [
+      [-0.2, -0.5, 2.7],
+      [-0.5, -1.3, 3.6],
+      [-0.5, -1.7, 4.6],
+    ],
+  },
+  {
+    at: [12.98, -1, 0.3],
+    way: [
+      [-1.2, -0.2, 2.9],
+      [-3.6, -0.3, 3.3],
+      [-5.4, -0.9, 3.7],
+      [-5.9, -1.6, 4.6],
+    ],
+  },
+]
 
 /** Einzelstecker vom Gehäuse für die Frontpanel-Leiste */
 export const panelPlug = (
@@ -527,7 +769,7 @@ export const keyboard = (m: Materials) => {
   const keys: P3[] = []
   for (let r = 0; r < 5; r++)
     for (let c = 0; c < 17; c++)
-      if (!(r === 4 && c > 3 && c < 9))
+      if (!(r === 4 && c > 3 && c < 9) && (r || c))
         keys.push([-16.2 + c * 2.02, 2, -4.9 + r * 2.35])
   repeat(g, box(1.7, 0.9, 1.95, 0.22), m.black, keys)
   add(g, box(9.8, 0.9, 1.95, 0.22), m.black, -4.1, 2, 4.5)
@@ -560,102 +802,38 @@ export const mouse = (m: Materials) => {
   return g
 }
 
-/** Kabel hinter dem Mainboard-Träger samt Klettbändern, im Gehäusemaß */
-export const rearLoom = (m: Materials, s: Workshop, [hx, hy, hz]: P3) => {
+/** Klettbänder um die Stränge hinter dem Träger, in Boardmaßen */
+export const strapSet = (m: Materials, s: Workshop) => {
   const g = new THREE.Group()
-  const z = -hz + 1.5
-  const runs: THREE.Mesh[] = []
-  const run = (
-    points: [number, number][],
-    count: number,
-    r: number,
-    gap: number,
-    accent = -1
-  ) => {
-    for (let i = 0; i < count; i++) {
-      const o = (i - (count - 1) / 2) * gap
-      runs.push(
-        add(
-          g,
-          tube(
-            points.map(([x, y]): P3 => [
-              x + o,
-              y + o * 0.35,
-              z + (i % 2) * 0.35,
-            ]),
-            r,
-            90,
-            0.35
-          ),
-          i === accent ? m.cableAccent : m.cable
-        )
-      )
-    }
-  }
-  const gx = -hx + 27.4
-  run(
+  const ties = (
     [
-      [-hx + 14, -hy + 5],
-      [-hx + 20, -hy + 9],
-      [gx, -hy + 14],
-      [gx, 2],
-      [gx, hy - 11],
-    ],
-    9,
-    0.24,
-    0.42,
-    4
-  )
-  run(
-    [
-      [-hx + 14, -hy + 6.5],
-      [-hx + 17, -hy + 12],
-      [-hx + 18.6, 0],
-      [-hx + 15, hy - 8],
-      [-hx + 7.7, hy - 2.4],
-    ],
-    6,
-    0.22,
-    0.4,
-    2
-  )
-  run(
-    [
-      [-hx + 14, -hy + 4],
-      [gx - 1, -hy + 8],
-      [gx + 2, -hy + 12],
-      [gx + 2.6, -hy + 19],
-    ],
-    5,
-    0.22,
-    0.4,
-    2
-  )
-  run(
-    [
-      [hx - 5, hy - 3],
-      [hx - 6, 4],
-      [hx - 8, -8],
-      [gx + 3, -hy + 12.4],
-    ],
-    4,
-    0.12,
-    0.28,
-    1
-  )
-  const ties: THREE.Object3D[] = []
-  const tie = (x: number, y: number, w: number, a = 0) => {
+      [22.1, -26, 4.4],
+      [22.1, -17.5, 4.4],
+      [2.9, -21, 2],
+      [2.9, -9, 2],
+      [30.25, -27, 2.7],
+      [30.25, -20.5, 2.7],
+    ] as const
+  ).map(([x, y, w]) => {
     const item = new THREE.Group()
-    item.position.set(x, y, z - 0.1)
-    item.rotation.z = a
-    add(item, box(w, 1.3, 1.1, 0.12), s.grip)
-    add(item, box(1.2, 1.3, 0.16, 0.05), m.rubber, w / 2 - 0.5, 0, -0.6)
+    item.position.set(x, y, -1.95)
+    const loop = roundRect(-w / 2, -0.52, w, 1.04, 0.4) as THREE.Shape
+    loop.holes.push(
+      roundRect(
+        -w / 2 + 0.09,
+        -0.43,
+        w - 0.18,
+        0.86,
+        0.34,
+        new THREE.Path()
+      ) as THREE.Path
+    )
+    // Geschlossenes Band, das freie Ende liegt obenauf
+    add(item, plate(loop, 1.1, 0.02), s.grip, 0, 0.55, 0, [Math.PI / 2, 0, 0])
+    add(item, box(w * 0.5, 1.12, 0.07, 0.03), s.grip, w * 0.2, 0, -0.57)
+    add(item, box(0.28, 1.12, 0.08, 0.03), m.rubber, w * 0.45, 0, -0.58)
     g.add(item)
-    ties.push(item)
-  }
-  tie(gx, 4, 4.6)
-  tie(gx, -7, 4.6)
-  tie(-hx + 18.2, -3, 3.4, -0.1)
-  tie(-hx + 16.4, 10, 3.4, 0.5)
-  return { group: g, runs, ties }
+    return item
+  })
+  return { group: g, ties }
 }

@@ -10,7 +10,10 @@ export type PcSettings = {
   explode: number
   light: boolean
   glow: string | null
+  /** PC läuft: Lüfter drehen hoch, Luft strömt */
   spinning: boolean
+  /** Licht im Raum, aus bleibt nur die Beleuchtung des PCs */
+  studio: boolean
 }
 
 type Api = {
@@ -38,7 +41,8 @@ const start = async (
       import("@/three/stage"),
     ])
 
-  const { renderer, scene, camera } = createStage(canvas)
+  const { renderer, scene, camera, key, rim, fill } = createStage(canvas)
+  const room = [key, rim, fill].map((lamp) => ({ lamp, full: lamp.intensity }))
   const pc = createPc(initial)
   scene.add(pc.root)
 
@@ -102,6 +106,18 @@ const start = async (
   let last = 0
   let awake = 0
 
+  /** Drehzahl der Lüfter, 0 bis 1. Anlaufen geht schneller als Auslaufen. */
+  let rate = 0
+  let started = 0
+  let dark = initial.studio ? 0 : 1
+  const dim = (value: number) => {
+    dark = value
+    pc.setDark(dark)
+    for (const { lamp, full } of room) lamp.intensity = full * (1 - dark) ** 2
+    scene.environmentIntensity = 1.15 * (1 - dark) ** 2 + 0.035 * dark
+  }
+  dim(dark)
+
   const tick = (now: number) => {
     frame = 0
     const dt = Math.min((now - last) / 1000, 0.05)
@@ -144,9 +160,20 @@ const start = async (
       Math.abs(goal.distance * zoom - distance) > 0.05 ||
       focus.distanceTo(goal.focus) > 0.02
     if (settling) awake = now
-    if (settings.spinning) pc.spin(dt)
+    // Trägheit: volle Drehzahl nach gut zwei Sekunden, Auslauf etwa doppelt so lang
+    const aimed = settings.spinning ? 1 : 0
+    rate += (aimed - rate) * (1 - Math.exp(-dt / (aimed ? 0.8 : 1.7)))
+    if (!aimed && rate < 0.006) rate = 0
+    pc.run(rate, dt)
+    if (settings.spinning) started += dt
+    else started = 0
+    pc.setPost(started ? Math.min(5, 1 + Math.floor(started / 0.75)) : 0)
+    const night = settings.studio ? 0 : 1
+    const fading = Math.abs(night - dark) > 0.002
+    if (fading) dim(dark + (night - dark) * (calm ? 1 : 1 - Math.exp(-dt * 4)))
+    else if (dark !== night) dim(night)
     renderer.render(scene, camera)
-    if (visible && (settings.spinning || now - awake < 400)) request()
+    if (visible && (rate > 0 || aimed || fading || now - awake < 400)) request()
   }
   const request = () => {
     if (!frame) frame = requestAnimationFrame(tick)
@@ -257,7 +284,6 @@ const start = async (
       const changed = next.selected !== settings.selected
       settings = next
       pc.setTheme(next)
-      pc.setAir(next.spinning)
       if (changed) {
         explode = next.selected ? 0 : next.explode
         pc.setExplode(explode)
@@ -337,10 +363,10 @@ export const usePcScene = (
     }
   }, [ref])
 
-  const { selected, explode, light, glow, spinning } = settings
+  const { selected, explode, light, glow, spinning, studio } = settings
   useEffect(() => {
-    api.current?.apply({ selected, explode, light, glow, spinning })
-  }, [selected, explode, light, glow, spinning])
+    api.current?.apply({ selected, explode, light, glow, spinning, studio })
+  }, [selected, explode, light, glow, spinning, studio])
 
   return { state, api }
 }

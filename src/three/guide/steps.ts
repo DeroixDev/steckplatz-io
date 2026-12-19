@@ -68,7 +68,7 @@ const board = (w: World, level: number) => {
   }
   if (level >= 6) {
     w.coolerFan.visible = true
-    show(w.lead)
+    show(...w.leads)
   }
 }
 
@@ -77,10 +77,35 @@ const openLatches = (w: World, slot: number, k: number) => {
   w.latches[slot][1].rotation.x = 0.5 * k
 }
 
+/**
+ * Sockelhebel: `press` drückt ihn unter die Nase des Haltefußes, `out` schiebt
+ * ihn seitlich darunter hervor, `open` schwenkt ihn hoch.
+ */
+const setLever = (w: World, press: number, out: number, open: number) => {
+  w.socket.lever.rotation.x = 0.027 * press - deg(108) * open
+  w.socket.lever.rotation.z = 0.118 * out
+}
 const openSocket = (w: World, lever: number, frame: number) => {
-  w.socket.lever.rotation.x = -deg(108) * lever
+  setLever(w, 0, 0, lever)
   w.socket.frame.rotation.x = -deg(112) * frame
 }
+/** Einschnappen: kurzes Nachfedern um die Endlage, läuft gegen 0 */
+const spring = (t: number, from: number) =>
+  t < from ? 1 : Math.exp((from - t) * 15) * Math.cos((t - from) * 48)
+
+/** Drahtbügel am Lüfter, 0 eingerastet, 1 nach außen geschwenkt */
+const setClip = (w: World, i: number, k: number) => {
+  w.clips[i].rotation.z = (i ? -1 : 1) * 1.5 * k
+}
+/** Bügel schwenkt heran, liegt auf der Kante auf und springt in die Rille */
+const CLIP_SNAP = 1.3
+const closeClip = (t: number, from: number) => {
+  const swing = THREE.MathUtils.smootherstep(t, from, from + 0.95)
+  if (t < from + CLIP_SNAP) return lerp(1, 0.14, swing)
+  return 0.14 * spring(t, from + CLIP_SNAP)
+}
+
+const PLUGGED = { grow: 1, feed: 1, plug: 1 }
 
 /** Baustand im Gehäuse: 0 nur Board, 6 fertig verkabelt */
 const built = (w: World, level: number, lying = true) => {
@@ -89,11 +114,14 @@ const built = (w: World, level: number, lying = true) => {
   w.mount()
   show(w.shield, ...w.boardScrews)
   if (level >= 1) show(w.psu, ...w.psuScrews)
-  if (level >= 2) show(w.atx)
-  if (level >= 3) show(w.eps)
+  if (level >= 2) w.cable("atx", PLUGGED)
+  if (level >= 3) w.cable("eps", PLUGGED)
   if (level >= 4) show(w.gpu, ...w.cardScrews)
-  if (level >= 5) show(w.gpuCable)
-  if (level >= 6) show(w.cover, w.shelf)
+  if (level >= 5) w.cable("gpu", PLUGGED)
+  if (level >= 6) {
+    show(w.cover, w.shelf, ...w.ties)
+    w.values.tidy = 1
+  }
   if (level < 4) show(...w.covers)
   if (level >= 4) Object.values(w.plugs).forEach((item) => show(item))
 }
@@ -134,14 +162,20 @@ export const MOTIONS: Record<string, Motion> = {
       [9, [-18, 2, 24], 10.1, 12],
     ],
     run: (w, p) => {
-      w.rig.position.set(-12.2, 0.75, 14)
-      w.settle()
-      // Jedes Teil hebt sich kurz, wenn es an der Reihe ist
+      // Jedes Teil hebt sich nur, wenn es selbst an der Reihe ist
       const order = [0, 1, 2, 3, 4, 4, 5, 5, 6, 7, 8]
+      const lift = (i: number) =>
+        Math.sin(p(0.2 + order[i] * 1.2, 1.4 + order[i] * 1.2) * Math.PI)
+      // Gehäuse und Board zuerst: `settle` legt danach alles, was rechnerisch
+      // an ihnen hängt, an seinen festen Platz auf der Platte
+      w.rig.position.set(-12.2, 0.75 + lift(1) * 6, 14)
+      w.frame.position.y += lift(0) * 6
+      w.settle()
       PARTS(w).forEach((item, i) => {
-        const k = p(0.2 + order[i] * 1.2, 1.4 + order[i] * 1.2)
+        w.glow(Math.min(1, lift(i) * 1.6), item)
+        if (i < 2) return
         const pose = w.getWorld(item)
-        pose.position.y += Math.sin(k * Math.PI) * 6
+        pose.position.y += lift(i) * 6
         w.setWorld(item, pose.position, pose.quaternion)
       })
     },
@@ -163,22 +197,30 @@ export const MOTIONS: Record<string, Motion> = {
   },
 
   "sockel-oeffnen": {
-    duration: 5.6,
-    poster: 5.6,
-    camera: [[0, 22, 44, 42, "rig", [SX + 0.6, SY + 0.6, 2]]],
+    duration: 7,
+    poster: 7,
+    camera: [
+      // Nah am Haltefuß, sonst sieht man nicht, wie der Hebel freikommt
+      [0, 34, 34, 20, "rig", [SX + 3.2, SY - 1.6, 0.6]],
+      [3.6, 22, 44, 42, "rig", [SX + 0.6, SY + 0.6, 2]],
+    ],
     marks: [
-      [1, [0.5, -5.9, 0.2], 0, 3.2, (w) => w.socket.lever],
-      [2, [2.4, -3, 0.2], 2.6, 5.6, (w) => w.socket.frame],
-      [3, [SX, SY - 1, 0.6], 4.6, 5.6],
+      [1, [0.35, -5.9, 0.2], 0, 4.4, (w) => w.socket.lever],
+      [2, [2.4, -3, 0.2], 4, 7, (w) => w.socket.frame],
+      [3, [SX, SY - 1, 0.6], 6, 7],
     ],
     run: (w, p) => {
       board(w, 0)
       w.socket.cap.visible = true
-      const side = p(0.1, 0.7)
-      openSocket(w, p(0.5, 2.5), p(2.9, 5))
-      // Erst zur Seite drücken, damit er unter der Nase hervorkommt
-      w.socket.lever.position.x += 0.22 * side * (1 - p(1.2, 2))
-      w.socket.lever.position.z -= 0.12 * side * (1 - p(0.6, 1.1))
+      openSocket(w, 0, p(4.2, 6.4))
+      // Runterdrücken, seitlich unter der Nase hervor, dann erst hoch
+      setLever(
+        w,
+        p(0.3, 1) * (1 - p(1.9, 2.4)),
+        p(1, 1.8) * (1 - p(2.6, 3.4)),
+        p(1.9, 4)
+      )
+      w.glow(p(0, 0.3) * (1 - p(1.8, 2.4)), w.socket.catcher, w.socket.lever)
     },
   },
 
@@ -197,22 +239,40 @@ export const MOTIONS: Record<string, Motion> = {
       w.cpu.rotation.z = (1 - p(0.2, 1.5)) * 0.5
       w.cpu.rotation.x = (1 - p(1.3, 2.5)) * 0.42
       w.cpu.position.z += (1 - p(2, 4.4)) * 4.4 + (1 - p(4.4, 4.7)) * 0.14
+      w.glow(
+        p(0, 0.5) * (1 - p(4.2, 5)),
+        w.spots.cpuCorner,
+        w.spots.socketCorner
+      )
     },
   },
 
   "sockel-schliessen": {
-    duration: 5.4,
-    poster: 5.4,
-    camera: [[0, 24, 44, 42, "rig", [SX + 0.6, SY + 0.6, 2]]],
-    marks: [
-      [2, [-2.4, -3, 0.2], 1.6, 5.4, (w) => w.socket.frame],
-      [1, [0.4, -6.2, 0.2], 3, 5.4, (w) => w.socket.lever],
+    duration: 7.4,
+    poster: 7.4,
+    camera: [
+      [0, 24, 44, 42, "rig", [SX + 0.6, SY + 0.6, 2]],
+      // Das Einhaken am Haltefuß braucht die Nahaufnahme
+      [4.2, 34, 32, 19, "rig", [SX + 3.2, SY - 1.6, 0.6]],
     ],
-    run: (w, p) => {
+    marks: [
+      [2, [-2.4, -3, 0.2], 1.6, 3, (w) => w.socket.frame],
+      [1, [0, 0, 0.86], 6, 7.4, (w) => w.socket.catcher],
+    ],
+    run: (w, p, t) => {
       board(w, 1)
-      openSocket(w, 1 - p(2.3, 4.4), 1 - p(0.1, 2))
+      openSocket(w, 1, 1 - p(0.1, 2))
+      // Über die Nase schwenken, außen darunter drücken, nach innen schnappen
+      const snap = 5.9
+      const inside = t < snap ? 1 : spring(t, snap)
+      setLever(w, p(4.5, 5.3) * inside, p(3, 4.2) * inside, 1 - p(2.1, 4.5))
+      w.glow(
+        Math.max(p(4.4, 5) * 0.5 * (1 - p(5.9, 6.4)), w.flash(t, snap, 0.6)),
+        w.socket.catcher,
+        w.socket.lever
+      )
       // Die Kappe springt ab, sobald der Rahmen Druck bekommt
-      const pop = p(3.4, 5.2)
+      const pop = p(2.6, 4.2)
       w.socket.cap.visible = pop < 0.98
       w.socket.cap.position.z += pop * 9
       w.socket.cap.position.x -= pop * 7
@@ -237,8 +297,14 @@ export const MOTIONS: Record<string, Motion> = {
         item.visible = k > 0
         item.scale.z = Math.max(k, 0.01)
       })
-      for (const [i, slot] of [1, 3].entries())
-        openLatches(w, slot, p(2.4 + i * 0.5, 3.4 + i * 0.5))
+      for (const [i, slot] of [1, 3].entries()) {
+        const from = 2.4 + i * 0.5
+        openLatches(w, slot, p(from, from + 1))
+        w.glow(
+          p(from, from + 0.4) * (1 - p(from + 1, from + 1.5)),
+          ...w.latches[slot]
+        )
+      }
     },
   },
 
@@ -250,7 +316,7 @@ export const MOTIONS: Record<string, Motion> = {
       [1, [0, 0.42, 0.2], 0, 2.6, (w) => w.ram[0]],
       [2, [RAM_X[1], -1.85, 1.6], 2.6, 8.4],
     ],
-    run: (w, p) => {
+    run: (w, p, t) => {
       board(w, 2)
       for (const [i, start] of [0, 4.2].entries()) {
         const slot = i ? 3 : 1
@@ -264,6 +330,8 @@ export const MOTIONS: Record<string, Motion> = {
         item.rotation.x = -0.034 * (one - two)
         w.latches[slot][0].rotation.x = -0.5 * (1 - one)
         w.latches[slot][1].rotation.x = 0.5 * (1 - two)
+        w.glow(w.flash(t, start + 2.95), w.latches[slot][0])
+        w.glow(w.flash(t, start + 3.65), w.latches[slot][1])
       }
     },
   },
@@ -298,7 +366,7 @@ export const MOTIONS: Record<string, Motion> = {
             at: (k) => w.above(w.m2Screw, 1.4 * (1 - k) + 0.12),
           },
         ],
-        6
+        2
       )
       // Kühlkörper umdrehen, Folie abziehen, zurückdrehen, auflegen
       const lift = p(5.8, 7.2)
@@ -309,6 +377,7 @@ export const MOTIONS: Record<string, Motion> = {
       w.sink.rotation.x = -2.36 * turned
       w.bring(w.sink, lift, 10)
       w.values.sinkFilm = p(7.4, 9.2)
+      w.glow(p(6.9, 7.2) * (1 - p(8.4, 9)) * 0.8, w.sinkFoil)
     },
   },
 
@@ -352,6 +421,7 @@ export const MOTIONS: Record<string, Motion> = {
         )
       )
       w.values.coolerFilm = p(2.4, 4.8)
+      w.glow(p(1.7, 2.2) * (1 - p(3.8, 4.6)) * 0.8, w.coolerFoil)
     },
   },
 
@@ -375,6 +445,7 @@ export const MOTIONS: Record<string, Motion> = {
       w.blob.visible = squeeze > 0
       const r = 0.05 + squeeze * 0.42
       w.blob.scale.set(r, r, r * 0.72)
+      w.glow(p(2.2, 2.8) * (1 - p(3.6, 4.3)), w.blob)
     },
   },
 
@@ -396,6 +467,11 @@ export const MOTIONS: Record<string, Motion> = {
       w.coolerScrews.forEach((item, i) => {
         item.position.z += 0.5 - done[i] * 0.25
         item.rotation.z = done[i] * Math.PI * 4
+        w.glow(
+          Math.max(w.flash(t, times[i] + 1), w.flash(t, times[i + 2] + 1)) *
+            0.9,
+          item
+        )
       })
       w.operate(
         t,
@@ -415,26 +491,41 @@ export const MOTIONS: Record<string, Motion> = {
   },
 
   "kuehler-luefter": {
-    duration: 6.6,
-    poster: 6.6,
+    duration: 9.4,
+    poster: 3.6,
     camera: [
-      [0, 36, 30, 92, "rig", [SX + 2, SY, 8]],
-      // Der Anschluss sitzt hinter dem Kühler, dafür einmal näher heran
-      [2.6, 30, 46, 46, "rig", [13.6, -2.6, 3]],
-      [5.8, 12, 27, 98, "rig", [SX, SY, 9]],
+      [0, 34, 40, 64, "rig", [SX + 2.6, SY - 1, 9]],
+      // Die Anschlüsse sitzen hinter dem Kühler, dafür einmal näher heran
+      [5, 30, 46, 46, "rig", [13.6, -2.6, 3]],
+      [8.4, 12, 27, 98, "rig", [SX, SY, 9]],
     ],
     marks: [
-      [1, [14.58, -1, 0.9], 2.4, 4.4],
-      [2, [SX + 12, SY, 13], 5.4, 6.6],
+      [1, [SX + 1.93, SY - 5.75, 11], 2.6, 4.2, undefined, [-34, -10]],
+      [2, [14.58, -1, 0.9], 4.8, 7],
+      [3, [SX + 12, SY, 13], 8.2, 9.4],
     ],
-    run: (w, p) => {
+    run: (w, p, t) => {
       board(w, 6)
-      const k = p(0.1, 1.5)
-      w.coolerFan.position.x += (1 - k) * 8
-      const plug = p(2.8, 3.9)
-      w.lead.visible = p(1.4, 1.8) > 0
-      w.lead.position.z += (1 - plug) * 3.2
-      const flow = p(5.4, 6.4)
+      // Lüfter ansetzen, Bügel sind dabei nach außen geschwenkt
+      w.coolerFan.position.x += (1 - p(0.1, 1.5)) * 8
+      const spread = p(0.1, 0.9)
+      for (const [i, from] of [1.7, 2.4].entries()) {
+        setClip(w, i, spread * closeClip(t, from))
+        w.glow(
+          Math.max(
+            p(from, from + 0.4) * (t < from + CLIP_SNAP ? 0.45 : 0),
+            w.flash(t, from + CLIP_SNAP, 0.5)
+          ),
+          w.clips[i]
+        )
+      }
+      for (const [i, lead] of w.leads.entries()) {
+        const from = 4.9 + i * 1.1
+        lead.visible = p(4, 4.4) > 0
+        lead.position.z += (1 - p(from, from + 0.9)) * 2.4
+        w.glow(w.flash(t, from + 0.8), lead)
+      }
+      const flow = p(8, 9)
       w.arrows.forEach((lane, warm) =>
         lane.forEach((item, i) => {
           const row = (i % 3) - 1
@@ -477,6 +568,7 @@ export const MOTIONS: Record<string, Motion> = {
         w.bring(item, 1 - off[i], 26)
       })
       w.tilt(p(3.6, 5.4))
+      w.glow(p(5.6, 6.2) * (1 - p(6.9, 7.4)), w.spots.posts)
     },
   },
 
@@ -492,7 +584,7 @@ export const MOTIONS: Record<string, Motion> = {
       [1, [-HX - 0.2, BY - 15.6, BZ + 1.9], 3.4, 5.2, (w) => w.pc, [-34, 0]],
       [2, [-HX - 0.3, BY - 1.9, BZ + 3.2], 4, 5.2, (w) => w.pc, [30, -24]],
     ],
-    run: (w, p) => {
+    run: (w, p, t) => {
       w.tilt(1)
       board(w, 6)
       show(...w.covers, w.shield)
@@ -501,6 +593,7 @@ export const MOTIONS: Record<string, Motion> = {
       // Steht erst vor dem Ausschnitt, dann springen die Nasen nach außen durch
       w.shield.position.x += (1 - near) * 6 + (1 - snap) * 0.42
       w.shield.position.x -= Math.sin(p(3.5, 4.1) * Math.PI) * 0.1
+      w.glow(w.flash(t, 3.6, 0.6), w.shield)
     },
   },
 
@@ -528,6 +621,8 @@ export const MOTIONS: Record<string, Motion> = {
         ],
         -0.15 * (1 - flat)
       )
+      // Die Löcher müssen genau über den Abstandshaltern stehen
+      w.glow(p(1.6, 2.2) * (1 - p(4.4, 5.2)), w.spots.posts)
     },
   },
 
@@ -561,6 +656,7 @@ export const MOTIONS: Record<string, Motion> = {
       show(w.psu)
       w.psu.position.z += (1 - p(0.1, 2.4)) * 19
       w.psu.position.x += (1 - p(2.5, 4)) * 4
+      w.glow(p(3.6, 4) * (1 - p(4.1, 4.6)) * 0.8, w.psu)
     },
   },
 
@@ -589,35 +685,36 @@ export const MOTIONS: Record<string, Motion> = {
   },
 
   "strom-mainboard": {
-    duration: 3.2,
-    poster: 1,
-    camera: [[0, 22, 40, 50, "rig", [23.2, -9, 2.4]]],
+    duration: 4.6,
+    poster: 2.5,
+    camera: [[0, 24, 42, 54, "rig", [23.6, -9, 2.4]]],
     marks: [
-      [1, [BX + 22.2, BY - 8.6, BZ + 2], 0, 3.2, (w) => w.atx],
-      [2, [22.1, -9.4, 1], 0.3, 2],
+      [1, [0, -0.8, 0.5], 2, 4.6, (w) => w.cablePlugs.atx],
+      [2, [22.1, -9.4, 1], 0.3, 2.8],
     ],
-    run: (w, p) => {
+    run: (w, p, t) => {
       built(w, 1)
-      show(w.atx)
-      w.atx.position.z += (1 - p(0.1, 1.5)) * 3.4 + (1 - p(1.7, 2.8)) * 1
+      // Aus der Durchführung neben dem Board heraus und hinüber zur Buchse
+      w.cable("atx", { grow: 1, feed: p(0.1, 2.3), plug: p(2.6, 3.7) })
+      w.glow(w.flash(t, 3.55, 0.5), w.cablePlugs.atx)
     },
   },
 
   "strom-cpu": {
-    duration: 3.2,
-    poster: 1,
+    duration: 4.6,
+    poster: 2.5,
     camera: [
       // Steil von oben, sonst steht der Kühler davor
-      [0, -4, 82, 34, "rig", [5.4, -2, 2]],
+      [0, -4, 80, 36, "rig", [5.4, -1.6, 2]],
     ],
     marks: [
-      [2, [BX + 4.9, BY - 1.7, BZ + 2.2], 0, 3.2, (w) => w.eps],
-      [1, [5.6, -0.6, 1.2], 0.3, 2],
+      [2, [0, 0.2, 0.6], 2, 4.6, (w) => w.cablePlugs.eps],
+      [1, [5.6, -0.6, 1.2], 0.3, 2.8],
     ],
-    run: (w, p) => {
+    run: (w, p, t) => {
       built(w, 2)
-      show(w.eps)
-      w.eps.position.z += (1 - p(0.1, 1.5)) * 3.4 + (1 - p(1.7, 2.8)) * 1
+      w.cable("eps", { grow: 1, feed: p(0.1, 2.3), plug: p(2.6, 3.7) })
+      w.glow(w.flash(t, 3.55, 0.5), w.cablePlugs.eps)
     },
   },
 
@@ -631,7 +728,7 @@ export const MOTIONS: Record<string, Motion> = {
       [3, [0, -0.1, 1.45], 4, 8.6, (w) => w.plugs.hdd, [-52, 34]],
       [4, [0, 0.1, 1.45], 6, 8.6, (w) => w.plugs.led, [-46, -34]],
     ],
-    run: (w, p) => {
+    run: (w, p, t) => {
       built(w, 3)
       const { power, reset, hdd, led } = w.plugs
       ;[power, reset, hdd, led].forEach((item, i) => {
@@ -639,6 +736,7 @@ export const MOTIONS: Record<string, Motion> = {
         const k = p(from + 0.1, from + 1.7)
         item.visible = i === 0 || p(from - 0.4, from) > 0
         item.position.z += (1 - k) * 2
+        w.glow(w.flash(t, from + 1.5), item)
       })
     },
   },
@@ -664,50 +762,56 @@ export const MOTIONS: Record<string, Motion> = {
       w.gpu.position.z += 7 * (1 - p(4.6, 6.2))
       w.bring(w.gpu, come, 34)
       w.drive(t, w.cardScrews, 7.4, 1.9, 1.4)
+      w.glow(
+        Math.max(p(3, 3.6) * 0.6 * (1 - p(5.8, 6)), w.flash(t, 6, 0.5)),
+        w.spots.slotLatch
+      )
     },
   },
 
   "grafikkarte-strom": {
-    duration: 3.2,
-    poster: 1,
-    camera: [[0, 16, 38, 64, "pc", [-3.4, 0, 6]]],
+    duration: 5,
+    poster: 5,
+    camera: [[0, 26, 44, 70, "pc", [0, 2, 3]]],
     marks: [
-      [2, [BX + 17.3, BY - 18.3, BZ + 14.6], 0, 3.2, (w) => w.gpuCable],
-      [1, [-HX + 17.8, BY - 19, BZ + 13.6], 0.3, 2, (w) => w.pc, [-44, 8]],
+      [2, [0, -0.7, 0.5], 2.4, 5, (w) => w.cablePlugs.gpu],
+      [1, [-HX + 17.8, BY - 19, BZ + 13.6], 0.3, 3, (w) => w.pc, [-44, 8]],
     ],
-    run: (w, p) => {
+    run: (w, p, t) => {
       built(w, 4)
-      show(w.gpuCable)
-      w.gpuCable.position.z += (1 - p(0.1, 1.5)) * 3.4 + (1 - p(1.7, 2.8)) * 1
+      // Durch die Wand neben dem Board nach vorn und über die Kartenkante
+      w.cable("gpu", { grow: 1, feed: p(0.1, 2.7), plug: p(3, 4.1) })
+      w.glow(w.flash(t, 3.95, 0.5), w.cablePlugs.gpu)
     },
   },
 
   kabelmanagement: {
-    duration: 9.4,
-    poster: 7.4,
+    duration: 10.4,
+    poster: 8.6,
     camera: [[0, 0, 14, 152, "welt", [CASE_AT[0], 24, -14]]],
     marks: [
-      [1, [-HX + 27.4, 0, -HZ + 1.4], 2.6, 7.8, (w) => w.pc],
-      [2, [BX + 10, BY - 4, -HZ + 2.6], 3.4, 7.8, (w) => w.pc],
-      [3, [-HX + 15, -HY + 5, -HZ + 1.4], 4.2, 7.8, (w) => w.pc],
+      [1, [BX + 22.1, BY - 13, -HZ + 1.4], 4.2, 8.8, (w) => w.pc],
+      [2, [BX + 10, BY - 24, -HZ + 2.6], 4.8, 8.8, (w) => w.pc],
+      [3, [-HX + 15, -HY + 5, -HZ + 1.4], 5.4, 8.8, (w) => w.pc],
     ],
     run: (w, p) => {
       // Statt der Kamera dreht sich das Gehäuse auf der Matte
       w.base.rotation.y = Math.PI
       built(w, 6, false)
-      w.rear.visible = true
-      const open = p(0.1, 1.4) - p(7.8, 9.2)
+      const open = p(0.1, 1.4) - p(8.8, 10.2)
       w.backPanel.position.z -= Math.min(1, open * 2) * 10
       w.backPanel.position.x += open * 56
-      w.runs.forEach((run, i) => {
-        const { index } = run.geometry
-        const k = p(1.4 + i * 0.06, 3.4 + i * 0.06)
-        run.geometry.setDrawRange(0, Math.floor((index!.count / 6) * k) * 6)
-      })
+      // Erst hängen die Stränge in Schlaufen, dann liegen sie glatt an
+      w.values.tidy = p(1.8, 4.2)
       w.ties.forEach((item, i) => {
-        const k = p(5 + i * 0.4, 5.8 + i * 0.4)
+        const from = 4.3 + i * 0.5
+        const k = p(from, from + 0.9)
         item.visible = k > 0
         item.position.z -= (1 - k) * 8
+        w.glow(
+          p(from + 0.7, from + 0.9) * (1 - p(from + 1.2, from + 1.8)),
+          item
+        )
       })
     },
   },
@@ -721,7 +825,7 @@ export const MOTIONS: Record<string, Motion> = {
       [2, [-HX - 0.4, BY - 4.9, BZ + 1.4], 3, 7.6, (w) => w.pc],
       [3, [-HX - 2.6, -HY + 2.5, 3.2], 4.8, 7.6, (w) => w.pc],
     ],
-    run: (w, p) => {
+    run: (w, p, t) => {
       // Rückseite schräg nach vorn drehen
       w.base.rotation.y = deg(104)
       built(w, 6, false)
@@ -736,6 +840,8 @@ export const MOTIONS: Record<string, Motion> = {
       w.bad.scale.setScalar(Math.max(no, 0.01))
       w.cord.visible = p(3.8, 4.2) > 0
       w.cord.position.x -= (1 - p(4.2, 6.2)) * 12
+      w.glow(w.flash(t, 1.9, 0.5), w.video)
+      w.glow(w.flash(t, 6, 0.5), w.cord)
     },
   },
 
@@ -757,6 +863,10 @@ export const MOTIONS: Record<string, Motion> = {
       show(w.glass, w.desk)
       clear(w)
       w.values.glow = p(1, 1.8)
+      w.glow(p(0.1, 0.4) * (1 - p(1, 1.5)), w.spots.button)
+      // Das Board prüft der Reihe nach CPU, RAM, Grafik und Startlaufwerk
+      w.values.post =
+        t < 1.3 ? 0 : t < 2 ? 1 : t < 2.9 ? 2 : t < 3.7 ? 3 : t < 4.6 ? 4 : 5
       w.screen.show(t < 3 ? "aus" : t < 5.4 ? "logo" : "bios")
     },
   },
@@ -764,6 +874,6 @@ export const MOTIONS: Record<string, Motion> = {
 
 /** Schritte, in denen Luft strömt: Lüfter laufen ab dieser Sekunde */
 export const FANS_FROM: Record<string, number> = {
-  "kuehler-luefter": 5.2,
+  "kuehler-luefter": 7.8,
   einschalten: 1,
 }

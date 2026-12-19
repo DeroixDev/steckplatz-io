@@ -72,12 +72,16 @@ Für einen neuen Artikel kommt in `banners.ts` ein Eintrag `<bereich>-<artikel>`
 | `fans.ts`            | Lüfter. Vorn saugt er an, zur Seite mit den Streben bläst er aus              |
 | `ports.ts`           | Buchsen und die passenden Aussparungen der Blende                             |
 | `film.ts`            | Schutzfolien, die sich beim Abziehen aufrollen                                |
+| `cable.ts`           | Kabelbündel, deren Verlauf sich in jedem Bild neu legen lässt                 |
 | `pc.ts`              | setzt alles für die Seite 3D-PC zusammen                                      |
 | `guide/world.ts`     | Werkstatt: alle Teile auf der Arbeitsplatte, Parkplätze, Werkzeug, Übergänge  |
 | `guide/steps.ts`     | die Schritte: Blickwinkel, Bewegungen, Nummern                                |
 | `guide/player.ts`    | zeichnet einen Schritt zu einer Sekunde, blendet Schritte über, findet Griffe |
+| `guide/highlight.ts` | Leuchtender Umriss um das Teil, auf das es gerade ankommt                     |
 
 Es gibt eine Werkstatt für alle Schritte. Was ein Schritt nicht einbaut, liegt an seinem Platz auf der Platte. Beim Wechsel wandern Teile und Kamera von der alten in die neue Lage, deshalb gibt es keine Schnitte. Die Kamera wechselt innerhalb eines Schritts nur, wenn in `camera` ein zweiter Eintrag steht. Das ist für Stellen gedacht, die sonst verdeckt wären.
+
+Licht: `setGlow` in `kit.ts` regelt alles, was am PC leuchtet. Das sind die Ringe in den Lüfterrahmen, der Streifen an der Grafikkarte, die Leisten am RAM, an der Anschlussabdeckung und am Gehäuse. Lüfterblätter leuchten nicht selbst, sie fangen das Licht des Rings an den Spitzen ein. Die Debug-LEDs auf dem Board steuert `post`.
 
 Nichts startet von selbst und nichts wiederholt sich. Die Zeit läuft nur beim Abspielen, beim Spulen oder wenn jemand ein Teil im Bild zieht (`src/components/Guide/stepPlayer.ts`). Vorher und ohne WebGL steht das Bild aus `public/anleitung` da.
 
