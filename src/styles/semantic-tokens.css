@@ -1,0 +1,180 @@
+/* SEMANTIC TOKEN DECLARATIONS
+   All CSS custom properties that vary by theme (light/dark) live here.
+   Abstracted from the foundational color palette in colors.css.
+   Consumed by @theme inline in theme.css to generate Tailwind utilities. */
+
+@layer base {
+  /* Light mode (default) token declarations */
+  :root {
+    --body: var(--gray-900);
+    --body-medium: var(--gray-500);
+    --body-light: var(--gray-200);
+    --body-inverse: var(--white);
+
+    --disabled: var(--gray-400);
+
+    --background: var(--white);
+    --background-highlight: var(--gray-50);
+    --background-low: var(--gray-100);
+    --background-medium: var(--gray-200);
+    --background-high: var(--gray-300);
+
+    /* Modal/sheet backdrop dim; only token with alpha baked in */
+    --overlay: var(--black), 0.75;
+
+    --border: var(--gray-200);
+    --border-high-contrast: var(--gray-400);
+    --border-low-contrast: var(--gray-100);
+    --border-hover: var(--gray-300);
+
+    --primary: var(--brand-600);
+    --primary-high-contrast: var(--brand-800);
+    --primary-low-contrast: var(--brand-100);
+    --primary-hover: var(--brand-500);
+    --primary-visited: var(--brand-700);
+    --primary-action: var(--brand-600);
+    --primary-action-hover: var(--brand-500);
+
+    --accent-a: var(--blue-600);
+    --accent-a-hover: var(--blue-500);
+
+    --accent-b: var(--copper-600);
+    --accent-b-hover: var(--copper-500);
+
+    --accent-c: var(--teal-700);
+    --accent-c-hover: var(--teal-600);
+
+    --success: var(--green-600);
+    --success-light: var(--green-100);
+    --success-dark: var(--green-900);
+    --success-border: var(--green-700);
+
+    --error: var(--red-700);
+    --error-light: var(--red-100);
+    --error-dark: var(--red-900);
+    --error-border: var(--red-800);
+
+    --warning: var(--yellow-500);
+    --warning-light: var(--yellow-100);
+    --warning-dark: var(--yellow-900);
+    --warning-border: var(--yellow-700);
+
+    /* Diagrams (devdocs schematics). */
+    --diagram-entity-fill: var(--blue-100);
+    --diagram-revert: var(--red-700);
+    /* Isometric diagrams. Aliases, redeclared under .dark so they always
+       resolve where the theme class applies. */
+    --diagram-bg: var(--background);
+    --diagram-plate: var(--background-highlight);
+    --diagram-edge: var(--border-high-contrast);
+    --diagram-pipe: var(--body-medium);
+    --diagram-entity: var(--accent-a);
+    --diagram-gas: var(--yellow-700);
+    /* Line hierarchy by colour, not width (all 1px): seams and panel
+       lines, outlines, and the hovered part. Shadow is the ground shadow's
+       colour (used at low opacity). */
+    --diagram-line-faint: var(--gray-200);
+    --diagram-line: var(--gray-400);
+    --diagram-line-strong: var(--gray-900);
+    --diagram-shadow: var(--gray-900);
+    /* Face tints: share of the hue mixed into each face (top, inline-start,
+       inline-end). Light at rest; the active or hovered part takes the
+       stronger -active shares. */
+    --diagram-mix-top: 7%;
+    --diagram-mix-start: 14%;
+    --diagram-mix-end: 22%;
+    --diagram-mix-top-active: 15%;
+    --diagram-mix-start-active: 30%;
+    --diagram-mix-end-active: 45%;
+
+    /* Diagrammreihen */
+    --chart-1: hsl(var(--brand-600));
+    --chart-2: hsl(var(--copper-500));
+    --chart-3: hsl(var(--blue-600));
+    --chart-4: hsl(318, 48%, 42%);
+
+    /* Fonts */
+    --font-inter: Inter, sans-serif;
+    --font-mono: "IBM Plex Mono", Courier, monospace;
+  }
+
+  /* Dark mode token declarations */
+  .dark {
+    --body: var(--gray-100);
+    --body-medium: var(--gray-400);
+    --body-light: var(--gray-600);
+    --body-inverse: var(--black);
+
+    --disabled: var(--gray-500);
+
+    --background: var(--black);
+    --background-highlight: var(--gray-900);
+    --background-low: var(--gray-700);
+    --background-medium: var(--gray-600);
+    --background-high: var(--gray-800);
+
+    --overlay: var(--black), 0.85;
+
+    --border: var(--gray-600);
+    --border-high-contrast: var(--gray-300);
+    --border-low-contrast: var(--gray-900);
+    --border-hover: var(--gray-500);
+
+    --primary: var(--brand-400);
+    --primary-high-contrast: var(--brand-200);
+    --primary-low-contrast: var(--brand-900);
+    --primary-hover: var(--brand-300);
+    --primary-visited: var(--brand-500);
+
+    --accent-a: var(--blue-400);
+    --accent-a-hover: var(--blue-300);
+
+    --accent-b: var(--copper-400);
+    --accent-b-hover: var(--copper-300);
+
+    --accent-c: var(--teal-400);
+    --accent-c-hover: var(--teal-300);
+
+    --success: var(--green-600);
+    --success-light: var(--green-100);
+    --success-dark: var(--green-900);
+    --success-border: var(--green-400);
+
+    --error: var(--red-700);
+    --error-light: var(--red-100);
+    --error-dark: var(--red-900);
+    --error-border: var(--red-300);
+
+    --warning: var(--yellow-300);
+    --warning-light: var(--yellow-100);
+    --warning-dark: var(--yellow-900);
+    --warning-border: var(--yellow-200);
+
+    --chart-1: hsl(var(--brand-400));
+    --chart-2: hsl(var(--copper-400));
+    --chart-3: hsl(var(--blue-400));
+    --chart-4: hsl(318, 65%, 76%);
+
+    /* Diagrams */
+    --diagram-entity-fill: var(--blue-900);
+    --diagram-revert: var(--red-300);
+    --diagram-bg: var(--background);
+    --diagram-plate: var(--background-highlight);
+    --diagram-edge: var(--border-high-contrast);
+    --diagram-pipe: var(--body-medium);
+    --diagram-line-faint: var(--gray-600);
+    --diagram-line: var(--gray-400);
+    --diagram-line-strong: var(--gray-100);
+    --diagram-shadow: var(--black);
+    /* Dark: one step lighter hues and about double the face tints of light
+       mode (rest and active), so blue and orange still read as colour. */
+    --diagram-entity: var(--blue-300);
+    --diagram-gas: var(--yellow-500);
+    --diagram-mix-top: 20%;
+    --diagram-mix-start: 32%;
+    --diagram-mix-end: 45%;
+    --diagram-mix-top-active: 30%;
+    --diagram-mix-start-active: 50%;
+    --diagram-mix-end-active: 70%;
+  }
+}

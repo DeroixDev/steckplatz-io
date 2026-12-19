@@ -1,0 +1,73 @@
+import type { HTMLAttributes } from "react"
+
+import Codeblock from "@/components/Codeblock"
+import ExpandableCard from "@/components/ExpandableCard"
+import GlossaryTooltip from "@/components/Glossary/GlossaryTooltip"
+import BuildStepCard from "@/components/Guide/BuildStepCard"
+import Figure from "@/components/Guide/Figure"
+import IdAnchor from "@/components/IdAnchor"
+import MarkdownImage from "@/components/Image/MarkdownImage"
+import QuizWidget from "@/components/Quiz/QuizWidget"
+import * as AlertComponents from "@/components/ui/alert"
+import Blockquote from "@/components/ui/blockquote"
+import { ButtonLink } from "@/components/ui/buttons/Button"
+import { Grid } from "@/components/ui/grid"
+import HR, { Divider } from "@/components/ui/hr"
+import KBD from "@/components/ui/kbd"
+import InlineLink from "@/components/ui/Link"
+import { ListItem, OrderedList, UnorderedList } from "@/components/ui/list"
+import { mdxTableComponents } from "@/components/ui/mdx-table-components"
+import { Tag } from "@/components/ui/tag"
+
+import { cn } from "@/lib/utils/cn"
+
+type HeadingProps = HTMLAttributes<HTMLHeadingElement>
+
+const heading = (Tag: "h2" | "h3" | "h4") => {
+  const Heading = ({ id, children, className, ...rest }: HeadingProps) => (
+    <Tag
+      id={id}
+      className={cn("group relative scroll-mt-28", className)}
+      data-group
+      {...rest}
+    >
+      <IdAnchor id={id} />
+      {children}
+    </Tag>
+  )
+  return Heading
+}
+
+const Pre = (props: HTMLAttributes<HTMLDivElement>) => {
+  const match = props.className?.match(/(language-\S+)/)
+  return <Codeblock codeLanguage={match ? match[0] : "plain-text"} {...props} />
+}
+
+/** Alles, was in Artikeln ohne Import zur Verfügung steht */
+const MdComponents = {
+  a: InlineLink,
+  blockquote: Blockquote,
+  h2: heading("h2"),
+  h3: heading("h3"),
+  h4: heading("h4"),
+  hr: HR,
+  img: MarkdownImage,
+  kbd: KBD,
+  li: ListItem,
+  ol: OrderedList,
+  pre: Pre,
+  ul: UnorderedList,
+  ...mdxTableComponents,
+  ...AlertComponents,
+  BuildStep: BuildStepCard,
+  ButtonLink,
+  Divider,
+  ExpandableCard,
+  Figure,
+  GlossaryTooltip,
+  Grid,
+  Quiz: QuizWidget,
+  Tag,
+}
+
+export default MdComponents

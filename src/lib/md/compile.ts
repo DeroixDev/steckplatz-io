@@ -1,0 +1,52 @@
+import { join } from "path"
+
+import { compileMDX, MDXRemoteProps } from "next-mdx-remote/rsc"
+import remarkSlug from "rehype-slug"
+import remarkGfm from "remark-gfm"
+import remarkHeadingId from "remark-heading-id"
+
+import type { ToCItem, TocNodeType } from "@/lib/types"
+
+import { escapeHeadingIds } from "@/lib/md/escapeHeadingIds"
+import rehypeImg from "@/lib/md/rehypeImg"
+import remarkInferToc from "@/lib/md/remarkInferToc"
+import { remarkPreserveJsx } from "@/lib/md/remarkPreserveJsx"
+
+type Options = NonNullable<MDXRemoteProps["options"]>
+
+/** Markdown mit Komponenten übersetzen und das Inhaltsverzeichnis einsammeln */
+export const compile = async (
+  source: string,
+  slug: string,
+  components: MDXRemoteProps["components"]
+) => {
+  let toc: ToCItem[] = []
+  const callback = (node: TocNodeType) => {
+    const items = (node.items ?? []) as ToCItem[]
+    toc = items.length === 1 && items[0].items ? items[0].items : items
+  }
+
+  const mdxOptions = {
+    remarkPlugins: [
+      remarkGfm,
+      remarkHeadingId,
+      remarkSlug,
+      [remarkInferToc, { callback }],
+      remarkPreserveJsx,
+    ],
+    rehypePlugins: [
+      [
+        rehypeImg,
+        { dir: join("public/content", slug), srcPath: join("/content", slug) },
+      ],
+    ],
+  } satisfies Options["mdxOptions"]
+
+  const { content } = await compileMDX({
+    source: escapeHeadingIds(source),
+    components,
+    options: { parseFrontmatter: true, blockJS: false, mdxOptions },
+  })
+
+  return { content, toc }
+}

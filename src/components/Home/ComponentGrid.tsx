@@ -1,0 +1,130 @@
+import { ChevronNext } from "@/components/Chevron"
+import Illustration, { type SceneName } from "@/components/Illustration"
+import { ButtonLink } from "@/components/ui/buttons/Button"
+import { BaseLink } from "@/components/ui/Link"
+import { Section, SectionHeader } from "@/components/ui/section"
+
+import { cn } from "@/lib/utils/cn"
+
+const K = "/grundlagen/komponenten"
+
+const SMALL: { title: string; text: string; href: string; scene: SceneName }[] =
+  [
+    {
+      title: "Arbeitsspeicher",
+      text: "Der Schreibtisch deines PCs: je größer, desto mehr liegt griffbereit.",
+      href: `${K}/arbeitsspeicher/`,
+      scene: "ram",
+    },
+    {
+      title: "Mainboard",
+      text: "Verbindet alles und entscheidet, was du später aufrüsten kannst.",
+      href: `${K}/mainboard/`,
+      scene: "mainboard",
+    },
+    {
+      title: "SSD",
+      text: "Macht den spürbarsten Unterschied beim Starten und Laden.",
+      href: `${K}/ssd-und-hdd/`,
+      scene: "ssd",
+    },
+    {
+      title: "Netzteil",
+      text: "Hier zu sparen gefährdet alle anderen Teile.",
+      href: `${K}/netzteil/`,
+      scene: "netzteil",
+    },
+    {
+      title: "Kühlung",
+      text: "Leise oder kühl? Mit dem richtigen Kühler beides.",
+      href: `${K}/kuehlung/`,
+      scene: "kuehler",
+    },
+    {
+      title: "Gehäuse",
+      text: "Guter Luftstrom schlägt buntes Licht.",
+      href: `${K}/gehaeuse/`,
+      scene: "gehaeuse",
+    },
+  ]
+
+const tile =
+  "group relative flex overflow-hidden rounded-3xl no-underline transition-shadow hover:shadow-xl focus-visible:outline-4 focus-visible:outline-primary-hover"
+
+const ComponentGrid = () => (
+  <Section className="rounded-none bg-background-highlight py-20 lg:py-24">
+    <div className="mx-auto max-w-7xl px-4">
+      <div className="mb-16 flex flex-col items-center gap-4 text-center">
+        <SectionHeader className="mt-0 mb-0">Acht Teile, ein PC</SectionHeader>
+        <p className="max-w-xl text-lg text-body-medium">
+          Jedes hat genau eine Hauptaufgabe. Wenn du die kennst, ergibt der Rest
+          plötzlich Sinn.
+        </p>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+        <BaseLink
+          href={`${K}/grafikkarte/`}
+          className={cn(
+            tile,
+            "min-h-80 flex-col bg-linear-to-b from-brand-700 to-brand-500 p-8 text-white hover:text-white lg:col-span-7"
+          )}
+        >
+          <span className="text-4xl font-black lg:text-5xl">Grafikkarte</span>
+          <span className="mt-4 max-w-md text-lg text-white/90">
+            Berechnet jedes Bild, das du siehst. In Spielen bestimmt sie die
+            Leistung und meistens auch den Preis des ganzen PCs.
+          </span>
+          <Illustration
+            scene="gpu"
+            className="mt-6 -mb-4 h-48 w-full transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none lg:h-60"
+          />
+        </BaseLink>
+
+        <BaseLink
+          href={`${K}/prozessor/`}
+          className={cn(
+            tile,
+            "min-h-80 flex-col border bg-background p-8 text-body hover:text-body lg:col-span-5"
+          )}
+        >
+          <span className="text-4xl font-black lg:text-5xl">Prozessor</span>
+          <span className="mt-4 max-w-sm text-body-medium">
+            Führt Programme aus, verteilt die Arbeit und sagt der Grafikkarte,
+            was sie zeichnen soll.
+          </span>
+          <Illustration
+            scene="cpu"
+            className="mt-6 h-44 w-full transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none lg:mt-auto lg:h-52"
+          />
+        </BaseLink>
+
+        {SMALL.map(({ title, text, href, scene }) => (
+          <BaseLink
+            key={href}
+            href={href}
+            className={cn(
+              tile,
+              "flex-col border bg-background p-6 text-body hover:text-body md:p-8 lg:col-span-4"
+            )}
+          >
+            <span className="text-3xl font-black">{title}</span>
+            <span className="mt-3 text-body-medium">{text}</span>
+            <Illustration
+              scene={scene}
+              className="mt-auto h-40 w-full pt-6 transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
+            />
+          </BaseLink>
+        ))}
+      </div>
+
+      <div className="mt-12 flex justify-center">
+        <ButtonLink href="/grundlagen/einstieg/was-steckt-im-pc/" size="lg">
+          Was steckt in einem PC? <ChevronNext />
+        </ButtonLink>
+      </div>
+    </div>
+  </Section>
+)
+
+export default ComponentGrid

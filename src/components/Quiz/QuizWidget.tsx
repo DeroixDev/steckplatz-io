@@ -1,0 +1,240 @@
+"use client"
+
+import { useEffect, useState } from "react"
+import { Check, Trophy, X } from "lucide-react"
+import * as RadioGroup from "@radix-ui/react-radio-group"
+
+import type { QuizAnswer } from "@/lib/types"
+
+import { Button } from "@/components/ui/buttons/Button"
+
+import { cn } from "@/lib/utils/cn"
+import { numberToPercent } from "@/lib/utils/numbers"
+
+import { getQuiz } from "@/data/quizzes"
+
+import { PASSING_QUIZ_SCORE } from "@/lib/constants"
+
+import { useQuizStats } from "./useQuizStats"
+
+const shuffle = <T,>(list: T[]): T[] => {
+  const copy = [...list]
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+  }
+  return copy
+}
+
+type QuizWidgetProps = {
+  /** Kennung aus `src/data/quizzes.ts` */
+  id: string
+  /** Freistehend im Artikel oder im Dialog der Quizseite */
+  standalone?: boolean
+  onDone?: (correct: number, total: number) => void
+}
+
+const QuizWidget = ({ id, standalone = true, onDone }: QuizWidgetProps) => {
+  const quiz = getQuiz(id)
+  if (!quiz) throw new Error(`Unbekanntes Quiz: ${id}`)
+
+  const { save } = useQuizStats()
+  const [index, setIndex] = useState(0)
+  const [order, setOrder] = useState<QuizAnswer[]>(quiz.questions[0].answers)
+  const [choice, setChoice] = useState("")
+  const [isChecked, setIsChecked] = useState(false)
+  const [results, setResults] = useState<boolean[]>([])
+
+  const total = quiz.questions.length
+  const isDone = results.length === total
+  const question = quiz.questions[Math.min(index, total - 1)]
+  const isCorrect = choice === question.correctAnswerId
+  const correct = results.filter(Boolean).length
+
+  // Erst im Browser mischen, sonst weichen Server und Client voneinander ab
+  useEffect(() => setOrder(shuffle(question.answers)), [question])
+
+  const next = () => {
+    const updated = [...results, isCorrect]
+    setResults(updated)
+    setChoice("")
+    setIsChecked(false)
+    setIndex(index + 1)
+    if (updated.length < total) return
+    const points = updated.filter(Boolean).length
+    if (onDone) onDone(points, total)
+    else save(id, points, total)
+  }
+
+  const restart = () => {
+    setIndex(0)
+    setResults([])
+    setChoice("")
+    setIsChecked(false)
+  }
+
+  const Icon = !isChecked ? Trophy : isCorrect ? Check : X
+
+  const widget = (
+    <div
+      className={cn(
+        "relative mx-auto w-full max-w-xl rounded-base px-4 pt-12 pb-8 transition-colors",
+        standalone && "mt-8 bg-background-highlight",
+        isChecked &&
+          (isCorrect
+            ? "bg-success-light! dark:bg-success-dark!"
+            : "bg-error-light! dark:bg-error-dark!")
+      )}
+    >
+      <span
+        className={cn(
+          "absolute start-1/2 top-0 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-white",
+          !isChecked
+            ? "bg-primary-action"
+            : isCorrect
+              ? "bg-success"
+              : "bg-error"
+        )}
+      >
+        <Icon className="size-6" aria-hidden />
+      </span>
+
+      {isDone ? (
+        <div className="flex flex-col items-center gap-6 text-center">
+          <h3 className="text-3xl">
+            {(correct / total) * 100 > PASSING_QUIZ_SCORE
+              ? "Stark!"
+              : "Da geht noch was"}
+          </h3>
+          <p className="text-lg">
+            {correct} von {total} richtig ({numberToPercent(correct / total)})
+          </p>
+          <Button variant="outline" onClick={restart}>
+            Noch einmal
+          </Button>
+        </div>
+      ) : (
+        <div className="space-y-6">
+          <p role="status" className="text-center font-bold text-primary">
+            {isChecked ? (
+              <span className={isCorrect ? "text-success" : "text-error"}>
+                {isCorrect ? "Richtig" : "Leider falsch"}
+              </span>
+            ) : (
+              quiz.title
+            )}
+          </p>
+
+          <div className="flex justify-center gap-1" aria-hidden>
+            {quiz.questions.map(({ id: key }, i) => (
+              <span
+                key={key}
+                className={cn(
+                  "h-1 w-8",
+                  i < results.length
+                    ? results[i]
+                      ? "bg-success"
+                      : "bg-error"
+                    : i === index
+                      ? "bg-body-medium"
+                      : "bg-disabled"
+                )}
+              />
+            ))}
+          </div>
+
+          <fieldset>
+            <legend className="mb-6 w-full text-center text-2xl font-bold">
+              <span className="sr-only">
+                Frage {index + 1} von {total}:{" "}
+              </span>
+              {question.prompt}
+            </legend>
+            <RadioGroup.Root
+              value={choice}
+              onValueChange={setChoice}
+              disabled={isChecked}
+              className="space-y-3 md:px-8"
+            >
+              {order
+                .filter(({ id: key }) => !isChecked || key === choice)
+                .map(({ id: key, label }, i) => (
+                  <RadioGroup.Item
+                    key={key}
+                    value={key}
+                    className={cn(
+                      "group flex w-full cursor-pointer items-center gap-3 rounded-lg border bg-background p-3 text-start text-body disabled:cursor-default",
+                      "not-disabled:hover:border-primary data-[state=checked]:border-transparent data-[state=checked]:text-white",
+                      !isChecked
+                        ? "data-[state=checked]:bg-primary-action"
+                        : isCorrect
+                          ? "data-[state=checked]:bg-success"
+                          : "data-[state=checked]:bg-error"
+                    )}
+                  >
+                    <span
+                      aria-hidden
+                      className="grid size-6 shrink-0 place-items-center rounded-full bg-background-medium text-sm font-bold text-body group-data-[state=checked]:bg-white group-data-[state=checked]:text-gray-900"
+                    >
+                      {isChecked ? (
+                        <Icon className="size-4" />
+                      ) : (
+                        String.fromCharCode(65 + i)
+                      )}
+                    </span>
+                    {label}
+                  </RadioGroup.Item>
+                ))}
+            </RadioGroup.Root>
+          </fieldset>
+
+          {isChecked && (
+            <p className="md:px-8">
+              {
+                question.answers.find(({ id: key }) => key === choice)
+                  ?.explanation
+              }
+            </p>
+          )}
+
+          <div className="flex flex-wrap justify-center gap-3">
+            {!isChecked ? (
+              <Button disabled={!choice} onClick={() => setIsChecked(true)}>
+                Antwort prüfen
+              </Button>
+            ) : (
+              <>
+                {!isCorrect && (
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setChoice("")
+                      setIsChecked(false)
+                    }}
+                  >
+                    Noch mal versuchen
+                  </Button>
+                )}
+                <Button onClick={next}>
+                  {index + 1 < total ? "Nächste Frage" : "Ergebnis ansehen"}
+                </Button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+
+  if (!standalone) return widget
+  return (
+    <section className="my-16" aria-label="Quiz">
+      <h2 id="quiz" className="scroll-mt-28 text-center">
+        Teste dein Wissen
+      </h2>
+      <div className="pt-6">{widget}</div>
+    </section>
+  )
+}
+
+export default QuizWidget

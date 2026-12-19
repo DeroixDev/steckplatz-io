@@ -1,0 +1,189 @@
+import HubHero from "@/components/Hero/HubHero"
+import Illustration from "@/components/Illustration"
+import MainArticle from "@/components/MainArticle"
+import {
+  Card,
+  CardBanner,
+  CardButtonFake,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardLinkFake,
+  CardParagraph,
+  CardTitle,
+} from "@/components/ui/card"
+import { Grid } from "@/components/ui/grid"
+
+import {
+  categoryHref,
+  GUIDE,
+  type GuideSection,
+  type SectionKey,
+} from "@/data/guide"
+
+import ArticleRow from "./ArticleRow"
+
+import { getFinishedArticles } from "@/lib/content"
+
+/** Hervorgehobenes Werkzeug je Bereich */
+const SPOTLIGHT: Record<
+  SectionKey,
+  {
+    href: string
+    title: string
+    text: string
+    cta: string
+    scene: "mainboard-oben" | "preise" | "bau-kuehler-aufsetzen" | "bluescreen"
+  }
+> = {
+  grundlagen: {
+    href: "/quiz/",
+    title: "Sitzt das Wissen?",
+    text: "Vier kurze Quizrunden zu Bauteilen, Zusammenbau, Kauf und Fehlersuche. Jede Antwort wird erklärt.",
+    cta: "Quiz starten",
+    scene: "mainboard-oben",
+  },
+  kaufen: {
+    href: "/preise/",
+    title: "Erst auf die Preise schauen",
+    text: "Arbeitsspeicher und Grafikkarten sind gerade teuer. Die Preisseite zeigt Verlauf und Prognosen mit Quellen.",
+    cta: "Preisentwicklung ansehen",
+    scene: "preise",
+  },
+  bauen: {
+    href: "/bauanleitung/",
+    title: "Die bebilderte Bauanleitung",
+    text: "Jeder Handgriff als Bild, immer aus dem Winkel, aus dem du es am besten siehst. Ideal am Tablet neben dem offenen Gehäuse.",
+    cta: "Bauanleitung öffnen",
+    scene: "bau-kuehler-aufsetzen",
+  },
+  fehler: {
+    href: "/fehlerfinder/",
+    title: "Lieber geführt suchen?",
+    text: "Der Fehlerfinder fragt nach Symptomen und nennt dir die wahrscheinlichste Ursache samt Prüfreihenfolge.",
+    cta: "Fehlerfinder starten",
+    scene: "bluescreen",
+  },
+}
+
+const SectionHub = ({ section }: { section: GuideSection }) => {
+  const finished = getFinishedArticles()
+  const spotlight = SPOTLIGHT[section.key]
+  const others = GUIDE.filter(({ key }) => key !== section.key)
+
+  return (
+    <>
+      <HubHero
+        scene={section.key}
+        breadcrumbs={{ path: `/${section.key}/` }}
+        title={section.title}
+        description={section.description}
+        buttons={[{ href: "#themen", content: "Themen ansehen" }]}
+      />
+
+      <main className="px-page py-page">
+        <MainArticle className="space-y-space-4x">
+          <section id="themen" className="space-y-8">
+            <p className="max-w-3xl text-lg text-body-medium lg:text-xl">
+              {section.intro}
+            </p>
+            <Grid columns={section.categories.length === 4 ? 4 : 3} size="slim">
+              {section.categories.map((category) => (
+                <Card
+                  key={category.slug}
+                  href={categoryHref(section.key, category.slug)}
+                >
+                  <CardHeader>
+                    <CardBanner
+                      background="none"
+                      size="base"
+                      fit="cover"
+                      className="[&_img]:object-contain!"
+                    >
+                      <Illustration scene={category.scene} />
+                    </CardBanner>
+                  </CardHeader>
+                  <CardContent>
+                    <CardTitle>{category.title}</CardTitle>
+                    <CardParagraph>{category.description}</CardParagraph>
+                  </CardContent>
+                  <CardFooter>
+                    <CardButtonFake>
+                      {category.articles.length} Artikel
+                    </CardButtonFake>
+                  </CardFooter>
+                </Card>
+              ))}
+            </Grid>
+          </section>
+
+          <Card
+            href={spotlight.href}
+            className="overflow-hidden bg-tint-primary md:flex-row md:items-center"
+          >
+            <CardContent className="lg:p-12">
+              <CardTitle size="lg">{spotlight.title}</CardTitle>
+              <CardParagraph className="max-w-xl md:text-lg">
+                {spotlight.text}
+              </CardParagraph>
+              <CardButtonFake className="mt-4 w-fit">
+                {spotlight.cta}
+              </CardButtonFake>
+            </CardContent>
+            <Illustration
+              scene={spotlight.scene}
+              cover={spotlight.scene.startsWith("bau-")}
+              className={
+                spotlight.scene.startsWith("bau-")
+                  ? "h-56 w-full shrink-0 max-md:order-first md:h-80 md:w-1/2"
+                  : "h-56 shrink-0 p-6 max-md:order-first md:h-80 md:w-2/5"
+              }
+            />
+          </Card>
+
+          {section.categories.map((category) => (
+            <section
+              key={category.slug}
+              id={category.slug}
+              className="grid scroll-mt-28 gap-space-2x md:grid-cols-3"
+            >
+              <div className="h-fit space-y-2 md:sticky md:top-28">
+                <h2>{category.title}</h2>
+                <p className="text-body-medium">{category.description}</p>
+              </div>
+              <ul className="m-0 list-none overflow-hidden rounded-base border bg-background md:col-span-2">
+                {category.articles.map((article) => {
+                  const href = `${categoryHref(section.key, category.slug)}${article.slug}/`
+                  return (
+                    <ArticleRow
+                      key={href}
+                      article={{ ...article, href }}
+                      isFinished={finished.has(href)}
+                    />
+                  )
+                })}
+              </ul>
+            </section>
+          ))}
+
+          <section className="space-y-8">
+            <h2>Weiter geht es mit</h2>
+            <Grid columns={3}>
+              {others.map(({ key, title, description }) => (
+                <Card key={key} href={`/${key}/`}>
+                  <CardContent>
+                    <CardTitle>{title}</CardTitle>
+                    <CardParagraph>{description}</CardParagraph>
+                    <CardLinkFake withForwardArrow>Zum Bereich</CardLinkFake>
+                  </CardContent>
+                </Card>
+              ))}
+            </Grid>
+          </section>
+        </MainArticle>
+      </main>
+    </>
+  )
+}
+
+export default SectionHub

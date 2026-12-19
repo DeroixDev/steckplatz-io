@@ -1,0 +1,47 @@
+name: Hardware-News
+
+on:
+  schedule:
+    # täglich 04:37 UTC, also 05:37 oder 06:37 in Deutschland
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: news
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm news
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # Fängt kaputtes Markdown ab, bevor du es siehst
+      - run: pnpm build
+      - name: Pull Request öffnen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain public/content/news)" ]; then
+            echo "Heute nichts Neues."
+            exit 0
+          fi
+          branch="news/$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
+          git config user.name "news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add public/content/news scripts/news/gesehen.json
+          git commit -m "News vom $(date -u +%d.%m.%Y)"
+          git push origin "$branch"
+          gh pr create --title "News vom $(date -u +%d.%m.%Y)" \
+            --body "Automatisch erstellt. Bitte Fakten gegen die verlinkten Quellen prüfen, dann übernehmen."

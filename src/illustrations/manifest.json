@@ -1,0 +1,226 @@
+{
+  "home": [
+    1600,
+    700
+  ],
+  "grundlagen": [
+    1600,
+    700
+  ],
+  "kaufen": [
+    1600,
+    700
+  ],
+  "bauen": [
+    1600,
+    700
+  ],
+  "fehler": [
+    1600,
+    700
+  ],
+  "news": [
+    1600,
+    700
+  ],
+  "cpu": [
+    640,
+    462
+  ],
+  "cpu-unterseite": [
+    640,
+    462
+  ],
+  "gpu": [
+    640,
+    421
+  ],
+  "gpu-rueckseite": [
+    640,
+    528
+  ],
+  "ram": [
+    640,
+    419
+  ],
+  "mainboard": [
+    640,
+    472
+  ],
+  "mainboard-oben": [
+    512,
+    640
+  ],
+  "ssd": [
+    640,
+    495
+  ],
+  "netzteil": [
+    640,
+    575
+  ],
+  "netzteil-rueckseite": [
+    640,
+    545
+  ],
+  "gehaeuse": [
+    528,
+    640
+  ],
+  "gehaeuse-leer": [
+    532,
+    640
+  ],
+  "gehaeuse-rueckseite": [
+    483,
+    640
+  ],
+  "kuehler": [
+    543,
+    640
+  ],
+  "board": [
+    640,
+    539
+  ],
+  "monitor": [
+    619,
+    640
+  ],
+  "bios": [
+    619,
+    640
+  ],
+  "bluescreen": [
+    619,
+    640
+  ],
+  "chart": [
+    619,
+    640
+  ],
+  "werkzeug": [
+    640,
+    433
+  ],
+  "pakete": [
+    640,
+    627
+  ],
+  "preise": [
+    640,
+    605
+  ],
+  "peripherie": [
+    640,
+    323
+  ],
+  "bau-teile": [
+    1200,
+    800
+  ],
+  "bau-board-auf-karton": [
+    1200,
+    800
+  ],
+  "bau-sockel-oeffnen": [
+    1200,
+    800
+  ],
+  "bau-cpu-einsetzen": [
+    1200,
+    800
+  ],
+  "bau-sockel-schliessen": [
+    1200,
+    800
+  ],
+  "bau-ram-slots": [
+    1200,
+    800
+  ],
+  "bau-ram-einbauen": [
+    1200,
+    800
+  ],
+  "bau-ssd-einbauen": [
+    1200,
+    800
+  ],
+  "bau-kuehler-halterung": [
+    1200,
+    800
+  ],
+  "bau-kuehler-unterseite": [
+    1200,
+    800
+  ],
+  "bau-waermeleitpaste": [
+    1200,
+    800
+  ],
+  "bau-kuehler-aufsetzen": [
+    1200,
+    800
+  ],
+  "bau-kuehler-luefter": [
+    1200,
+    800
+  ],
+  "bau-gehaeuse-vorbereiten": [
+    1200,
+    800
+  ],
+  "bau-io-blende": [
+    1200,
+    800
+  ],
+  "bau-mainboard-einsetzen": [
+    1200,
+    800
+  ],
+  "bau-mainboard-verschrauben": [
+    1200,
+    800
+  ],
+  "bau-netzteil-einbauen": [
+    1200,
+    800
+  ],
+  "bau-netzteil-verschrauben": [
+    1200,
+    800
+  ],
+  "bau-strom-mainboard": [
+    1200,
+    800
+  ],
+  "bau-strom-cpu": [
+    1200,
+    800
+  ],
+  "bau-frontpanel": [
+    1200,
+    800
+  ],
+  "bau-grafikkarte-einbauen": [
+    1200,
+    800
+  ],
+  "bau-grafikkarte-strom": [
+    1200,
+    800
+  ],
+  "bau-kabelmanagement": [
+    1200,
+    800
+  ],
+  "bau-anschliessen": [
+    1200,
+    800
+  ],
+  "bau-einschalten": [
+    1200,
+    800
+  ]
+}
