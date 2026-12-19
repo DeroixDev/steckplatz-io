@@ -805,6 +805,7 @@ export const createWorld = (m: Materials) => {
     },
     glows,
     glow,
+    parked,
     flash,
     spots,
     gpu: graphics,

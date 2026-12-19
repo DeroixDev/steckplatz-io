@@ -170,7 +170,9 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
       [
         ...world.glows.map((glow) => ({ ...glow, power: glow.power * fade })),
         // Am Anfang zeigt ein zarter Umriss, welches Teil sich bewegen lässt
-        ...(!before && t < 0.02 ? [{ item: first()?.item, power: 0.6 }] : []),
+        ...(!before && t < 0.02
+          ? [{ item: first()?.item, power: 0.6, skip: world.parked }]
+          : []),
       ].filter((glow): glow is Glow => !!glow.item)
     )
   }
