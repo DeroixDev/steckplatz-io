@@ -17,6 +17,8 @@ type Api = {
   apply: (settings: PcSettings) => void
   look: (yaw: number, pitch: number) => void
   zoom: (factor: number) => void
+  /** Im Vollbild gehören Mausrad und zwei Finger dem Modell statt der Seite */
+  setFree: (free: boolean) => void
   dispose: () => void
 }
 
@@ -163,6 +165,42 @@ const start = async (
     if (!frame) wake()
   })
 
+  const zoomBy = (factor: number) => {
+    zoom = Math.min(1.5, Math.max(0.3, zoom * factor))
+    wake()
+  }
+
+  let free = false
+  const onWheel = (e: WheelEvent) => {
+    if (!free) return
+    e.preventDefault()
+    zoomBy(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * 0.003))
+  }
+  const fingers = new Map<number, PointerEvent>()
+  let spread = 0
+  let pinched = false
+  const onFinger = (e: PointerEvent) => {
+    if (e.type === "pointerdown") {
+      if (!fingers.size) pinched = false
+      fingers.set(e.pointerId, e)
+      spread = 0
+      return
+    }
+    if (e.type !== "pointermove") {
+      fingers.delete(e.pointerId)
+      spread = 0
+      return
+    }
+    if (!fingers.has(e.pointerId)) return
+    fingers.set(e.pointerId, e)
+    if (!free || fingers.size !== 2) return
+    const [a, b] = [...fingers.values()]
+    const gap = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
+    if (spread && gap) zoomBy(spread / gap)
+    spread = gap
+    pinched = true
+  }
+
   // Antippen wählt ein Teil, Ziehen dreht nur
   const ray = new THREE.Raycaster()
   const down = { x: 0, y: 0 }
@@ -171,6 +209,7 @@ const start = async (
   const onUp = (e: PointerEvent) => {
     if (
       settings.selected ||
+      pinched ||
       Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6
     )
       return
@@ -200,6 +239,10 @@ const start = async (
   }
   canvas.addEventListener("pointerdown", onDown)
   canvas.addEventListener("pointerup", onUp)
+  canvas.addEventListener("wheel", onWheel, { passive: false })
+  const touches = ["pointerdown", "pointermove", "pointerup", "pointercancel"]
+  const onTouch = onFinger as EventListener
+  touches.forEach((type) => canvas.addEventListener(type, onTouch))
 
   const sizes = new ResizeObserver(resize)
   sizes.observe(canvas)
@@ -238,8 +281,11 @@ const start = async (
       flight = { yaw, pitch }
       wake()
     },
-    zoom: (factor) => {
-      zoom = Math.min(1.5, Math.max(0.4, zoom * factor))
+    zoom: zoomBy,
+    setFree: (next) => {
+      free = next
+      zoom = 1
+      canvas.style.touchAction = next ? "none" : "pan-y"
       wake()
     },
     dispose: () => {
@@ -249,6 +295,8 @@ const start = async (
       sight.disconnect()
       canvas.removeEventListener("pointerdown", onDown)
       canvas.removeEventListener("pointerup", onUp)
+      canvas.removeEventListener("wheel", onWheel)
+      touches.forEach((type) => canvas.removeEventListener(type, onTouch))
       controls.dispose()
       pc.dispose()
       renderer.dispose()

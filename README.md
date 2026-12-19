@@ -67,6 +67,8 @@ Für einen neuen Artikel kommt in `banners.ts` ein Eintrag `<bereich>-<artikel>`
 
 Die Schritte der Bauanleitung stehen in `src/three/guide/steps.ts`. Jeder Schritt ist eine feste Zeitleiste mit Kamerafahrt, Bewegungen und Nummern. Es läuft immer nur eine Bühne, sie wandert in den sichtbaren Schritt. Vorher und ohne WebGL steht dort das Bild aus `public/anleitung`.
 
+Bauschritte und 3D-PC haben ein Vollbild (`src/hooks/useFullView.ts`). Dort steht nichts im Bild, Steuerung und Erklärung liegen darunter, im Querformat daneben.
+
 Die Bilder in `public/modelle` und `public/anleitung` sind Aufnahmen derselben Modelle und werden nicht automatisch erneuert.
 
 ## News-Automatik

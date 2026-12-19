@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { ArrowLeft, Fan, Minus, Plus, RotateCw } from "lucide-react"
+import { Fan, Maximize, Minimize, Minus, Plus, RotateCw } from "lucide-react"
 
 import Illustration from "@/components/Illustration"
 import { ButtonLink } from "@/components/ui/buttons/Button"
@@ -12,6 +12,7 @@ import { PARTS_3D } from "@/data/parts-3d"
 
 import { usePcScene } from "./usePcScene"
 
+import { useFullView } from "@/hooks/useFullView"
 import type { PartId } from "@/three/pc"
 
 const GLOWS: [label: string, color: string | null][] = [
@@ -33,6 +34,7 @@ const chip =
   "cursor-pointer rounded-full border px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-4 focus-visible:outline-primary-hover"
 
 const PcViewer = () => {
+  const root = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [selected, setSelected] = useState<PartId | null>(null)
   const [explode, setExplode] = useState(0)
@@ -44,6 +46,8 @@ const PcViewer = () => {
     { selected, explode, light, glow, spinning },
     setSelected
   )
+  const [full, setFull] = useState(false)
+  useFullView(root, full, () => setFull(false))
   const part = PARTS_3D.find(({ id }) => id === selected)
 
   useEffect(() => {
@@ -51,12 +55,62 @@ const PcViewer = () => {
       setSpinning(false)
   }, [])
 
-  const tool =
-    "grid size-11 cursor-pointer place-items-center rounded-full bg-black/45 text-white backdrop-blur transition-colors hover:bg-black/70 focus-visible:outline-4 focus-visible:outline-white"
+  useEffect(() => {
+    api.current?.setFree(full)
+  }, [full, api, state])
+
+  const tool = cn(
+    "grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border transition-colors focus-visible:outline-4 focus-visible:outline-primary-hover",
+    full
+      ? "border-white/25 hover:bg-white/15"
+      : "hover:border-primary hover:text-primary"
+  )
+
+  const partChips = (
+    <>
+      {PARTS_3D.map(({ id, label }) => (
+        <button
+          key={id}
+          type="button"
+          aria-pressed={selected === id}
+          onClick={() => setSelected(selected === id ? null : id)}
+          className={cn(
+            chip,
+            "shrink-0",
+            selected === id
+              ? "border-transparent bg-primary-action text-white"
+              : full
+                ? "border-white/25 hover:bg-white/15"
+                : "bg-background hover:border-primary hover:text-primary"
+          )}
+        >
+          {label}
+        </button>
+      ))}
+    </>
+  )
 
   return (
-    <div className="overflow-hidden rounded-3xl border bg-background shadow-lg">
-      <div className="relative h-[56svh] max-h-176 min-h-96 bg-[radial-gradient(circle_at_50%_42%,#2b5557,#12282b_55%,#0a1618)] md:h-[68svh]">
+    <div
+      ref={root}
+      role={full ? "dialog" : undefined}
+      aria-modal={full || undefined}
+      aria-label={full ? "PC in 3D, Vollbild" : undefined}
+      className={cn(
+        "overflow-hidden",
+        full
+          ? "fixed inset-0 z-[9999] flex h-dvh flex-col bg-[#0a1618] text-white [@media(max-height:500px)]:flex-row"
+          : "rounded-3xl border bg-background shadow-lg"
+      )}
+    >
+      <div
+        className={cn(
+          "relative bg-[radial-gradient(circle_at_50%_42%,#2b5557,#12282b_55%,#0a1618)]",
+          full
+            ? "min-h-0 min-w-0 flex-1"
+            : "h-[56svh] max-h-176 min-h-96 md:h-[68svh]"
+        )}
+      >
         <canvas
           ref={canvas}
           aria-label={
@@ -82,29 +136,81 @@ const PcViewer = () => {
             </p>
           </div>
         )}
+      </div>
 
-        {part && (
-          <button
-            type="button"
-            onClick={() => setSelected(null)}
-            className="absolute start-4 top-4 flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-black/45 px-4 text-sm font-bold text-white backdrop-blur hover:bg-black/70 focus-visible:outline-4 focus-visible:outline-white"
-          >
-            <ArrowLeft className="size-4" aria-hidden /> Zurück zum PC
-          </button>
+      {/* Steuerung immer neben dem Bild, nie darin */}
+      <div
+        className={cn(
+          "flex flex-col gap-3",
+          full
+            ? "shrink-0 border-t border-white/15 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] [@media(max-height:500px)]:w-72 [@media(max-height:500px)]:justify-between [@media(max-height:500px)]:overflow-y-auto [@media(max-height:500px)]:border-s [@media(max-height:500px)]:border-t-0"
+            : "border-b px-5 py-3 md:px-8"
         )}
-
-        <div className="absolute end-4 top-4 flex flex-col gap-2">
-          <button
-            type="button"
-            className={tool}
-            aria-label="Näher heran"
-            onClick={() => api.current?.zoom(0.8)}
+      >
+        {full && (
+          <div
+            role="group"
+            aria-label="Bauteil auswählen"
+            className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 md:justify-center [@media(max-height:500px)]:flex-wrap [@media(max-height:500px)]:justify-start"
           >
-            <Plus className="size-5" />
-          </button>
+            <button
+              type="button"
+              aria-pressed={!selected}
+              onClick={() => setSelected(null)}
+              className={cn(
+                chip,
+                "shrink-0",
+                selected
+                  ? "border-white/25 hover:bg-white/15"
+                  : "border-transparent bg-white text-[#12282b]"
+              )}
+            >
+              Ganzer PC
+            </button>
+            {partChips}
+          </div>
+        )}
+        <div
+          className={cn(
+            "flex min-h-14 items-center gap-2",
+            full &&
+              "mx-auto w-full max-w-3xl [@media(max-height:500px)]:flex-wrap"
+          )}
+        >
+          {part && !full ? (
+            <button
+              type="button"
+              onClick={() => setSelected(null)}
+              className={cn(
+                chip,
+                "me-auto min-h-11 hover:border-primary hover:text-primary"
+              )}
+            >
+              Zurück zum PC
+            </button>
+          ) : part ? (
+            <p
+              aria-live="polite"
+              className="me-2 min-w-0 flex-1 text-sm leading-snug [@media(max-height:500px)]:basis-full"
+            >
+              {part.task}
+            </p>
+          ) : (
+            <label className="me-2 flex min-w-0 flex-1 items-center gap-3 text-sm font-bold [@media(max-height:500px)]:basis-full">
+              <span className="shrink-0">Auseinander</span>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={Math.round(explode * 100)}
+                onChange={(e) => setExplode(Number(e.target.value) / 100)}
+                className="h-6 w-full min-w-0 cursor-pointer accent-brand-400"
+              />
+            </label>
+          )}
           <button
             type="button"
-            className={tool}
+            className={cn(tool, !full && "max-sm:hidden")}
             aria-label="Weiter weg"
             onClick={() => api.current?.zoom(1.25)}
           >
@@ -112,53 +218,58 @@ const PcViewer = () => {
           </button>
           <button
             type="button"
-            className={cn(tool, !spinning && "opacity-60")}
+            className={cn(tool, !full && "max-sm:hidden")}
+            aria-label="Näher heran"
+            onClick={() => api.current?.zoom(0.8)}
+          >
+            <Plus className="size-5" />
+          </button>
+          <button
+            type="button"
+            className={cn(
+              tool,
+              !spinning && "opacity-50",
+              full && "max-sm:hidden"
+            )}
             aria-label="Lüfter drehen lassen"
             aria-pressed={spinning}
             onClick={() => setSpinning(!spinning)}
           >
             <Fan className="size-5" />
           </button>
+          <button
+            type="button"
+            className={cn(
+              tool,
+              full &&
+                "border-transparent bg-white text-[#12282b] hover:bg-white/85"
+            )}
+            aria-label={full ? "Vollbild schließen" : "Vollbild öffnen"}
+            title={full ? "Vollbild schließen" : "Vollbild öffnen"}
+            onClick={() => setFull(!full)}
+          >
+            {full ? (
+              <Minimize className="size-5" />
+            ) : (
+              <Maximize className="size-5" />
+            )}
+          </button>
         </div>
-
-        {!part && (
-          <label className="absolute inset-x-4 bottom-4 mx-auto flex max-w-md items-center gap-4 rounded-full bg-black/45 px-5 py-3 text-sm font-bold text-white backdrop-blur">
-            <span className="shrink-0">Auseinander</span>
-            <input
-              type="range"
-              min={0}
-              max={100}
-              value={Math.round(explode * 100)}
-              onChange={(e) => setExplode(Number(e.target.value) / 100)}
-              className="h-6 w-full min-w-0 cursor-pointer accent-brand-400"
-            />
-          </label>
-        )}
       </div>
 
-      <div className="grid gap-8 p-5 md:p-8 lg:grid-cols-[1fr_20rem]">
+      <div
+        className={cn(
+          "gap-8 p-5 md:p-8 lg:grid-cols-[1fr_20rem]",
+          full ? "hidden" : "grid"
+        )}
+      >
         <div className="flex flex-col gap-6">
           <div
             className="flex flex-wrap gap-2"
             role="group"
             aria-label="Bauteil auswählen"
           >
-            {PARTS_3D.map(({ id, label }) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={selected === id}
-                onClick={() => setSelected(selected === id ? null : id)}
-                className={cn(
-                  chip,
-                  selected === id
-                    ? "border-transparent bg-primary-action text-white"
-                    : "bg-background hover:border-primary hover:text-primary"
-                )}
-              >
-                {label}
-              </button>
-            ))}
+            {partChips}
           </div>
 
           <div aria-live="polite" className="min-h-56">

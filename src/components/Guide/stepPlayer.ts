@@ -10,6 +10,8 @@ export type StageSlot = {
   /** Läuft bei jedem gezeichneten Bild, deshalb ohne React-State */
   onFrame: (time: number, duration: number, marks: MarkView[]) => void
   onState: (state: StageState) => void
+  /** Vollbild: bekommt die Bühne, solange es offen ist */
+  solo?: boolean
 }
 
 export type StageState = "standbild" | "laden" | "spielt" | "pause" | "fehler"
@@ -138,6 +140,8 @@ const activate = async (slot: StageSlot, autoplay: boolean) => {
 }
 
 const pick = () => {
+  const solo = [...slots.keys()].find((slot) => slot.solo)
+  if (solo) return void activate(solo, !calm())
   let best: StageSlot | null = null
   let top = 0.45
   for (const [slot, share] of slots) {
@@ -184,6 +188,7 @@ export const register = (slot: StageSlot) => {
   sight.observe(slot.el)
   sizes.observe(slot.el)
   if (failed) slot.onState("fehler")
+  if (slot.solo) later()
   return () => {
     slots.delete(slot)
     sight?.unobserve(slot.el)
@@ -192,6 +197,7 @@ export const register = (slot: StageSlot) => {
       playing = false
       active = null
     }
+    later()
   }
 }
 

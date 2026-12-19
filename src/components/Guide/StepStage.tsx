@@ -1,13 +1,15 @@
 "use client"
 
 import {
+  lazy,
   type PointerEvent,
   type ReactNode,
+  Suspense,
   useEffect,
   useRef,
   useState,
 } from "react"
-import { Pause, Play, Rotate3d } from "lucide-react"
+import { Maximize, Minimize, Pause, Play, Rotate3d } from "lucide-react"
 
 import { cn } from "@/lib/utils/cn"
 
@@ -24,12 +26,16 @@ import {
 
 import posters from "@/three/guide/posters.json"
 
+const StepFullView = lazy(() => import("./StepFullView"))
+
 type StepStageProps = {
   id: string
   title: string
   legend: string[]
   className?: string
   priority?: boolean
+  /** Nur im Vollbild gesetzt */
+  onClose?: () => void
   /** Legende und Text neben oder unter dem Bild, Nummern springen zur Stelle */
   children?: (jump: (label: number) => void, current: number[]) => ReactNode
 }
@@ -46,6 +52,7 @@ const StepStage = ({
   legend,
   className,
   priority,
+  onClose,
   children,
 }: StepStageProps) => {
   const box = useRef<HTMLDivElement>(null)
@@ -54,6 +61,8 @@ const StepStage = ({
   const slot = useRef<StageSlot | null>(null)
   const [state, setState] = useState<StageState>("standbild")
   const [current, setCurrent] = useState<number[]>([])
+  const [full, setFull] = useState(false)
+  const solo = !!onClose
   const marks = (posters as Record<string, Poster[]>)[id] ?? []
 
   useEffect(() => {
@@ -62,6 +71,7 @@ const StepStage = ({
     const entry: StageSlot = {
       id,
       el: box.current,
+      solo,
       onState: setState,
       onFrame: (time, duration, views) => {
         if (bar.current) {
@@ -89,7 +99,7 @@ const StepStage = ({
       leave()
       slot.current = null
     }
-  }, [id])
+  }, [id, solo])
 
   const live = state === "spielt" || state === "pause"
 
@@ -193,11 +203,6 @@ const StepStage = ({
             3D lädt
           </p>
         )}
-        {live && (
-          <p className="pointer-events-none absolute end-4 top-4 m-0 flex items-center gap-1.5 rounded-full bg-black/45 px-3 py-1.5 text-xs font-bold text-white">
-            <Rotate3d className="size-4" aria-hidden /> Ziehen zum Drehen
-          </p>
-        )}
       </div>
       {state !== "fehler" && (
         <div className="flex items-center gap-3 border-b px-3 py-2 md:px-6">
@@ -228,11 +233,32 @@ const StepStage = ({
             }
             className="h-8 w-full min-w-0 cursor-pointer accent-copper-500 disabled:cursor-default"
           />
+          <span className="flex shrink-0 items-center gap-1.5 text-xs whitespace-nowrap text-body-medium max-sm:hidden">
+            <Rotate3d className="size-4" aria-hidden /> Ziehen dreht
+          </span>
+          <button
+            type="button"
+            aria-label={onClose ? "Vollbild schließen" : "Vollbild öffnen"}
+            title={onClose ? "Vollbild schließen" : "Vollbild öffnen"}
+            onClick={onClose ?? (() => setFull(true))}
+            className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full border transition-colors hover:border-primary hover:text-primary focus-visible:outline-4 focus-visible:outline-primary-hover"
+          >
+            {onClose ? (
+              <Minimize className="size-5" />
+            ) : (
+              <Maximize className="size-5" />
+            )}
+          </button>
         </div>
       )}
       {children?.(
         (label) => slot.current && seekMark(slot.current, label),
         live ? current : []
+      )}
+      {full && (
+        <Suspense>
+          <StepFullView id={id} onClose={() => setFull(false)} />
+        </Suspense>
       )}
     </>
   )
