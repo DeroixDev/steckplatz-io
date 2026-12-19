@@ -36,7 +36,7 @@ const BuildStepCard = ({
       id={id}
       data-flow="skip"
       className={cn(
-        "scroll-mt-32 overflow-hidden rounded-3xl border bg-background",
+        "scroll-mt-40 overflow-hidden rounded-3xl border bg-background",
         className
       )}
     >
