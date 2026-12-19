@@ -1,5 +1,6 @@
 import { Lightbulb, TriangleAlert, Video } from "lucide-react"
 
+import StepCheck from "@/components/Guide/StepCheck"
 import Illustration from "@/components/Illustration"
 import { Alert, AlertContent } from "@/components/ui/alert"
 import { LinkWithArrow } from "@/components/ui/Link"
@@ -92,6 +93,7 @@ const BuildStepCard = ({
         {withLink && href && (
           <LinkWithArrow href={href}>Im Detail nachlesen</LinkWithArrow>
         )}
+        {withLink && <StepCheck id={id} />}
       </div>
     </section>
   )

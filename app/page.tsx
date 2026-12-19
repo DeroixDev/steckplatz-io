@@ -7,6 +7,7 @@ import FaultTeaser from "@/components/Home/FaultTeaser"
 import HomeHero from "@/components/Home/HomeHero"
 import Overview from "@/components/Home/Overview"
 import PricePanel from "@/components/Home/PricePanel"
+import ToolTeaser from "@/components/Home/ToolTeaser"
 import Illustration from "@/components/Illustration"
 import MainArticle from "@/components/MainArticle"
 import NewsCard from "@/components/News/NewsCard"
@@ -91,6 +92,7 @@ const Page = () => {
 
         <div className="my-16 w-full space-y-24 px-4 md:px-10 lg:my-24 lg:space-y-32">
           <Overview />
+          <ToolTeaser />
           <BuildSimulator />
           <TopicCarousel />
           <PricePanel />

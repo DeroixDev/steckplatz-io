@@ -42,4 +42,6 @@ Nicht jede CPU hat eine Grafikeinheit. Ein F am Ende des Modellnamens bedeutet b
 
 Das Mainboard steht senkrecht an der Gehäusewand. Oben sitzt die CPU unter ihrem Kühler, rechts daneben der Arbeitsspeicher. Die Grafikkarte steckt waagerecht darunter und das Netzteil liegt ganz unten, meist hinter einer Abdeckung.
 
+<ButtonLink href="/3d-pc/">In 3D ansehen</ButtonLink>
+
 <Quiz id="grundlagen" />

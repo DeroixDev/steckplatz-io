@@ -51,6 +51,10 @@ Alle Bilder entstehen aus 3D-Maßen in Zentimetern und werden als SVG geschriebe
 pnpm illustrationen
 ```
 
+### 3D-Modelle
+
+`src/three` baut den PC zur Laufzeit aus Maßen und gezeichneten Oberflächen, es gibt keine Modelldateien. `board.ts` und `parts.ts` enthalten die Bauteile, `pc.ts` setzt sie zusammen. three.js wird nur auf `/3d-pc/` geladen. Die Standbilder in `public/modelle` sind Aufnahmen derselben Modelle und werden nicht automatisch erneuert.
+
 ## News-Automatik
 
 `.github/workflows/news.yml` läuft täglich: Feeds holen, nach PC-Themen filtern, mit der Claude API eine eigene Zusammenfassung schreiben, Antwort prüfen, Seite bauen und einen Pull Request öffnen. Online geht eine Meldung erst, wenn du ihn übernimmst.

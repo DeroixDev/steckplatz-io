@@ -1,10 +1,13 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { Check } from "lucide-react"
 
 import { cn } from "@/lib/utils/cn"
 
 import { BUILD_PHASES } from "@/data/build-steps"
+
+import { useBuildDone } from "@/hooks/useBuildDone"
 
 const IDS = BUILD_PHASES.flatMap(({ steps }) => steps.map(({ id }) => id))
 
@@ -39,6 +42,7 @@ const useCurrentStep = () => {
 
 const BuildProgress = () => {
   const current = useCurrentStep()
+  const { done } = useBuildDone()
   const index = IDS.indexOf(current)
   const step = BUILD_PHASES.flatMap(({ steps }) => steps)[index]
 
@@ -81,7 +85,7 @@ const BuildProgress = () => {
                 <ol className="m-0 mt-2 list-none border-s-2 text-sm">
                   {steps.map((entry) => {
                     const isCurrent = entry.id === current
-                    const isDone = IDS.indexOf(entry.id) < index
+                    const isDone = done.includes(entry.id)
                     return (
                       <li key={entry.id} className="m-0">
                         <a
@@ -97,6 +101,12 @@ const BuildProgress = () => {
                           )}
                         >
                           {entry.title}
+                          {isDone && (
+                            <Check
+                              className="ms-1.5 inline size-4 text-primary"
+                              aria-label="erledigt"
+                            />
+                          )}
                         </a>
                       </li>
                     )

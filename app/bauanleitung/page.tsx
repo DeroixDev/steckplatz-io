@@ -1,4 +1,5 @@
 import BuildProgress from "@/components/Guide/BuildProgress"
+import BuildResume from "@/components/Guide/BuildResume"
 import BuildStepCard from "@/components/Guide/BuildStepCard"
 import HubHero from "@/components/Hero/HubHero"
 import MainArticle from "@/components/MainArticle"
@@ -32,6 +33,7 @@ const Page = () => (
 
       <main className="min-w-0 flex-1 px-4 py-10 lg:p-0">
         <MainArticle className="max-w-4xl space-y-24">
+          <BuildResume />
           {BUILD_PHASES.map(({ id, title, description, steps }, i) => (
             <section key={id} id={id} className="scroll-mt-28 space-y-8">
               <header className="space-y-2">

@@ -60,6 +60,21 @@ export const getSearchIndex = (): SearchEntry[] => [
     keywords: "zusammenbauen anleitung bilder",
   },
   {
+    href: "/3d-pc/",
+    title: "PC in 3D",
+    group: "Seiten",
+    context: "Werkzeug",
+    keywords: "modell ansehen drehen explosionsansicht bauteile",
+  },
+  {
+    href: "/planer/",
+    title: "PC-Planer",
+    group: "Seiten",
+    context: "Werkzeug",
+    keywords:
+      "kompatibel kompatibilität netzteil rechner watt konfigurator passt",
+  },
+  {
     href: "/fehlerfinder/",
     title: "Fehlerfinder",
     group: "Seiten",

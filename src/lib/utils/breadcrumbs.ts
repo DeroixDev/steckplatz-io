@@ -10,6 +10,8 @@ const PAGES: Record<string, string> = {
   quiz: "Quiz",
   fehlerfinder: "Fehlerfinder",
   bauanleitung: "Bauanleitung",
+  "3d-pc": "PC in 3D",
+  planer: "PC-Planer",
 }
 
 /** Brotkrumen aus dem Pfad, Namen kommen aus der Themenstruktur */

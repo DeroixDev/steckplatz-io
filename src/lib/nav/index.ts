@@ -17,16 +17,16 @@ const MENU_ITEMS = 5
 
 const FEATURED: Record<SectionKey, NavFeatured> = {
   grundlagen: {
-    eyebrow: "Hier anfangen",
-    label: "Was steckt in einem PC?",
-    description: "Alle Bauteile und ihre Aufgabe in einem Überblick.",
-    href: "/grundlagen/einstieg/was-steckt-im-pc/",
+    eyebrow: "Zum Anfassen",
+    label: "PC in 3D",
+    description: "Dreh ihn, zieh ihn auseinander, schau dir jedes Teil an.",
+    href: "/3d-pc/",
   },
   kaufen: {
     eyebrow: "Vor dem Bestellen",
-    label: "Preisentwicklung",
-    description: "Wohin sich RAM und Grafikkarten gerade bewegen.",
-    href: "/preise/",
+    label: "PC-Planer",
+    description: "Prüf, ob deine Teile zusammenpassen und das Netzteil reicht.",
+    href: "/planer/",
   },
   bauen: {
     eyebrow: "Bild für Bild",
@@ -125,6 +125,8 @@ export const NAVIGATION: NavSections = {
         id: "nachschlagen/werkzeuge",
         label: "Werkzeuge",
         items: [
+          { label: "PC in 3D", href: "/3d-pc/" },
+          { label: "PC-Planer", href: "/planer/" },
           { label: "Fehlerfinder", href: "/fehlerfinder/" },
           { label: "Bebilderte Bauanleitung", href: "/bauanleitung/" },
           { label: "Preisentwicklung", href: "/preise/" },
@@ -141,6 +143,8 @@ export const NAVIGATION: NavSections = {
 
 const ROOTS: Record<string, NavSectionKey> = {
   ...Object.fromEntries(GUIDE.map(({ key }) => [key, key])),
+  "3d-pc": "grundlagen",
+  planer: "kaufen",
   fehlerfinder: "fehler",
   bauanleitung: "bauen",
   news: "news",
@@ -186,6 +190,8 @@ export const FOOTER_SECTIONS: FooterLinkSection[] = [
   {
     title: "Nachschlagen",
     links: [
+      { href: "/3d-pc/", text: "PC in 3D" },
+      { href: "/planer/", text: "PC-Planer" },
       { href: "/bauanleitung/", text: "Bauanleitung" },
       { href: "/fehlerfinder/", text: "Fehlerfinder" },
       { href: "/glossar/", text: "Glossar" },

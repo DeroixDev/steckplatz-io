@@ -1,0 +1,272 @@
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import { ArrowLeft, Fan, Minus, Plus, RotateCw } from "lucide-react"
+
+import Illustration from "@/components/Illustration"
+import { ButtonLink } from "@/components/ui/buttons/Button"
+
+import { cn } from "@/lib/utils/cn"
+
+import { PARTS_3D } from "@/data/parts-3d"
+
+import { usePcScene } from "./usePcScene"
+
+import type { PartId } from "@/three/pc"
+
+const GLOWS: [label: string, color: string | null][] = [
+  ["Türkis", "#35e0c8"],
+  ["Kupfer", "#ff8a4a"],
+  ["Violett", "#9b7bff"],
+  ["Weiß", "#e8f1ff"],
+  ["Aus", null],
+]
+
+const VIEWS: [label: string, yaw: number, pitch: number][] = [
+  ["Schräg", 32, 12],
+  ["Seite", 0, 4],
+  ["Front", 88, 6],
+  ["Rückseite", -84, 6],
+]
+
+const chip =
+  "cursor-pointer rounded-full border px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-4 focus-visible:outline-primary-hover"
+
+const PcViewer = () => {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const [selected, setSelected] = useState<PartId | null>(null)
+  const [explode, setExplode] = useState(0)
+  const [light, setLight] = useState(false)
+  const [glow, setGlow] = useState<string | null>(GLOWS[0][1])
+  const [spinning, setSpinning] = useState(true)
+  const { state, api } = usePcScene(
+    canvas,
+    { selected, explode, light, glow, spinning },
+    setSelected
+  )
+  const part = PARTS_3D.find(({ id }) => id === selected)
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      setSpinning(false)
+  }, [])
+
+  const tool =
+    "grid size-11 cursor-pointer place-items-center rounded-full bg-black/45 text-white backdrop-blur transition-colors hover:bg-black/70 focus-visible:outline-4 focus-visible:outline-white"
+
+  return (
+    <div className="overflow-hidden rounded-3xl border bg-background shadow-lg">
+      <div className="relative h-[56svh] max-h-176 min-h-96 bg-[radial-gradient(circle_at_50%_42%,#2b5557,#12282b_55%,#0a1618)] md:h-[68svh]">
+        <canvas
+          ref={canvas}
+          aria-label={
+            part
+              ? `${part.label} als drehbares 3D-Modell`
+              : "Fertiger PC als drehbares 3D-Modell"
+          }
+          role="img"
+          className={cn(
+            "block size-full cursor-grab transition-opacity duration-700 active:cursor-grabbing",
+            state === "bereit" ? "opacity-100" : "opacity-0"
+          )}
+        />
+        {state !== "bereit" && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8 text-center text-white">
+            {state === "fehler" && (
+              <Illustration scene="gehaeuse" className="h-1/2 w-auto" />
+            )}
+            <p aria-live="polite">
+              {state === "fehler"
+                ? "Dein Browser kann die 3D-Ansicht nicht darstellen. Die Beschreibungen unten funktionieren trotzdem."
+                : "3D-Modell wird aufgebaut"}
+            </p>
+          </div>
+        )}
+
+        {part && (
+          <button
+            type="button"
+            onClick={() => setSelected(null)}
+            className="absolute start-4 top-4 flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-black/45 px-4 text-sm font-bold text-white backdrop-blur hover:bg-black/70 focus-visible:outline-4 focus-visible:outline-white"
+          >
+            <ArrowLeft className="size-4" aria-hidden /> Zurück zum PC
+          </button>
+        )}
+
+        <div className="absolute end-4 top-4 flex flex-col gap-2">
+          <button
+            type="button"
+            className={tool}
+            aria-label="Näher heran"
+            onClick={() => api.current?.zoom(0.8)}
+          >
+            <Plus className="size-5" />
+          </button>
+          <button
+            type="button"
+            className={tool}
+            aria-label="Weiter weg"
+            onClick={() => api.current?.zoom(1.25)}
+          >
+            <Minus className="size-5" />
+          </button>
+          <button
+            type="button"
+            className={cn(tool, !spinning && "opacity-60")}
+            aria-label="Lüfter drehen lassen"
+            aria-pressed={spinning}
+            onClick={() => setSpinning(!spinning)}
+          >
+            <Fan className="size-5" />
+          </button>
+        </div>
+
+        {!part && (
+          <label className="absolute inset-x-4 bottom-4 mx-auto flex max-w-md items-center gap-4 rounded-full bg-black/45 px-5 py-3 text-sm font-bold text-white backdrop-blur">
+            <span className="shrink-0">Auseinander</span>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={Math.round(explode * 100)}
+              onChange={(e) => setExplode(Number(e.target.value) / 100)}
+              className="h-6 w-full min-w-0 cursor-pointer accent-brand-400"
+            />
+          </label>
+        )}
+      </div>
+
+      <div className="grid gap-8 p-5 md:p-8 lg:grid-cols-[1fr_20rem]">
+        <div className="flex flex-col gap-6">
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Bauteil auswählen"
+          >
+            {PARTS_3D.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={selected === id}
+                onClick={() => setSelected(selected === id ? null : id)}
+                className={cn(
+                  chip,
+                  selected === id
+                    ? "border-transparent bg-primary-action text-white"
+                    : "bg-background hover:border-primary hover:text-primary"
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div aria-live="polite" className="min-h-56">
+            {part ? (
+              <div className="flex flex-col gap-4">
+                <h2 className="m-0 text-3xl font-black">{part.label}</h2>
+                <p className="m-0 text-lg text-body-medium">{part.task}</p>
+                <div>
+                  <p className="mb-2 text-sm font-bold">
+                    Daran erkennst du das Teil
+                  </p>
+                  <ul className="m-0 flex list-none flex-col gap-2">
+                    {part.spot.map((item) => (
+                      <li key={item} className="m-0 flex gap-3">
+                        <span
+                          className="mt-2.5 size-2 shrink-0 rounded-full bg-copper-600"
+                          aria-hidden
+                        />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <ButtonLink href={part.href} className="self-start">
+                  Mehr zum Thema {part.label}
+                </ButtonLink>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-3">
+                <h2 className="m-0 text-3xl font-black">Schau dich um</h2>
+                <p className="m-0 text-lg text-body-medium">
+                  Zieh am PC, um ihn zu drehen. Tipp ein Teil an, um es einzeln
+                  zu sehen, oder schieb den Regler und zieh alles auseinander.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-6 lg:border-s lg:ps-8">
+          <fieldset className="m-0 border-0 p-0">
+            <legend className="mb-2 text-sm font-bold">Blickwinkel</legend>
+            <div className="flex flex-wrap gap-2">
+              {VIEWS.map(([label, yaw, pitch]) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => api.current?.look(yaw, pitch)}
+                  className={cn(
+                    chip,
+                    "inline-flex items-center gap-1.5 hover:border-primary hover:text-primary"
+                  )}
+                >
+                  <RotateCw className="size-3.5" aria-hidden />
+                  {label}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset className="m-0 border-0 p-0">
+            <legend className="mb-2 text-sm font-bold">Gehäuse</legend>
+            <div className="flex gap-2">
+              {[false, true].map((value) => (
+                <button
+                  key={String(value)}
+                  type="button"
+                  aria-pressed={light === value}
+                  onClick={() => setLight(value)}
+                  className={cn(
+                    chip,
+                    light === value
+                      ? "border-primary text-primary"
+                      : "hover:border-primary"
+                  )}
+                >
+                  {value ? "Weiß" : "Schwarz"}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset className="m-0 border-0 p-0">
+            <legend className="mb-2 text-sm font-bold">Beleuchtung</legend>
+            <div className="flex gap-3">
+              {GLOWS.map(([label, color]) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-label={label}
+                  title={label}
+                  aria-pressed={glow === color}
+                  onClick={() => setGlow(color)}
+                  className={cn(
+                    "size-11 cursor-pointer rounded-full border-4 border-background ring-2 transition-shadow focus-visible:outline-4 focus-visible:outline-primary-hover",
+                    glow === color ? "ring-primary" : "ring-body-light"
+                  )}
+                  style={{
+                    background:
+                      color ??
+                      "linear-gradient(135deg,#59666a 46%,#fff 47%,#fff 53%,#59666a 54%)",
+                  }}
+                />
+              ))}
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default PcViewer

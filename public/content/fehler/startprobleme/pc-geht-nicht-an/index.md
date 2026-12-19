@@ -1,21 +1,56 @@
 ---
 title: "PC geht nicht an"
 description: "Keine LED, kein Lüfter, kein Geräusch."
-incomplete: true
+updated: 2026-12-19
 ---
+
+Kein Lüfter, kein Licht, kein Geräusch. Das klingt nach Totalschaden, ist aber oft der einfachste Fall: Irgendwo auf dem Weg von der Steckdose zum Board fehlt der Strom. Geh diesen Weg der Reihe nach ab.
 
 ## Strom bis zum Netzteil {#strom-bis-zum-netzteil}
 
-_Text folgt._
+1. Steht der Schalter am Netzteil auf I?
+2. Sitzt das Netzkabel fest? Es rutscht gern ein Stück heraus.
+3. Funktioniert die Steckdose? Probier eine Lampe und umgeh die Steckdosenleiste.
+4. Hast du ein zweites Kabel? Viele Monitore nutzen das gleiche.
+
+Leuchtet am Board irgendetwas, kommt der Standby-Strom an. Dann liegt es eher am Taster als am Netzteil.
 
 ## Taster und Frontpanel {#taster-und-frontpanel}
 
-_Text folgt._
+Der Einschalter verbindet nur kurz zwei Pins. So findest du heraus, ob er schuld ist:
 
-## Netzteil prüfen {#netzteil-pruefen}
+1. Zieh den Stecker PWR_SW vom Board.
+2. Berühr mit einem Schraubendreher die beiden freien Pins für eine halbe Sekunde.
+3. Startet der PC, ist der Taster oder sein Kabel das Problem.
 
-_Text folgt._
+<Figure scene="bau-frontpanel" alt="Nahaufnahme der Frontpanel-Leiste am Mainboard" caption="Punkt 1 ist der Einschalter. Die Belegung deines Boards steht im Handbuch." />
+
+Als Übergang kannst du den Stecker des Reset-Tasters auf die Pins des Einschalters setzen und damit starten.
+
+## Stecker am Board {#stecker-am-board}
+
+Schalt das Netzteil aus und zieh das Netzkabel. Nimm dann den 24-Pin- und den CPU-Stecker ab und steck beide neu ein, bis sie einrasten. Bei modularen Netzteilen prüfst du auch das andere Ende.
 
 ## Kurzschluss suchen {#kurzschluss-suchen}
 
-_Text folgt._
+Zucken die Lüfter kurz und bleiben dann stehen, schaltet das Netzteil vermutlich zum Schutz ab. Typische Ursachen:
+
+- Eine lose Schraube hinter oder auf dem Board.
+- Ein Abstandshalter an einer Stelle ohne Loch.
+- Ein verbogener Pin in einem USB-Anschluss.
+- Eine defekte Komponente.
+
+Bau das Board aus und teste es [auf dem Karton](/bauen/zusammenbau/test-ausserhalb/). Läuft es dort, steckt der Fehler im Gehäuse.
+
+## Netzteil prüfen {#netzteil-pruefen}
+
+Bleibt alles tot, ist das Netzteil verdächtig. Am sichersten testest du mit einem zweiten, passenden Netzteil und dessen eigenen Kabeln. Ein einfacher Netzteiltester zeigt, ob Spannung anliegt, aber nicht, ob sie unter Last stabil bleibt.
+
+<Alert variant="warning">
+<AlertContent>
+<AlertTitle>Netzteil nie öffnen</AlertTitle>
+
+Die Kondensatoren halten auch ohne Netzkabel eine gefährliche Spannung. Ein defektes Netzteil wird getauscht, nicht repariert.
+
+</AlertContent>
+</Alert>

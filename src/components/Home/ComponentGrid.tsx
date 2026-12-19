@@ -1,5 +1,5 @@
 import { ChevronNext } from "@/components/Chevron"
-import Illustration, { type SceneName } from "@/components/Illustration"
+import PartImage, { type PartImageName } from "@/components/Pc3d/PartImage"
 import { ButtonLink } from "@/components/ui/buttons/Button"
 import { BaseLink } from "@/components/ui/Link"
 import { Section, SectionHeader } from "@/components/ui/section"
@@ -8,45 +8,49 @@ import { cn } from "@/lib/utils/cn"
 
 const K = "/grundlagen/komponenten"
 
-const SMALL: { title: string; text: string; href: string; scene: SceneName }[] =
-  [
-    {
-      title: "Arbeitsspeicher",
-      text: "Der Schreibtisch deines PCs: je größer, desto mehr liegt griffbereit.",
-      href: `${K}/arbeitsspeicher/`,
-      scene: "ram",
-    },
-    {
-      title: "Mainboard",
-      text: "Verbindet alles und entscheidet, was du später aufrüsten kannst.",
-      href: `${K}/mainboard/`,
-      scene: "mainboard",
-    },
-    {
-      title: "SSD",
-      text: "Macht den spürbarsten Unterschied beim Starten und Laden.",
-      href: `${K}/ssd-und-hdd/`,
-      scene: "ssd",
-    },
-    {
-      title: "Netzteil",
-      text: "Hier zu sparen gefährdet alle anderen Teile.",
-      href: `${K}/netzteil/`,
-      scene: "netzteil",
-    },
-    {
-      title: "Kühlung",
-      text: "Leise oder kühl? Mit dem richtigen Kühler beides.",
-      href: `${K}/kuehlung/`,
-      scene: "kuehler",
-    },
-    {
-      title: "Gehäuse",
-      text: "Guter Luftstrom schlägt buntes Licht.",
-      href: `${K}/gehaeuse/`,
-      scene: "gehaeuse",
-    },
-  ]
+const SMALL: {
+  title: string
+  text: string
+  href: string
+  image: PartImageName
+}[] = [
+  {
+    title: "Arbeitsspeicher",
+    text: "Der Schreibtisch deines PCs: je größer, desto mehr liegt griffbereit.",
+    href: `${K}/arbeitsspeicher/`,
+    image: "ram",
+  },
+  {
+    title: "Mainboard",
+    text: "Verbindet alles und entscheidet, was du später aufrüsten kannst.",
+    href: `${K}/mainboard/`,
+    image: "mainboard",
+  },
+  {
+    title: "SSD",
+    text: "Macht den spürbarsten Unterschied beim Starten und Laden.",
+    href: `${K}/ssd-und-hdd/`,
+    image: "ssd",
+  },
+  {
+    title: "Netzteil",
+    text: "Hier zu sparen gefährdet alle anderen Teile.",
+    href: `${K}/netzteil/`,
+    image: "netzteil",
+  },
+  {
+    title: "Kühlung",
+    text: "Leise oder kühl? Mit dem richtigen Kühler beides.",
+    href: `${K}/kuehlung/`,
+    image: "kuehler",
+  },
+  {
+    title: "Gehäuse",
+    text: "Guter Luftstrom schlägt buntes Licht.",
+    href: `${K}/gehaeuse/`,
+    image: "gehaeuse",
+  },
+]
 
 const tile =
   "group relative flex overflow-hidden rounded-3xl no-underline transition-shadow hover:shadow-xl focus-visible:outline-4 focus-visible:outline-primary-hover"
@@ -75,9 +79,9 @@ const ComponentGrid = () => (
             Berechnet jedes Bild, das du siehst. In Spielen bestimmt sie die
             Leistung und meistens auch den Preis des ganzen PCs.
           </span>
-          <Illustration
-            scene="gpu"
-            className="mt-6 -mb-4 h-48 w-full transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none lg:h-60"
+          <PartImage
+            name="grafikkarte"
+            className="mt-6 -mb-2 h-52 w-full transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none lg:h-72"
           />
         </BaseLink>
 
@@ -85,7 +89,7 @@ const ComponentGrid = () => (
           href={`${K}/prozessor/`}
           className={cn(
             tile,
-            "min-h-80 flex-col border bg-background p-8 text-body hover:text-body lg:col-span-5"
+            "min-h-80 flex-col border bg-background p-8 text-body hover:text-body lg:col-span-5 dark:bg-linear-to-b dark:from-brand-900 dark:to-brand-700"
           )}
         >
           <span className="text-4xl font-black lg:text-5xl">Prozessor</span>
@@ -93,26 +97,26 @@ const ComponentGrid = () => (
             Führt Programme aus, verteilt die Arbeit und sagt der Grafikkarte,
             was sie zeichnen soll.
           </span>
-          <Illustration
-            scene="cpu"
-            className="mt-6 h-44 w-full transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none lg:mt-auto lg:h-52"
+          <PartImage
+            name="cpu"
+            className="mt-6 h-52 w-full transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none lg:mt-auto lg:h-60"
           />
         </BaseLink>
 
-        {SMALL.map(({ title, text, href, scene }) => (
+        {SMALL.map(({ title, text, href, image }) => (
           <BaseLink
             key={href}
             href={href}
             className={cn(
               tile,
-              "flex-col border bg-background p-6 text-body hover:text-body md:p-8 lg:col-span-4"
+              "flex-col border bg-background p-6 text-body hover:text-body md:p-8 lg:col-span-4 dark:bg-linear-to-b dark:from-brand-900 dark:to-brand-700"
             )}
           >
             <span className="text-3xl font-black">{title}</span>
             <span className="mt-3 text-body-medium">{text}</span>
-            <Illustration
-              scene={scene}
-              className="mt-auto h-40 w-full pt-6 transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
+            <PartImage
+              name={image}
+              className="mt-auto h-56 w-full pt-6 transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
             />
           </BaseLink>
         ))}

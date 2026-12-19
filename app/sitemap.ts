@@ -13,6 +13,8 @@ const sitemap = (): MetadataRoute.Sitemap => [
   ...[
     "/",
     "/bauanleitung/",
+    "/3d-pc/",
+    "/planer/",
     "/fehlerfinder/",
     "/preise/",
     "/news/",

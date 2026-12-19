@@ -1,0 +1,297 @@
+import { type RefObject, useEffect, useRef, useState } from "react"
+
+import { PARTS_3D } from "@/data/parts-3d"
+
+import type { PartId } from "@/three/pc"
+
+export type PcSettings = {
+  selected: PartId | null
+  /** 0 zusammengebaut, 1 ganz auseinandergezogen */
+  explode: number
+  light: boolean
+  glow: string | null
+  spinning: boolean
+}
+
+type Api = {
+  apply: (settings: PcSettings) => void
+  look: (yaw: number, pitch: number) => void
+  zoom: (factor: number) => void
+  dispose: () => void
+}
+
+const rad = (deg: number) => (deg * Math.PI) / 180
+
+/** Lädt three.js erst hier nach, damit andere Seiten leicht bleiben */
+const start = async (
+  canvas: HTMLCanvasElement,
+  initial: PcSettings,
+  onPick: (id: PartId) => void
+): Promise<Api> => {
+  const [THREE, { OrbitControls }, { createPc }, { createStage }] =
+    await Promise.all([
+      import("three"),
+      import("three/examples/jsm/controls/OrbitControls.js"),
+      import("@/three/pc"),
+      import("@/three/stage"),
+    ])
+
+  const { renderer, scene, camera } = createStage(canvas)
+  const pc = createPc(initial)
+  scene.add(pc.root)
+
+  const controls = new OrbitControls(camera, canvas)
+  Object.assign(controls, {
+    enablePan: false,
+    // Mausrad und Fingerwisch nach oben sollen die Seite scrollen
+    enableZoom: false,
+    enableDamping: true,
+    dampingFactor: 0.08,
+    minPolarAngle: 0.25,
+    maxPolarAngle: Math.PI - 0.25,
+    rotateSpeed: 0.8,
+  })
+  canvas.style.touchAction = "pan-y"
+
+  let settings = initial
+  let explode = initial.explode
+  let zoom = 1
+  /** Laufende Kamerafahrt, endet sobald jemand selbst dreht */
+  let flight: { yaw: number; pitch: number } | null = null
+  const focus = new THREE.Vector3()
+  const goal = { focus: new THREE.Vector3(), distance: 140 }
+  let distance = 170
+  const offset = new THREE.Spherical(1, rad(78), rad(32))
+  camera.position.setFromSpherical(offset)
+  const bounds = new THREE.Box3()
+  const size = new THREE.Vector3()
+
+  const aim = () => {
+    const tan = Math.tan(rad(camera.fov / 2))
+    if (settings.selected) {
+      pc.setExplode(0)
+      bounds.setFromObject(pc.parts[settings.selected].group)
+      pc.setExplode(explode)
+      bounds.getCenter(goal.focus)
+      const radius = bounds.getSize(size).length() / 2
+      goal.distance = (radius * 1.06) / (tan * Math.min(1, camera.aspect))
+    } else {
+      goal.focus.set(0, 0, settings.explode * 17)
+      const radius = 31 + settings.explode * 15
+      goal.distance =
+        (radius * 1.04) / (tan * Math.min(1, camera.aspect * 1.12))
+    }
+  }
+
+  const resize = () => {
+    const { clientWidth: w, clientHeight: h } = canvas
+    if (!w || !h) return
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    renderer.setSize(w, h, false)
+    camera.aspect = w / h
+    camera.updateProjectionMatrix()
+    aim()
+    wake()
+  }
+
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  let frame = 0
+  let visible = true
+  let last = 0
+  let awake = 0
+
+  const tick = (now: number) => {
+    frame = 0
+    const dt = Math.min((now - last) / 1000, 0.05)
+    last = now
+    const ease = calm ? 1 : 1 - Math.exp(-dt * 6)
+
+    const target = settings.selected ? 0 : settings.explode
+    const moving = Math.abs(target - explode) > 0.0008
+    if (moving) {
+      explode += (target - explode) * ease
+      if (Math.abs(target - explode) < 0.001) explode = target
+      pc.setExplode(explode)
+      renderer.shadowMap.needsUpdate = true
+    }
+
+    focus.lerp(goal.focus, ease)
+    distance += (goal.distance * zoom - distance) * ease
+    if (flight) {
+      let turn = rad(flight.yaw) - offset.theta
+      turn = Math.atan2(Math.sin(turn), Math.cos(turn))
+      const tilt = rad(90 - flight.pitch) - offset.phi
+      offset.theta += turn * ease
+      offset.phi += tilt * ease
+      if (Math.abs(turn) + Math.abs(tilt) < 0.004) flight = null
+    } else {
+      const before = controls.getAzimuthalAngle() + controls.getPolarAngle()
+      controls.update()
+      offset.theta = controls.getAzimuthalAngle()
+      offset.phi = controls.getPolarAngle()
+      if (Math.abs(offset.theta + offset.phi - before) > 0.0001) awake = now
+    }
+    offset.radius = distance
+    controls.target.copy(focus)
+    camera.position.setFromSpherical(offset).add(focus)
+    camera.lookAt(focus)
+
+    const settling =
+      moving ||
+      !!flight ||
+      Math.abs(goal.distance * zoom - distance) > 0.05 ||
+      focus.distanceTo(goal.focus) > 0.02
+    if (settling) awake = now
+    if (settings.spinning) pc.spin(dt)
+    renderer.render(scene, camera)
+    if (visible && (settings.spinning || now - awake < 400)) request()
+  }
+  const request = () => {
+    if (!frame) frame = requestAnimationFrame(tick)
+  }
+  function wake() {
+    awake = performance.now()
+    if (!frame) last = awake
+    if (visible) request()
+  }
+
+  controls.addEventListener("start", () => {
+    flight = null
+    wake()
+  })
+  controls.addEventListener("change", () => {
+    if (!frame) wake()
+  })
+
+  // Antippen wählt ein Teil, Ziehen dreht nur
+  const ray = new THREE.Raycaster()
+  const down = { x: 0, y: 0 }
+  const onDown = (e: PointerEvent) =>
+    Object.assign(down, { x: e.clientX, y: e.clientY })
+  const onUp = (e: PointerEvent) => {
+    if (
+      settings.selected ||
+      Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6
+    )
+      return
+    const box = canvas.getBoundingClientRect()
+    ray.setFromCamera(
+      new THREE.Vector2(
+        ((e.clientX - box.left) / box.width) * 2 - 1,
+        1 - ((e.clientY - box.top) / box.height) * 2
+      ),
+      camera
+    )
+    const ids: PartId[] = []
+    for (const { object } of ray.intersectObject(pc.root, true)) {
+      let item: typeof object | null = object
+      let shown = true
+      let id: PartId | undefined
+      while (item) {
+        shown &&= item.visible
+        id ??= item.userData.part
+        item = item.parent
+      }
+      if (shown && id) ids.push(id)
+    }
+    // Durch Glas und Wabenblech hindurch das Teil dahinter treffen
+    const hit = ids.find((id) => id !== "gehaeuse") ?? ids[0]
+    if (hit) onPick(hit)
+  }
+  canvas.addEventListener("pointerdown", onDown)
+  canvas.addEventListener("pointerup", onUp)
+
+  const sizes = new ResizeObserver(resize)
+  sizes.observe(canvas)
+  const sight = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    if (visible) wake()
+  })
+  sight.observe(canvas)
+
+  return {
+    apply: (next) => {
+      const changed = next.selected !== settings.selected
+      settings = next
+      pc.setTheme(next)
+      if (changed) {
+        explode = next.selected ? 0 : next.explode
+        pc.setExplode(explode)
+        pc.setSolo(next.selected)
+        zoom = 1
+        aim()
+        focus.copy(goal.focus)
+        distance = goal.distance * (calm ? 1 : 1.35)
+        const part = PARTS_3D.find(({ id }) => id === next.selected)
+        const [yaw, pitch] = part?.view ?? [32, 12]
+        if (part) {
+          // Von der Seite hereindrehen statt einfach umzuschalten
+          offset.theta = rad(yaw - (calm ? 0 : 70))
+          offset.phi = rad(90 - pitch)
+        }
+        flight = { yaw, pitch }
+        renderer.shadowMap.needsUpdate = true
+      } else aim()
+      wake()
+    },
+    look: (yaw, pitch) => {
+      flight = { yaw, pitch }
+      wake()
+    },
+    zoom: (factor) => {
+      zoom = Math.min(1.5, Math.max(0.4, zoom * factor))
+      wake()
+    },
+    dispose: () => {
+      cancelAnimationFrame(frame)
+      visible = false
+      sizes.disconnect()
+      sight.disconnect()
+      canvas.removeEventListener("pointerdown", onDown)
+      canvas.removeEventListener("pointerup", onUp)
+      controls.dispose()
+      pc.dispose()
+      renderer.dispose()
+    },
+  }
+}
+
+export const usePcScene = (
+  ref: RefObject<HTMLCanvasElement | null>,
+  settings: PcSettings,
+  onPick: (id: PartId) => void
+) => {
+  const [state, setState] = useState<"laden" | "bereit" | "fehler">("laden")
+  const api = useRef<Api | null>(null)
+  const latest = useRef({ settings, onPick })
+  latest.current = { settings, onPick }
+
+  useEffect(() => {
+    let stopped = false
+    if (!ref.current) return
+    start(ref.current, latest.current.settings, (id) =>
+      latest.current.onPick(id)
+    )
+      .then((created) => {
+        if (stopped) return created.dispose()
+        api.current = created
+        created.apply(latest.current.settings)
+        setState("bereit")
+      })
+      .catch(() => {
+        if (!stopped) setState("fehler")
+      })
+    return () => {
+      stopped = true
+      api.current?.dispose()
+      api.current = null
+    }
+  }, [ref])
+
+  const { selected, explode, light, glow, spinning } = settings
+  useEffect(() => {
+    api.current?.apply({ selected, explode, light, glow, spinning })
+  }, [selected, explode, light, glow, spinning])
+
+  return { state, api }
+}
