@@ -303,6 +303,14 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
         best = { item: path.item, line }
       }
     }
+    // Hängt das Teil an etwas, das sich mitbewegt, ist das Ganze gemeint
+    for (let up = best?.item.parent; best && up; up = up.parent) {
+      const path = trace().find(({ item }) => item === up)
+      if (!path) continue
+      const line = project(path)
+      if (length(line.slice(0, soonest + 6)) > 0.03)
+        best = { item: path.item, line }
+    }
     return best
   }
   const handle = (): { x: number; y: number } | null => {
