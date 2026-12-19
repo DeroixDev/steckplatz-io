@@ -16,7 +16,9 @@ import {
   roundRect,
   screwHeads,
   shapeOf,
+  sign,
   tube,
+  wordmark,
 } from "./kit"
 
 type P3 = [number, number, number]
@@ -81,9 +83,9 @@ export const cooler = (m: Materials) => {
   add(g, plate(outline, 0.35, 0.08), m.anthracite, 0, 0, high + 0.08)
   decal(
     g,
-    8,
+    5.7,
     1.2,
-    label("STECKPLATZ", "#dfe7e7", 0.72),
+    wordmark("#dfe7e7"),
     [0, 0, high + 0.45],
     [0, 0, Math.PI / 2]
   )
@@ -210,7 +212,7 @@ export const gpu = (m: Materials) => {
     g,
     10,
     1.5,
-    label("STECKPLATZ", "#dfe7e7", 0.8),
+    wordmark("#dfe7e7"),
     [9.5, 7.2, -0.57],
     [0, Math.PI, Math.PI]
   )
@@ -321,7 +323,7 @@ export const gpu = (m: Materials) => {
     g,
     7.4,
     1,
-    label("STECKPLATZ", "#ffffff", 0.82),
+    wordmark("#ffffff"),
     [8, B + 0.06, 2.2],
     [-Math.PI / 2, 0, 0],
     { glow: true }
@@ -427,12 +429,11 @@ export const psu = (m: Materials) => {
         ctx.fillText("W", ctx.measureText("750").width + cw * 0.02, ch * 0.34)
         ctx.fillStyle = "#9fb0b2"
         ctx.font = `600 ${ch * 0.105}px Inter, Helvetica, Arial, sans-serif`
-        ctx.fillText(
-          "STECKPLATZ  VOLLMODULAR  ATX 3.1",
-          0,
-          ch * 0.76,
-          cw * 0.98
-        )
+        ctx.fillText("VOLLMODULAR  ATX 3.1", cw * 0.45, ch * 0.77, cw * 0.53)
+        ctx.save()
+        ctx.translate(0, ch * 0.68)
+        wordmark("#dfe7e7")(ctx, cw * 0.4, ch * 0.18)
+        ctx.restore()
         ctx.fillStyle = "#e08a52"
         ctx.fillRect(0, ch * 0.9, cw * 0.4, ch * 0.025)
       },
@@ -464,7 +465,7 @@ export const psu = (m: Materials) => {
     g,
     3.4,
     8,
-    label("SP", "#2b3336", 0.4),
+    sign(null, "#2b3336", "#2b3336"),
     [4.6, h / 2 + 0.03, 0],
     [-Math.PI / 2, 0, 0]
   )
@@ -599,7 +600,7 @@ export const tower = (m: Materials) => {
     g,
     7,
     0.9,
-    label("STECKPLATZ", "#8ea0a2", 0.76),
+    wordmark("#8ea0a2"),
     [hx + 1.16, -hy + 1, 0],
     [0, Math.PI / 2, 0]
   )
@@ -777,11 +778,7 @@ export const tower = (m: Materials) => {
     ) as THREE.Path
   )
   add(cover, plate(front, 0.18, 0.04), m.inner, 0, 0, hz - 1.1)
-  decal(cover, 12, 1.5, label("STECKPLATZ", "#93a4a6", 0.78), [
-    7.6,
-    -hy + 5.6,
-    hz - 0.9,
-  ])
+  decal(cover, 12, 1.5, wordmark("#93a4a6"), [7.6, -hy + 5.6, hz - 0.9])
   add(cover, box(20, 0.12, 0.16, 0.04), m.glow, 7.2, -hy + 10.1, hz - 0.95)
 
   // Glasscheibe mit schwarzem Rand

@@ -1,26 +1,42 @@
 import { cn } from "@/lib/utils/cn"
 
-/** Marke: ein Steckplatz mit eingerastetem Modul, gezeichnet in der Iso-Perspektive */
-export const BrandMark = ({ className }: { className?: string }) => (
+import {
+  MARK_BODY,
+  MARK_CONTACTS,
+  MARK_S,
+  WORDMARK_PLATZ,
+  WORDMARK_STECK,
+  WORDMARK_WIDTH,
+} from "./paths"
+
+type BrandProps = { className?: string }
+
+/** Zeichen: ein Steckmodul mit S, Kupferkontakten und Kerbe. Auch das Favicon. */
+export const BrandMark = ({ className }: BrandProps) => (
   <svg
-    viewBox="0 0 40 40"
+    viewBox="0 0 64 64"
     aria-hidden="true"
     focusable="false"
-    strokeLinejoin="round"
-    className={cn("size-9 text-primary", className)}
+    className={cn("size-9 shrink-0", className)}
   >
-    <path d="M20 17 38 27.4 20 37.8 2 27.4Z" fill="currentColor" />
-    <path
-      d="M20 17 38 27.4 20 37.8 2 27.4Z"
-      className="fill-white/15 dark:fill-black/15"
-    />
-    <path d="m9 27.6 13-7.5 3.4 2-13 7.5Z" className="fill-background" />
-    <path d="M10.6 11.6 22 5v15.8l-11.4 6.6Z" className="fill-copper-500" />
-    <path d="m22 5 2.4 1.4v15.8L22 20.8Z" className="fill-copper-700" />
-    <path d="M10.6 11.6 22 5l2.4 1.4L13 13Z" className="fill-copper-200" />
-    <path
-      d="m13 15.2 2.4-1.4v7L13 22.2Zm4 -2.3 2.4-1.4v7L17 19.9Z"
-      className="fill-white"
-    />
+    <path d={MARK_BODY} className="fill-brand-600" />
+    <path d={MARK_CONTACTS} className="fill-copper-500" />
+    <path d={MARK_S} className="fill-white" />
+  </svg>
+)
+
+/**
+ * Wortmarke in eigenen Buchstaben. Die Höhe gibt die Klasse vor. Rein
+ * gezeichnet, der Name muss daneben als Text oder `aria-label` stehen.
+ */
+export const Wordmark = ({ className }: BrandProps) => (
+  <svg
+    viewBox={`0 0 ${WORDMARK_WIDTH} 100`}
+    aria-hidden="true"
+    focusable="false"
+    className={cn("h-5 w-auto shrink-0 text-body", className)}
+  >
+    <path d={WORDMARK_STECK} fill="currentColor" />
+    <path d={WORDMARK_PLATZ} className="fill-primary" />
   </svg>
 )

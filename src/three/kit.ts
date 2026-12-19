@@ -1,6 +1,15 @@
 import * as THREE from "three"
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
 
+import {
+  MARK_BODY,
+  MARK_CONTACTS,
+  MARK_S,
+  WORDMARK_PLATZ,
+  WORDMARK_STECK,
+  WORDMARK_WIDTH,
+} from "@/components/Brand/paths"
+
 /**
  * Baukasten für die 3D-Bauteile. Alle Maße in Zentimetern. Oberflächen kommen
  * aus kleinen, zur Laufzeit gezeichneten Texturen, es wird nichts nachgeladen.
@@ -325,6 +334,44 @@ export const label =
     ctx.fillText(text, align === "center" ? w / 2 : 0, h * 0.54, w)
   }
 
+/** Wortmarke, füllt die Fläche bis zum Rand aus */
+export const wordmark =
+  (steck = "#e9efef", platz = steck): Draw =>
+  (ctx, w, h) => {
+    const k = Math.min(w / WORDMARK_WIDTH, (h * 0.8) / 100)
+    ctx.save()
+    ctx.translate((w - WORDMARK_WIDTH * k) / 2, (h - 100 * k) / 2)
+    ctx.scale(k, k)
+    ctx.fillStyle = steck
+    ctx.fill(new Path2D(WORDMARK_STECK), "evenodd")
+    ctx.fillStyle = platz
+    ctx.fill(new Path2D(WORDMARK_PLATZ), "evenodd")
+    ctx.restore()
+  }
+
+/** Das Zeichen mit S, Kontakten und Kerbe */
+export const sign =
+  (body: string | null, contacts: string, letter = "#e9efef"): Draw =>
+  (ctx, w, h) => {
+    const k = (Math.min(w, h) / 64) * 0.92
+    ctx.save()
+    ctx.translate((w - 64 * k) / 2, (h - 64 * k) / 2)
+    ctx.scale(k, k)
+    if (body) {
+      ctx.fillStyle = body
+      ctx.fill(new Path2D(MARK_BODY))
+    } else {
+      ctx.strokeStyle = letter
+      ctx.lineWidth = 3
+      ctx.stroke(new Path2D(MARK_BODY))
+    }
+    ctx.fillStyle = contacts
+    ctx.fill(new Path2D(MARK_CONTACTS))
+    ctx.fillStyle = letter
+    ctx.fill(new Path2D(MARK_S))
+    ctx.restore()
+  }
+
 /** Wabenblech in passender Maschenweite */
 export const perforated = (w: number, h: number, cell = 0.42) => {
   const geometry = new THREE.PlaneGeometry(w, h)
@@ -427,25 +474,11 @@ export const rotor = (
     depth * 0.49,
     [Math.PI / 2, 0, 0]
   )
-  decal(
-    item,
-    r * 1.3,
-    r * 1.3,
-    (ctx, w) => {
-      ctx.strokeStyle = "#d4793f"
-      ctx.lineWidth = w * 0.06
-      ctx.lineJoin = "round"
-      // Kleine Steckplatz-Marke: ein Riegel über seiner Platte
-      ctx.strokeRect(w * 0.4, w * 0.2, w * 0.2, w * 0.36)
-      ctx.strokeStyle = "#e9efef"
-      ctx.beginPath()
-      ctx.moveTo(w * 0.22, w * 0.6)
-      ctx.lineTo(w * 0.5, w * 0.78)
-      ctx.lineTo(w * 0.78, w * 0.6)
-      ctx.stroke()
-    },
-    [0, 0, depth * 0.49 + 0.03]
-  )
+  decal(item, r * 1.3, r * 1.3, sign(null, "#d4793f"), [
+    0,
+    0,
+    depth * 0.49 + 0.03,
+  ])
   if (ring)
     add(
       item,

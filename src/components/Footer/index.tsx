@@ -1,4 +1,4 @@
-import { BrandMark } from "@/components/Brand"
+import { BrandMark, Wordmark } from "@/components/Brand"
 import Github from "@/components/icons/github.svg"
 import { BaseLink } from "@/components/ui/Link"
 import { List, ListItem } from "@/components/ui/list"
@@ -28,10 +28,11 @@ const Footer = () => (
     <div className="py-4">
       <BaseLink
         href="/"
-        className="inline-flex items-center gap-2 text-lg font-bold no-underline hover:text-primary"
+        aria-label={SITE_TITLE}
+        className="inline-flex items-center gap-4 no-underline"
       >
-        <BrandMark className="size-7" />
-        {SITE_TITLE}
+        <BrandMark className="size-12" />
+        <Wordmark className="h-5 sm:h-7" />
       </BaseLink>
     </div>
 

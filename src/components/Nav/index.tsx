@@ -1,8 +1,6 @@
 import { getTranslations } from "next-intl/server"
 
-import { BrandMark } from "@/components/Brand"
-
-import { SITE_TITLE } from "@/lib/constants"
+import { BrandMark, Wordmark } from "@/components/Brand"
 
 import ClientOnly from "../ClientOnly"
 import { BaseLink } from "../ui/Link"
@@ -25,13 +23,11 @@ const Nav = async () => {
         <BaseLink
           href="/"
           aria-label={t("home")}
-          className="inline-flex items-center gap-2 no-underline"
+          className="inline-flex shrink-0 items-center gap-2.5 no-underline"
           activeClassName=""
         >
           <BrandMark />
-          <span className="text-lg font-black tracking-tight text-body lg:max-xl:hidden">
-            {SITE_TITLE}
-          </span>
+          <Wordmark className="h-4.5 max-[359px]:h-3.5 sm:h-5.5 lg:max-xl:h-4.5" />
         </BaseLink>
 
         <div className="ms-3 flex w-full min-w-0 justify-end xl:ms-6">

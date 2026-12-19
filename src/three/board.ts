@@ -14,7 +14,9 @@ import {
   roundRect,
   screwHeads,
   shapeOf,
+  sign,
   tube,
+  wordmark,
 } from "./kit"
 
 type P3 = [number, number, number]
@@ -95,7 +97,10 @@ const pcb = () =>
     print("HD_AUDIO", 1.6, 28.6, 0.28)
     print("F_USB", 12.4, 28.6, 0.28)
     print("CLR_CMOS", 14.2, 24.9, 0.26)
-    print("STECKPLATZ", 4.8, 23.35, 0.62)
+    ctx.save()
+    ctx.translate(4.8 * u, 22.95 * u)
+    wordmark("#aeb9bb")(ctx, 5 * u, 0.7 * u)
+    ctx.restore()
     print("SP-ATX REV 1.0", 4.8, 23.95, 0.28)
     ctx.strokeStyle = "#6f7c7f"
     ctx.lineWidth = 2
@@ -278,7 +283,7 @@ export const mainboard = (m: Materials) => {
     g,
     7.6,
     1,
-    label("STECKPLATZ", "#dfe7e7", 0.74),
+    wordmark("#dfe7e7"),
     [1.45, -6.2, T + 3.4],
     [0, -0.18, Math.PI / 2]
   )
@@ -436,7 +441,7 @@ export const mainboard = (m: Materials) => {
       T + 0.95,
       [0, 0, -0.6]
     )
-  decal(g, 2.6, 0.5, label("SP", "#dfe7e7", 0.9), [16.2, -26.2, T + 0.97])
+  decal(g, 2, 2, sign(null, "#d4793f", "#dfe7e7"), [15.9, -25.5, T + 0.97])
   add(g, box(8.8, 2.5, 0.8, 0.12), m.anthracite, 9.4, -21.2, T + 0.5)
   for (let i = 0; i < 9; i++)
     add(
@@ -579,8 +584,10 @@ export const cpu = (m: Materials) => {
     (ctx, w, h) => {
       ctx.fillStyle = "#4b5459"
       ctx.textAlign = "center"
-      ctx.font = `800 ${h * 0.2}px Inter, Helvetica, Arial, sans-serif`
-      ctx.fillText("STECKPLATZ", w / 2, h * 0.3, w)
+      ctx.save()
+      ctx.translate(0, h * 0.1)
+      wordmark("#4b5459")(ctx, w, h * 0.24)
+      ctx.restore()
       ctx.font = `500 ${h * 0.105}px Inter, Helvetica, Arial, sans-serif`
       ctx.fillText("8 KERNE  16 THREADS", w / 2, h * 0.5)
       ctx.fillText("SP-0800  2650", w / 2, h * 0.64)

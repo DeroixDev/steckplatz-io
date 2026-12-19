@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl"
 
+import { Wordmark } from "@/components/Brand"
 import { ChevronPrev } from "@/components/Chevron"
 import { Button } from "@/components/ui/buttons/Button"
 import { SheetClose, SheetTitle } from "@/components/ui/sheet"
@@ -42,7 +43,8 @@ const MenuHeader = ({ title, onBack }: MenuHeaderProps) => {
         </>
       ) : (
         <SheetTitle className={cn(titleClasses, "col-span-2 ps-4")}>
-          {SITE_TITLE}
+          <span className="sr-only">{SITE_TITLE}</span>
+          <Wordmark className="h-4.5" />
         </SheetTitle>
       )}
       <SheetClose
