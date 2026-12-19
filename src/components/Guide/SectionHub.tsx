@@ -15,7 +15,9 @@ import {
 import { Grid } from "@/components/ui/grid"
 
 import {
+  articleScene,
   categoryHref,
+  categoryScene,
   GUIDE,
   type GuideSection,
   type SectionKey,
@@ -33,7 +35,8 @@ const SPOTLIGHT: Record<
     title: string
     text: string
     cta: string
-    scene: "mainboard-oben" | "preise" | "bau-kuehler-aufsetzen" | "bluescreen"
+    scene:
+      "mainboard-oben" | "preise" | "bauen-cpu-kuehler-montieren" | "bluescreen"
   }
 > = {
   grundlagen: {
@@ -55,7 +58,7 @@ const SPOTLIGHT: Record<
     title: "Die 3D-Bauanleitung",
     text: "Jeder Handgriff als Bild, immer aus dem Winkel, aus dem du es am besten siehst. Ideal am Tablet neben dem offenen Gehäuse.",
     cta: "Bauanleitung öffnen",
-    scene: "bau-kuehler-aufsetzen",
+    scene: "bauen-cpu-kuehler-montieren",
   },
   fehler: {
     href: "/fehlerfinder/",
@@ -96,11 +99,13 @@ const SectionHub = ({ section }: { section: GuideSection }) => {
                   <CardHeader>
                     <CardBanner
                       background="none"
-                      size="base"
                       fit="cover"
-                      className="[&_img]:object-contain!"
+                      className="aspect-5/2 h-auto"
                     >
-                      <Illustration scene={category.scene} />
+                      <Illustration
+                        scene={categoryScene(category.slug)}
+                        cover
+                      />
                     </CardBanner>
                   </CardHeader>
                   <CardContent>
@@ -132,9 +137,9 @@ const SectionHub = ({ section }: { section: GuideSection }) => {
             </CardContent>
             <Illustration
               scene={spotlight.scene}
-              cover={spotlight.scene.startsWith("bau-")}
+              cover={spotlight.scene.startsWith("bauen-")}
               className={
-                spotlight.scene.startsWith("bau-")
+                spotlight.scene.startsWith("bauen-")
                   ? "h-56 w-full shrink-0 max-md:order-first md:h-80 md:w-1/2"
                   : "h-56 shrink-0 p-6 max-md:order-first md:h-80 md:w-2/5"
               }
@@ -157,7 +162,11 @@ const SectionHub = ({ section }: { section: GuideSection }) => {
                   return (
                     <ArticleRow
                       key={href}
-                      article={{ ...article, href }}
+                      article={{
+                        ...article,
+                        href,
+                        scene: articleScene(section.key, article.slug),
+                      }}
                       isFinished={finished.has(href)}
                     />
                   )

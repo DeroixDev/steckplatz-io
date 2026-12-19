@@ -24,7 +24,6 @@ export type GuideCategory = {
   slug: string
   title: string
   description: string
-  scene: SceneName
   articles: GuideArticle[]
 }
 
@@ -66,7 +65,6 @@ export const GUIDE: GuideSection[] = [
         slug: "einstieg",
         title: "Einstieg",
         description: "Der Überblick, bevor es an einzelne Teile geht.",
-        scene: "monitor",
         articles: [
           a(
             "was-steckt-im-pc",
@@ -130,7 +128,6 @@ export const GUIDE: GuideSection[] = [
         title: "Komponenten",
         description:
           "Jedes Bauteil einzeln erklärt: Aufgabe, Bauformen, Kennzahlen.",
-        scene: "mainboard",
         articles: [
           a(
             "prozessor",
@@ -224,7 +221,6 @@ export const GUIDE: GuideSection[] = [
         slug: "kompatibilitaet",
         title: "Kompatibilität",
         description: "Was zusammenpasst, was nicht und wo du es nachprüfst.",
-        scene: "board",
         articles: [
           a(
             "sockel-und-chipsatz",
@@ -285,7 +281,6 @@ export const GUIDE: GuideSection[] = [
         title: "Leistung verstehen",
         description:
           "FPS, Frametimes, Flaschenhals und Verbrauch richtig einordnen.",
-        scene: "chart",
         articles: [
           a(
             "flaschenhals",
@@ -367,7 +362,6 @@ export const GUIDE: GuideSection[] = [
         slug: "planung",
         title: "Planung und Budget",
         description: "Erst der Zweck, dann das Budget, dann die Teile.",
-        scene: "werkzeug",
         articles: [
           a(
             "bedarf-klaeren",
@@ -416,7 +410,6 @@ export const GUIDE: GuideSection[] = [
         title: "Kaufberatung Komponenten",
         description:
           "Für jedes Bauteil: was zählt, was egal ist, was du meiden solltest.",
-        scene: "gpu",
         articles: [
           a(
             "prozessor-kaufen",
@@ -508,7 +501,6 @@ export const GUIDE: GuideSection[] = [
         title: "Preise und Deals",
         description:
           "Preisverläufe lesen, Lockangebote erkennen, Rechte kennen.",
-        scene: "preise",
         articles: [
           a(
             "richtiger-kaufzeitpunkt",
@@ -573,7 +565,6 @@ export const GUIDE: GuideSection[] = [
         title: "Beispiel-Builds",
         description:
           "Fertige Konfigurationen nach Zweck, jede Entscheidung begründet.",
-        scene: "gehaeuse",
         articles: [
           a(
             "office-und-alltag",
@@ -659,7 +650,6 @@ export const GUIDE: GuideSection[] = [
         title: "Vorbereitung",
         description:
           "Werkzeug, Arbeitsplatz und ein prüfender Blick auf die Teile.",
-        scene: "pakete",
         articles: [
           a(
             "werkzeug",
@@ -704,7 +694,6 @@ export const GUIDE: GuideSection[] = [
         title: "Zusammenbau",
         description:
           "Schritt für Schritt vom nackten Board zum fertigen Rechner.",
-        scene: "board",
         articles: [
           a(
             "cpu-einsetzen",
@@ -810,7 +799,6 @@ export const GUIDE: GuideSection[] = [
         slug: "erster-start",
         title: "Erster Start",
         description: "BIOS, Betriebssystem, Treiber und Stabilitätstest.",
-        scene: "bios",
         articles: [
           a(
             "erstes-einschalten",
@@ -880,7 +868,6 @@ export const GUIDE: GuideSection[] = [
         slug: "optimieren",
         title: "Optimieren und Pflegen",
         description: "Leiser, kühler, sparsamer und später mal schneller.",
-        scene: "kuehler",
         articles: [
           a(
             "luefterkurven",
@@ -943,7 +930,6 @@ export const GUIDE: GuideSection[] = [
         slug: "diagnose",
         title: "Diagnose-Methoden",
         description: "Das Handwerkszeug, um Ursachen sauber einzugrenzen.",
-        scene: "werkzeug",
         articles: [
           a(
             "systematisch-vorgehen",
@@ -995,7 +981,6 @@ export const GUIDE: GuideSection[] = [
         title: "Startprobleme",
         description:
           "Der PC geht nicht an, zeigt kein Bild oder hängt beim Start.",
-        scene: "gehaeuse-leer",
         articles: [
           a(
             "pc-geht-nicht-an",
@@ -1056,7 +1041,6 @@ export const GUIDE: GuideSection[] = [
         slug: "abstuerze",
         title: "Abstürze und Instabilität",
         description: "Bluescreens, Einfrieren und Neustarts unter Last.",
-        scene: "bluescreen",
         articles: [
           a(
             "bluescreen",
@@ -1109,7 +1093,6 @@ export const GUIDE: GuideSection[] = [
         slug: "leistung-und-temperatur",
         title: "Leistung, Hitze, Lärm",
         description: "Der PC läuft, aber zu langsam, zu heiß oder zu laut.",
-        scene: "kuehler",
         articles: [
           a(
             "pc-zu-heiss",
@@ -1154,7 +1137,6 @@ export const GUIDE: GuideSection[] = [
         slug: "anschluesse-und-netzwerk",
         title: "Anschlüsse und Netzwerk",
         description: "Ton, USB, Monitor, WLAN und LAN.",
-        scene: "peripherie",
         articles: [
           a(
             "kein-ton",
@@ -1202,7 +1184,6 @@ export const GUIDE: GuideSection[] = [
         slug: "reparatur",
         title: "Reparatur und Reklamation",
         description: "Retten, tauschen oder einschicken.",
-        scene: "pakete",
         articles: [
           a(
             "rma",
@@ -1248,9 +1229,18 @@ export const GUIDE: GuideSection[] = [
 
 export type FlatArticle = GuideArticle & {
   href: string
+  scene: SceneName
   section: GuideSection
   category: GuideCategory
 }
+
+/**
+ * Banner heißen nach Bereich und Artikel, Kategorien nach `thema-…`. Ob jedes
+ * existiert, prüft `pnpm illustrationen`.
+ */
+export const articleScene = (section: SectionKey, slug: string) =>
+  `${section}-${slug}` as SceneName
+export const categoryScene = (slug: string) => `thema-${slug}` as SceneName
 
 export const categoryHref = (section: SectionKey, category: string) =>
   `/${section}/${category}/`
@@ -1259,6 +1249,7 @@ export const ARTICLES: FlatArticle[] = GUIDE.flatMap((section) =>
   section.categories.flatMap((category) =>
     category.articles.map((article) => ({
       ...article,
+      scene: articleScene(section.key, article.slug),
       href: `${categoryHref(section.key, category.slug)}${article.slug}/`,
       section,
       category,

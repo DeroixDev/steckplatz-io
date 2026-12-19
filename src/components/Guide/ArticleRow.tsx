@@ -1,11 +1,15 @@
 import { ChevronNext } from "@/components/Chevron"
+import Illustration from "@/components/Illustration"
 import { BaseLink } from "@/components/ui/Link"
 import { Tag } from "@/components/ui/tag"
 
 import { type FlatArticle, LEVEL_LABEL, LEVEL_STATUS } from "@/data/guide"
 
 type ArticleRowProps = {
-  article: Pick<FlatArticle, "href" | "title" | "description" | "level">
+  article: Pick<
+    FlatArticle,
+    "href" | "title" | "description" | "level" | "scene"
+  >
   isFinished: boolean
   /** Zusatz über dem Titel, zum Beispiel die Kategorie */
   context?: string
@@ -18,6 +22,11 @@ const ArticleRow = ({ article, isFinished, context }: ArticleRowProps) => (
       href={article.href}
       className="group flex items-center gap-4 p-4 text-body no-underline transition-colors hover:bg-background-highlight hover:text-body md:px-6"
     >
+      <Illustration
+        scene={article.scene}
+        cover
+        className="aspect-4/3 w-20 shrink-0 self-start rounded-lg sm:aspect-5/2 sm:w-44 sm:self-center"
+      />
       <span className="min-w-0 flex-1">
         {context && (
           <span className="block text-xs text-body-medium">{context}</span>

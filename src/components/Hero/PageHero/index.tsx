@@ -41,6 +41,7 @@ const PageHero = ({
   variant,
   className,
 }: PageHeroProps) => {
+  const isBanner = scene?.startsWith("thema-")
   return (
     <div
       className={cn(
@@ -97,7 +98,12 @@ const PageHero = ({
         <div className="grid flex-1 place-items-center p-page max-lg:pb-0 lg:ps-0">
           <Illustration
             scene={scene}
-            className="h-44 max-w-full md:h-56 lg:h-72 xl:h-80"
+            cover={isBanner}
+            className={
+              isBanner
+                ? "aspect-5/2 w-full rounded-2xl border"
+                : "h-44 max-w-full md:h-56 lg:h-72 xl:h-80"
+            }
           />
         </div>
       )}

@@ -24,6 +24,7 @@ import {
   type V,
   type V2,
   wire,
+  wordmark,
 } from "./engine"
 
 export const C = {
@@ -168,7 +169,7 @@ type BoardOptions = {
   latch?: "open" | "closed"
 }
 
-const socketModel = (state: "open" | "closed"): Model => {
+export const socketModel = (state: "open" | "closed"): Model => {
   const [x, y] = SOCKET
   const pins = Array.from({ length: 8 }, (_, i) => [
     path(
@@ -395,7 +396,8 @@ export const mainboard = ({
         ],
         { sw: 0.8 }
       ),
-      text("+z", z + 3.6, [2.3, 9.8], "STECKPLATZ", 0.95, C.white, 3),
+      text("+z", z + 3.6, [2.3, 9.8], "", 0.95, C.white, 3),
+      wordmark("+z", z + 3.6, [2.3, 9.8], 8.6, C.white, C.trace, 3),
       ...ioPorts(0.2, z),
     ]),
     // Spannungswandler: Kühler links und oben, Spulen daneben
@@ -722,24 +724,23 @@ export const cpu = (): Model => {
       0.24,
       C.steel,
       [
-        text("+z", z + 0.38, [x + s / 2, y + 2], "CPU", 0.95, C.slate),
-        path(
+        wordmark(
           "+z",
           z + 0.38,
-          [
-            [x + 1.4, y + 2.9],
-            [x + 3.4, y + 2.9],
-          ],
-          { stroke: C.slate, sw: 1.2 }
+          [x + s / 2, y + 1.55],
+          2.5,
+          C.slate,
+          C.pcbDark
         ),
-        path(
+        text("+z", z + 0.38, [x + s / 2, y + 2.35], "8 KERNE", 0.42, C.slate),
+        text("+z", z + 0.38, [x + s / 2, y + 2.95], "4,7 GHz", 0.34, C.slate),
+        text(
           "+z",
           z + 0.38,
-          [
-            [x + 1.4, y + 3.3],
-            [x + 2.8, y + 3.3],
-          ],
-          { stroke: C.slate, sw: 1.2 }
+          [x + s / 2, y + 3.45],
+          "SOCKEL AM5",
+          0.26,
+          C.slate
         ),
       ],
       { sides: { "+z": "#edf5f5" } }
@@ -751,7 +752,11 @@ export const cpu = (): Model => {
 /** `loose` zeigt die Kontakte, eingesteckt verschwinden sie im Slot */
 export const ram = (
   i: number,
-  { color = C.night, loose = false }: { color?: string; loose?: boolean } = {}
+  {
+    color = C.night,
+    loose = false,
+    label = "DDR5 32 GB",
+  }: { color?: string; loose?: boolean; label?: string } = {}
 ): Model => {
   const x = RAM_X[i]
   const z = T + 0.4
@@ -783,7 +788,8 @@ export const ram = (
         C.copper,
         thin
       ),
-      text(p, c, [10, z + 2.1], "DDR5 32GB", 0.95, C.white),
+      wordmark(p, c, [10.4, z + 2.45], 6.2, C.white, C.trace),
+      text(p, c, [10.4, z + 1.45], label, 0.62, C.white),
     ]
   }
   return [
@@ -850,7 +856,7 @@ export const m2 = (): Model => {
       disc("+z", z + 0.12, [x + 7.7, y + 1.1], 0.26, C.gold, thin),
     ]),
     box([x + 0.9, y + 0.5, z + 0.12], [1.2, 1.2, 0.12], C.slate, [
-      text("+z", z + 0.24, [x + 1.5, y + 1.1], "CTRL", 0.4, C.white),
+      text("+z", z + 0.24, [x + 1.5, y + 1.1], "2 TB", 0.36, C.white),
     ]),
     box([x + 2.4, y + 0.3, z + 0.12], [2, 1.6, 0.12], C.deep, [
       text("+z", z + 0.24, [x + 3.4, y + 1.1], "NAND", 0.5, C.white),
@@ -1042,14 +1048,7 @@ export const gpu = ({
     // Platine und Backplate
     box([-1.3, y - 0.12, z + 0.5], [27, 0.24, 10.6], C.pcb),
     box([-1.3, y - 0.42, z + 0.8], [30, 0.28, 10.4], C.slate, [
-      text(
-        "-y",
-        y - 0.42,
-        [14, z + 6],
-        "GRAFIKKARTE",
-        2.4,
-        light(C.slate, 0.35)
-      ),
+      wordmark("-y", y - 0.42, [11, z + 6], 18, C.white, C.trace),
       ...[0, 1, 2, 3, 4].map((i) =>
         poly(
           "-y",
@@ -1189,33 +1188,30 @@ export const psu = (): Model => [
     ),
     // Typenschild
     rect("+y", 15, [1.2, 1.2], [12.6, 6.2], C.white, thin),
-    text("+y", 15, [4.6, 5.9], "750 W", 1.7, INK),
-    rect("+y", 15, [9.6, 5.1], [3.6, 1.6], C.gold, thin),
-    text("+y", 15, [11.4, 5.9], "GOLD", 0.95, INK),
-    ...[0, 1, 2].map((i) =>
+    wordmark("+y", 15, [4.5, 6.55], 5.4, INK, "#0f6c64"),
+    text("+y", 15, [3.5, 5.2], "750 W", 1.5, INK),
+    rect("+y", 15, [10, 5.1], [3, 1.7], C.gold, thin),
+    text("+y", 15, [11.5, 5.95], "GOLD", 0.85, INK),
+    ...[
+      ["+12 V", "62 A", "744 W"],
+      ["+5 V", "20 A", "100 W"],
+      ["+3,3 V", "20 A", "66 W"],
+    ].flatMap((cells, i) => [
       path(
         "+y",
         15,
         [
-          [1.8, 4.3 - i * 1],
-          [13.2, 4.3 - i * 1],
+          [1.8, 4.35 - i],
+          [13.2, 4.35 - i],
         ],
         { sw: 0.8 }
-      )
-    ),
-    ...[4.6, 7.4, 10.2].map((x) =>
-      path(
-        "+y",
-        15,
-        [
-          [x, 1.7],
-          [x, 4.7],
-        ],
-        { sw: 0.8 }
-      )
-    ),
+      ),
+      ...cells.map((cell, k) =>
+        text("+y", 15, [3.6 + k * 4, 3.85 - i], cell, 0.72, INK)
+      ),
+    ]),
     rect("-y", 0, [1.2, 1.2], [12.6, 6.2], light(C.slate, 0.15), thin),
-    text("-y", 0, [7.5, 4.3], "NETZTEIL", 1.9, C.white),
+    wordmark("-y", 0, [7.5, 4.3], 10.4, C.white, C.trace),
     // Rückseite: Kaltgerätebuchse, Schalter, Wabengitter
     ...psuRear(0),
     // Modulare Anschlüsse
@@ -1716,180 +1712,6 @@ export const screwTray = (): Model => [
       : screw("z", 0.4, p, 0.42, 0.35)
   ),
 ]
-
-export const carton = (
-  [w, d, h]: V = [32, 26, 7],
-  label = "MAINBOARD",
-  color: string = C.card
-): Model => [
-  box([0, 0, 0], [w, d, h], color, [
-    text(
-      "+y",
-      d,
-      [w / 2, h / 2],
-      label,
-      Math.min(h * 0.42, w / (label.length * 0.72)),
-      dark(color, 0.75)
-    ),
-    text(
-      "+x",
-      w,
-      [d / 2, h / 2],
-      label,
-      Math.min(h * 0.36, d / (label.length * 0.75)),
-      dark(color, 0.75)
-    ),
-    rect("+z", h, [w / 2 - 1.6, 0], [3.2, d], light(color, 0.6), thin),
-  ]),
-]
-
-export type Screen = "bios" | "game" | "error" | "chart" | "news" | "desktop"
-
-export const monitor = (screen: Screen = "bios"): Model => {
-  const p = "+y" as const
-  const c = 2
-  const bar = (
-    x: number,
-    z: number,
-    w: number,
-    color: string = C.white,
-    h = 1.3
-  ) => rect(p, c, [x, z], [w, h], color, none)
-  const fill = (color: string) =>
-    rect(p, c, [1.4, 11.4], [51.2, 28.8], color, none)
-  const contents: Record<Screen, Decal[]> = {
-    bios: [
-      fill(C.night),
-      bar(4, 35.4, 26, C.gold, 2.2),
-      text(p, c, [14, 36.5], "UEFI BIOS", 1.7, INK),
-      ...[0, 1, 2, 3, 4].flatMap((i) => [
-        bar(4, 31 - i * 3.6, 11 + (i % 3) * 2),
-        bar(20, 31 - i * 3.6, 7 + ((i + 1) % 2) * 3, C.leaf),
-      ]),
-      rect(p, c, [34, 14], [16, 18], "#2a656b", none),
-      text(p, c, [42, 29], "CPU 41°C", 2.2, C.white),
-      text(p, c, [42, 24], "RAM 32 GB", 2.2, C.white),
-      text(p, c, [42, 19], "6000 MT/s", 2.2, C.gold),
-    ],
-    game: [
-      fill(C.sky),
-      disc(p, c, [41, 33], 4, C.gold, none),
-      poly(
-        p,
-        c,
-        [
-          [1.4, 11.4],
-          [24, 11.4],
-          [12, 27],
-        ],
-        C.leaf,
-        none
-      ),
-      poly(
-        p,
-        c,
-        [
-          [12, 11.4],
-          [36, 11.4],
-          [24, 33],
-        ],
-        C.pcb,
-        none
-      ),
-      poly(
-        p,
-        c,
-        [
-          [28, 11.4],
-          [52.6, 11.4],
-          [52.6, 18],
-          [42, 27],
-        ],
-        C.pcbDark,
-        none
-      ),
-    ],
-    error: [
-      fill("#3d7fc4"),
-      text(p, c, [8, 33], ":(", 8, C.white),
-      bar(5, 25, 32),
-      bar(5, 21.6, 26),
-      bar(5, 18.2, 15),
-      rect(p, c, [42, 13.4], [8, 8], C.white, none),
-      ...(
-        [
-          [43, 14.4],
-          [46.6, 14.4],
-          [43, 18],
-          [47.4, 18.6],
-          [45, 16.4],
-        ] as V2[]
-      ).map((at) => rect(p, c, at, [1.9, 1.9], "#3d7fc4", none)),
-    ],
-    chart: [
-      fill(C.night),
-      ...[5, 7, 6.4, 10, 14, 19].map((h, i) =>
-        bar(6 + i * 7.6, 14, 4.8, i > 3 ? C.copper : C.pcb, h)
-      ),
-      path(
-        p,
-        c,
-        [
-          [8.4, 21],
-          [16, 23.4],
-          [23.6, 22.6],
-          [31, 27],
-          [38.6, 31.4],
-          [46.4, 36.6],
-        ],
-        { stroke: C.gold, sw: 3.4 }
-      ),
-    ],
-    news: [
-      fill(C.white),
-      bar(4, 34.6, 30, C.night, 3),
-      rect(p, c, [4, 14], [21, 17.6], C.copper, none),
-      poly(
-        p,
-        c,
-        [
-          [4, 14],
-          [16, 14],
-          [10, 23],
-        ],
-        C.peach,
-        none
-      ),
-      ...[0, 1, 2, 3, 4, 5].map((i) =>
-        bar(28, 29.4 - i * 3, i % 3 ? 20 : 15, C.steel)
-      ),
-    ],
-    desktop: [
-      fill(C.pcb),
-      disc(p, c, [27, 26], 7, C.trace, none),
-      rect(p, c, [1.4, 11.4], [51.2, 2.6], C.night, none),
-      ...[0, 1, 2, 3].map((i) =>
-        rect(
-          p,
-          c,
-          [21 + i * 3, 11.9],
-          [1.6, 1.6],
-          [C.sky, C.gold, C.copper, C.white][i],
-          none
-        )
-      ),
-    ],
-  }
-  return [
-    box([17, -7, 0], [20, 16, 0.9], C.steel),
-    box([25, -1.6, 0.9], [4, 1.4, 12], C.steel),
-    box([0, 0, 10], [54, 2, 31.6], C.night, [
-      ...contents[screen],
-      rect(p, c, [1.4, 11.4], [51.2, 28.8], "none"),
-      rect("-y", 0, [20, 18], [14, 12], C.slate),
-    ]),
-  ]
-}
 
 export const keyboard = (): Model => [
   box([0, 0, 0], [36, 13, 1.6], C.white, [

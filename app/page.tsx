@@ -39,7 +39,7 @@ export const metadata = getMetadata({
   path: "/",
   title: `${SITE_TITLE}: ${SITE_CLAIM}`,
   description:
-    "PC selbst bauen leicht gemacht: Bauteile verstehen, richtig kaufen, Bild für Bild zusammenbauen und Fehler finden.",
+    "PC selbst bauen leicht gemacht: Bauteile verstehen, richtig kaufen, Schritt für Schritt zusammenbauen und Fehler finden.",
 })
 
 const PATHS = [

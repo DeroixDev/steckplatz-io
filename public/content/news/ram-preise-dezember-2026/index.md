@@ -3,7 +3,7 @@ title: "RAM im Dezember: Chips werden billiger, Kits nicht"
 description: "Am Spotmarkt geben die Preise für DDR5-Chips seit Wochen nach. Wer ein Kit kauft, merkt davon nichts."
 published: 2026-12-19
 tags: ["Arbeitsspeicher", "Preise"]
-scene: ram
+scene: news-arbeitsspeicher
 sources:
   - title: "Notebookcheck: DDR5-Chippreise sinken seit fünf Wochen in Folge"
     url: "https://www.notebookcheck.com/DDR5-Chippreise-sinken-seit-fuenf-Wochen-in-Folge-doch-die-Hoffnung-auf-eine-Entspannung-bleibt-gering.1474291.0.html"

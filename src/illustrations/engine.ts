@@ -6,6 +6,15 @@
  * frei dreh- und neigbar, verdeckte Flächen löst eine exakte Sortierung über
  * Trennebenen auf. Dadurch lässt sich jedes Modell aus jedem Winkel zeigen.
  */
+import {
+  MARK_BODY,
+  MARK_CONTACTS,
+  MARK_S,
+  WORDMARK_PLATZ,
+  WORDMARK_STECK,
+  WORDMARK_WIDTH,
+} from "../components/Brand/paths"
+
 export type V = [x: number, y: number, z: number]
 export type V2 = [number, number]
 export type Plane = "+x" | "-x" | "+y" | "-y" | "+z" | "-z"
@@ -20,7 +29,19 @@ export type Style = {
 export type Decal = { n: V } & (
   | ({ t: "poly"; pts: V[]; fill: string; open?: boolean } & Style)
   | ({ t: "disc"; c: V; a: V; b: V; fill: string } & Style)
-  | { t: "text"; at: V; u: V; up: V; size: number; text: string; fill: string }
+  | {
+      t: "text"
+      at: V
+      u: V
+      up: V
+      size: number
+      text: string
+      fill: string
+      /** Linksbündig statt mittig */
+      start?: boolean
+      /** Pfaddaten statt Schrift, 100 Einheiten hoch, `at` ist die Mitte */
+      glyph?: { d: string[]; fills: string[]; w: number }
+    }
 )
 
 export type Face = {
@@ -223,6 +244,55 @@ export const text = (
     fill,
   }
 }
+
+/** Wortmarke in der Fläche, `width` in cm */
+export const wordmark = (
+  plane: Plane,
+  c: number,
+  at: V2,
+  width: number,
+  steck: string,
+  platz = steck,
+  turn = 0
+): Decal => ({
+  ...(text(
+    plane,
+    c,
+    at,
+    "",
+    (width / WORDMARK_WIDTH) * 100,
+    steck,
+    turn
+  ) as Extract<Decal, { t: "text" }>),
+  glyph: {
+    d: [WORDMARK_STECK, WORDMARK_PLATZ],
+    fills: [steck, platz],
+    w: WORDMARK_WIDTH,
+  },
+})
+
+/** Das Zeichen mit S, Kontakten und Kerbe */
+export const brandMark = (
+  plane: Plane,
+  c: number,
+  at: V2,
+  size: number,
+  [body, contacts, letter]: [string, string, string] = [
+    "#0f6c64",
+    "#e76e23",
+    "#ffffff",
+  ]
+): Decal => ({
+  ...(text(plane, c, at, "", (size / 64) * 100, body) as Extract<
+    Decal,
+    { t: "text" }
+  >),
+  glyph: {
+    d: [MARK_BODY, MARK_CONTACTS, MARK_S],
+    fills: [body, contacts, letter],
+    w: 64,
+  },
+})
 
 // ---------- Körper
 type SolidOptions = {
@@ -434,6 +504,56 @@ export const stand = (model: Model, at: V = [0, 0, 0]) =>
 export const flip = (model: Model, at: V = [0, 0, 0]) =>
   apply(model, ([x, y, z]) => [x, -y, -z], at)
 
+/** Maßstab ändern, etwa um Kleinteile groß zu zeigen */
+export const scale = (model: Model, k: number): Model => {
+  const p = (v: V) => mul(v, k)
+  return model.map((solid) => ({
+    ...solid,
+    wire: solid.wire && {
+      ...solid.wire,
+      pts: solid.wire.pts.map(p),
+      width: solid.wire.width * k,
+    },
+    faces: solid.faces.map((face) => ({
+      ...face,
+      pts: face.pts.map(p),
+      decals: face.decals.map((d): Decal => {
+        if (d.t === "poly") return { ...d, pts: d.pts.map(p) }
+        if (d.t === "disc") return { ...d, c: p(d.c), a: p(d.a), b: p(d.b) }
+        return { ...d, at: p(d.at), size: d.size * k }
+      }),
+    })),
+  }))
+}
+
+/** Wortmarken an Ort und Stelle um 180 Grad drehen */
+export const turnMarks = (model: Model): Model =>
+  model.map((solid) => ({
+    ...solid,
+    faces: solid.faces.map((face) => ({
+      ...face,
+      decals: face.decals.map((d) =>
+        d.t === "text" && d.glyph
+          ? { ...d, u: mul(d.u, -1), up: mul(d.up, -1) }
+          : d
+      ),
+    })),
+  }))
+
+/** Mitte der Grundfläche auf (x, y), Unterkante auf z */
+export const center = (model: Model, [x, y, z]: V): Model => {
+  const pts = model.flatMap(
+    ({ faces, wire: w }) => w?.pts ?? faces.flatMap((f) => f.pts)
+  )
+  const lo = [0, 1, 2].map((i) => Math.min(...pts.map((p) => p[i])))
+  const hi = [0, 1].map((i) => Math.max(...pts.map((p) => p[i])))
+  return move(model, [
+    x - (lo[0] + hi[0]) / 2,
+    y - (lo[1] + hi[1]) / 2,
+    z - lo[2],
+  ])
+}
+
 export const layered = (model: Model, layer: number): Model =>
   model.map((solid) => ({ ...solid, layer }))
 
@@ -561,10 +681,23 @@ const drawDecal = (d: Decal, view: View): string => {
   if (d.t === "disc")
     return `<path d="${ellipse(view.project(d.c), view.dir(d.a), view.dir(d.b))}" ${attrs(d.fill, { sw: 0.8, ...d })}/>`
   const [u, up, at] = [view.dir(d.u), view.dir(d.up), view.project(d.at)]
+  if (d.glyph) {
+    // Umrisse sind 100 hoch, das Zeichen 64
+    const high = d.glyph.w === 64 ? 64 : 100
+    const k = d.size / 100
+    const g = [u[0] * k, u[1] * k, -up[0] * k, -up[1] * k]
+    const [dx, dy] = [-d.glyph.w / 2, -high / 2]
+    const m = [
+      ...g,
+      at[0] + g[0] * dx + g[2] * dy,
+      at[1] + g[1] * dx + g[3] * dy,
+    ].map((n) => Math.round(n * 1000) / 1000)
+    return `<g transform="matrix(${m.join(" ")})">${d.glyph.d.map((data, i) => `<path d="${data}" fill="${d.glyph!.fills[i]}"/>`).join("")}</g>`
+  }
   const m = [u[0], u[1], -up[0], -up[1], at[0], at[1]].map(
     (n) => Math.round(n * 100) / 100
   )
-  return `<text transform="matrix(${m.join(" ")})" font-size="${d.size}" y="${Math.round(d.size * 36) / 100}" text-anchor="middle" fill="${d.fill}">${escape(d.text)}</text>`
+  return `<text transform="matrix(${m.join(" ")})" font-size="${d.size}" y="${Math.round(d.size * 36) / 100}" ${d.start ? "" : 'text-anchor="middle" '}fill="${d.fill}">${escape(d.text)}</text>`
 }
 
 const drawSolid = (solid: Solid, view: View): string => {

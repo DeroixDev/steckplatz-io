@@ -30,8 +30,8 @@ const HomeHero = () => (
         Bau den PC, der zu dir passt
       </h1>
       <p className="mb-4 max-w-3xl text-lg leading-relaxed text-pretty text-body-medium md:text-2xl md:leading-relaxed">
-        Lerne, was jedes Teil macht, kauf ohne Fehlgriff, bau Bild für Bild
-        zusammen und finde den Fehler, wenn mal etwas hakt.
+        Lerne, was jedes Teil macht, kauf ohne Fehlgriff, bau Schritt für
+        Schritt zusammen und finde den Fehler, wenn mal etwas hakt.
       </p>
       <StartDialog />
     </div>

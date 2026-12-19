@@ -17,15 +17,8 @@ import { formatDate } from "@/lib/utils/date"
 const NewsCard = ({ item }: { item: NewsItem }) => (
   <Card href={item.href} variant="ghost" size="md">
     <CardHeader>
-      <CardBanner
-        background="primary"
-        zoom
-        className="relative aspect-video h-auto"
-      >
-        <Illustration
-          scene={item.scene}
-          className="absolute inset-0 object-contain! p-6"
-        />
+      <CardBanner background="none" zoom className="relative aspect-5/2 h-auto">
+        <Illustration scene={item.scene} cover className="absolute inset-0" />
       </CardBanner>
     </CardHeader>
     <CardContent>

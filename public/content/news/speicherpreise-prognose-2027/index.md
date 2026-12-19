@@ -3,7 +3,7 @@ title: "Prognose: Entspannung bei Speicher frühestens Ende 2027"
 description: "Marktforscher erwarten erst Stillstand, dann sinkende Preise ab 2028. Einig sind sie sich nicht."
 published: 2026-12-18
 tags: ["Prognose", "Arbeitsspeicher"]
-scene: chart
+scene: news-prognose
 sources:
   - title: "drohnen.de: RAM-Preise Dezember 2026"
     url: "https://www.drohnen.de/104981/ram-preise-dezember-2026/"

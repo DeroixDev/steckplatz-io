@@ -3,7 +3,7 @@ title: "Grafikkarten: RTX 5070 seit Juli um fast die Hälfte teurer"
 description: "Von 564 auf 827 Euro in gut vier Monaten. Bei AMD fällt der Anstieg kleiner aus, holt aber auf."
 published: 2026-12-19
 tags: ["Grafikkarten", "Preise"]
-scene: gpu
+scene: news-grafikkarten
 sources:
   - title: "Caseking: Preisentwicklung RX 9000 und RTX 5000"
     url: "https://www.caseking.de/blog/rx-9000-und-rtx-5000-preisentwicklung"

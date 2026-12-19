@@ -29,7 +29,7 @@ const FEATURED: Record<SectionKey, NavFeatured> = {
     href: "/planer/",
   },
   bauen: {
-    eyebrow: "Bild für Bild",
+    eyebrow: "Schritt für Schritt",
     label: "3D-Bauanleitung",
     description: "Jeder Handgriff aus dem passenden Blickwinkel.",
     href: "/bauanleitung/",

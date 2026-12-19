@@ -4,6 +4,7 @@ import type { ChildOnlyProp, Frontmatter, ToCItem } from "@/lib/types"
 
 import Breadcrumbs from "@/components/Breadcrumbs"
 import DocsNav from "@/components/DocsNav"
+import Illustration from "@/components/Illustration"
 import MainArticle from "@/components/MainArticle"
 import SideNav from "@/components/SideNav"
 import SideNavMobile from "@/components/SideNavMobile"
@@ -41,6 +42,12 @@ export const ArticleLayout = ({
         <main className="min-w-0 flex-1 px-4 py-8 sm:p-8 xl:p-16">
           <MainArticle className="flow max-w-3xl">
             <Breadcrumbs path={href} className="mb-6" />
+            <Illustration
+              scene={article.scene}
+              cover
+              priority
+              className="mb-8 aspect-5/2 w-full rounded-2xl border"
+            />
             <h1>{frontmatter.title}</h1>
             <p className="text-lg text-body-medium">
               {frontmatter.description}

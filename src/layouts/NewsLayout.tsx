@@ -61,13 +61,12 @@ export const NewsLayout = ({
           </Alert>
         )}
 
-        <div className="my-8 grid place-items-center overflow-hidden rounded-2xl bg-tint-primary p-8">
-          <Illustration
-            scene={frontmatter.scene ?? "news"}
-            priority
-            className="h-52 w-auto max-w-full md:h-72"
-          />
-        </div>
+        <Illustration
+          scene={frontmatter.scene ?? "news"}
+          cover
+          priority
+          className="my-8 aspect-5/2 w-full rounded-2xl border"
+        />
 
         {children}
 

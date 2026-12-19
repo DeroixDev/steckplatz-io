@@ -3,10 +3,10 @@ import { cn } from "@/lib/utils/cn"
 /** Breite und Höhe der Dateien in public/modelle */
 const SIZES = {
   cpu: [796, 887],
-  explosion: [960, 855],
+  explosion: [960, 858],
   gehaeuse: [876, 960],
   grafikkarte: [960, 553],
-  kuehler: [900, 889],
+  kuehler: [901, 889],
   mainboard: [697, 960],
   netzteil: [960, 687],
   pc: [900, 960],

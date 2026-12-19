@@ -9,7 +9,9 @@ import {
 import { Grid } from "@/components/ui/grid"
 
 import {
+  articleScene,
   categoryHref,
+  categoryScene,
   type GuideCategory,
   type GuideSection,
 } from "@/data/guide"
@@ -30,7 +32,7 @@ const CategoryPage = ({ section, category }: CategoryPageProps) => {
         breadcrumbs={{ path: base }}
         title={category.title}
         description={category.description}
-        scene={category.scene}
+        scene={categoryScene(category.slug)}
         buttons={[
           {
             href: `${base}${category.articles[0].slug}/`,
@@ -47,7 +49,11 @@ const CategoryPage = ({ section, category }: CategoryPageProps) => {
               return (
                 <ArticleRow
                   key={href}
-                  article={{ ...article, href }}
+                  article={{
+                    ...article,
+                    href,
+                    scene: articleScene(section.key, article.slug),
+                  }}
                   isFinished={finished.has(href)}
                 />
               )

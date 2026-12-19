@@ -43,17 +43,31 @@ Menü, Footer, Übersichten, Suche und Sitemap entstehen aus `guide.ts`. Dort wi
 2. `pnpm artikel` legt das Gerüst an. Vorhandene Dateien werden nie überschrieben.
 3. Text schreiben und `incomplete: true` entfernen. Damit verschwindet der Hinweis "in Arbeit".
 
-### Illustrationen
+### Illustrationen und Banner
 
-Alle Bilder entstehen aus 3D-Maßen in Zentimetern und werden als SVG geschrieben. `parts.ts` beschreibt die Bauteile, `scenes.ts` die Szenen samt Kamera (`yaw`, `pitch`, `target`, `width`), Pfeilen und Nummern.
+Jede Kategorie und jeder Artikel hat ein eigenes Banner. Alle Bilder entstehen aus Maßen in Zentimetern und werden als SVG nach `public/illustrationen` geschrieben.
+
+| Datei in `src/illustrations` | Inhalt                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------- |
+| `banners.ts`                 | Banner je Artikel (`kaufen-ram-kaufen`) und Kategorie (`thema-planung`), Köpfe der Bereiche |
+| `screens.ts`                 | Bildschirminhalte: BIOS, Ereignisanzeige, Benchmarks und so weiter                          |
+| `props.ts`, `parts.ts`       | Requisiten und Bauteile                                                                     |
+| `scenes.ts`                  | freigestellte Einzelbilder                                                                  |
 
 ```bash
-pnpm illustrationen
+pnpm illustrationen           # alle
+pnpm illustrationen kaufen-   # nur Namen, die so beginnen
 ```
 
-### 3D-Modelle
+Für einen neuen Artikel kommt in `banners.ts` ein Eintrag `<bereich>-<artikel>` dazu. Fehlt er, bricht das Skript mit dem Namen ab.
 
-`src/three` baut den PC zur Laufzeit aus Maßen und gezeichneten Oberflächen, es gibt keine Modelldateien. `board.ts` und `parts.ts` enthalten die Bauteile, `pc.ts` setzt sie zusammen. three.js wird nur auf `/3d-pc/` geladen. Die Standbilder in `public/modelle` sind Aufnahmen derselben Modelle und werden nicht automatisch erneuert.
+### 3D-Modelle und Bauanleitung
+
+`src/three` baut den PC zur Laufzeit aus Maßen und gezeichneten Oberflächen, es gibt keine Modelldateien. `board.ts` und `parts.ts` enthalten die Bauteile, `pc.ts` setzt sie zusammen. three.js wird erst geladen, wenn eine Seite es braucht.
+
+Die Schritte der Bauanleitung stehen in `src/three/guide/steps.ts`. Jeder Schritt ist eine feste Zeitleiste mit Kamerafahrt, Bewegungen und Nummern. Es läuft immer nur eine Bühne, sie wandert in den sichtbaren Schritt. Vorher und ohne WebGL steht dort das Bild aus `public/anleitung`.
+
+Die Bilder in `public/modelle` und `public/anleitung` sind Aufnahmen derselben Modelle und werden nicht automatisch erneuert.
 
 ## News-Automatik
 
