@@ -6,7 +6,6 @@ import {
   decal,
   label,
   type Materials,
-  paint,
   plate,
   repeat,
   shapeOf,
@@ -23,7 +22,7 @@ export const createWorkshopMaterials = () => {
   const std = (o: THREE.MeshStandardMaterialParameters) =>
     new THREE.MeshStandardMaterial(o)
   return {
-    card: std({ color: "#c99a6a", roughness: 0.9 }),
+    card: std({ color: "#b07f4c", roughness: 0.9 }),
     cardDark: std({ color: "#a97c50", roughness: 0.9 }),
     print: std({ color: "#0b524c", roughness: 0.75 }),
     grip: std({ color: "#e0702b", roughness: 0.45 }),
@@ -35,10 +34,17 @@ export const createWorkshopMaterials = () => {
       opacity: 0.5,
       depthWrite: false,
     }),
-    air: new THREE.MeshBasicMaterial({
-      color: "#1a9c8c",
+    /** Kühle Luft vor, warme Luft hinter dem Kühler */
+    cool: new THREE.MeshBasicMaterial({
+      color: "#7fd4ee",
       transparent: true,
-      opacity: 0.75,
+      opacity: 0.85,
+      depthWrite: false,
+    }),
+    warm: new THREE.MeshBasicMaterial({
+      color: "#ff9a52",
+      transparent: true,
+      opacity: 0.9,
       depthWrite: false,
     }),
     wrong: std({ color: "#c8201f", roughness: 0.5 }),
@@ -46,48 +52,6 @@ export const createWorkshopMaterials = () => {
   }
 }
 export type Workshop = ReturnType<typeof createWorkshopMaterials>
-
-/** Arbeitsmatte mit Zentimeterraster, liegt auf y = 0 */
-export const table = () => {
-  const [w, h] = [190, 130]
-  const map = paint(2280, 1560, (ctx, cw, ch) => {
-    const u = cw / w
-    ctx.fillStyle = "#c4ddd7"
-    ctx.fillRect(0, 0, cw, ch)
-    for (let i = 0; i <= w; i += 2) {
-      ctx.fillStyle = i % 10 ? "rgba(15,108,100,.10)" : "rgba(15,108,100,.28)"
-      ctx.fillRect(i * u - 1, 0, 2, ch)
-      if (i <= h) ctx.fillRect(0, i * u - 1, cw, 2)
-    }
-    // Zum Rand hin ausblenden, damit die Matte im Hintergrund aufgeht
-    ctx.globalCompositeOperation = "destination-in"
-    const fade = ctx.createRadialGradient(
-      cw / 2,
-      ch / 2,
-      ch * 0.28,
-      cw / 2,
-      ch / 2,
-      cw * 0.5
-    )
-    fade.addColorStop(0, "#000")
-    fade.addColorStop(0.55, "#000")
-    fade.addColorStop(1, "transparent")
-    ctx.fillStyle = fade
-    ctx.fillRect(0, 0, cw, ch)
-  })
-  const item = new THREE.Mesh(
-    new THREE.PlaneGeometry(w, h),
-    new THREE.MeshStandardMaterial({
-      map,
-      transparent: true,
-      roughness: 0.95,
-      envMapIntensity: 0.55,
-    })
-  )
-  item.rotation.x = -Math.PI / 2
-  item.receiveShadow = true
-  return item
-}
 
 /** Schraubendreher, Spitze im Ursprung, Griff nach +z */
 export const driver = (m: Materials, s: Workshop) => {
@@ -140,14 +104,14 @@ export const driver = (m: Materials, s: Workshop) => {
 export const carton = (s: Workshop) => {
   const g = new THREE.Group()
   const [w, d, h] = [33, 27, 5.2]
-  add(g, box(w, d, h, 0.15), s.print, 0, 0, h / 2)
+  add(g, box(w, d, h, 0.15), s.card, 0, 0, h / 2)
   add(g, box(w - 0.4, d - 0.4, 0.06, 0), s.card, 0, 0, 0.05)
   // Vorderseite: was drin ist
   decal(
     g,
     15,
     1.8,
-    wordmark("#ffffff"),
+    wordmark("#0b3f3b", "#8a3a0c"),
     [-6.6, -d / 2 - 0.02, 3.2],
     [Math.PI / 2, 0, 0]
   )
@@ -155,7 +119,7 @@ export const carton = (s: Workshop) => {
     g,
     12,
     0.8,
-    label("B850 ATX MAINBOARD", "#bfe3dc", 0.8, "left", 600),
+    label("B850 ATX MAINBOARD", "#3d2a18", 0.8, "left", 600),
     [-8.1, -d / 2 - 0.02, 1.5],
     [Math.PI / 2, 0, 0]
   )
@@ -315,13 +279,15 @@ export const panelPlug = (
       tube(
         [
           [x, 0, 1.4],
-          [x, side * 0.1, 2],
-          [x + 0.2, side * 0.9, 2.7],
-          [x + 0.9, side * 2.2, 2.6],
-          [x + 2.6, side * 3.4, 2],
+          [x, side * 0.08, 2.1],
+          [x + 0.5, side * 0.2 + 0.7, 2.9],
+          [x + 3.2, side * 0.3 + 3.6, 2.8],
+          // Durch die untere Durchführung auf die Rückseite
+          [x * 2 + 6.1, side * 0.3 + 6.6, 1.2],
+          [x * 2 + 6.4, side * 0.3 + 7.2, -3.4],
         ],
         0.055,
-        30
+        44
       ),
       i ? m.white : wire
     )
@@ -329,17 +295,17 @@ export const panelPlug = (
 }
 
 /** Pfeil für den Luftstrom, zeigt nach -x */
-export const airArrow = (s: Workshop) => {
+export const airArrow = (s: Workshop, warm: boolean) => {
   const shape = shapeOf([
-    [0, 0.28],
-    [-3.2, 0.28],
-    [-3.2, 0.85],
-    [-4.8, 0],
-    [-3.2, -0.85],
-    [-3.2, -0.28],
-    [0, -0.28],
+    [0, 0.16],
+    [-2.1, 0.16],
+    [-2.1, 0.6],
+    [-3.2, 0],
+    [-2.1, -0.6],
+    [-2.1, -0.16],
+    [0, -0.16],
   ])
-  const item = new THREE.Mesh(plate(shape, 0.12, 0.02), s.air)
+  const item = new THREE.Mesh(plate(shape, 0.12, 0.02), warm ? s.warm : s.cool)
   item.rotation.x = Math.PI / 2
   const g = new THREE.Group()
   g.add(item)
@@ -626,7 +592,7 @@ export const rearLoom = (m: Materials, s: Workshop, [hx, hy, hz]: P3) => {
       )
     }
   }
-  const gx = -hx + 28.4
+  const gx = -hx + 27.4
   run(
     [
       [-hx + 14, -hy + 5],

@@ -1,5 +1,6 @@
 import * as THREE from "three"
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js"
 
 import {
   MARK_BODY,
@@ -99,14 +100,6 @@ export const createMaterials = () => {
     cable: std({ color: "#171b1d", roughness: 0.85 }),
     cableAccent: std({ color: "#c96a33", roughness: 0.8 }),
     pad: std({ color: "#9aa5b1", roughness: 0.9 }),
-    /** Schutzfolie, bläulich durchscheinend */
-    foil: new THREE.MeshPhysicalMaterial({
-      color: "#4aa3ff",
-      transparent: true,
-      opacity: 0.55,
-      roughness: 0.15,
-      side: THREE.DoubleSide,
-    }),
     paste: std({ color: "#5c666c", roughness: 0.4, metalness: 0.1 }),
     rubber: std({ color: "#090b0c", roughness: 0.95 }),
     /** Innenseite des Lüfterkanals */
@@ -131,7 +124,23 @@ export const createMaterials = () => {
     gold: std({ color: "#e2b24d", roughness: 0.28, metalness: 1 }),
     chip: std({ color: "#141719", roughness: 0.38, metalness: 0.1 }),
     ferrite: std({ color: "#3d4347", roughness: 0.55, metalness: 0.45 }),
-    blue: std({ color: "#2563c9", roughness: 0.5 }),
+    blue: std({ color: "#1f62c4", roughness: 0.45 }),
+    red: std({ color: "#c4362b", roughness: 0.45 }),
+    green: std({ color: "#63b84a", roughness: 0.45 }),
+    pink: std({ color: "#e58fa6", roughness: 0.45 }),
+    /** Lötzinn und blanke Pads */
+    tin: std({ color: "#c3c9cb", roughness: 0.3, metalness: 0.9 }),
+    /** Leiterplatte, Farbe der Bahnen steckt in den Formen selbst */
+    pcb: std({ color: "#081416", roughness: 0.5, metalness: 0.05 }),
+    trace: new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.42,
+      metalness: 0.2,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+    }),
+    ceramic: std({ color: "#a88a63", roughness: 0.6 }),
+    resin: std({ color: "#20262a", roughness: 0.32, metalness: 0.05 }),
     white: std({ color: "#e9edee", roughness: 0.5, metalness: 0.05 }),
     /** Leuchtende Streifen und Ringe */
     glow: std({
@@ -144,7 +153,7 @@ export const createMaterials = () => {
     blade: new THREE.MeshPhysicalMaterial({
       color: "#1b2023",
       emissive: "#35e0c8",
-      emissiveIntensity: 0.12,
+      emissiveIntensity: 0.05,
       roughness: 0.34,
       metalness: 0.05,
       clearcoat: 0.5,
@@ -191,7 +200,8 @@ export const box = (w: number, h: number, d: number, r = 0.08) =>
         w,
         h,
         d,
-        2,
+        // Kleine Kanten brauchen nur eine Fase
+        r > 0.1 ? 2 : 1,
         Math.min(r, w / 2.01, h / 2.01, d / 2.01)
       )
     : new THREE.BoxGeometry(w, h, d)
@@ -277,7 +287,7 @@ export const plate = (
     bevelEnabled: bevel > 0,
     bevelSize: bevel,
     bevelThickness: bevel,
-    bevelSegments: 2,
+    bevelSegments: bevel > 0.07 ? 2 : 1,
     curveSegments,
   }).translate(0, 0, bevel)
 
@@ -299,6 +309,246 @@ export const tube = (
     10
   )
 
+/**
+ * Fasst ruhende Teile mit gleicher Oberfläche zu einem Netz zusammen. So darf
+ * ein Bauteil aus Hunderten Einzelformen bestehen und bleibt schnell. Was in
+ * `keep` steht, bewegt sich selbst und bleibt eigenständig.
+ */
+export const compact = <T extends THREE.Object3D>(
+  root: T,
+  keep: THREE.Object3D[] = []
+): T => {
+  root.updateMatrixWorld(true)
+  const inverse = root.matrixWorld.clone().invert()
+  const groups = new Map<THREE.Material, THREE.Mesh[]>()
+  const visit = (item: THREE.Object3D) => {
+    if (keep.includes(item)) return
+    if (
+      item instanceof THREE.Mesh &&
+      !(item instanceof THREE.InstancedMesh) &&
+      !Array.isArray(item.material) &&
+      item.castShadow
+    ) {
+      const list = groups.get(item.material) ?? []
+      list.push(item)
+      groups.set(item.material, list)
+    }
+    item.children.forEach(visit)
+  }
+  visit(root)
+  for (const [material, items] of groups) {
+    if (items.length < 2) continue
+    const parts = items.map((item) => {
+      const flat = item.geometry.index
+        ? item.geometry.toNonIndexed()
+        : item.geometry.clone()
+      for (const name of Object.keys(flat.attributes))
+        if (!["position", "normal", "uv"].includes(name))
+          flat.deleteAttribute(name)
+      flat.clearGroups()
+      if (!flat.attributes.uv)
+        flat.setAttribute(
+          "uv",
+          new THREE.BufferAttribute(
+            new Float32Array(flat.attributes.position.count * 2),
+            2
+          )
+        )
+      return flat.applyMatrix4(
+        new THREE.Matrix4().multiplyMatrices(inverse, item.matrixWorld)
+      )
+    })
+    const merged = mergeGeometries(parts)
+    if (!merged) continue
+    items.forEach((item) => {
+      item.removeFromParent()
+      // Kinder eines zusammengefassten Netzes gibt es in diesem Baukasten nicht
+      item.geometry.dispose()
+    })
+    parts.forEach((part) => part.dispose())
+    add(root, merged, material)
+  }
+  return root
+}
+
+/** Gestreckte Form aus x-y so kippen, dass ihre Tiefe entlang x läuft */
+export const ALONG_X = new THREE.Matrix4().makeBasis(
+  new THREE.Vector3(0, 1, 0),
+  new THREE.Vector3(0, 0, 1),
+  new THREE.Vector3(1, 0, 0)
+)
+
+export type Line = {
+  points: [number, number][]
+  width: number
+  color: string
+  z?: number
+}
+
+/** Flache Bänder als echte Formen: Leiterbahnen bleiben aus jeder Nähe scharf */
+export const ribbons = (lines: Line[]) => {
+  const position: number[] = []
+  const colors: number[] = []
+  const tint = new THREE.Color()
+  for (const { points, width, color, z = 0 } of lines) {
+    tint.set(color)
+    for (let i = 1; i < points.length; i++) {
+      const [[x0, y0], [x1, y1]] = [points[i - 1], points[i]]
+      const len = Math.hypot(x1 - x0, y1 - y0) || 1
+      const [dx, dy] = [(x1 - x0) / len, (y1 - y0) / len]
+      const h = width / 2
+      const over = Math.min(h * 0.42, 0.03)
+      // Etwas überstehen lassen, damit Knicke geschlossen sind
+      const [ax, ay] = [x0 - dx * over, y0 - dy * over]
+      const [bx, by] = [x1 + dx * over, y1 + dy * over]
+      const [nx, ny] = [-dy * h, dx * h]
+      position.push(
+        ax - nx,
+        ay - ny,
+        z,
+        bx - nx,
+        by - ny,
+        z,
+        bx + nx,
+        by + ny,
+        z
+      )
+      position.push(
+        ax - nx,
+        ay - ny,
+        z,
+        bx + nx,
+        by + ny,
+        z,
+        ax + nx,
+        ay + ny,
+        z
+      )
+      for (let k = 0; k < 6; k++) colors.push(tint.r, tint.g, tint.b)
+    }
+  }
+  const geometry = new THREE.BufferGeometry()
+  const normal = position.map((_, i) => (i % 3 === 2 ? 1 : 0))
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(position, 3)
+  )
+  geometry.setAttribute("normal", new THREE.Float32BufferAttribute(normal, 3))
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3))
+  return geometry
+}
+
+type Print = {
+  draw: Draw
+  x: number
+  y: number
+  w: number
+  h: number
+  turn: number
+}
+
+/** Sammelt Beschriftungen und legt sie hoch aufgelöst in eine Textur */
+export const createPrint = (density = 230, color = "#c4cfd1") => {
+  const items: Print[] = []
+  const measure = document.createElement("canvas").getContext("2d")!
+  return {
+    text: (
+      text: string,
+      x: number,
+      y: number,
+      h = 0.26,
+      { align = "left", turn = 0, weight = 700, tint = color } = {}
+    ) => {
+      const font = (size: number) =>
+        `${weight} ${size}px Inter, Helvetica, Arial, sans-serif`
+      measure.font = font(100)
+      const w = (measure.measureText(text).width / 100) * h * 0.92 + h * 0.2
+      const shift = align === "left" ? w / 2 : 0
+      items.push({
+        draw: (ctx, cw, ch) => {
+          ctx.fillStyle = tint
+          ctx.font = font(ch * 0.736)
+          ctx.textBaseline = "middle"
+          ctx.textAlign = "center"
+          ctx.fillText(text, cw / 2, ch * 0.54)
+        },
+        x: x + Math.cos(turn) * shift,
+        y: y + Math.sin(turn) * shift,
+        w,
+        h: h * 1.25,
+        turn,
+      })
+    },
+    draw: (draw: Draw, x: number, y: number, w: number, h: number, turn = 0) =>
+      items.push({ draw, x, y, w, h, turn }),
+    build: (parent: THREE.Object3D, z: number) => {
+      const width = 2048
+      let [cx, cy, row] = [0, 0, 0]
+      const cells = [...items]
+        .sort((a, b) => b.h - a.h)
+        .map((item) => {
+          const [w, h] = [
+            Math.min(width, Math.ceil(item.w * density)),
+            Math.ceil(item.h * density),
+          ]
+          if (cx + w > width) [cx, cy, row] = [0, cy + row + 4, 0]
+          const cell = { item, cx, cy, w, h }
+          cx += w + 4
+          row = Math.max(row, h)
+          return cell
+        })
+      const height = cy + row
+      const position: number[] = []
+      const uv: number[] = []
+      const map = paint(width, height, (ctx) => {
+        for (const { item, cx: x, cy: y, w, h } of cells) {
+          ctx.save()
+          ctx.beginPath()
+          ctx.rect(x, y, w, h)
+          ctx.clip()
+          ctx.translate(x, y)
+          item.draw(ctx, w, h)
+          ctx.restore()
+          const [c, s] = [Math.cos(item.turn), Math.sin(item.turn)]
+          const at = (u: number, v: number) => {
+            position.push(
+              item.x + c * u * item.w - s * v * item.h,
+              item.y + s * u * item.w + c * v * item.h,
+              z
+            )
+            uv.push(
+              (x + (u + 0.5) * w) / width,
+              1 - (y + (0.5 - v) * h) / height
+            )
+          }
+          ;(at(-0.5, -0.5), at(0.5, -0.5), at(0.5, 0.5))
+          ;(at(-0.5, -0.5), at(0.5, 0.5), at(-0.5, 0.5))
+        }
+      })
+      const geometry = new THREE.BufferGeometry()
+      geometry.setAttribute(
+        "position",
+        new THREE.Float32BufferAttribute(position, 3)
+      )
+      geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2))
+      geometry.computeVertexNormals()
+      const item = new THREE.Mesh(
+        geometry,
+        new THREE.MeshStandardMaterial({
+          map,
+          transparent: true,
+          roughness: 0.6,
+          polygonOffset: true,
+          polygonOffsetFactor: -3,
+        })
+      )
+      item.receiveShadow = true
+      parent.add(item)
+      return item
+    },
+  }
+}
+
 /** Aufdruck: Schrift oder Grafik auf einer dünnen, durchsichtigen Fläche */
 export const decal = (
   parent: THREE.Object3D,
@@ -307,9 +557,11 @@ export const decal = (
   draw: Draw,
   at: [number, number, number],
   rotation: [number, number, number] = [0, 0, 0],
-  { glow = false, density = 60 } = {}
+  { glow = false, density = 130 } = {}
 ) => {
-  const map = paint(Math.round(w * density), Math.round(h * density), draw)
+  // Große Flächen begrenzen, kleine bleiben auch in Nahaufnahme scharf
+  const px = Math.min(density, 2048 / Math.max(w, h))
+  const map = paint(Math.round(w * px), Math.round(h * px), draw)
   const material = glow
     ? new THREE.MeshBasicMaterial({ map, transparent: true, toneMapped: false })
     : new THREE.MeshStandardMaterial({
@@ -394,200 +646,6 @@ export const perforated = (w: number, h: number, cell = 0.42) => {
 export const tileable = (m: Materials) => {
   const map = m.mesh.alphaMap!
   map.wrapS = map.wrapT = THREE.RepeatWrapping
-}
-
-// ---------- Lüfter
-const bladeGeometry = (
-  inner: number,
-  outer: number,
-  count: number,
-  depth: number
-) => {
-  const [nr, nc] = [10, 7]
-  const span = ((Math.PI * 2) / count) * 0.92
-  const position: number[] = []
-  const index: number[] = []
-  for (let b = 0; b < count; b++) {
-    const base = position.length / 3
-    const start = (b / count) * Math.PI * 2
-    for (let i = 0; i <= nr; i++) {
-      const t = i / nr
-      const r = inner + (outer - inner) * t
-      const sweep = 0.5 * t * t + 0.1 * t
-      const width = span * (0.82 + 0.18 * t)
-      // Vorn steil, außen flacher, dazu eine leichte Wölbung
-      const pitch = depth * (0.92 - 0.3 * t)
-      for (let j = 0; j <= nc; j++) {
-        const s = j / nc
-        const a = start + sweep + width * (s - 0.5)
-        position.push(
-          Math.cos(a) * r,
-          Math.sin(a) * r,
-          pitch * (0.5 - s) + Math.sin(s * Math.PI) * depth * 0.12
-        )
-      }
-    }
-    for (let i = 0; i < nr; i++)
-      for (let j = 0; j < nc; j++) {
-        const p = base + i * (nc + 1) + j
-        index.push(p, p + nc + 1, p + 1, p + 1, p + nc + 1, p + nc + 2)
-      }
-  }
-  const geometry = new THREE.BufferGeometry()
-  geometry.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(position, 3)
-  )
-  geometry.setIndex(index)
-  geometry.computeVertexNormals()
-  return geometry
-}
-
-export type Rotor = { item: THREE.Object3D; speed: number }
-
-/** Läufer ohne Rahmen, dreht um die eigene z-Achse */
-export const rotor = (
-  m: Materials,
-  radius: number,
-  { blades = 9, depth = 1.5, hub = 0.36, ring = false, speed = 5 } = {}
-): Rotor => {
-  const item = new THREE.Group()
-  const r = radius * hub
-  add(
-    item,
-    bladeGeometry(r * 0.96, radius * (ring ? 0.965 : 0.985), blades, depth),
-    m.blade
-  )
-  add(
-    item,
-    new THREE.CylinderGeometry(r, r * 1.02, depth * 0.95, 48),
-    m.black,
-    0,
-    0,
-    0,
-    [Math.PI / 2, 0, 0]
-  )
-  add(
-    item,
-    new THREE.TorusGeometry(r * 0.9, 0.05, 8, 48),
-    m.steel,
-    0,
-    0,
-    depth * 0.48
-  )
-  add(
-    item,
-    new THREE.CylinderGeometry(r * 0.82, r * 0.82, 0.04, 48),
-    m.anthracite,
-    0,
-    0,
-    depth * 0.49,
-    [Math.PI / 2, 0, 0]
-  )
-  decal(item, r * 1.3, r * 1.3, sign(null, "#d4793f"), [
-    0,
-    0,
-    depth * 0.49 + 0.03,
-  ])
-  if (ring)
-    add(
-      item,
-      new THREE.CylinderGeometry(
-        radius * 0.98,
-        radius * 0.98,
-        depth * 0.5,
-        72,
-        1,
-        true
-      ),
-      m.blade,
-      0,
-      0,
-      0,
-      [Math.PI / 2, 0, 0]
-    )
-  return { item, speed }
-}
-
-/** Gehäuselüfter 120 mm, saugt auf der Seite +z an */
-export const fan = (m: Materials, size = 12, speed = 4.5) => {
-  const group = new THREE.Group()
-  const [s, r, d] = [size / 2, size * 0.475, 2.5]
-  const flange = roundRect(-s, -s, size, size, 0.7) as THREE.Shape
-  flange.holes.push(hole(0, 0, r))
-  for (const x of [-1, 1])
-    for (const y of [-1, 1])
-      flange.holes.push(
-        hole(x * 5.25 * (size / 12), y * 5.25 * (size / 12), 0.22)
-      )
-  const geometry = plate(flange, 0.42, 0.06, 28)
-  add(group, geometry, m.black, 0, 0, d / 2 - 0.42)
-  add(group, geometry, m.black, 0, 0, -d / 2)
-  add(
-    group,
-    new THREE.CylinderGeometry(r + 0.12, r + 0.12, d, 64, 1, true),
-    m.black,
-    0,
-    0,
-    0,
-    [Math.PI / 2, 0, 0]
-  )
-  // Innenseite des Kanals
-  add(
-    group,
-    new THREE.CylinderGeometry(r, r, d, 64, 1, true),
-    m.duct,
-    0,
-    0,
-    0,
-    [Math.PI / 2, 0, 0]
-  )
-  add(
-    group,
-    new THREE.TorusGeometry(r + 0.02, 0.09, 10, 96),
-    m.glow,
-    0,
-    0,
-    d / 2 - 0.02
-  )
-  repeat(
-    group,
-    box(1.5, 1.5, 0.12, 0.05),
-    m.rubber,
-    [-1, 1].flatMap((x) =>
-      [-1, 1].flatMap((y) =>
-        [-1, 1].map((z): [number, number, number] => [
-          x * (s - 0.85),
-          y * (s - 0.85),
-          z * (d / 2 + 0.02),
-        ])
-      )
-    )
-  )
-  // Streben auf der Ausblasseite
-  for (let i = 0; i < 4; i++)
-    add(
-      group,
-      box(r, 0.32, 0.28, 0.06),
-      m.black,
-      (Math.cos((i * Math.PI) / 2 + 0.7) * r) / 2,
-      (Math.sin((i * Math.PI) / 2 + 0.7) * r) / 2,
-      -d / 2 + 0.2,
-      [0, 0, (i * Math.PI) / 2 + 0.7]
-    )
-  add(
-    group,
-    new THREE.CylinderGeometry(r * 0.36, r * 0.36, 0.3, 40),
-    m.black,
-    0,
-    0,
-    -d / 2 + 0.2,
-    [Math.PI / 2, 0, 0]
-  )
-  const blades = rotor(m, r - 0.12, { depth: 1.7, speed })
-  blades.item.position.z = 0.1
-  group.add(blades.item)
-  return { group, rotor: blades }
 }
 
 /** Einzelne Linsenkopfschraube, Spitze zeigt nach -z, Kopfauflage bei z = 0 */

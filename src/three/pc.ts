@@ -1,14 +1,10 @@
 import * as THREE from "three"
 
+import { airArrow, createWorkshopMaterials } from "./guide/props"
 import { cpu, mainboard, ram, RAM_X, SLOT_Y, SOCKET, ssd } from "./board"
-import {
-  applyTheme,
-  createMaterials,
-  type Rotor,
-  type Theme,
-  tileable,
-} from "./kit"
-import { cables, CASE, cooler, gpu, psu, tower } from "./parts"
+import type { Rotor } from "./fans"
+import { applyTheme, createMaterials, type Theme, tileable } from "./kit"
+import { cables, CASE, cooler, gpu, MOUNT, psu, tower } from "./parts"
 
 export type PartId =
   | "gehaeuse"
@@ -27,10 +23,10 @@ type Part = {
   away: THREE.Vector3
 }
 
-const [HX, HY, HZ] = [CASE.x / 2, CASE.y / 2, CASE.z / 2]
+const [HX, HY] = [CASE.x / 2, CASE.y / 2]
 /** Board-Ursprung im Gehäuse */
 const at = (x: number, y: number, z: number) =>
-  new THREE.Vector3(-HX + 1.6 + x, HY - 3.6 + y, -HZ + 3.4 + z)
+  new THREE.Vector3(MOUNT[0] + x, MOUNT[1] + y, MOUNT[2] + z)
 
 export const createPc = (theme: Theme) => {
   const m = createMaterials()
@@ -81,7 +77,12 @@ export const createPc = (theme: Theme) => {
   const card = gpu(m)
   rotors.push(...card.rotors)
   card.group.rotation.x = Math.PI / 2
-  place("grafikkarte", card.group, at(-1.2, SLOT_Y, 1.1), [2, -6, 36])
+  place(
+    "grafikkarte",
+    card.group,
+    new THREE.Vector3(-HX + 0.4, MOUNT[1] + SLOT_Y, MOUNT[2] + 1.1),
+    [2, -6, 36]
+  )
 
   const power = psu(m)
   rotors.push(...power.rotors)
@@ -107,6 +108,48 @@ export const createPc = (theme: Theme) => {
   })
   let glow = theme.glow
 
+  // Luftstrom: vorn kühl hinein, hinten warm hinaus
+  const paint = createWorkshopMaterials()
+  const front = shell.rotors
+    .map(({ item }) => {
+      item.updateWorldMatrix(true, false)
+      return item.getWorldPosition(new THREE.Vector3())
+    })
+    .filter(({ x }) => x > 0)
+  const back = new THREE.Vector3(-HX, MOUNT[1] + SOCKET[1], MOUNT[2] + 8)
+  const lanes = [
+    ...front.flatMap(({ y, z }) =>
+      [-3, 3].map((off) => ({ warm: false, x: HX + 17, y: y + off, z }))
+    ),
+    ...[-3, 3].map((off) => ({
+      warm: true,
+      x: -HX - 1,
+      y: back.y + off,
+      z: back.z,
+    })),
+  ].flatMap((lane) =>
+    [0, 1, 2].map((i) => {
+      const item = airArrow(paint, lane.warm)
+      // Aufrecht, damit die Pfeile von der Seite gut zu sehen sind
+      item.rotation.x = -Math.PI / 2
+      item.visible = false
+      root.add(item)
+      return { ...lane, item, phase: i / 3 + (lane.y % 3) * 0.09 }
+    })
+  )
+  let windy = false
+  let clock = 0
+  const blow = () => {
+    for (const { item, x, y, z, phase } of lanes) {
+      item.visible = windy && !solo && explode < 0.02
+      const run = (((clock * 0.45 + phase) % 1) + 1) % 1
+      item.position.set(x - run * 16, y, z)
+      item.scale.setScalar(
+        1.7 * Math.max(0.01, Math.min(1, run * 4, (1 - run) * 4))
+      )
+    }
+  }
+
   let explode = 0
   let solo: PartId | null = null
 
@@ -130,6 +173,7 @@ export const createPc = (theme: Theme) => {
       if (glow) light.color.set(glow)
     }
     cover.visible = (!solo || solo === "gehaeuse") && e < 0.6
+    blow()
   }
   layout()
 
@@ -149,8 +193,14 @@ export const createPc = (theme: Theme) => {
       solo = id
       layout()
     },
+    setAir: (on: boolean) => {
+      windy = on
+      blow()
+    },
     spin: (seconds: number) => {
       for (const { item, speed } of rotors) item.rotation.z += speed * seconds
+      clock += seconds
+      blow()
     },
     dispose: () => {
       root.traverse((item) => {

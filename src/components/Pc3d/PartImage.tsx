@@ -2,16 +2,16 @@ import { cn } from "@/lib/utils/cn"
 
 /** Breite und Höhe der Dateien in public/modelle */
 const SIZES = {
-  cpu: [796, 887],
-  explosion: [960, 858],
+  cpu: [795, 887],
+  explosion: [960, 857],
   gehaeuse: [876, 960],
-  grafikkarte: [960, 553],
-  kuehler: [901, 889],
-  mainboard: [697, 960],
-  netzteil: [960, 687],
+  grafikkarte: [960, 523],
+  kuehler: [896, 892],
+  mainboard: [722, 960],
+  netzteil: [960, 681],
   pc: [900, 960],
-  ram: [331, 960],
-  ssd: [768, 531],
+  ram: [329, 960],
+  ssd: [766, 530],
 } as const
 
 export type PartImageName = keyof typeof SIZES

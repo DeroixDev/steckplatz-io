@@ -43,13 +43,14 @@ const BuildSimulator = () => {
           Bau ihn erst mal hier
         </SectionHeader>
         <p className="text-lg text-body-medium md:text-xl">
-          Neun Handgriffe, ganz ohne Risiko für echte Teile.
+          Neun Handgriffe, ganz ohne Risiko für echte Teile. Zieh die Teile
+          selbst an ihren Platz oder lass sie laufen.
         </p>
       </div>
 
       <div className="grid w-full max-w-6xl overflow-hidden rounded-3xl border bg-background shadow-lg lg:grid-cols-[3fr_2fr]">
         <StepStage
-          key={id}
+          eager
           id={id}
           title={step.title}
           legend={step.legend}

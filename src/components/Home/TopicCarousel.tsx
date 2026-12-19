@@ -29,7 +29,7 @@ const SLIDES: Slide[] = [
     tag: "Bauen",
     title: "Sieh genau, wo du hinfassen musst",
     text: [
-      "Jeder Schritt läuft als 3D-Animation, und die Kamera fährt dorthin, wo du ihn am besten erkennst: von oben auf die RAM-Slots, von unten auf den Kühlerboden, von hinten auf die Anschlüsse.",
+      "Alle Schritte spielen in einer 3D-Werkstatt ohne Schnitte. Du ziehst die Teile selbst an ihren Platz, und der Blick steht immer so, dass du den Handgriff erkennst.",
     ],
     href: "/bauanleitung/",
     cta: "Zur Bauanleitung",

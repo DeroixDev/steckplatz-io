@@ -10,7 +10,7 @@ type StepSceneProps = {
   priority?: boolean
 }
 
-/** Animation mit Legende */
+/** Bauschritt im Artikel: Standbild, das auf Tippen zur 3D-Werkstatt wird */
 const StepScene = (props: StepSceneProps) => (
   <StepStage {...props}>
     {(jump, current) => (

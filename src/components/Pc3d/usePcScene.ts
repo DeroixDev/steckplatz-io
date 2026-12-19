@@ -257,6 +257,7 @@ const start = async (
       const changed = next.selected !== settings.selected
       settings = next
       pc.setTheme(next)
+      pc.setAir(next.spinning)
       if (changed) {
         explode = next.selected ? 0 : next.explode
         pc.setExplode(explode)

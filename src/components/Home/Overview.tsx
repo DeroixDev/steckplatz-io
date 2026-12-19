@@ -8,7 +8,7 @@ import { ARTICLES } from "@/data/guide"
 
 const FACTS = [
   { Icon: BookOpen, value: ARTICLES.length, label: "Artikelthemen" },
-  { Icon: Images, value: BUILD_STEPS.length, label: "animierte Bauschritte" },
+  { Icon: Images, value: BUILD_STEPS.length, label: "Bauschritte in 3D" },
   { Icon: SpellCheck, value: GLOSSARY.length, label: "erklärte Begriffe" },
 ]
 

@@ -23,7 +23,7 @@ type StepFullViewProps = {
 }
 
 /**
- * Bauschritt im Vollbild: Animation ohne Bedienelemente im Bild, die Erklärung
+ * Bauschritt im Vollbild: Werkstatt ohne Bedienelemente im Bild, die Erklärung
  * steht darunter, im Querformat und auf breiten Bildschirmen daneben.
  */
 const StepFullView = ({ id, onClose }: StepFullViewProps) => {
@@ -78,7 +78,6 @@ const StepFullView = ({ id, onClose }: StepFullViewProps) => {
       )}
     >
       <StepStage
-        key={step.id}
         id={step.id}
         title={step.title}
         legend={step.legend}

@@ -1,16 +1,21 @@
 import * as THREE from "three"
 
+import { film } from "./film"
 import {
   add,
+  ALONG_X,
   box,
+  compact,
+  createPrint,
   decal,
   hole,
   label,
+  type Line,
   type Materials,
-  paint,
   plate,
   random,
   repeat,
+  ribbons,
   roundRect,
   screw,
   screwHeads,
@@ -19,8 +24,11 @@ import {
   tube,
   wordmark,
 } from "./kit"
+import { port, type PortKind } from "./ports"
 
+type P2 = [number, number]
 type P3 = [number, number, number]
+const UP: P3 = [Math.PI / 2, 0, 0]
 
 /**
  * Mainboard im ATX-Maß. Ursprung ist die Ecke oben an der Rückwand, x zeigt
@@ -29,90 +37,397 @@ type P3 = [number, number, number]
 export const W = 24.4
 export const H = 30.5
 const T = 0.16
-export const SOCKET: [number, number] = [10.6, -8]
+/** Lage der Board-Ecke im Gehäuse, gemessen von der Ecke oben hinten */
+export const BOARD_AT: P3 = [0.5, -3.6, 3.4]
+export const SOCKET: P2 = [10.6, -8]
 export const RAM_X = [17.3, 18.25, 19.2, 20.15]
 export const SLOT_Y = -18
-export const HOLES: [number, number][] = [0.95, 15.6, 23.4].flatMap((x) =>
-  [-0.95, -16.4, -29.5].map((y): [number, number] => [x, y])
+/** Befestigungspunkte nach ATX-Norm, dieselben nutzt der Träger im Gehäuse */
+export const HOLES: P2[] = [0.65, 16.1, 23.35].flatMap((x) =>
+  [-1, -16.75, -29.2].map((y): P2 => [x, y])
+)
+/** Gewinde für den Kühlerhalter, rund um den Sockel */
+export const COOLER_NUTS: P2[] = [-2.9, 2.9].flatMap((x) =>
+  [-4.2, 4.2].map((y): P2 => [SOCKET[0] + x, SOCKET[1] + y])
 )
 
-const pcb = () =>
-  paint(1220, 1525, (ctx, w, h) => {
-    const u = w / W
-    const rnd = random(21)
-    ctx.fillStyle = "#15191b"
-    ctx.fillRect(0, 0, w, h)
-    // Leiterbahnen in Bündeln, nur einen Hauch heller als das Board
-    ctx.lineJoin = "round"
-    for (let b = 0; b < 46; b++) {
-      let [x, y] = [rnd() * w, rnd() * h]
-      const lanes = 3 + Math.floor(rnd() * 7)
-      const path = [[x, y]]
-      let dir = Math.floor(rnd() * 8)
-      for (let i = 0; i < 4; i++) {
-        const len = 60 + rnd() * 240
-        x += Math.cos((dir * Math.PI) / 4) * len
-        y += Math.sin((dir * Math.PI) / 4) * len
-        path.push([x, y])
-        dir += rnd() > 0.5 ? 1 : -1
-      }
-      ctx.strokeStyle = rnd() > 0.85 ? "#2b3a3a" : "#20272a"
-      ctx.lineWidth = 2.4
-      for (let l = 0; l < lanes; l++) {
-        ctx.beginPath()
-        path.forEach(([px, py], i) =>
-          i
-            ? ctx.lineTo(px + l * 6, py + l * 4)
-            : ctx.moveTo(px + l * 6, py + l * 4)
-        )
-        ctx.stroke()
-      }
+/**
+ * Anschlüsse nach außen: `u` läuft an der Boardkante abwärts, `v` ist die Höhe
+ * über der Platine. Blende und Board lesen dieselbe Liste, deshalb passen die
+ * Aussparungen immer.
+ */
+export const IO_PORTS: {
+  kind: PortKind
+  u: number
+  v: number
+  label?: string
+}[] = [
+  { kind: "button", u: 3, v: 0.75, label: "FLASH" },
+  { kind: "button", u: 3, v: 2.25, label: "CLR" },
+  { kind: "hdmi", u: 4.9, v: 0.75, label: "HDMI" },
+  { kind: "dp", u: 4.9, v: 2.25, label: "DP" },
+  { kind: "usb2", u: 6.9, v: 0.62 },
+  { kind: "usb2", u: 6.9, v: 1.48, label: "USB 2.0" },
+  { kind: "usb5", u: 8.6, v: 0.62 },
+  { kind: "usb5", u: 8.6, v: 1.48, label: "5G" },
+  { kind: "usb10", u: 10.5, v: 0.62 },
+  { kind: "usb10", u: 10.5, v: 1.48 },
+  { kind: "lan", u: 10.5, v: 2.85, label: "2.5G LAN" },
+  { kind: "usbc", u: 12.25, v: 0.5 },
+  { kind: "usb10", u: 12.25, v: 1.48, label: "10G" },
+  { kind: "antenna", u: 13.9, v: 0.9 },
+  { kind: "antenna", u: 13.9, v: 2.4, label: "WLAN" },
+  { kind: "mic", u: 15.6, v: 0.65 },
+  { kind: "speaker", u: 15.6, v: 1.8 },
+  { kind: "line", u: 15.6, v: 2.95, label: "AUDIO" },
+]
+/** Boardebene auf die Rückwand drehen: u nach rechts, v nach oben */
+export const TO_REAR = new THREE.Matrix4().makeBasis(
+  new THREE.Vector3(0, -1, 0),
+  new THREE.Vector3(0, 0, 1),
+  new THREE.Vector3(-1, 0, 0)
+)
+
+// ---------- Platine
+const TRACE = "#26383a"
+const TRACE_DIM = "#1c2a2c"
+const SILK = "#c4cfd1"
+
+/** Parallele Leiterbahnen entlang einer Linie, an Knicken sauber versetzt */
+const bundle = (
+  points: P2[],
+  count: number,
+  pitch = 0.085,
+  width = 0.036,
+  color = TRACE
+): Line[] =>
+  Array.from({ length: count }, (_, i) => {
+    const off = (i - (count - 1) / 2) * pitch
+    return {
+      width,
+      color,
+      points: points.map(([x, y], k): P2 => {
+        const [a, b] = [points[k - 1] ?? points[k], points[k + 1] ?? points[k]]
+        const dirs = [
+          [x - a[0], y - a[1]],
+          [b[0] - x, b[1] - y],
+        ].filter(([p, q]) => p || q)
+        const [p, q] = dirs
+          .map(([p, q]) => [p / Math.hypot(p, q), q / Math.hypot(p, q)])
+          .reduce(([p, q], [r, s]) => [p + r, q + s], [0, 0])
+        const len = Math.hypot(p, q)
+        const [n0, n1] = [-q / len, p / len]
+        const [p0, q0] = dirs[0]
+        const l0 = Math.hypot(p0, q0)
+        const cos = (-q0 / l0) * n0 + (p0 / l0) * n1
+        return [x + (n0 * off) / cos, y + (n1 * off) / cos]
+      }),
     }
-    for (let i = 0; i < 900; i++) {
-      ctx.fillStyle = rnd() > 0.8 ? "#5b4a2c" : "#2a3236"
-      ctx.beginPath()
-      ctx.arc(rnd() * w, rnd() * h, 1.6 + rnd() * 1.4, 0, 7)
-      ctx.fill()
-    }
-    // Bestückungsdruck
-    ctx.fillStyle = "#aeb9bb"
-    ctx.textBaseline = "middle"
-    const print = (t: string, x: number, y: number, size = 0.34, turn = 0) => {
-      ctx.save()
-      ctx.translate(x * u, y * u)
-      ctx.rotate(turn)
-      ctx.font = `600 ${size * u}px Inter, Helvetica, Arial, sans-serif`
-      ctx.fillText(t, 0, 0)
-      ctx.restore()
-    }
-    print("CPU_FAN", 14.1, 1.75)
-    print("EPS12V", 3.4, 1.95)
-    print("DDR5", 18.1, 16.6, 0.46)
-    print("A1", 17.1, 1.35, 0.28)
-    print("A2", 18.05, 1.35, 0.28)
-    print("B1", 19, 1.35, 0.28)
-    print("B2", 19.95, 1.35, 0.28)
-    print("ATX_24P", 22.1, 5.1, 0.28)
-    print("PCIE x16", 14.3, 18.9)
-    print("F_PANEL", 19.8, 28.5)
-    print("HD_AUDIO", 1.6, 28.6, 0.28)
-    print("F_USB", 12.4, 28.6, 0.28)
-    print("CLR_CMOS", 14.2, 24.9, 0.26)
-    ctx.save()
-    ctx.translate(4.8 * u, 22.95 * u)
-    wordmark("#aeb9bb")(ctx, 5 * u, 0.7 * u)
-    ctx.restore()
-    print("SP-ATX REV 1.0", 4.8, 23.95, 0.28)
-    ctx.strokeStyle = "#6f7c7f"
-    ctx.lineWidth = 2
-    ctx.strokeRect(6.9 * u, 4.3 * u, 7.4 * u, 7.4 * u)
   })
 
+const BUNDLES: [points: P2[], count: number, color?: string][] = [
+  // Sockel zu den RAM-Steckplätzen
+  ...[-4.9, -5.9, -6.9, -7.9, -8.9, -9.9, -10.9].map((y, i): [P2[], number] => [
+    [
+      [13.9, y],
+      [14.7, y],
+      [15.2, y - 0.5 + (i % 2) * 0.2],
+      [17, y - 0.5 + (i % 2) * 0.2],
+    ],
+    8,
+  ]),
+  ...[-5.2, -7.4, -9.6, -11.8].map((y): [P2[], number, string] => [
+    [
+      [17.6, y],
+      [21.6, y],
+    ],
+    12,
+    TRACE_DIM,
+  ]),
+  // Sockel zum M.2-Platz und zum Grafiksteckplatz
+  [
+    [
+      [8.2, -11.4],
+      [8.2, -12],
+      [6.6, -13.6],
+      [6.2, -13.6],
+    ],
+    8,
+  ],
+  [
+    [
+      [9.6, -11.4],
+      [9.6, -12.6],
+      [9, -13.2],
+      [9, -17.4],
+    ],
+    16,
+  ],
+  [
+    [
+      [11.8, -11.4],
+      [11.8, -12.4],
+      [12.4, -13],
+      [12.4, -17.4],
+    ],
+    16,
+  ],
+  // Sockel zum Chipsatz
+  [
+    [
+      [13.5, -11.3],
+      [14.9, -12.7],
+      [14.9, -17],
+      [16.9, -19],
+      [16.9, -20.3],
+    ],
+    10,
+  ],
+  // Chipsatz nach außen
+  [
+    [
+      [15.9, -19.5],
+      [5, -19.5],
+      [3.6, -18.1],
+      [3.6, -17],
+    ],
+    9,
+  ],
+  [
+    [
+      [21.4, -21.4],
+      [22.4, -20.8],
+      [22.7, -20.8],
+    ],
+    6,
+  ],
+  [
+    [
+      [21.4, -23],
+      [22.7, -23],
+    ],
+    8,
+  ],
+  [
+    [
+      [15.9, -24.4],
+      [14.4, -24.4],
+      [13.9, -24.9],
+      [13.9, -25.2],
+    ],
+    8,
+  ],
+  [
+    [
+      [17.4, -27],
+      [17.4, -27.8],
+      [16.2, -28.4],
+      [15.6, -28.9],
+    ],
+    6,
+  ],
+  [
+    [
+      [20.2, -27],
+      [20.2, -28.8],
+    ],
+    6,
+  ],
+  // Ton: vom Codec zu den Buchsen, getrennt vom Rest
+  [
+    [
+      [2.4, -22.6],
+      [2.4, -21],
+      [1.6, -20.2],
+      [1.6, -17.4],
+    ],
+    7,
+    TRACE_DIM,
+  ],
+  [
+    [
+      [2.2, -24.6],
+      [2.2, -28.8],
+    ],
+    5,
+    TRACE_DIM,
+  ],
+  // Versorgung vom 24-Pin-Stecker
+  [
+    [
+      [22.4, -3],
+      [21.4, -2],
+      [17.2, -2],
+    ],
+    5,
+    TRACE_DIM,
+  ],
+  [
+    [
+      [22.8, -14.8],
+      [22.8, -19.6],
+    ],
+    9,
+    TRACE_DIM,
+  ],
+  [
+    [
+      [5.8, -22.9],
+      [4.6, -22.9],
+      [4, -23.5],
+      [4, -27.6],
+    ],
+    7,
+    TRACE_DIM,
+  ],
+  [
+    [
+      [8.8, -26.6],
+      [10.4, -26.6],
+    ],
+    5,
+    TRACE_DIM,
+  ],
+]
+
+const rectLine = (
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  width = 0.03
+): Line => ({
+  width,
+  color: SILK,
+  points: [
+    [x, y],
+    [x + w, y],
+    [x + w, y - h],
+    [x, y - h],
+    [x, y],
+  ],
+})
+
+const face = (g: THREE.Object3D, m: Materials) => {
+  const lines: Line[] = []
+  const vias: P3[] = []
+  const ends: P3[] = []
+  // Kupferflächen unter der Versorgung, nur einen Hauch heller
+  const pour = (x: number, y: number, w: number, h: number) =>
+    lines.push({
+      width: h,
+      color: "#0f1c1e",
+      points: [
+        [x, y - h / 2],
+        [x + w, y - h / 2],
+      ],
+      z: -0.002,
+    })
+  pour(4.3, -1.6, 12, 2.3)
+  pour(6.2, -3.9, 1.5, 9.6)
+  pour(21.4, -2.2, 2.4, 13)
+  pour(0.5, -21, 3, 7.4)
+  for (const [points, count, color] of BUNDLES) {
+    const set = bundle(points, count, 0.085, 0.036, color)
+    lines.push(...set)
+    for (const { points: p } of set) {
+      ends.push([...p[0], T + 0.006], [...p[p.length - 1], T + 0.006])
+    }
+  }
+  // Durchkontaktierungen in Reihen, wo auf echten Boards die Lagen wechseln
+  const grid = (x: number, y: number, nx: number, ny: number, p = 0.17) => {
+    for (let i = 0; i < nx; i++)
+      for (let j = 0; j < ny; j++)
+        vias.push([x + i * p, y - j * p + (i % 2) * p * 0.5, T + 0.006])
+  }
+  grid(6.5, -2.15, 8, 3)
+  grid(15.5, -12.6, 4, 7)
+  grid(21.9, -2.6, 5, 8)
+  grid(4.6, -16.9, 6, 3)
+  grid(14.9, -20.6, 4, 9)
+  grid(5, -24, 20, 2)
+  grid(21.7, -24.8, 5, 6)
+  grid(9.4, -28.7, 4, 4)
+  grid(17.7, -28.3, 8, 3)
+  grid(1, -19.4, 5, 5)
+
+  // Bestückungsdruck: Umrisse
+  lines.push(
+    rectLine(6.95, -4.35, 7.5, 7.5),
+    rectLine(5.05, -14.1, 9.2, 2.6, 0.022),
+    rectLine(10.75, -26.2, 2.5, 2.4, 0.022),
+    rectLine(19.72, -28.9, 1.55, 0.86, 0.022),
+    rectLine(14.05, -0.72, 1.06, 0.56, 0.022),
+    rectLine(12.45, -0.72, 1.06, 0.56, 0.022)
+  )
+  for (const x of [6.9 + 2.5, 11.3])
+    lines.push({
+      width: 0.022,
+      color: SILK,
+      points: [
+        [x, -14.1],
+        [x, -14.35],
+      ],
+    })
+  for (const [x, y] of HOLES)
+    lines.push({
+      width: 0.022,
+      color: SILK,
+      points: Array.from({ length: 33 }, (_, i): P2 => [
+        x + Math.cos((i / 32) * Math.PI * 2) * 0.56,
+        y + Math.sin((i / 32) * Math.PI * 2) * 0.56,
+      ]),
+    })
+  const etched = add(g, ribbons(lines), m.trace, 0, 0, T + 0.004)
+  etched.castShadow = false
+  const ring = new THREE.RingGeometry(0.022, 0.05, 12)
+  repeat(g, ring, m.tin, vias).castShadow = false
+  repeat(g, new THREE.CircleGeometry(0.03, 10), m.tin, ends).castShadow = false
+
+  const print = createPrint()
+  const put = print.text
+  put("CPU_FAN", 14.1, -1.5, 0.2)
+  put("CPU_OPT", 12.5, -1.5, 0.2)
+  put("EPS12V_1", 3.9, -1.82, 0.2)
+  put("EPS12V_2", 6.1, -1.82, 0.2)
+  for (const [i, t] of ["A1", "A2", "B1", "B2"].entries())
+    put(t, RAM_X[i], -1.05, 0.22, { align: "center" })
+  put("DDR5", 18.72, -16.9, 0.34, { align: "center" })
+  put("A2 + B2 ZUERST", 18.72, -17.35, 0.2, { align: "center", weight: 600 })
+  put("ATX_PWR", 21.75, -9, 0.22, { align: "center", turn: Math.PI / 2 })
+  put("PCIE_1  x16  5.0", 9, -18.75, 0.22)
+  put("PCIE_2  x4  4.0", 9, -26.35, 0.2)
+  put("PCIE_3  x1", 8.8, -28, 0.2)
+  put("M2_1  CPU  5.0 x4", 5.2, -16.95, 0.2)
+  put("2260", 11.35, -13.9, 0.16, { weight: 600 })
+  put("2280", 13.3, -13.9, 0.16, { weight: 600 })
+  put("F_PANEL", 20.5, -28.62, 0.22, { align: "center" })
+  put("+PLED-  +PWR-", 20.5, -30.02, 0.15, { align: "center", weight: 600 })
+  put("HD_AUDIO", 1.7, -28.6, 0.2)
+  put("F_USB2_1", 12.45, -28.6, 0.2)
+  put("F_USB2_2", 14.95, -28.6, 0.2)
+  put("SYS_FAN1", 9.75, -29.85, 0.18)
+  put("F_USB5", 22, -16.9, 0.2, { align: "center", turn: Math.PI / 2 })
+  put("SATA6G", 22.5, -22.4, 0.2, { align: "center", turn: Math.PI / 2 })
+  put("BIOS", 14.2, -23.2, 0.18)
+  put("2.5G", 4.6, -20.3, 0.18)
+  put("AUDIO", 3.4, -21.9, 0.18)
+  put("SP-ATX B850   REV 1.0", 4.75, -24.35, 0.22, { weight: 600 })
+  put("CR2032", 12, -28.75, 0.16, { align: "center", weight: 600 })
+  put("SOCKEL AM5", 10.7, -12.12, 0.2, { align: "center" })
+  print.draw(wordmark("#dfe7e7"), 7.1, -23.75, 4.7, 0.6)
+  for (const [i, n] of ["1", "2", "3", "4", "5", "6"].entries())
+    put(`C${40 + i * 7}${n}`, 8.6 + i * 0.95, -13.2, 0.11, { weight: 500 })
+  print.build(g, T + 0.009)
+}
+
+// ---------- Kleinteile
 const connector = (
-  group: THREE.Object3D,
+  g: THREE.Object3D,
   m: Materials,
-  [x, y]: [number, number],
-  [cols, rows]: [number, number],
+  [x, y]: P2,
+  [cols, rows]: P2,
+  clip: "left" | "down",
   pitch = 0.42,
   depth = 1.15
 ) => {
@@ -125,68 +440,77 @@ const connector = (
         (i - (cols - 1) / 2) * pitch,
         (j - (rows - 1) / 2) * pitch,
       ]
-      const path = roundRect(
-        cx - pitch * 0.37,
-        cy - pitch * 0.37,
-        pitch * 0.74,
-        pitch * 0.74,
-        0.03,
-        new THREE.Path()
+      const r = pitch * 0.37
+      // Jede zweite Kammer ist angeschrägt, so passt der Stecker nur richtig
+      const cut = (i + j) % 2 ? 0.1 : 0.02
+      shape.holes.push(
+        shapeOf([
+          [cx - r + cut, cy - r],
+          [cx + r - cut, cy - r],
+          [cx + r, cy - r + cut],
+          [cx + r, cy + r],
+          [cx - r, cy + r],
+          [cx - r, cy - r + cut],
+        ]) as unknown as THREE.Path
       )
-      shape.holes.push(path as THREE.Path)
       spots.push([x + cx, y + cy, T + 0.45])
     }
-  add(group, plate(shape, depth, 0.02, 2), m.slot, x, y, T)
-  repeat(group, box(0.09, 0.09, 0.9, 0), m.gold, spots)
+  add(g, plate(shape, depth, 0.02, 2), m.slot, x, y, T)
+  add(g, box(w - 0.04, h - 0.04, 0.12, 0), m.rubber, x, y, T + 0.06)
+  repeat(g, box(0.09, 0.09, 0.9, 0.02), m.gold, spots)
+  // Rastnase für den Clip am Kabel
+  if (clip === "left")
+    add(g, box(0.16, 0.9, 0.2, 0.03), m.slot, x - w / 2 - 0.07, y, T + 0.82)
+  else add(g, box(0.7, 0.16, 0.2, 0.03), m.slot, x, y - h / 2 - 0.07, T + 0.82)
 }
 
 const pins = (
-  group: THREE.Object3D,
+  g: THREE.Object3D,
   m: Materials,
   x: number,
   y: number,
   cols: number,
   rows: number,
-  skip: number[] = [],
-  shroud = false
+  { skip = [] as number[], shroud = false, wall = false } = {}
 ) => {
+  const p = 0.254
   const spots: P3[] = []
   for (let i = 0; i < cols * rows; i++)
     if (!skip.includes(i))
-      spots.push([
-        x + (i % cols) * 0.254,
-        y - Math.floor(i / cols) * 0.254,
-        T + 0.42,
-      ])
-  const [cx, cy] = [x + ((cols - 1) * 0.254) / 2, y - ((rows - 1) * 0.254) / 2]
-  add(
-    group,
-    box(cols * 0.254, rows * 0.254, 0.22, 0.02),
-    m.slot,
-    cx,
-    cy,
-    T + 0.11
-  )
-  repeat(group, box(0.065, 0.065, 0.84, 0), m.gold, spots)
+      spots.push([x + (i % cols) * p, y - Math.floor(i / cols) * p, T + 0.42])
+  const [cx, cy] = [x + ((cols - 1) * p) / 2, y - ((rows - 1) * p) / 2]
+  for (let i = 0; i < cols; i++)
+    for (let j = 0; j < rows; j++)
+      add(
+        g,
+        box(p - 0.015, p - 0.015, 0.24, 0.045),
+        m.slot,
+        x + i * p,
+        y - j * p,
+        T + 0.12
+      )
+  repeat(g, box(0.064, 0.064, 0.84, 0.015), m.gold, spots)
+  if (wall)
+    add(g, box(cols * p * 0.5, 0.1, 0.8, 0.03), m.slot, cx, cy + 0.22, T + 0.4)
   if (shroud) {
     const s = roundRect(
       cx - cols * 0.127 - 0.2,
       cy - rows * 0.127 - 0.15,
-      cols * 0.254 + 0.4,
-      rows * 0.254 + 0.3,
+      cols * p + 0.4,
+      rows * p + 0.3,
       0.04
     ) as THREE.Shape
     s.holes.push(
       roundRect(
         cx - cols * 0.127 - 0.1,
         cy - rows * 0.127 - 0.06,
-        cols * 0.254 + 0.2,
-        rows * 0.254 + 0.12,
+        cols * p + 0.2,
+        rows * p + 0.12,
         0.02,
         new THREE.Path()
       ) as THREE.Path
     )
-    add(group, plate(s, 0.8, 0.02), m.slot, 0, 0, T)
+    add(g, plate(s, 0.8, 0.02), m.slot, 0, 0, T)
   }
 }
 
@@ -209,26 +533,229 @@ const grooved = (w: number, l: number, h: number, grooves: number) => {
   return plate(shapeOf(pts), l, 0.03)
 }
 
+/** Steckplatz mit Nut, entlang x, Mitte der Nut bei y */
+const slot = (
+  g: THREE.Object3D,
+  m: Materials,
+  x: number,
+  y: number,
+  length: number,
+  { armored = false, key = 1.35, latch = true } = {}
+) => {
+  const body = shapeOf([
+    [-0.36, 0],
+    [0.36, 0],
+    [0.36, 1],
+    [0.12, 1.04],
+    [0.085, 0.94],
+    [0.085, 0.3],
+    [-0.085, 0.3],
+    [-0.085, 0.94],
+    [-0.12, 1.04],
+    [-0.36, 1],
+  ])
+  add(g, plate(body, length, 0.012, 2).applyMatrix4(ALONG_X), m.slot, x, y, T)
+  // Steg in der Nut, er verhindert falsches Einstecken
+  add(g, box(0.16, 0.2, 0.7, 0), m.slot, x + key, y, T + 0.62)
+  for (const end of [0.06, length - 0.06])
+    add(g, box(0.12, 0.2, 0.72, 0), m.slot, x + end, y, T + 0.62)
+  const count = Math.floor((length - 0.4) / 0.1)
+  repeat(
+    g,
+    box(0.045, 0.03, 0.5, 0),
+    m.gold,
+    Array.from({ length: count * 2 }, (_, i): P3 => [
+      x + 0.22 + Math.floor(i / 2) * 0.1,
+      y + (i % 2 ? 0.078 : -0.078),
+      T + 0.66,
+    ]).filter(([px]) => Math.abs(px - x - key) > 0.12)
+  )
+  if (armored) {
+    for (const s of [-1, 1]) {
+      const sheet = roundRect(0, 0, length, 0.98, 0.05) as THREE.Shape
+      for (let i = 0; i < 6; i++)
+        sheet.holes.push(
+          roundRect(
+            0.5 + i * ((length - 0.8) / 6),
+            0.3,
+            (length - 0.8) / 6 - 0.35,
+            0.34,
+            0.1,
+            new THREE.Path()
+          ) as THREE.Path
+        )
+      add(g, plate(sheet, 0.04, 0), m.nickel, x, y + s * 0.38 + 0.02, T, UP)
+      for (let i = 0; i < 5; i++)
+        add(
+          g,
+          box(0.3, 0.16, 0.04, 0.01),
+          m.tin,
+          x + 0.8 + i * ((length - 1.6) / 4),
+          y + s * 0.45,
+          T + 0.02
+        )
+    }
+    for (const end of [0, length])
+      add(g, box(0.04, 0.78, 0.98, 0), m.nickel, x + end, y, T + 0.49)
+  }
+  if (latch) {
+    // Hebel, der die Karte am Ende festhält
+    const hook = shapeOf([
+      [0, 0],
+      [0.85, 0],
+      [0.95, 0.5],
+      [0.8, 1.05],
+      [0.45, 1.32],
+      [0.3, 1.2],
+      [0.42, 0.95],
+      [0, 0.9],
+    ])
+    add(g, plate(hook, 0.62, 0.04, 6), m.slot, x + length, y + 0.31, T, UP)
+    for (let i = 0; i < 3; i++)
+      add(
+        g,
+        box(0.05, 0.5, 0.06, 0.01),
+        m.rubber,
+        x + length + 0.88 - i * 0.07,
+        y,
+        T + 0.72 + i * 0.13
+      )
+  }
+}
+
+/** Chip mit Beinchen an allen Seiten und Punkt an Pin 1 */
+const chip = (
+  g: THREE.Object3D,
+  m: Materials,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  legs: [number, number]
+) => {
+  add(g, box(w, h, 0.13, 0.025), m.resin, x, y, T + 0.085)
+  add(
+    g,
+    new THREE.CylinderGeometry(0.045, 0.045, 0.01, 14),
+    m.rubber,
+    x - w / 2 + 0.13,
+    y + h / 2 - 0.13,
+    T + 0.152,
+    UP
+  )
+  const spots: [P3[], P3[]] = [[], []]
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < legs[0]; i++)
+      spots[0].push([
+        x - w / 2 + ((i + 0.5) * w) / legs[0],
+        y + s * (h / 2 + 0.03),
+        T + 0.03,
+      ])
+    for (let i = 0; i < legs[1]; i++)
+      spots[1].push([
+        x + s * (w / 2 + 0.03),
+        y - h / 2 + ((i + 0.5) * h) / legs[1],
+        T + 0.03,
+      ])
+  }
+  if (legs[0]) repeat(g, box(0.04, 0.12, 0.04, 0), m.tin, spots[0])
+  if (legs[1]) repeat(g, box(0.12, 0.04, 0.04, 0), m.tin, spots[1])
+}
+
+/** Winzige Bauteile in geordneten Reihen, wie der Bestücker sie setzt */
+const smd = (g: THREE.Object3D, m: Materials) => {
+  const body: [P3[], P3[]] = [[], []]
+  const caps: [P3[], P3[]] = [[], []]
+  const ends: [P3[], P3[]] = [[], []]
+  const row = (
+    kind: "r" | "c",
+    x: number,
+    y: number,
+    dx: number,
+    dy: number,
+    n: number,
+    upright = false
+  ) => {
+    const o = upright ? 1 : 0
+    for (let i = 0; i < n; i++) {
+      const at: P3 = [x + dx * i, y + dy * i, T + 0.035]
+      ;(kind === "r" ? body : caps)[o].push(at)
+      for (const s of [-1, 1])
+        ends[o].push([
+          at[0] + (o ? 0 : s * 0.07),
+          at[1] + (o ? s * 0.07 : 0),
+          T + 0.036,
+        ])
+    }
+  }
+  const { SX, SY } = { SX: SOCKET[0], SY: SOCKET[1] }
+  for (const s of [-1, 1]) {
+    row("c", SX - 2.6, SY + s * 3.62 - 0.02, 0.3, 0, 18)
+    row("c", SX + s * 3.62 + (s > 0 ? 0.05 : 0), SY - 2, 0, 0.3, 12, true)
+  }
+  row("r", 14.2, -2.6, 0, -0.22, 6)
+  row("c", 14.75, -2.6, 0, -0.22, 6)
+  row("c", 16.65, -3, 0, -0.45, 26, true)
+  for (const x of [17.78, 18.73, 19.68]) row("c", x, -2.6, 0, -0.95, 14, true)
+  row("r", 20.95, -3.2, 0, -0.5, 24)
+  row("c", 21.35, -4.4, 0, -0.8, 12)
+  row("r", 5.4, -13.75, 0.28, 0, 10, true)
+  row("c", 8.6, -13.65, 0.3, 0, 8, true)
+  row("r", 6.2, -17.25, 0.32, 0, 26, true)
+  row("c", 6.2, -18.75, 0.3, 0, 8, true)
+  row("r", 15.55, -19.1, 0, -0.24, 5)
+  row("c", 21.75, -20.2, 0, -0.3, 14)
+  row("r", 22.1, -25.2, 0, -0.26, 7)
+  row("c", 5.2, -22.9, 0.34, 0, 10, true)
+  row("r", 5.2, -24.75, 0.3, 0, 26, true)
+  row("c", 3.2, -22.6, 0, -0.28, 12)
+  row("r", 3.55, -24.2, 0, -0.26, 14)
+  row("c", 0.6, -19, 0.3, 0, 8, true)
+  row("r", 0.6, -20.9, 0.28, 0, 6, true)
+  row("r", 13.6, -26.5, 0.26, 0, 6, true)
+  row("c", 13.6, -27.9, 0.26, 0, 5, true)
+  row("r", 17.9, -27.4, 0.26, 0, 14, true)
+  row("c", 4.8, -27.2, 0, -0.26, 8)
+  row("r", 9.3, -27.4, 0, -0.24, 5)
+  row("c", 21.9, -13.6, 0.26, 0, 7, true)
+  for (const [o, [w, h]] of (
+    [
+      [0.1, 0.085],
+      [0.085, 0.1],
+    ] as const
+  ).entries()) {
+    repeat(g, box(w, h, 0.06, 0), m.chip, body[o])
+    repeat(g, box(w, h, 0.07, 0), m.ceramic, caps[o])
+    repeat(g, box(o ? h * 0.9 : 0.045, o ? 0.045 : h, 0.072, 0), m.tin, ends[o])
+  }
+}
+
 export const mainboard = (m: Materials) => {
   const g = new THREE.Group()
   const outline = roundRect(0, -H, W, H, 0.15) as THREE.Shape
   for (const [x, y] of HOLES) outline.holes.push(hole(x, y, 0.2))
-  const face = new THREE.MeshStandardMaterial({
-    map: pcb(),
-    roughness: 0.5,
-    metalness: 0.15,
-  })
-  const geometry = plate(outline, T, 0)
-  const uv = geometry.attributes.uv
-  const pos = geometry.attributes.position
-  for (let i = 0; i < uv.count; i++)
-    uv.setXY(i, pos.getX(i) / W, 1 + pos.getY(i) / H)
-  add(g, geometry, [face, m.black])
+  for (const [x, y] of COOLER_NUTS) outline.holes.push(hole(x, y, 0.16))
+  add(g, plate(outline, T, 0, 24), m.pcb)
+  face(g, m)
+  smd(g, m)
+  // Verzinnte Ringe mit Lötpunkten an den Schraublöchern
   repeat(
     g,
-    new THREE.RingGeometry(0.2, 0.42, 24),
-    m.steel,
-    HOLES.map(([x, y]): P3 => [x, y, T + 0.01])
+    new THREE.RingGeometry(0.2, 0.44, 32),
+    m.tin,
+    HOLES.map(([x, y]): P3 => [x, y, T + 0.007])
+  )
+  repeat(
+    g,
+    new THREE.SphereGeometry(0.045, 10, 6).scale(1, 1, 0.5),
+    m.tin,
+    HOLES.flatMap(([x, y]) =>
+      Array.from({ length: 8 }, (_, i): P3 => [
+        x + Math.cos((i / 8) * Math.PI * 2) * 0.36,
+        y + Math.sin((i / 8) * Math.PI * 2) * 0.36,
+        T + 0.01,
+      ])
+    )
   )
   const screws = HOLES.map(([x, y]) => {
     const item = screw(m)
@@ -236,68 +763,61 @@ export const mainboard = (m: Materials) => {
     g.add(item)
     return item
   })
+  // Gewindebuchsen des Kühlerhalters
+  for (const [x, y] of COOLER_NUTS) {
+    const nut = new THREE.Shape().absarc(0, 0, 0.3, 0, Math.PI * 2, false)
+    ;(nut as THREE.Shape).holes.push(hole(0, 0, 0.16))
+    add(g, plate(nut as THREE.Shape, 0.12, 0.02, 24), m.nickel, x, y, T)
+  }
 
-  // Anschlussblock an der Rückwand mit Abdeckung
-  const io: P3[] = []
-  ;[-2.6, -4.6, -6.6, -8.6, -10.6, -12.8].forEach((y, i) => {
-    add(
-      g,
-      box(2.4, 1.7, i === 2 ? 2.9 : 1.7, 0.05),
-      m.steel,
-      1.15,
-      y,
-      T + (i === 2 ? 1.45 : 0.85)
+  // ---------- Anschlüsse nach außen
+  for (const { kind, u, v } of IO_PORTS) {
+    const item = port(m, kind, 2.3)
+    item.applyMatrix4(
+      new THREE.Matrix4().makeTranslation(-0.58, -u, T + v).multiply(TO_REAR)
     )
-    io.push([-0.07, y, T + 0.55])
-  })
-  repeat(g, box(0.05, 1.25, 0.5, 0.01), m.blue, io)
-  repeat(
-    g,
-    new THREE.CylinderGeometry(0.28, 0.28, 0.4, 20),
-    m.gold,
-    [0.8, 1.9].map((z): P3 => [-0.05, -15.9, T + z]),
-    [0, 0, Math.PI / 2]
-  )
+    g.add(item)
+  }
+  // Abdeckung darüber, hinten offen für die Buchsen
   const cover = plate(
     shapeOf([
-      [0.3, 0],
-      [0.3, 3.1],
-      [2.5, 3.5],
-      [4.1, 2.4],
+      [0.2, 0],
+      [0.2, 3.7],
+      [0.45, 3.95],
+      [2.5, 4.15],
+      [4.1, 2.9],
       [4.1, 0],
     ]),
-    14.6,
-    0.08
+    14.45,
+    0.07
   )
-  add(g, cover, m.anthracite, 0, -1.4, T, [Math.PI / 2, 0, 0])
-  // Zierrillen und Schriftzug auf der Abdeckung
-  for (let i = 0; i < 5; i++)
+  add(g, cover, m.anthracite, 0, -1.75, T, UP)
+  const slope = -Math.atan2(0.2, 2.05)
+  for (let i = 0; i < 7; i++)
     add(
       g,
-      box(0.06, 4.6 - i * 0.5, 0.04, 0),
-      i === 4 ? m.copper : m.rubber,
-      1.5 + i * 0.2,
-      -13 + i * 0.25,
-      T + 3.36 + i * 0.033,
-      [0, 0.18 * -1, 0]
+      box(0.07, 3.2, 0.06, 0.02),
+      i === 6 ? m.copper : m.rubber,
+      0.85 + i * 0.2,
+      -14.6,
+      T + 4.08 + i * 0.0195,
+      [0, slope, -0.5]
     )
   decal(
     g,
-    7.6,
-    1,
+    8,
+    1.05,
     wordmark("#dfe7e7"),
-    [1.45, -6.2, T + 3.4],
-    [0, -0.18, Math.PI / 2]
+    [1.5, -7.2, T + 4.14],
+    [0, slope, Math.PI / 2],
+    { density: 150 }
   )
-  add(g, box(0.12, 9, 0.12, 0.04), m.glow, 3.95, -7.2, T + 2.62)
+  add(g, box(0.1, 10, 0.1, 0.04), m.glow, 3.86, -8, T + 3.24)
+  screwHeads(g, m, [[0.95, -2.4, T + 4.03]], [0, 0, 0], 0.2)
 
-  // Spannungswandler: Kühlkörper, Spulen, Kondensatoren
-  add(g, grooved(2.1, 10.6, 2.6, 5), m.anthracite, 4.4, -2.9, T + 0.25, [
-    Math.PI / 2,
-    0,
-    0,
-  ])
-  add(g, grooved(1.8, 8.8, 2, 4), m.anthracite, 6.4, -2.85, T + 0.25, [
+  // ---------- Spannungsversorgung
+  add(g, grooved(2, 11.2, 2.7, 6), m.anthracite, 4.35, -2.3, T + 0.25, UP)
+  add(g, grooved(1.7, 8.6, 2.1, 5), m.anthracite, 6.6, -3.62, T + 0.25, [
     Math.PI / 2,
     Math.PI / 2,
     0,
@@ -306,72 +826,140 @@ export const mainboard = (m: Materials) => {
     g,
     tube(
       [
-        [5.4, -3.4, 1.2],
-        [5.6, -2.5, 1.2],
-        [7, -2, 1.2],
+        [5.3, -4, 1.1],
+        [5.4, -2.9, 1.1],
+        [6.2, -2.85, 1.1],
+        [7.4, -2.85, 1.1],
       ],
       0.3,
-      20
+      40,
+      0.3
     ),
     m.copper
   )
-  repeat(
-    g,
-    box(0.66, 0.9, 0.6, 0.06),
-    m.ferrite,
-    Array.from({ length: 9 }, (_, i): P3 => [6.98, -3.9 - i * 1.02, T + 0.3])
+  // Spulen: Würfel mit umlaufender Fuge und Anschlussfahnen
+  const coil = (spots: P3[], [w, h]: P2) => {
+    repeat(
+      g,
+      box(w, h, 0.34, 0.05),
+      m.ferrite,
+      spots.map(([x, y]): P3 => [x, y, T + 0.19])
+    )
+    repeat(
+      g,
+      box(w - 0.05, h - 0.05, 0.36, 0.07),
+      m.resin,
+      spots.map(([x, y]): P3 => [x, y, T + 0.46])
+    )
+    const wide = w > h
+    repeat(
+      g,
+      box(wide ? 0.08 : w * 0.5, wide ? h * 0.5 : 0.08, 0.1, 0.01),
+      m.tin,
+      spots.flatMap(([x, y]) =>
+        [-1, 1].map((s): P3 => [
+          x + (wide ? (s * w) / 2 : 0),
+          y + (wide ? 0 : (s * h) / 2),
+          T + 0.06,
+        ])
+      )
+    )
+  }
+  coil(
+    Array.from({ length: 8 }, (_, i): P3 => [6.82, -4.5 - i * 0.98, 0]),
+    [0.68, 0.86]
   )
-  repeat(
-    g,
-    box(0.9, 0.66, 0.6, 0.06),
-    m.ferrite,
-    Array.from({ length: 6 }, (_, i): P3 => [8.1 + i * 1.02, -3.35, T + 0.3])
+  coil(
+    Array.from({ length: 6 }, (_, i): P3 => [8.1 + i * 1, -3.95 + 0.02, 0]),
+    [0.86, 0.5]
   )
-  const caps: P3[] = [
-    ...Array.from({ length: 5 }, (_, i): P3 => [
-      15.6,
-      -4.2 - i * 0.95,
-      T + 0.45,
-    ]),
-    ...Array.from({ length: 4 }, (_, i): P3 => [
-      8.3 + i * 1.1,
-      -12.7,
-      T + 0.45,
-    ]),
-    [16.4, -2.4, T + 0.45],
-    [22.9, -14, T + 0.45],
-    [22.9, -15, T + 0.45],
+  const caps: P2[] = [
+    ...Array.from({ length: 6 }, (_, i): P2 => [15.75, -3.2 - i * 0.85]),
+    ...Array.from({ length: 5 }, (_, i): P2 => [8.6 + i * 1.02, -12.68]),
+    ...Array.from({ length: 3 }, (_, i): P2 => [
+      22,
+      -12.4 - i * 0 + i * 0,
+    ]).slice(0, 1),
+    [22.9, -13.2],
+    [21.9, -18.6],
+    [4.7, -21.3],
   ]
-  repeat(g, new THREE.CylinderGeometry(0.34, 0.34, 0.9, 24), m.black, caps, [
-    Math.PI / 2,
-    0,
-    0,
-  ])
+  // Feststoffkondensatoren: Aluminiumbecher mit schwarzer Markierung
   repeat(
     g,
-    new THREE.CylinderGeometry(0.29, 0.29, 0.04, 24),
+    box(0.72, 0.72, 0.1, 0.06),
+    m.black,
+    caps.map(([x, y]): P3 => [x, y, T + 0.05])
+  )
+  repeat(
+    g,
+    new THREE.CylinderGeometry(0.32, 0.32, 0.72, 32),
     m.alu,
-    caps.map(([x, y, z]): P3 => [x, y, z + 0.46]),
-    [Math.PI / 2, 0, 0]
+    caps.map(([x, y]): P3 => [x, y, T + 0.45]),
+    UP
+  )
+  repeat(
+    g,
+    new THREE.CircleGeometry(0.3, 24, 0, Math.PI * 0.62),
+    m.resin,
+    caps.map(([x, y]): P3 => [x, y, T + 0.814])
+  ).castShadow = false
+  // Audio-Kondensatoren in Gold
+  const audio: P2[] = [
+    [1, -23.2],
+    [1, -24.1],
+    [1, -25],
+    [1.8, -25.5],
+    [1, -25.9],
+    [1.8, -26.4],
+  ]
+  repeat(
+    g,
+    new THREE.CylinderGeometry(0.28, 0.28, 0.6, 28),
+    m.gold,
+    audio.map(([x, y]): P3 => [x, y, T + 0.36]),
+    UP
+  )
+  repeat(
+    g,
+    box(0.62, 0.62, 0.08, 0.05),
+    m.black,
+    audio.map(([x, y]): P3 => [x, y, T + 0.04])
   )
 
-  // Sockel mit Rahmen und Hebel
+  // ---------- Sockel
   const [sx, sy] = SOCKET
   add(g, box(6.4, 6.6, 0.4, 0.08), m.slot, sx, sy, T + 0.2)
-  const pinSpots: P3[] = []
-  for (let i = 0; i < 30; i++)
-    for (let j = 0; j < 30; j++)
-      if (Math.abs(i - 14.5) > 5 || Math.abs(j - 14.5) > 5)
-        pinSpots.push([
-          sx + (i - 14.5) * 0.125,
-          sy + (j - 14.5) * 0.125,
-          T + 0.43,
-        ])
-  repeat(g, box(0.05, 0.075, 0.06, 0), m.gold, pinSpots)
-  // Rand, in den die CPU sinkt, mit Dreieck an der Einbauecke
+  add(g, box(4.1, 4.1, 0.02, 0), m.resin, sx, sy, T + 0.405)
+  const contact: P3[] = []
+  for (let i = 0; i < 37; i++)
+    for (let j = 0; j < 37; j++)
+      if (Math.abs(i - 18) > 4 || Math.abs(j - 18) > 4)
+        contact.push([sx + (i - 18) * 0.104, sy + (j - 18) * 0.104, T + 0.435])
+  repeat(
+    g,
+    box(0.034, 0.066, 0.05, 0),
+    m.gold,
+    contact,
+    [0.5, 0, 0.5]
+  ).castShadow = false
+  // Rand, in den die CPU sinkt, mit Nasen für die Kerben und Dreieck
   const rim = roundRect(-2.35, -2.35, 4.7, 4.7, 0.2) as THREE.Shape
   rim.holes.push(
-    roundRect(-2.02, -2.02, 4.04, 4.04, 0.1, new THREE.Path()) as THREE.Path
+    shapeOf([
+      [-2.03, -2.03],
+      [-0.86, -2.03],
+      [-0.86, -1.85],
+      [-0.54, -1.85],
+      [-0.54, -2.03],
+      [2.03, -2.03],
+      [2.03, 2.03],
+      [-0.54, 2.03],
+      [-0.54, 1.85],
+      [-0.86, 1.85],
+      [-0.86, 2.03],
+      [-2.03, 2.03],
+    ]) as unknown as THREE.Path
   )
   add(g, plate(rim, 0.14, 0.02), m.slot, sx, sy, T + 0.39)
   add(
@@ -379,8 +967,8 @@ export const mainboard = (m: Materials) => {
     plate(
       shapeOf([
         [-2.32, -2.32],
-        [-2.0, -2.32],
-        [-2.32, -2.0],
+        [-2, -2.32],
+        [-2.32, -2],
       ]),
       0.02,
       0
@@ -456,310 +1044,506 @@ export const mainboard = (m: Materials) => {
     0.24
   )
 
-  // RAM-Steckplätze mit Klammern
+  // ---------- RAM-Steckplätze
   /** Je Slot die obere und untere Klammer, gedreht um die x-Achse */
   const latches: [THREE.Group, THREE.Group][] = []
+  const trough = shapeOf([
+    [-0.31, 0],
+    [0.31, 0],
+    [0.31, 0.6],
+    [0.12, 0.64],
+    [0.09, 0.56],
+    [0.09, 0.14],
+    [-0.09, 0.14],
+    [-0.09, 0.56],
+    [-0.12, 0.64],
+    [-0.31, 0.6],
+  ])
+  const clip = (s: 1 | -1) => {
+    const pts: P2[] = [
+      [-0.22, 0],
+      [0.22, 0],
+      [0.26, 0.78],
+      [0.52, 1.14],
+      [0.46, 1.3],
+      [0.2, 1.3],
+      [0.02, 1.1],
+      [-0.32, 1.12],
+      [-0.34, 0.94],
+      [-0.12, 0.84],
+      [-0.22, 0.5],
+    ]
+    return plate(
+      shapeOf(s > 0 ? pts : pts.map(([y, z]): P2 => [-y, z]).reverse()),
+      0.46,
+      0.035,
+      4
+    )
+      .applyMatrix4(ALONG_X)
+      .translate(-0.23, 0, 0)
+  }
+  const gold: P3[] = []
   for (const [i, x] of RAM_X.entries()) {
     add(
       g,
-      box(0.62, 13.6, 0.62, 0.05),
+      plate(trough, 13.5, 0.012, 2),
       i % 2 ? m.slot : m.black,
       x,
-      -8.9,
-      T + 0.31
+      -2.15,
+      T,
+      UP
     )
-    add(g, box(0.16, 12.9, 0.04, 0), m.rubber, x, -8.9, T + 0.63)
+    // Steg an der Kerbe des Riegels
+    add(g, box(0.2, 0.2, 0.42, 0), i % 2 ? m.slot : m.black, x, -8.45, T + 0.36)
+    for (let k = 0; k < 76; k++)
+      for (const s of [-1, 1])
+        gold.push([x + s * 0.082, -2.5 - k * 0.17, T + 0.36])
     latches.push(
       [-1.85, -15.95].map((y, end) => {
         const latch = new THREE.Group()
         latch.position.set(x, y, T + 0.1)
-        add(latch, box(0.5, 0.55, 1.25, 0.08), m.white, 0, 0, 0.55)
-        add(
-          latch,
-          box(0.5, 0.34, 0.22, 0.06),
-          m.white,
-          0,
-          end ? 0.3 : -0.3,
-          1.2
-        )
+        const s = end ? -1 : 1
+        add(latch, clip(s), m.white)
+        for (let k = 0; k < 3; k++)
+          add(
+            latch,
+            box(0.4, 0.04, 0.05, 0.01),
+            m.steel,
+            0,
+            s * (0.43 - k * 0.1),
+            1.3
+          )
+        // Lagerbock der Klammer
+        for (const side of [-1, 1])
+          add(
+            g,
+            box(0.08, 0.6, 0.66, 0.03),
+            i % 2 ? m.slot : m.black,
+            x + side * 0.27,
+            y,
+            T + 0.33
+          )
         g.add(latch)
         return latch
       }) as [THREE.Group, THREE.Group]
     )
   }
+  repeat(g, box(0.02, 0.06, 0.4, 0), m.gold, gold).castShadow = false
 
-  // Oberer M.2-Steckplatz mit Abstandshalter am anderen Ende
-  add(g, box(0.75, 2.4, 0.55, 0.05), m.slot, 5.35, -15.4, T + 0.28)
-  add(
-    g,
-    new THREE.CylinderGeometry(0.3, 0.3, 0.36, 6),
-    m.gold,
-    13.8,
-    -15.4,
-    T + 0.18,
-    [Math.PI / 2, 0, 0]
-  )
-  // Grafikslot mit Metallmantel, darunter zweiter Slot
-  for (const [y, armored] of [
-    [SLOT_Y, true],
-    [-25.6, false],
-  ] as const) {
-    add(
-      g,
-      box(9, 0.75, 0.95, 0.05),
-      armored ? m.steel : m.slot,
-      9.2,
-      y,
-      T + 0.48
-    )
-    add(g, box(8.6, 0.2, 0.03, 0), m.rubber, 9.2, y, T + 0.965)
-    add(g, box(0.7, 0.9, 1.05, 0.08), m.slot, 14, y, T + 0.53)
-  }
-  add(g, box(2.5, 0.75, 0.95, 0.05), m.slot, 6, -28, T + 0.48)
-
-  // Chipsatz- und zweiter M.2-Kühler als zusammenhängende Platte
-  const plateShape = shapeOf([
-    [14.6, -20.2],
-    [21.2, -20.2],
-    [21.2, -25.4],
-    [19.6, -27],
-    [14.6, -27],
+  // ---------- M.2-Steckplatz mit Gewinde am anderen Ende
+  const nose = shapeOf([
+    [-1.2, 0],
+    [1.2, 0],
+    [1.2, 0.52],
+    [-1.2, 0.52],
   ])
-  add(g, plate(plateShape, 0.95, 0.08), m.anthracite, 0, 0, T)
-  for (let i = 0; i < 6; i++)
+  nose.holes.push(
+    shapeOf([
+      [-1.03, 0.3],
+      [1.03, 0.3],
+      [1.03, 0.44],
+      [-1.03, 0.44],
+    ]) as unknown as THREE.Path
+  )
+  add(g, plate(nose, 0.75, 0.015, 2).applyMatrix4(ALONG_X), m.slot, 5, -15.4, T)
+  add(g, box(0.1, 2, 0.1, 0), m.rubber, 5.08, -15.4, T + 0.37)
+  for (const s of [-1, 1])
+    repeat(
+      g,
+      box(0.3, 0.025, 0.02, 0),
+      m.gold,
+      Array.from({ length: 33 }, (_, i): P3 => [
+        5.62,
+        -16.35 + i * 0.05 + (i > 27 ? 0.25 : 0),
+        T + 0.37 + s * 0.055,
+      ])
+    )
+  for (const x of [13.8, 11.8]) {
+    const post = new THREE.Shape().absarc(0, 0, 0.29, 0, Math.PI * 2, false)
+    ;(post as THREE.Shape).holes.push(hole(0, 0, 0.13))
+    if (x > 13)
+      add(g, plate(post as THREE.Shape, 0.36, 0.03, 6), m.gold, x, -15.4, T)
+    else
+      repeat(g, new THREE.RingGeometry(0.12, 0.26, 24), m.gold, [
+        [x, -15.4, T + 0.007],
+      ])
+  }
+
+  // ---------- Steckplätze für Karten
+  slot(g, m, 5.85, SLOT_Y, 8.9, { armored: true })
+  slot(g, m, 5.85, -25.6, 8.9)
+  slot(g, m, 5.85, -28, 2.6, { latch: false })
+
+  // ---------- Kühlplatten über Chipsatz und zweitem M.2-Platz
+  const sinkShape = shapeOf([
+    [15.9, -20.1],
+    [21.3, -20.1],
+    [21.3, -25.4],
+    [19.7, -27],
+    [15.9, -27],
+  ])
+  add(g, plate(sinkShape, 0.95, 0.09), m.anthracite, 0, 0, T)
+  for (let i = 0; i < 8; i++)
     add(
       g,
-      box(3.4, 0.07, 0.03, 0),
-      i === 5 ? m.copper : m.rubber,
-      18.2 - i * 0.16,
-      -21.4 - i * 0.55,
-      T + 0.95,
+      box(3.6 - i * 0.1, 0.06, 0.05, 0.01),
+      i === 7 ? m.copper : m.rubber,
+      19 - i * 0.12,
+      -21 - i * 0.42,
+      T + 0.945,
       [0, 0, -0.6]
     )
-  decal(g, 2, 2, sign(null, "#d4793f", "#dfe7e7"), [15.9, -25.5, T + 0.97])
-  add(g, box(8.8, 2.5, 0.8, 0.12), m.anthracite, 9.4, -21.2, T + 0.5)
-  for (let i = 0; i < 9; i++)
-    add(
-      g,
-      box(0.07, 1.9, 0.03, 0),
-      m.rubber,
-      6 + i * 0.42,
-      -21.2,
-      T + 0.9,
-      [0, 0, 0.35]
-    )
-
-  // Stromanschlüsse
-  connector(g, m, [23, -9], [2, 12])
-  connector(g, m, [4.9, -0.95], [4, 2])
-  connector(g, m, [7.1, -0.95], [4, 2])
-
-  // Stiftleisten am unteren Rand
-  pins(g, m, 20, -29.2, 5, 2, [4])
-  pins(g, m, 1.8, -29.2, 5, 2, [8])
-  pins(g, m, 12.5, -29.2, 5, 2, [9])
-  pins(g, m, 15, -29.2, 5, 2, [9])
-  pins(g, m, 14.2, -1, 4, 1)
-  pins(g, m, 15.6, -1, 4, 1)
-  pins(g, m, 10, -29.2, 4, 1)
-  pins(g, m, 22.6, -17.6, 2, 10, [], true)
-
-  // SATA, Batterie, Chips
-  for (const y of [-20.6, -22.3, -24]) {
-    add(g, box(1.5, 1.35, 1.1, 0.06), m.slot, 23.5, y, T + 0.55)
-    add(g, box(0.05, 1, 0.16, 0), m.rubber, 24.27, y, T + 0.55)
-  }
+  decal(
+    g,
+    1.9,
+    1.9,
+    sign(null, "#d4793f", "#dfe7e7"),
+    [17.1, -25.6, T + 0.965],
+    [0, 0, 0],
+    { density: 220 }
+  )
   add(
     g,
-    new THREE.CylinderGeometry(1.05, 1.05, 0.2, 40),
+    grooved(2.5, 9, 0.85, 9).applyMatrix4(ALONG_X),
+    m.anthracite,
+    5.1,
+    -22.45,
+    T + 0.1
+  )
+  screwHeads(
+    g,
+    m,
+    [
+      [16.4, -20.6, T + 0.97],
+      [20.8, -20.6, T + 0.97],
+      [19.4, -26.5, T + 0.97],
+      [13.6, -21.2, T + 0.95],
+    ],
+    [0, 0, 0],
+    0.2
+  )
+
+  // ---------- Strom und Stiftleisten
+  connector(g, m, [23, -9], [2, 12], "left")
+  connector(g, m, [4.9, -0.95], [4, 2], "down")
+  connector(g, m, [7.1, -0.95], [4, 2], "down")
+  pins(g, m, 20, -29.2, 5, 2, { skip: [4] })
+  pins(g, m, 1.8, -29.2, 5, 2, { skip: [8] })
+  pins(g, m, 12.5, -29.2, 5, 2, { skip: [9] })
+  pins(g, m, 15, -29.2, 5, 2, { skip: [9] })
+  pins(g, m, 14.2, -1, 4, 1, { wall: true })
+  pins(g, m, 12.6, -1, 4, 1, { wall: true })
+  pins(g, m, 9.8, -29.2, 4, 1, { wall: true })
+  pins(g, m, 5.6, -29.4, 4, 1, { skip: [2] })
+  pins(g, m, 22.3, -14.9, 2, 10, { shroud: true })
+
+  // SATA, liegend am Rand, mit L-förmiger Nut
+  for (const y of [-20.4, -22, -23.6, -25.2].slice(0, 4)) {
+    add(g, box(1.7, 1.35, 1.1, 0.05), m.slot, 23.4, y, T + 0.55)
+    add(g, box(0.06, 1.12, 0.36, 0), m.rubber, 24.24, y, T + 0.5)
+    add(g, box(0.3, 0.86, 0.1, 0), m.black, 24.14, y - 0.04, T + 0.5)
+    add(g, box(0.3, 0.1, 0.24, 0), m.black, 24.14, y + 0.42, T + 0.56)
+    repeat(
+      g,
+      box(0.2, 0.05, 0.02, 0),
+      m.gold,
+      Array.from({ length: 7 }, (_, i): P3 => [
+        24.18,
+        y - 0.4 + i * 0.115,
+        T + 0.56,
+      ])
+    )
+  }
+
+  // Batterie mit Halterung
+  add(
+    g,
+    new THREE.CylinderGeometry(1.14, 1.14, 0.22, 48),
     m.slot,
     12,
     -27.4,
-    T + 0.1,
-    [Math.PI / 2, 0, 0]
+    T + 0.11,
+    UP
   )
   add(
     g,
-    new THREE.CylinderGeometry(0.95, 0.95, 0.22, 40),
+    new THREE.CylinderGeometry(0.98, 1, 0.16, 56),
     m.nickel,
     12,
     -27.4,
-    T + 0.22,
-    [Math.PI / 2, 0, 0]
+    T + 0.28,
+    UP
   )
-  decal(g, 1.2, 0.5, label("CR2032", "#59636a", 0.6), [12, -27.4, T + 0.34])
+  add(
+    g,
+    new THREE.TorusGeometry(0.82, 0.02, 8, 56),
+    m.steel,
+    12,
+    -27.4,
+    T + 0.36
+  )
+  add(g, box(0.5, 0.3, 0.1, 0.03), m.steel, 12.95, -27.4, T + 0.37)
+  decal(
+    g,
+    1.3,
+    0.8,
+    (ctx, w, h) => {
+      ctx.fillStyle = "#6d777b"
+      ctx.textAlign = "center"
+      ctx.font = `700 ${h * 0.34}px Inter, Helvetica, Arial, sans-serif`
+      ctx.fillText("CR2032", w / 2, h * 0.42)
+      ctx.font = `600 ${h * 0.26}px Inter, Helvetica, Arial, sans-serif`
+      ctx.fillText("3 V  +", w / 2, h * 0.78)
+    },
+    [12, -27.4, T + 0.366],
+    [0, 0, 0],
+    { density: 260 }
+  )
+
+  chip(g, m, 2.4, -22.4, 0.9, 0.9, [12, 12])
+  chip(g, m, 4.1, -20.1, 0.7, 0.7, [9, 9])
+  chip(g, m, 14.6, -22.4, 0.5, 0.62, [0, 4])
+  chip(g, m, 21.8, -27.2, 0.8, 0.8, [11, 11])
+  chip(g, m, 3, -26.8, 0.45, 0.5, [0, 4])
+  chip(g, m, 16, -12.2, 0.5, 0.5, [0, 5])
+  chip(g, m, 14.7, -13.4, 0.42, 0.42, [5, 0])
+  // Quarze
+  for (const [x, y] of [
+    [3.3, -19.4],
+    [15.2, -24],
+  ])
+    add(g, box(0.34, 0.2, 0.1, 0.05), m.nickel, x, y, T + 0.06)
+
+  // Rückseite: Lötstellen und Halteplatte des Sockels
+  const rnd = random(17)
   repeat(
     g,
-    box(0.9, 0.9, 0.14, 0.02),
-    m.chip,
-    (
-      [
-        [2.6, -18.4],
-        [2.4, -22],
-        [16.4, -18.6],
-        [22, -27],
-      ] as const
-    ).map(([x, y]): P3 => [x, y, T + 0.07])
-  )
-  repeat(
-    g,
-    new THREE.CylinderGeometry(0.3, 0.3, 0.6, 20),
-    m.gold,
-    Array.from({ length: 5 }, (_, i): P3 => [
-      1.1 + (i % 2) * 0.8,
-      -23.6 - i * 0.75,
-      T + 0.3,
-    ]),
-    [Math.PI / 2, 0, 0]
-  )
-  const rnd = random(5)
-  repeat(
-    g,
-    box(0.16, 0.09, 0.07, 0),
-    m.ferrite,
-    Array.from({ length: 260 }, (): P3 => [
-      0.8 + rnd() * 22.6,
+    new THREE.SphereGeometry(0.05, 8, 5).scale(1, 1, 0.6),
+    m.tin,
+    Array.from({ length: 220 }, (): P3 => [
+      0.8 + rnd() * 22.8,
       -1.4 - rnd() * 27.6,
-      T + 0.035,
+      0,
     ])
-  )
-  repeat(
-    g,
-    box(0.1, 0.18, 0.07, 0),
-    m.copper,
-    Array.from({ length: 160 }, (): P3 => [
-      0.8 + rnd() * 22.6,
-      -1.4 - rnd() * 27.6,
-      T + 0.035,
-    ])
-  )
+  ).castShadow = false
+  add(g, box(6.8, 9.6, 0.16, 0.05), m.black, sx, sy, -0.09)
+  for (const [x, y] of COOLER_NUTS)
+    add(
+      g,
+      new THREE.CylinderGeometry(0.34, 0.34, 0.2, 6),
+      m.nickel,
+      x,
+      y,
+      -0.16,
+      UP
+    )
+
+  compact(frame, [cap])
+  compact(cap)
+  compact(lever)
+  latches.flat().forEach((item) => compact(item))
+  screws.forEach((item) => compact(item))
+  compact(g, [frame, lever, ...latches.flat(), ...screws])
   return { group: g, frame, cap, lever, latches, screws }
 }
 
+/** Prozessor: Platine mit Kerben, Metalldeckel mit acht Füßen */
 export const cpu = (m: Materials) => {
   const g = new THREE.Group()
   const base = new THREE.MeshStandardMaterial({
-    color: "#1d4a42",
-    roughness: 0.5,
-    metalness: 0.2,
+    color: "#1b4a41",
+    roughness: 0.45,
+    metalness: 0.15,
   })
-  const notch = 0.22
-  const outline = shapeOf([
-    [-2, -2],
-    [-0.9, -2],
-    [-0.9, -2 + notch],
-    [-0.5, -2 + notch],
-    [-0.5, -2],
-    [2, -2],
-    [2, 2],
-    [-0.5, 2],
-    [-0.5, 2 - notch],
-    [-0.9, 2 - notch],
-    [-0.9, 2],
-    [-2, 2],
-  ])
-  add(g, plate(outline, 0.12, 0.01), base)
-  // Heatspreader: breiter Fuß, erhabene Platte
-  add(g, box(3.5, 3.5, 0.1, 0.04), m.nickel, 0, 0, 0.17)
-  const lid = shapeOf([
-    [-1.55, -1.25],
-    [-1.25, -1.55],
-    [1.25, -1.55],
-    [1.55, -1.25],
-    [1.55, 1.25],
-    [1.25, 1.55],
-    [-1.25, 1.55],
-    [-1.55, 1.25],
-  ])
-  add(g, plate(lid, 0.22, 0.05), m.nickel, 0, 0, 0.2)
+  const n = 0.2
+  add(
+    g,
+    plate(
+      shapeOf([
+        [-2, -2],
+        [-0.84, -2],
+        [-0.84, -2 + n],
+        [-0.56, -2 + n],
+        [-0.56, -2],
+        [2, -2],
+        [2, 2],
+        [-0.56, 2],
+        [-0.56, 2 - n],
+        [-0.84, 2 - n],
+        [-0.84, 2],
+        [-2, 2],
+      ]),
+      0.12,
+      0.008
+    ),
+    base
+  )
+  // Deckel: Fuß mit Aussparungen, darüber die erhabene Platte
+  const foot: P2[] = []
+  const side: P2[] = [
+    [-1.72, -1.72],
+    [-1.12, -1.72],
+    [-1.12, -1.36],
+    [-0.62, -1.36],
+    [-0.62, -1.72],
+    [0.62, -1.72],
+    [0.62, -1.36],
+    [1.12, -1.36],
+    [1.12, -1.72],
+  ]
+  for (let q = 0; q < 4; q++)
+    for (const [x, y] of side) {
+      const a = (q * Math.PI) / 2
+      foot.push([
+        Math.round((x * Math.cos(a) - y * Math.sin(a)) * 1000) / 1000,
+        Math.round((x * Math.sin(a) + y * Math.cos(a)) * 1000) / 1000,
+      ])
+    }
+  add(g, plate(shapeOf(foot), 0.15, 0.025), m.nickel, 0, 0, 0.12)
+  add(
+    g,
+    plate(roundRect(-1.5, -1.5, 3, 3, 0.18) as THREE.Shape, 0.17, 0.045),
+    m.nickel,
+    0,
+    0,
+    0.25
+  )
   decal(
     g,
-    2.6,
-    2.2,
+    2.5,
+    2.3,
     (ctx, w, h) => {
-      ctx.fillStyle = "#4b5459"
+      ctx.fillStyle = "#4a5458"
       ctx.textAlign = "center"
       ctx.save()
-      ctx.translate(0, h * 0.1)
-      wordmark("#4b5459")(ctx, w, h * 0.24)
+      ctx.translate(0, h * 0.06)
+      wordmark("#465054")(ctx, w, h * 0.24)
       ctx.restore()
-      ctx.font = `500 ${h * 0.105}px Inter, Helvetica, Arial, sans-serif`
-      ctx.fillText("8 KERNE  16 THREADS", w / 2, h * 0.5)
-      ctx.fillText("SP-0800  2650", w / 2, h * 0.64)
-      for (let i = 0; i < 64; i++)
-        if ((i * 37) % 5 < 3)
+      ctx.font = `600 ${h * 0.1}px Inter, Helvetica, Arial, sans-serif`
+      ctx.fillText("SP 8 KERNE  4,7 GHz", w / 2, h * 0.45)
+      ctx.font = `500 ${h * 0.085}px Inter, Helvetica, Arial, sans-serif`
+      ctx.fillText("SP-0800  2650PGT", w / 2, h * 0.58)
+      ctx.fillText("SOCKEL AM5", w / 2, h * 0.69)
+      const u = w * 0.013
+      const rnd = random(3)
+      for (let i = 0; i < 144; i++)
+        if (rnd() > 0.48 || i % 12 === 0 || i > 131)
           ctx.fillRect(
-            w * 0.43 + (i % 8) * 4,
-            h * 0.74 + Math.floor(i / 8) * 4,
-            4,
-            4
+            w / 2 - 6 * u + (i % 12) * u,
+            h * 0.78 + Math.floor(i / 12) * u,
+            u,
+            u
           )
     },
-    [0, 0, 0.425],
+    [0, 0, 0.424],
     [0, 0, 0],
-    { density: 160 }
+    { density: 420 }
   )
-  const mark = shapeOf([
-    [-1.93, -1.93],
-    [-1.6, -1.93],
-    [-1.93, -1.6],
-  ])
-  add(g, plate(mark, 0.02, 0), m.gold, 0, 0, 0.12)
+  add(
+    g,
+    plate(
+      shapeOf([
+        [-1.95, -1.95],
+        [-1.66, -1.95],
+        [-1.95, -1.66],
+      ]),
+      0.012,
+      0
+    ),
+    m.gold,
+    0,
+    0,
+    0.12
+  )
+  // Kondensatoren in den Aussparungen des Deckels
   const tiny: P3[] = []
-  for (const s of [-1, 1])
-    for (let i = 0; i < 7; i++) tiny.push([s * 1.87, -1.3 + i * 0.43, 0.15])
-  repeat(g, box(0.1, 0.2, 0.07, 0), m.ferrite, tiny)
+  for (let q = 0; q < 4; q++)
+    for (const s of [-1, 1])
+      for (const k of [-0.13, 0.05, 0.2]) {
+        const [x, y] = [s * 0.87 + k * 0.9, -1.56]
+        const a = (q * Math.PI) / 2
+        tiny.push([
+          x * Math.cos(a) - y * Math.sin(a),
+          x * Math.sin(a) + y * Math.cos(a),
+          0.15,
+        ])
+      }
+  repeat(g, box(0.11, 0.11, 0.06, 0.01), m.ceramic, tiny)
   // Kontaktflächen auf der Unterseite
   const pads: P3[] = []
-  for (let i = 0; i < 26; i++)
-    for (let j = 0; j < 26; j++)
-      if (Math.abs(i - 12.5) > 4 || Math.abs(j - 12.5) > 4)
-        pads.push([(i - 12.5) * 0.145, (j - 12.5) * 0.145, -0.005])
-  repeat(g, box(0.095, 0.095, 0.02, 0), m.gold, pads)
-  return g
+  for (let i = 0; i < 37; i++)
+    for (let j = 0; j < 37; j++)
+      if (Math.abs(i - 18) > 4 || Math.abs(j - 18) > 4)
+        pads.push([(i - 18) * 0.104, (j - 18) * 0.104, -0.003])
+  repeat(g, box(0.074, 0.074, 0.012, 0), m.gold, pads)
+  return compact(g)
 }
 
 export const ram = (m: Materials) => {
   const g = new THREE.Group()
   const board = new THREE.MeshStandardMaterial({
-    color: "#12191a",
+    color: "#10191a",
     roughness: 0.5,
   })
-  // Platine in der y-z-Ebene
-  add(g, box(0.12, 13.3, 3.1, 0), board, 0, 0, 1.65)
+  // Platine in der y-z-Ebene, mit Kerbe knapp neben der Mitte
+  const pcbShape = shapeOf([
+    [-6.67, 0.1],
+    [0.3, 0.1],
+    [0.3, 0.55],
+    [0.55, 0.55],
+    [0.55, 0.1],
+    [6.67, 0.1],
+    [6.67, 1.1],
+    [6.5, 1.1],
+    [6.5, 1.4],
+    [6.67, 1.4],
+    [6.67, 3.2],
+    [-6.67, 3.2],
+    [-6.67, 1.4],
+    [-6.5, 1.4],
+    [-6.5, 1.1],
+    [-6.67, 1.1],
+  ])
+  add(g, plate(pcbShape, 0.12, 0).applyMatrix4(ALONG_X), board, -0.06, 0, 0)
   repeat(
     g,
-    box(0.15, 0.06, 0.3, 0),
+    box(0.135, 0.058, 0.3, 0),
     m.gold,
     Array.from({ length: 144 }, (_, i): P3 => [
       0,
-      -6.45 + i * 0.0885 + (i > 74 ? 0.35 : 0),
+      -6.45 + i * 0.0875 + (i > 75 ? 0.32 : 0),
       0.28,
     ])
   )
-  // Profil der Kühlbleche, oben abgeschrägt
-  const side = shapeOf([
-    [-6.55, 0.75],
-    [6.55, 0.75],
-    [6.55, 3.2],
-    [5.7, 4],
-    [2.2, 4],
-    [1.7, 3.65],
-    [-1.7, 3.65],
-    [-2.2, 4],
-    [-5.7, 4],
-    [-6.55, 3.2],
+  // Spannungsregler und Kleinteile unter der Blechkante
+  for (const s of [-1, 1]) {
+    repeat(
+      g,
+      box(0.05, 0.1, 0.06, 0),
+      m.ceramic,
+      Array.from({ length: 40 }, (_, i): P3 => [
+        s * 0.075,
+        -6.1 + i * 0.31,
+        0.66,
+      ])
+    )
+  }
+  // Kühlbleche mit Kante, Rippen und Schrauben
+  const sheetShape = shapeOf([
+    [-6.55, 0.78],
+    [6.55, 0.78],
+    [6.55, 3.1],
+    [5.6, 4.05],
+    [2.4, 4.05],
+    [1.9, 3.7],
+    [-1.9, 3.7],
+    [-2.4, 4.05],
+    [-5.6, 4.05],
+    [-6.55, 3.1],
   ])
-  const sheet = plate(side, 0.22, 0.05)
-  // Form liegt in x-y, aufgestellt in y-z
-  const turn = new THREE.Matrix4().makeBasis(
-    new THREE.Vector3(0, 1, 0),
-    new THREE.Vector3(0, 0, 1),
-    new THREE.Vector3(1, 0, 0)
-  )
-  sheet.applyMatrix4(turn)
+  const sheet = plate(sheetShape, 0.22, 0.05).applyMatrix4(ALONG_X)
   add(g, sheet, m.anthracite, 0.08, 0, 0)
-  add(g, sheet, m.anthracite, -0.3, 0, 0)
+  add(g, sheet.clone(), m.anthracite, -0.3, 0, 0)
   const bar = plate(
     shapeOf([
       [-5.6, 3.5],
@@ -771,32 +1555,43 @@ export const ram = (m: Materials) => {
     ]),
     0.34,
     0.06
-  ).applyMatrix4(turn)
+  ).applyMatrix4(ALONG_X)
   add(g, bar, m.glow, -0.17, 0, 0)
-  for (const x of [-0.31, 0.31]) {
+  for (const s of [-1, 1]) {
+    const x = s * 0.305
     const r: P3 =
-      x > 0 ? [Math.PI / 2, Math.PI / 2, 0] : [Math.PI / 2, -Math.PI / 2, 0]
-    decal(g, 5.2, 0.62, wordmark("#e9efef"), [x, 2.2, 2.15], r)
+      s > 0 ? [Math.PI / 2, Math.PI / 2, 0] : [Math.PI / 2, -Math.PI / 2, 0]
+    decal(g, 5.2, 0.62, wordmark("#e9efef"), [s * 0.306, s * 1.9, 2.35], r, {
+      density: 240,
+    })
     decal(
       g,
-      3.6,
+      4.4,
       0.34,
-      label("DDR5-6000  32 GB", "#e08a52", 0.86),
-      [x, 2.2, 1.4],
-      r
+      label("DDR5-6000  CL30  32 GB", "#e08a52", 0.8),
+      [s * 0.306, s * 1.9, 1.62],
+      r,
+      { density: 280 }
     )
-    for (let i = 0; i < 5; i++)
+    for (let i = 0; i < 9; i++)
       add(
         g,
-        box(0.02, 0.1, 1.9, 0),
-        i ? m.rubber : m.copper,
-        x * 0.99,
-        -2.4 - i * 0.45,
+        box(0.05, 0.09, 2 - i * 0.07, 0.015),
+        i ? m.shroud : m.copper,
+        x,
+        s * (-2 - i * 0.42),
         1.95,
-        [0.5, 0, 0]
+        [0.5 * s, 0, 0]
       )
+    screwHeads(
+      g,
+      m,
+      [-5.9, 5.9].map((y): P3 => [s * 0.29, y, 1.2]),
+      [0, (s * Math.PI) / 2, 0],
+      0.15
+    )
   }
-  return g
+  return compact(g)
 }
 
 /** M.2-SSD samt eigenem Kühlkörper, liegt entlang x */
@@ -804,65 +1599,120 @@ export const ssd = (m: Materials) => {
   const g = new THREE.Group()
   const stick = new THREE.Group()
   const board = new THREE.MeshStandardMaterial({
-    color: "#13292a",
-    roughness: 0.5,
+    color: "#12302f",
+    roughness: 0.45,
   })
-  add(stick, box(8, 2.2, 0.08, 0), board)
-  repeat(
-    stick,
-    box(0.3, 0.035, 0.09, 0),
-    m.gold,
-    Array.from({ length: 33 }, (_, i): P3 => [
-      -3.86,
-      -0.95 + i * 0.05 + (i > 27 ? 0.25 : 0),
-      0,
-    ])
-  )
-  add(stick, box(1.2, 1.2, 0.12, 0.02), m.chip, -2.5, 0, 0.1)
-  add(stick, box(1.1, 1.5, 0.12, 0.02), m.chip, -0.95, 0, 0.1)
-  for (const x of [0.75, 2.6])
-    add(stick, box(1.6, 1.8, 0.12, 0.02), m.chip, x, 0, 0.1)
+  // Platine mit M-Kerbe an den Kontakten und halbrunder Nut für die Schraube
+  const outline = new THREE.Shape()
+  outline.moveTo(-4, -1.1)
+  outline.lineTo(4, -1.1)
+  outline.lineTo(4, -0.175)
+  outline.absarc(4, 0, 0.175, -Math.PI / 2, Math.PI / 2, true)
+  outline.lineTo(4, 1.1)
+  outline.lineTo(-4, 1.1)
+  outline.lineTo(-4, 0.6)
+  outline.lineTo(-3.66, 0.6)
+  outline.lineTo(-3.66, 0.46)
+  outline.lineTo(-4, 0.46)
+  outline.closePath()
+  add(stick, plate(outline, 0.08, 0, 16), board, 0, 0, -0.04)
+  const half = new THREE.RingGeometry(0.175, 0.3, 24, 1, Math.PI / 2, Math.PI)
+  add(stick, half, m.gold, 4, 0, 0.042)
+  for (const s of [-1, 1])
+    repeat(
+      stick,
+      box(0.3, 0.033, 0.006, 0),
+      m.gold,
+      Array.from({ length: 33 }, (_, i): P3 => [
+        -3.83,
+        -0.98 + i * 0.05 + (i > 27 ? 0.22 : 0),
+        s * 0.042,
+      ])
+    )
+  add(stick, box(1.2, 1.2, 0.11, 0.02), m.nickel, -2.45, 0, 0.1)
+  add(stick, box(0.95, 1.35, 0.11, 0.02), m.resin, -1.1, 0, 0.1)
+  for (const x of [0.5, 2.55])
+    add(stick, box(1.75, 1.9, 0.12, 0.02), m.resin, x, 0, 0.1)
+  const parts: P3[] = []
+  for (let i = 0; i < 9; i++)
+    parts.push([-3.35, -0.9 + i * 0.2, 0.07], [-1.72, -0.9 + i * 0.2, 0.07])
+  for (let i = 0; i < 8; i++)
+    parts.push([3.65, -0.95 + i * 0.1 - (i > 3 ? -1.1 : 0), 0.07])
+  repeat(stick, box(0.1, 0.07, 0.06, 0), m.ceramic, parts)
   decal(
     stick,
-    4.4,
-    1.5,
+    1,
+    0.5,
+    label("SP-C5", "#4b5459", 0.5),
+    [-2.45, 0, 0.158],
+    [0, 0, 0],
+    { density: 260 }
+  )
+  decal(
+    stick,
+    4.5,
+    1.6,
     (ctx, w, h) => {
       ctx.fillStyle = "#0f5f59"
       ctx.fillRect(0, 0, w, h)
+      ctx.fillStyle = "#e0702b"
+      ctx.fillRect(0, h * 0.94, w, h * 0.06)
       ctx.fillStyle = "#fff"
       ctx.save()
       ctx.translate(w * 0.05, h * 0.12)
       wordmark("#ffffff")(ctx, w * 0.62, h * 0.3)
       ctx.restore()
       ctx.font = `800 ${h * 0.24}px Inter, Helvetica, Arial, sans-serif`
-      ctx.fillText("2 TB", w * 0.05, h * 0.7)
-      ctx.font = `500 ${h * 0.14}px Inter, Helvetica, Arial, sans-serif`
-      ctx.fillText("NVMe  M.2 2280  PCIe 5.0 x4", w * 0.05, h * 0.9)
+      ctx.fillText("2 TB", w * 0.05, h * 0.68)
+      ctx.font = `500 ${h * 0.13}px Inter, Helvetica, Arial, sans-serif`
+      ctx.fillText("NVMe  M.2 2280  PCIe 5.0 x4", w * 0.05, h * 0.87)
+      const rnd = random(9)
+      for (let i = 0; i < 100; i++)
+        if (rnd() > 0.45)
+          ctx.fillRect(
+            w * 0.82 + (i % 10) * w * 0.013,
+            h * 0.18 + Math.floor(i / 10) * w * 0.013,
+            w * 0.013,
+            w * 0.013
+          )
     },
-    [1.3, 0, 0.17],
+    [1.5, 0, 0.165],
     [0, 0, 0],
-    { density: 120 }
+    { density: 260 }
   )
+  compact(stick)
   g.add(stick)
+
   const sink = new THREE.Group()
-  const body = grooved(2.4, 8.6, 0.8, 7)
-  body.applyMatrix4(
-    new THREE.Matrix4().makeBasis(
-      new THREE.Vector3(0, 1, 0),
-      new THREE.Vector3(0, 0, 1),
-      new THREE.Vector3(1, 0, 0)
-    )
+  add(
+    sink,
+    grooved(2.4, 8.6, 0.8, 8).applyMatrix4(ALONG_X),
+    m.anthracite,
+    -4.1,
+    -1.2,
+    0
   )
-  add(sink, body, m.anthracite, -4.1, -1.2, 0)
-  add(sink, box(1.3, 2.4, 0.5, 0.06), m.copper, 3.7, 0, 0.36)
-  decal(sink, 1.1, 0.5, label("M.2", "#1a1208", 0.95), [3.7, 0, 0.62])
-  screwHeads(sink, m, [[3.7, -0.8, 0.66]], [0, 0, 0], 0.2)
+  add(sink, box(1.3, 2.42, 0.5, 0.06), m.copper, 3.7, 0, 0.58)
+  decal(
+    sink,
+    1.1,
+    0.5,
+    label("M.2", "#1a1208", 0.95),
+    [3.7, 0.15, 0.835],
+    [0, 0, 0],
+    { density: 260 }
+  )
+  screwHeads(sink, m, [[3.7, -0.75, 0.84]], [0, 0, 0], 0.2)
   // Wärmeleitpad und Schutzfolie an der Unterseite
-  add(sink, box(6.6, 2, 0.1, 0.02), m.pad, -0.6, 0, -0.04)
-  const foil = new THREE.Group()
-  add(foil, box(7.4, 2.2, 0.02, 0), m.foil, -0.3, 0, -0.1)
-  foil.visible = false
-  sink.add(foil)
+  add(sink, box(6.9, 2.05, 0.1, 0.02), m.pad, -0.6, 0, -0.04)
+  const foil = film(6.9, 2.05, 1.1)
+  const holder = new THREE.Group()
+  holder.rotation.x = Math.PI
+  holder.position.set(-0.6, 0, -0.1)
+  holder.add(foil.group)
+  holder.visible = false
+  compact(sink, [holder])
+  sink.add(holder)
   g.add(sink)
-  return { group: g, stick, sink, foil }
+  return { group: g, stick, sink, foil: holder, peel: foil.peel }
 }

@@ -40,7 +40,7 @@ const PcViewer = () => {
   const [explode, setExplode] = useState(0)
   const [light, setLight] = useState(false)
   const [glow, setGlow] = useState<string | null>(GLOWS[0][1])
-  const [spinning, setSpinning] = useState(true)
+  const [spinning, setSpinning] = useState(false)
   const { state, api } = usePcScene(
     canvas,
     { selected, explode, light, glow, spinning },
@@ -49,11 +49,6 @@ const PcViewer = () => {
   const [full, setFull] = useState(false)
   useFullView(root, full, () => setFull(false))
   const part = PARTS_3D.find(({ id }) => id === selected)
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-      setSpinning(false)
-  }, [])
 
   useEffect(() => {
     api.current?.setFree(full)
@@ -228,10 +223,12 @@ const PcViewer = () => {
             type="button"
             className={cn(
               tool,
-              !spinning && "opacity-50",
-              full && "max-sm:hidden"
+              spinning &&
+                "border-transparent bg-primary-action text-white hover:bg-primary-action hover:text-white",
+              full && part && "max-sm:hidden"
             )}
-            aria-label="Lüfter drehen lassen"
+            aria-label="Lüfter und Luftstrom"
+            title="Lüfter und Luftstrom"
             aria-pressed={spinning}
             onClick={() => setSpinning(!spinning)}
           >
@@ -303,6 +300,8 @@ const PcViewer = () => {
                 <p className="m-0 text-lg text-body-medium">
                   Zieh am PC, um ihn zu drehen. Tipp ein Teil an, um es einzeln
                   zu sehen, oder schieb den Regler und zieh alles auseinander.
+                  Das Lüfter-Symbol zeigt, wie die Luft durch das Gehäuse
+                  strömt.
                 </p>
               </div>
             )}

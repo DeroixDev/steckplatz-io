@@ -1,6 +1,6 @@
-import BuildProgress from "@/components/Guide/BuildProgress"
 import BuildResume from "@/components/Guide/BuildResume"
 import BuildStepCard from "@/components/Guide/BuildStepCard"
+import GuideView from "@/components/Guide/GuideView"
 import HubHero from "@/components/Hero/HubHero"
 import MainArticle from "@/components/MainArticle"
 import { ButtonLink } from "@/components/ui/buttons/Button"
@@ -12,7 +12,7 @@ import { BUILD_PHASES, BUILD_STEPS } from "@/data/build-steps"
 export const metadata = getMetadata({
   path: "/bauanleitung/",
   title: "Bauanleitung in 3D",
-  description: `Einen PC selbst bauen in ${BUILD_STEPS.length} animierten 3D-Schritten, vom Auspacken bis zum ersten Start.`,
+  description: `Einen PC selbst bauen in ${BUILD_STEPS.length} interaktiven 3D-Schritten, vom Auspacken bis zum ersten Start.`,
 })
 
 const Page = () => (
@@ -21,26 +21,28 @@ const Page = () => (
       scene="bauen"
       breadcrumbs={{ path: "/bauanleitung/" }}
       title="PC bauen, Schritt für Schritt"
-      description={`${BUILD_STEPS.length} Schritte vom Karton bis zum ersten Bild, jeder als 3D-Animation. Tipp auf eine Nummer und du siehst genau die Stelle, auf die es ankommt.`}
+      description={`${BUILD_STEPS.length} Schritte vom Karton bis zum ersten Bild, alles in einer durchgehenden 3D-Werkstatt. Zieh die Teile selbst an ihren Platz oder spiel den Schritt ab.`}
       buttons={[
         { href: "#teile", content: "Los geht's" },
         { href: "/bauen/", content: "Alle Artikel" },
       ]}
     />
 
-    <div className="lg:flex lg:gap-12 lg:px-page lg:py-page">
-      <BuildProgress />
-
-      <main className="min-w-0 flex-1 px-4 py-10 lg:p-0">
-        <MainArticle className="max-w-4xl space-y-24">
+    <main>
+      <GuideView>
+        <MainArticle className="space-y-16 px-4 py-10 lg:space-y-24 lg:p-0">
           <BuildResume />
           <p className="text-body-medium">
-            Die Kamera führt dich durch jeden Schritt. Du kannst jederzeit
-            anhalten, zurückspulen und den Blick selbst drehen. Für freie Sicht
-            sind Gehäuseteile manchmal ausgeblendet.
+            Scroll durch die Schritte, die Werkstatt geht mit. Zieh ein Teil, um
+            es selbst einzubauen, und zieh daneben, um den Blick zu drehen. Von
+            allein läuft nichts los.
           </p>
           {BUILD_PHASES.map(({ id, title, description, steps }, i) => (
-            <section key={id} id={id} className="scroll-mt-28 space-y-8">
+            <section
+              key={id}
+              id={id}
+              className="space-y-8 max-split:scroll-mt-[calc(9.5rem+var(--stage))]!"
+            >
               <header className="space-y-2">
                 <p className="text-sm font-semibold tracking-wider text-primary-high-contrast uppercase">
                   Teil {i + 1}
@@ -51,7 +53,7 @@ const Page = () => (
                 </p>
               </header>
               {steps.map((step) => (
-                <BuildStepCard key={step.id} id={step.id} withLink />
+                <BuildStepCard key={step.id} id={step.id} inGuide />
               ))}
             </section>
           ))}
@@ -82,8 +84,8 @@ const Page = () => (
             </div>
           </section>
         </MainArticle>
-      </main>
-    </div>
+      </GuideView>
+    </main>
   </>
 )
 

@@ -20,4 +20,16 @@
    Lets a Button rendered as a non-interactive child (e.g. CardButtonFake inside a
    clickable Card) mirror its hover state from the surrounding card anchor, so hovering
    anywhere on the card is visually identical to hovering the button itself. */
+/* Zwei Spalten: breite Bildschirme und Handys im Querformat */
+@custom-variant split {
+  @media (min-width: 64rem), (max-height: 500px) and (min-width: 600px) {
+    @slot;
+  }
+}
+@custom-variant max-split {
+  @media (max-width: 599.98px),
+    (max-width: 63.99rem) and (min-height: 500.02px) {
+    @slot;
+  }
+}
 @custom-variant hover-link (&:hover, &:where(.group\/link:hover *));

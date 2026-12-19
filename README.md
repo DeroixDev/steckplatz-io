@@ -1,6 +1,6 @@
 # Steckplatz
 
-PC-Building-Guide: kaufen, bauen, Fehler finden. Dazu eine Bauanleitung mit 3D-Animationen, ein Fehlerfinder, Quizfragen, ein Glossar und ein News-Bereich.
+PC-Building-Guide: kaufen, bauen, Fehler finden. Dazu eine interaktive Bauanleitung in 3D, ein Fehlerfinder, Quizfragen, ein Glossar und ein News-Bereich.
 
 Name, Claim und Adresse stehen in `src/lib/constants.ts`. Wortmarke und Zeichen zeichnet `scripts/marke.py`, es schreibt `src/components/Brand/paths.ts` und `app/icon.svg`. Header, Footer, Favicon und die Aufdrucke auf den 3D-Teilen nutzen dieselben Pfade. `favicon.ico`, `apple-icon.png` und `og.png` sind daraus exportiert.
 
@@ -63,9 +63,23 @@ Für einen neuen Artikel kommt in `banners.ts` ein Eintrag `<bereich>-<artikel>`
 
 ### 3D-Modelle und Bauanleitung
 
-`src/three` baut den PC zur Laufzeit aus Maßen und gezeichneten Oberflächen, es gibt keine Modelldateien. `board.ts` und `parts.ts` enthalten die Bauteile, `pc.ts` setzt sie zusammen. three.js wird erst geladen, wenn eine Seite es braucht.
+`src/three` baut den PC zur Laufzeit aus Maßen und gezeichneten Oberflächen, es gibt keine Modelldateien. Alle Maße sind Zentimeter, Bohrungen, Anschlüsse und Schlitze sitzen an den Stellen, an denen sie auch beim echten Teil sitzen. three.js wird erst geladen, wenn eine Seite es braucht.
 
-Die Schritte der Bauanleitung stehen in `src/three/guide/steps.ts`. Jeder Schritt ist eine feste Zeitleiste mit Kamerafahrt, Bewegungen und Nummern. Es läuft immer nur eine Bühne, sie wandert in den sichtbaren Schritt. Vorher und ohne WebGL steht dort das Bild aus `public/anleitung`.
+| Datei in `src/three` | Inhalt                                                                        |
+| -------------------- | ----------------------------------------------------------------------------- |
+| `board.ts`           | Mainboard, CPU, RAM, SSD und die gemeinsamen Maße (`HOLES`, `IO_PORTS`)       |
+| `parts.ts`           | Kühler, Grafikkarte, Netzteil, Gehäuse mit Anschlussblende, Kabel             |
+| `fans.ts`            | Lüfter. Vorn saugt er an, zur Seite mit den Streben bläst er aus              |
+| `ports.ts`           | Buchsen und die passenden Aussparungen der Blende                             |
+| `film.ts`            | Schutzfolien, die sich beim Abziehen aufrollen                                |
+| `pc.ts`              | setzt alles für die Seite 3D-PC zusammen                                      |
+| `guide/world.ts`     | Werkstatt: alle Teile auf der Arbeitsplatte, Parkplätze, Werkzeug, Übergänge  |
+| `guide/steps.ts`     | die Schritte: Blickwinkel, Bewegungen, Nummern                                |
+| `guide/player.ts`    | zeichnet einen Schritt zu einer Sekunde, blendet Schritte über, findet Griffe |
+
+Es gibt eine Werkstatt für alle Schritte. Was ein Schritt nicht einbaut, liegt an seinem Platz auf der Platte. Beim Wechsel wandern Teile und Kamera von der alten in die neue Lage, deshalb gibt es keine Schnitte. Die Kamera wechselt innerhalb eines Schritts nur, wenn in `camera` ein zweiter Eintrag steht. Das ist für Stellen gedacht, die sonst verdeckt wären.
+
+Nichts startet von selbst und nichts wiederholt sich. Die Zeit läuft nur beim Abspielen, beim Spulen oder wenn jemand ein Teil im Bild zieht (`src/components/Guide/stepPlayer.ts`). Vorher und ohne WebGL steht das Bild aus `public/anleitung` da.
 
 Bauschritte und 3D-PC haben ein Vollbild (`src/hooks/useFullView.ts`). Dort steht nichts im Bild, Steuerung und Erklärung liegen darunter, im Querformat daneben.
 
