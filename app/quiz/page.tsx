@@ -1,15 +1,19 @@
 import HubHero from "@/components/Hero/HubHero"
+import JsonLd from "@/components/JsonLd"
 import MainArticle from "@/components/MainArticle"
 import QuizHub from "@/components/Quiz/QuizHub"
 
 import { getMetadata } from "@/lib/utils/metadata"
+import { pageSchema } from "@/lib/utils/schema"
 
-export const metadata = getMetadata({
+const META = {
   path: "/quiz/",
   title: "Quiz",
   description:
     "Teste dein PC-Wissen in vier kurzen Runden, jede Antwort wird erklärt.",
-})
+}
+
+export const metadata = getMetadata(META)
 
 const Page = () => (
   <>
@@ -21,6 +25,7 @@ const Page = () => (
     />
     <main className="px-page py-page">
       <MainArticle>
+        <JsonLd data={pageSchema({ ...META, type: "WebPage" })} />
         <QuizHub />
       </MainArticle>
     </main>

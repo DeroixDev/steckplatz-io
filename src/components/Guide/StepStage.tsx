@@ -25,7 +25,9 @@ import { cn } from "@/lib/utils/cn"
 import {
   grab,
   hint,
+  markFound,
   orbit,
+  probe,
   pull,
   register,
   release,
@@ -68,6 +70,15 @@ type StepStageProps = {
   demo?: number
   /** Beim Üben: der Schritt ist geschafft */
   onDone?: () => void
+  /**
+   * Suchbild: Antippen statt Ziehen meldet, welcher Fehler dort liegt
+   * (oder null) und wo getippt wurde, in Pixeln.
+   */
+  onTap?: (hit: string | null, x: number, y: number) => void
+  /** Suchbild: diese Fehler sind gefunden und werden behoben gezeigt */
+  found?: string[]
+  /** Ohne Leiste mit Abspielen, Regler und Vollbild */
+  bare?: boolean
 }
 
 const round =
@@ -92,6 +103,9 @@ const StepStage = ({
   practice = false,
   demo = 0,
   onDone,
+  onTap,
+  found,
+  bare = false,
 }: StepStageProps) => {
   const box = useRef<HTMLDivElement>(null)
   const bar = useRef<HTMLInputElement>(null)
@@ -118,6 +132,11 @@ const StepStage = ({
   const holding = useRef(false)
   /** Finger, die gerade den Blick drehen */
   const looking = useRef(new Map<number, [number, number]>())
+  /** Wo ein Antippen begann; weiter als ein paar Pixel ist es Umschauen */
+  const tap = useRef<{ id: number; x: number; y: number } | null>(null)
+  const tapped = useRef(onTap)
+  tapped.current = onTap
+  const foundKey = found?.join() ?? ""
 
   useEffect(() => {
     if (!box.current) return
@@ -179,6 +198,12 @@ const StepStage = ({
     setStep(slot.current, id)
     if (practice && demo) replay(slot.current)
   }, [id, practice, demo])
+
+  // Gefundene Fehler an die Bühne geben, auch sobald sie geladen ist
+  useEffect(() => {
+    if (slot.current && found) markFound(slot.current, found)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [foundKey, state === "ende"])
 
   // Pfeil zeigt, welches Teil wohin will, sobald der Schritt bereitsteht
   useEffect(() => {
@@ -256,7 +281,9 @@ const StepStage = ({
           ref={box}
           title={
             live && state === "ende"
-              ? "Ziehen zum Umschauen, Mausrad oder zwei Finger zum Zoomen"
+              ? onTap
+                ? "Antippen, was falsch ist. Ziehen zum Umschauen, Mausrad oder zwei Finger zum Zoomen"
+                : "Ziehen zum Umschauen, Mausrad oder zwei Finger zum Zoomen"
               : undefined
           }
           className={cn(
@@ -269,12 +296,18 @@ const StepStage = ({
             // Im 3D-Fenster scrollt die Seite nicht. Fertig gespielt dreht
             // Wischen den Blick, zwei Finger zoomen.
             live && "touch-none",
-            live && state === "ende" && "cursor-grab active:cursor-grabbing"
+            live &&
+              state === "ende" &&
+              (onTap
+                ? "cursor-crosshair"
+                : "cursor-grab active:cursor-grabbing")
           )}
           onPointerDown={(e) => {
             if (!slot.current || e.button > 0) return
             const [x, y] = spot(e)
             if (state === "ende") {
+              tap.current =
+                looking.current.size === 0 ? { id: e.pointerId, x, y } : null
               looking.current.set(e.pointerId, [x, y])
               e.currentTarget.setPointerCapture(e.pointerId)
               return
@@ -291,6 +324,9 @@ const StepStage = ({
             const seen = looking.current
             const was = seen.get(e.pointerId)
             if (was) {
+              const start = tap.current
+              if (start && Math.hypot(x - start.x, y - start.y) > 6)
+                tap.current = null
               if (seen.size === 2) {
                 // Zwei Finger: Abstand ändern zoomt
                 const [other] = [...seen].filter(([id]) => id !== e.pointerId)
@@ -308,12 +344,19 @@ const StepStage = ({
           }}
           onPointerUp={(e) => {
             looking.current.delete(e.pointerId)
+            const start = tap.current
+            tap.current = null
+            if (start?.id === e.pointerId && tapped.current && slot.current) {
+              const [x, y] = spot(e)
+              tapped.current(probe(slot.current, x, y), x, y)
+            }
             if (!holding.current || !slot.current) return
             holding.current = false
             release(slot.current)
           }}
           onPointerCancel={(e) => {
             looking.current.delete(e.pointerId)
+            tap.current = null
             if (!holding.current || !slot.current) return
             holding.current = false
             release(slot.current)
@@ -322,7 +365,11 @@ const StepStage = ({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={asset(`/anleitung/${id}.webp`)}
-            alt={`${title}. Markiert sind: ${legend.join("; ")}`}
+            alt={
+              legend.length
+                ? `${title}. Markiert sind: ${legend.join("; ")}`
+                : title
+            }
             width={1200}
             height={900}
             loading={priority ? "eager" : "lazy"}
@@ -422,7 +469,7 @@ const StepStage = ({
           </button>
         )}
       </div>
-      {state !== "fehler" && !practice && (
+      {state !== "fehler" && !practice && !bare && (
         <div className="flex items-center gap-2 border-b px-3 py-2 md:gap-3 md:px-5">
           <button
             type="button"

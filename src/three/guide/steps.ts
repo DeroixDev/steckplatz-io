@@ -896,6 +896,146 @@ export const MOTIONS: Record<string, Motion> = {
   },
 }
 
+// ---------- Suchbild: ein fertiger PC mit eingebauten Fehlern
+
+/**
+ * Ein Fehler im Suchbild. `items` sind die Teile, auf die man tippen muss;
+ * auch ausgeblendete Teile haben dort eine Hülle. `set` zeigt den Fehler bei
+ * 0 und den behobenen Zustand bei 1.
+ */
+export type SearchFault = {
+  items: (w: World) => THREE.Object3D[]
+  set: (w: World, k: number) => void
+}
+
+/** Wann ein Fehler gefunden wurde, in Sekunden der Werkstattuhr */
+export const FOUND = new Map<string, number>()
+const fixed = (w: World, id: string) => {
+  const at = FOUND.get(id)
+  if (at === undefined) return 0
+  return THREE.MathUtils.smootherstep(w.clock - at, 0, 0.9)
+}
+/**
+ * Fehlende Teile bleiben an ihrem Platz, nur ihre Kinder sind unsichtbar.
+ * Ausgeblendete Teile würde die Werkstatt sonst auf ihren Parkplatz legen,
+ * und das Antippen fände sie dort statt an der leeren Stelle.
+ */
+const appear = (w: World, k: number, items: THREE.Object3D[]) =>
+  items.forEach((item) => {
+    item.visible = true
+    item.children.forEach((child) =>
+      child.traverse((part) => (part.visible = k > 0))
+    )
+    if (k > 0) w.fade(item, Math.max(k, 0.004))
+  })
+
+export const SEARCH_FAULTS: Record<string, SearchFault> = {
+  eps: {
+    items: (w) => [w.cablePlugs.eps],
+    set: (w, k) => w.cable("eps", { grow: 1, feed: lerp(0.55, 1, k), plug: k }),
+  },
+  "gpu-strom": {
+    items: (w) => [w.cablePlugs.gpu],
+    set: (w, k) => w.cable("gpu", { grow: 1, feed: lerp(0.55, 1, k), plug: k }),
+  },
+  ram: {
+    items: (w) => w.ram,
+    set: (w, k) =>
+      w.ram.forEach((item, i) => {
+        item.position.x = lerp(
+          [RAM_X[0], RAM_X[1]][i],
+          [RAM_X[1], RAM_X[3]][i],
+          k
+        )
+        item.position.z += Math.sin(k * Math.PI) * 4
+      }),
+  },
+  atx: {
+    items: (w) => [w.cablePlugs.atx],
+    set: (w, k) => w.cable("atx", { grow: 1, feed: 1, plug: lerp(0.55, 1, k) }),
+  },
+  kartenschrauben: {
+    items: (w) => w.cardScrews,
+    set: (w, k) => {
+      appear(w, k, w.cardScrews)
+      w.cardScrews.forEach((item) => (item.position.x -= (1 - k) * 3))
+    },
+  },
+  frontpanel: {
+    items: (w) => Object.values(w.plugs),
+    set: (w, k) => {
+      const plugs = Object.values(w.plugs)
+      appear(w, k, plugs)
+      plugs.forEach((item) => (item.position.z += (1 - k) * 2))
+    },
+  },
+  blende: {
+    items: (w) => [w.shield],
+    set: (w, k) => {
+      appear(w, k, [w.shield])
+      w.shield.position.x -= (1 - k) * 4
+    },
+  },
+  monitor: {
+    items: (w) => [w.video],
+    set: (w, k) => {
+      w.video.position.y += (1 - k) * (BY - 4.9 - (BY + -18 - 0.55))
+      w.video.position.z += (1 - k) * -2.2
+    },
+  },
+  "netzteil-schrauben": {
+    items: (w) => w.psuScrews,
+    set: (w, k) => {
+      appear(w, k, w.psuScrews)
+      w.psuScrews.forEach((item) => (item.position.x -= (1 - k) * 3))
+    },
+  },
+}
+
+/** Welche Fehler in welcher Runde stecken */
+export const SEARCH_ROUNDS = [
+  ["eps", "gpu-strom", "ram"],
+  ["atx", "kartenschrauben", "frontpanel"],
+  ["blende", "monitor", "netzteil-schrauben"],
+]
+
+const searchRound = (round: number, camera: CameraKey): Motion => ({
+  duration: 0.01,
+  poster: 0.01,
+  camera: [camera],
+  marks: [],
+  run: (w) => {
+    const back = round === 2
+    w.base.rotation.y = back ? deg(104) : -0.3
+    built(w, 6, false)
+    if (back) show(w.glass, w.desk, w.video, w.cord)
+    else w.cover.visible = false
+    clear(w)
+    for (const id of SEARCH_ROUNDS[round]) {
+      const k = fixed(w, id)
+      SEARCH_FAULTS[id].set(w, k)
+      if (k > 0)
+        w.glow(
+          k *
+            (1 -
+              THREE.MathUtils.smoothstep(w.clock - FOUND.get(id)!, 1.6, 3.2)) +
+            0.35 * k,
+          ...SEARCH_FAULTS[id].items(w)
+        )
+    }
+  },
+})
+
+/** Offene Seite, schräg von vorn: alles im Innenraum ist zu sehen */
+const INSIDE: CameraKey = [0, 4, 8, 118, "welt", [CASE_AT[0] + 2, 30, -10]]
+const BACK: CameraKey = [0, 0, 16, 118, "welt", [CASE_AT[0], 23, 2]]
+
+Object.assign(MOTIONS, {
+  "suchbild-1": searchRound(0, INSIDE),
+  "suchbild-2": searchRound(1, INSIDE),
+  "suchbild-3": searchRound(2, BACK),
+})
+
 /** Schritte, in denen Luft strömt: Lüfter laufen ab dieser Sekunde */
 export const FANS_FROM: Record<string, number> = {
   "kuehler-luefter": 7.8,

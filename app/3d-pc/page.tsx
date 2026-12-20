@@ -1,18 +1,23 @@
 import PageHero from "@/components/Hero/PageHero"
+import JsonLd from "@/components/JsonLd"
 import MainArticle from "@/components/MainArticle"
 import PcViewer from "@/components/Pc3d/PcViewer"
 
 import { getMetadata } from "@/lib/utils/metadata"
+import { pageSchema } from "@/lib/utils/schema"
 
-export const metadata = getMetadata({
+const META = {
   path: "/3d-pc/",
   title: "PC in 3D",
   description:
     "Ein 3D-Sandkasten für deinen PC: Gehäuse, Kühler, Grafikkarte nach Maß, Riser, RAM, Netzteil, Kabel und Licht frei kombinieren. Die Passprüfung zeigt, was nicht passt.",
-})
+}
+
+export const metadata = getMetadata(META)
 
 const Page = () => (
   <MainArticle>
+    <JsonLd data={pageSchema({ ...META, type: "WebPage" })} />
     <PageHero
       breadcrumbs={{ path: "/3d-pc/" }}
       title="PC in 3D"

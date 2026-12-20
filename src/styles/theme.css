@@ -268,6 +268,22 @@
     }
   }
 
+  /* Suchbild: Fehlgriff blitzt kurz auf und verschwindet */
+  @keyframes miss {
+    0% {
+      opacity: 0;
+      scale: 0.6;
+    }
+    20% {
+      opacity: 1;
+      scale: 1;
+    }
+    100% {
+      opacity: 0;
+      scale: 1.15;
+    }
+  }
+
   @keyframes spin {
     from {
       transform: rotate(0deg);

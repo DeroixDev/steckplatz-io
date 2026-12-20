@@ -2,18 +2,23 @@ import BuildResume from "@/components/Guide/BuildResume"
 import BuildStepCard from "@/components/Guide/BuildStepCard"
 import GuideView from "@/components/Guide/GuideView"
 import HubHero from "@/components/Hero/HubHero"
+import JsonLd from "@/components/JsonLd"
 import MainArticle from "@/components/MainArticle"
 import { ButtonLink } from "@/components/ui/buttons/Button"
 
 import { getMetadata } from "@/lib/utils/metadata"
+import { pageSchema } from "@/lib/utils/schema"
+import { getFullUrl } from "@/lib/utils/url"
 
 import { BUILD_PHASES, BUILD_STEPS } from "@/data/build-steps"
 
-export const metadata = getMetadata({
+const META = {
   path: "/bauanleitung/",
   title: "Bauanleitung in 3D",
   description: `Einen PC selbst bauen in ${BUILD_STEPS.length} interaktiven 3D-Schritten, vom Auspacken bis zum ersten Start.`,
-})
+}
+
+export const metadata = getMetadata(META)
 
 const Page = () => (
   <>
@@ -31,6 +36,21 @@ const Page = () => (
     <main>
       <GuideView>
         <MainArticle className="space-y-16 px-4 py-10 lg:space-y-24 lg:p-0">
+          <JsonLd
+            data={pageSchema({
+              ...META,
+              type: "HowTo",
+              extra: {
+                step: BUILD_STEPS.map(({ id, title, text }, i) => ({
+                  "@type": "HowToStep",
+                  position: i + 1,
+                  name: title,
+                  text,
+                  url: getFullUrl(`/bauanleitung/#${id}`),
+                })),
+              },
+            })}
+          />
           <BuildResume />
           <p className="text-body-medium">
             Scroll durch die Schritte, die Werkstatt geht mit. Jeder neue

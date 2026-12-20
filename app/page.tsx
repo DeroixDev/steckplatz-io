@@ -9,6 +9,7 @@ import Overview from "@/components/Home/Overview"
 import PricePanel from "@/components/Home/PricePanel"
 import ToolTeaser from "@/components/Home/ToolTeaser"
 import Illustration from "@/components/Illustration"
+import JsonLd from "@/components/JsonLd"
 import MainArticle from "@/components/MainArticle"
 import NewsCard from "@/components/News/NewsCard"
 import { Alert } from "@/components/ui/alert"
@@ -28,6 +29,7 @@ import { BaseLink } from "@/components/ui/Link"
 import { Section, SectionHeader } from "@/components/ui/section"
 
 import { getMetadata } from "@/lib/utils/metadata"
+import { pageSchema, siteSchema } from "@/lib/utils/schema"
 
 import { SITE_CLAIM, SITE_TITLE } from "@/lib/constants"
 
@@ -35,12 +37,14 @@ import { getNews } from "@/lib/content"
 
 const TopicCarousel = dynamic(() => import("@/components/Home/TopicCarousel"))
 
-export const metadata = getMetadata({
+const META = {
   path: "/",
   title: `${SITE_TITLE}: ${SITE_CLAIM}`,
   description:
     "PC selbst bauen leicht gemacht: Bauteile verstehen, richtig kaufen, Schritt für Schritt zusammenbauen und Fehler finden.",
-})
+}
+
+export const metadata = getMetadata(META)
 
 const PATHS = [
   {
@@ -88,6 +92,9 @@ const Page = () => {
       </Alert>
 
       <MainArticle className="flex w-full flex-col items-center">
+        <JsonLd
+          data={[siteSchema(), pageSchema({ ...META, type: "WebPage" })]}
+        />
         <HomeHero />
 
         <div className="my-16 w-full space-y-24 px-4 md:px-10 lg:my-24 lg:space-y-32">

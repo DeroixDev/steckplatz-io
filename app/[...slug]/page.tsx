@@ -3,9 +3,11 @@ import { notFound } from "next/navigation"
 
 import CategoryPage from "@/components/Guide/CategoryPage"
 import SectionHub from "@/components/Guide/SectionHub"
+import JsonLd from "@/components/JsonLd"
 import MdComponents from "@/components/MdComponents"
 
 import { getMetadata } from "@/lib/utils/metadata"
+import { articleSchema, pageSchema } from "@/lib/utils/schema"
 
 import { getArticle, getCategory, getSection, GUIDE } from "@/data/guide"
 
@@ -46,39 +48,85 @@ const Page = async ({ params }: Props) => {
   const { section, category, path, id } = resolve(slug)
 
   if (section && category)
-    return <CategoryPage section={section} category={category} />
-  if (section && slug.length === 1) return <SectionHub section={section} />
+    return (
+      <>
+        <JsonLd
+          data={pageSchema({
+            path,
+            title: category.title,
+            description: category.description,
+            type: "CollectionPage",
+          })}
+        />
+        <CategoryPage section={section} category={category} />
+      </>
+    )
+  if (section && slug.length === 1)
+    return (
+      <>
+        <JsonLd
+          data={pageSchema({
+            path,
+            title: section.title,
+            description: section.description,
+            type: "CollectionPage",
+          })}
+        />
+        <SectionHub section={section} />
+      </>
+    )
   if (!hasMarkdown(id)) notFound()
 
   const { source, frontmatter, minutes } = readMarkdown(id)
   const { content, toc } = await compile(source, id, MdComponents)
 
   const article = getArticle(path)
+  // Datum und Quellen für Suchmaschinen und KI-Suchen, sichtbar steht beides auch im Artikel
+  const schema = (
+    <JsonLd
+      data={articleSchema({
+        path,
+        title: frontmatter.title,
+        description: frontmatter.description,
+        published: frontmatter.published,
+        modified: frontmatter.updated,
+        sections: toc.map(({ title }) => title),
+        citations: frontmatter.sources,
+        news: slug[0] === "news",
+      })}
+    />
+  )
   if (article)
     return (
-      <ArticleLayout
-        article={article}
-        frontmatter={frontmatter}
-        toc={toc}
-        minutes={minutes}
-      >
-        {content}
-      </ArticleLayout>
+      <>
+        {schema}
+        <ArticleLayout
+          article={article}
+          frontmatter={frontmatter}
+          toc={toc}
+          minutes={minutes}
+        >
+          {content}
+        </ArticleLayout>
+      </>
     )
 
   if (slug[0] === "news")
     return (
-      <NewsLayout
-        path={path}
-        frontmatter={frontmatter}
-        toc={toc}
-        minutes={minutes}
-        more={getNews()
-          .filter(({ href }) => href !== path)
-          .slice(0, 2)}
-      >
-        {content}
-      </NewsLayout>
+      <>
+        {schema}
+        <NewsLayout
+          path={path}
+          frontmatter={frontmatter}
+          toc={toc}
+          minutes={minutes}
+          more={getNews()
+            .filter(({ href }) => href !== path)
+            .slice(0, 2)}
+        >
+          {content}
+        </NewsLayout>
+      </>
     )
 
   return (

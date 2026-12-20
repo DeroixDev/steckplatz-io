@@ -142,6 +142,11 @@ const FaultFinder = () => {
               </ol>
               <div className="mt-auto flex flex-wrap gap-4 pt-8">
                 <ButtonLink href={node.href}>{node.linkLabel}</ButtonLink>
+                {node.codes && node.codes !== node.href && (
+                  <ButtonLink href={node.codes} variant="outline">
+                    Code nachschlagen
+                  </ButtonLink>
+                )}
                 <Button
                   variant="outline"
                   isSecondary

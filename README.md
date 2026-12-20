@@ -153,10 +153,50 @@ Feeds und Stichwörter stehen in `scripts/news/feeds.ts`. `pnpm news --auswahl` 
 
 Die Preisreihen in `src/data/prices.ts` werden von Hand gepflegt, jeder Wert mit Quelle.
 
+## Eigener Server (Oracle Cloud)
+
+Die Seite ist reines HTML, auf dem Server läuft nur nginx. Alles Nötige liegt in `deploy/`.
+
+**1. Ports öffnen.** In der Oracle-Konsole unter Networking, Virtual Cloud Networks, Security List der Instanz zwei Ingress-Regeln anlegen: Quelle `0.0.0.0/0`, TCP, Zielport 80 und 443. Die Firewall auf dem Server selbst öffnet das Skript im nächsten Schritt.
+
+**2. Domain verbinden.** Beim Domain-Anbieter einen A-Eintrag für `deine-domain.de` und `www.deine-domain.de` auf die öffentliche IP der Instanz setzen. Erst wenn beide auflösen, klappt das Zertifikat.
+
+**3. Server einrichten**, einmalig:
+
+```bash
+scp -r deploy ubuntu@<IP>:~
+ssh ubuntu@<IP> 'sudo bash deploy/server-einrichten.sh deine-domain.de du@beispiel.de'
+```
+
+Das installiert nginx und certbot, öffnet 80 und 443 in iptables (Ubuntu) oder firewalld (Oracle Linux), legt `/var/www/steckplatz` an und holt ein Let's-Encrypt-Zertifikat, das sich selbst verlängert. `www` leitet auf die Adresse ohne `www`.
+
+**4. Hochladen**, vom eigenen Rechner:
+
+```bash
+SERVER=ubuntu@<IP> DOMAIN=deine-domain.de ./deploy/hochladen.sh
+```
+
+Baut mit `NEXT_PUBLIC_SITE_URL=https://deine-domain.de` und kopiert `out/` per rsync. Automatisch bei jedem Push geht es mit `.github/workflows/server.yml`: Secrets `SERVER_HOST`, `SERVER_USER`, `SERVER_SSH_KEY` (privater Schlüssel, dessen öffentlicher Teil auf dem Server in `~/.ssh/authorized_keys` steht) und die Variable `DOMAIN` anlegen. Ohne sie wird der Lauf übersprungen.
+
+Ist `DOMAIN` gesetzt, zeigen auch die GitHub-Pages-Fassung, Sitemap und llms.txt auf die eigene Domain. Läuft der Server, schaltest du Pages am besten ab, damit es nur eine Adresse gibt.
+
+## Suchmaschinen und KI-Suche
+
+Was die Seite dafür mitbringt:
+
+- **Sitemap** mit Änderungsdatum jedes Artikels und **robots.txt**, die Suchmaschinen und die Crawler der KI-Suchen (OpenAI, Anthropic, Perplexity und andere) ausdrücklich zulässt. Wer das Training von Sprachmodellen nicht will, sperrt in `app/robots.ts` GPTBot, ClaudeBot, Google-Extended, Applebot-Extended und CCBot; die Suchcrawler sollten offen bleiben, sie bringen die Besucher.
+- **Strukturierte Daten** (JSON-LD) auf jeder Seite: TechArticle mit Datum und Quellen, Brotkrumen, HowTo für die Bauanleitung, Begriffsliste fürs Glossar. Sie beschreiben nur, was sichtbar auf der Seite steht.
+- **llms.txt** als Übersicht und **llms-full.txt** mit allen Artikeln als reinem Text, für Programme, die kein JavaScript ausführen.
+- Echte Überschriften, Datumsangaben und Quellen in jedem Artikel. Das zählt für KI-Antworten mehr als jede Datei: zitiert wird, was eine Frage klar und belegt beantwortet.
+
+Nach dem Start: die Domain in der [Google Search Console](https://search.google.com/search-console) und den [Bing Webmaster Tools](https://www.bing.com/webmasters) bestätigen und dort `https://deine-domain.de/sitemap.xml` einreichen. Bing speist auch Copilot und andere KI-Suchen. Mit einem selbst gewählten `INDEXNOW_KEY` meldet `hochladen.sh` neue Seiten zusätzlich sofort per IndexNow.
+
+Eine Garantie, in KI-Antworten genannt zu werden, gibt es nicht. Die Seite ist technisch so offen und lesbar wie möglich, der Rest hängt an Inhalten, Links von anderen Seiten und Zeit.
+
 ## Vor der Veröffentlichung
 
 - `public/content/impressum` und `public/content/datenschutz` sind Entwürfe mit Platzhaltern
-- `NEXT_PUBLIC_SITE_URL` setzen
+- `NEXT_PUBLIC_SITE_URL` setzen (macht `deploy/hochladen.sh` von selbst)
 
 ## Lizenz
 

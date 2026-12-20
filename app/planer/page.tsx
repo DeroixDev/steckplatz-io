@@ -1,18 +1,23 @@
 import PageHero from "@/components/Hero/PageHero"
+import JsonLd from "@/components/JsonLd"
 import MainArticle from "@/components/MainArticle"
 import PcPlanner from "@/components/Tools/PcPlanner"
 
 import { getMetadata } from "@/lib/utils/metadata"
+import { pageSchema } from "@/lib/utils/schema"
 
-export const metadata = getMetadata({
+const META = {
   path: "/planer/",
   title: "PC-Planer",
   description:
     "Prüf vor dem Bestellen, ob deine PC-Teile zusammenpassen und welches Netzteil du brauchst.",
-})
+}
+
+export const metadata = getMetadata(META)
 
 const Page = () => (
   <MainArticle>
+    <JsonLd data={pageSchema({ ...META, type: "WebPage" })} />
     <PageHero
       breadcrumbs={{ path: "/planer/" }}
       title="PC-Planer"

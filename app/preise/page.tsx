@@ -1,4 +1,5 @@
 import PageHero from "@/components/Hero/PageHero"
+import JsonLd from "@/components/JsonLd"
 import MainArticle from "@/components/MainArticle"
 import GpuPriceChart from "@/components/Tools/GpuPriceChart"
 import { Alert, AlertContent, AlertTitle } from "@/components/ui/alert"
@@ -24,20 +25,24 @@ import {
 import { formatDate } from "@/lib/utils/date"
 import { getMetadata } from "@/lib/utils/metadata"
 import { formatEuro } from "@/lib/utils/numbers"
+import { pageSchema } from "@/lib/utils/schema"
 
 import { FORECASTS, GPU_PRICES, RAM_PRICES } from "@/data/prices"
 
-export const metadata = getMetadata({
+const META = {
   path: "/preise/",
   title: "Preisentwicklung",
   description:
     "Wie sich die Preise für Grafikkarten und Arbeitsspeicher entwickeln und was Marktforscher erwarten.",
-})
+}
+
+export const metadata = getMetadata(META)
 
 const maxRam = Math.max(...RAM_PRICES.ranges.map(({ high }) => high))
 
 const Page = () => (
   <MainArticle>
+    <JsonLd data={pageSchema({ ...META, type: "WebPage" })} />
     <PageHero
       breadcrumbs={{ path: "/preise/" }}
       title="Preisentwicklung"

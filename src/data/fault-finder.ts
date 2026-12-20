@@ -7,6 +7,8 @@ export type FaultResult = {
   checks: string[]
   href: string
   linkLabel: string
+  /** Passende Stelle im Code-Nachschlager */
+  codes?: string
 }
 export type FaultQuestion = {
   type: "question"
@@ -34,7 +36,8 @@ const result = (
   text: string,
   checks: string[],
   href: string,
-  linkLabel = "Zum ausführlichen Artikel"
+  linkLabel = "Zum ausführlichen Artikel",
+  codes?: string
 ): FaultResult => ({
   type: "result",
   title,
@@ -42,7 +45,10 @@ const result = (
   checks,
   href,
   linkLabel,
+  codes,
 })
+const C = "/fehlercodes/"
+const ARTICLE = "Zum ausführlichen Artikel"
 const S = "/fehler/startprobleme"
 const A = "/fehler/abstuerze"
 const L = "/fehler/leistung-und-temperatur"
@@ -86,6 +92,7 @@ export const FAULT_TREE: Record<string, FaultNode> = {
     [
       ["Ja, beides geprüft", "schwarz-led"],
       ["Nein oder unsicher", "r-kabel"],
+      ["Er piept beim Start", "r-piep"],
     ],
     "Gemeint sind der breite 24-Pin-Stecker und der 8-Pin-Stecker für die CPU oben links."
   ),
@@ -96,9 +103,11 @@ export const FAULT_TREE: Record<string, FaultNode> = {
       ["DRAM", "r-ram"],
       ["VGA", "r-gpu"],
       ["CPU", "r-cpu"],
+      ["BOOT", "r-boot"],
+      ["Eine zweistellige Anzeige zeigt einen Code", "r-postcode"],
       ["Keine oder nicht vorhanden", "r-training"],
     ],
-    "Meist vier kleine LEDs mit CPU, DRAM, VGA und BOOT am rechten Rand."
+    "Meist vier kleine LEDs mit CPU, DRAM, VGA und BOOT am rechten Rand. Teurere Boards haben zusätzlich eine zweistellige Anzeige."
   ),
   "schwarz-alt": ask("Was hast du zuletzt verändert?", "werkzeug", [
     ["BIOS-Einstellungen oder RAM-Profil", "r-cmos"],
@@ -183,7 +192,9 @@ export const FAULT_TREE: Record<string, FaultNode> = {
       "Mit nur einem Riegel im zweiten Slot testen, dann mit dem anderen",
       "BIOS zurücksetzen",
     ],
-    `${S}/kein-bild/`
+    `${S}/kein-bild/`,
+    ARTICLE,
+    `${C}#dram`
   ),
   "r-gpu": result(
     "Grafikkarte wird nicht erkannt",
@@ -193,7 +204,9 @@ export const FAULT_TREE: Record<string, FaultNode> = {
       "Stromstecker ohne Spalt eingesteckt",
       "Wenn die CPU eine eigene Grafikeinheit hat: ohne Karte am Mainboard testen",
     ],
-    `${S}/kein-bild/`
+    `${S}/kein-bild/`,
+    ARTICLE,
+    `${C}#vga`
   ),
   "r-cpu": result(
     "CPU oder BIOS-Version",
@@ -203,7 +216,43 @@ export const FAULT_TREE: Record<string, FaultNode> = {
       "BIOS Flashback nutzen, wenn vorhanden",
       "8-Pin-Stecker und Kontakte im Sockel kontrollieren",
     ],
-    "/grundlagen/kompatibilitaet/sockel-und-chipsatz/"
+    "/grundlagen/kompatibilitaet/sockel-und-chipsatz/",
+    ARTICLE,
+    `${C}#cpu`
+  ),
+  "r-boot": result(
+    "Kein startfähiges Laufwerk",
+    "Die Hardware ist durch, es fehlt nur etwas, von dem der PC starten kann.",
+    [
+      "Im BIOS nachsehen, ob die SSD erkannt wird",
+      "M.2-SSD fest im Slot und verschraubt, SATA-Laufwerk mit Daten- und Stromkabel",
+      "Installations-Stick in einen hinteren USB-Port stecken und als Startlaufwerk wählen",
+    ],
+    "/bauen/erster-start/windows-installieren/",
+    ARTICLE,
+    `${C}#boot`
+  ),
+  "r-postcode": result(
+    "Den Code nachschlagen",
+    "Die Anzeige verrät, bei welchem Schritt der Start hängt. Ein Code, der bleibt, ist der wichtige; durchlaufende Codes sind normal.",
+    [
+      "Notieren, welcher Code am Ende stehen bleibt",
+      "Im Nachschlager eingeben, er nennt Bereich und Ursache",
+      "Im Handbuch des Boards gegenlesen, die Tabellen unterscheiden sich je Hersteller",
+    ],
+    `${C}#code`,
+    "Code nachschlagen"
+  ),
+  "r-piep": result(
+    "Die Pieptöne verraten das Bauteil",
+    "Viele Boards melden fehlenden RAM oder fehlende Grafik mit einem Tonmuster, bevor ein Bild kommt.",
+    [
+      "Muster zählen: wie viele Töne, kurz oder lang, wiederholt es sich?",
+      "Im Nachschlager das Muster deines BIOS anhören und vergleichen",
+      "Meist geht es um RAM oder Grafikkarte: beide neu einsetzen",
+    ],
+    `${C}#piepen`,
+    "Piepcode nachschlagen"
   ),
   "r-training": result(
     "Geduld, dann Minimalsystem",

@@ -14,6 +14,7 @@
     --disabled: var(--gray-400);
 
     --background: var(--paper);
+    --grid-line: hsla(165, 30%, 30%, 0.075);
     --background-highlight: 158, 20%, 89.5%;
     --background-low: 158, 16%, 86.5%;
     --background-medium: 158, 13%, 81%;
@@ -108,6 +109,7 @@
     --disabled: var(--gray-500);
 
     --background: var(--paper-dark);
+    --grid-line: hsla(180, 40%, 75%, 0.05);
     --background-highlight: 196, 18%, 13%;
     --background-low: var(--gray-700);
     --background-medium: var(--gray-600);

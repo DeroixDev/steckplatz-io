@@ -4,7 +4,14 @@ import { applyTheme, createMaterials, tileable } from "../kit"
 import { createStage } from "../stage"
 
 import { createHighlight, type Glow } from "./highlight"
-import { type CameraKey, FANS_FROM, MOTIONS } from "./steps"
+import {
+  type CameraKey,
+  FANS_FROM,
+  FOUND,
+  MOTIONS,
+  SEARCH_FAULTS,
+  SEARCH_ROUNDS,
+} from "./steps"
 import { createWorld, type Snapshot } from "./world"
 
 export type MarkView = {
@@ -250,9 +257,60 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
     }
   }
 
+  // ---------- Suchbild
+  const ray = new THREE.Raycaster()
+  const ndc = new THREE.Vector2()
+  const hull = new THREE.Box3()
+  const ball = new THREE.Sphere()
+  const round = () => SEARCH_ROUNDS[Number(id.split("-")[1]) - 1] ?? []
+
+  /**
+   * Welcher Fehler liegt unter dem Punkt (0 bis 1 im Bild)? Jeder Fehler ist
+   * eine Kugel um seine Teile, dazu etwas Spielraum für Finger.
+   */
+  const pick = (x: number, y: number) => {
+    ray.setFromCamera(ndc.set(x * 2 - 1, 1 - y * 2), camera)
+    const height =
+      2 *
+      camera.position.distanceTo(view.target) *
+      Math.tan(rad(camera.fov / 2))
+    // Rund 5 % der Bildhöhe, so trifft auch ein Finger kleine Teile
+    const slack = height * 0.05
+    // Noch offene Fehler gehen vor: liegen zwei übereinander, ist der
+    // gefundene sonst im Weg
+    let best: string | null = null
+    let closest = 1
+    let done: string | null = null
+    let near = 1
+    for (const fault of round()) {
+      hull.makeEmpty()
+      for (const item of SEARCH_FAULTS[fault].items(world))
+        hull.expandByObject(item)
+      if (hull.isEmpty()) continue
+      hull.getBoundingSphere(ball)
+      const score =
+        ray.ray.distanceToPoint(ball.center) /
+        (Math.min(ball.radius, 9) + slack)
+      if (FOUND.has(fault)) {
+        if (score < near) [near, done] = [score, fault]
+      } else if (score < closest) [closest, best] = [score, fault]
+    }
+    return best ?? done
+  }
+
+  /** Gefundene Fehler: neue beginnen jetzt, sich zu beheben */
+  const setFound = (ids: string[]) => {
+    for (const fault of [...FOUND.keys()])
+      if (!ids.includes(fault)) FOUND.delete(fault)
+    for (const fault of ids)
+      if (!FOUND.has(fault)) FOUND.set(fault, world.clock)
+  }
+
   return {
     canvas,
     render,
+    pick,
+    setFound,
     /** Umschauen erlauben (Ende des Schritts) oder zurückgleiten lassen */
     setFree: (on: boolean) => {
       free = on

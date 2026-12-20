@@ -1,0 +1,87 @@
+# Steckplatz auf einem eigenen Server. server-einrichten.sh ersetzt
+# __DOMAIN__ und __ROOT__ und legt die Datei unter /etc/nginx/sites-available ab.
+# Certbot ergänzt danach HTTPS und die Weiterleitung von http auf https.
+
+# www.domain leitet dauerhaft auf die Adresse ohne www: eine Adresse pro Seite,
+# sonst sehen Suchmaschinen doppelte Inhalte
+server {
+    listen 80;
+    listen [::]:80;
+    server_name www.__DOMAIN__;
+    return 301 https://__DOMAIN__$request_uri;
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name __DOMAIN__;
+
+    root __ROOT__;
+    index index.html;
+
+    # Umlaute in llms.txt, robots.txt und Sitemap richtig ausliefern
+    charset utf-8;
+    charset_types text/plain text/css text/xml application/xml
+        application/javascript application/json image/svg+xml;
+
+    gzip on;
+    gzip_comp_level 5;
+    gzip_min_length 512;
+    gzip_vary on;
+    gzip_types text/plain text/css text/xml application/xml
+        application/javascript application/json image/svg+xml
+        model/gltf+json font/woff2;
+
+    # Weiterleitungen relativ, damit sie hinter HTTPS auf https bleiben
+    absolute_redirect off;
+
+    # Kopfzeilen stehen in jedem Block einzeln: nginx erbt add_header nicht in
+    # Blöcke, die selbst eines setzen. Strict-Transport-Security erst
+    # einschalten, wenn HTTPS sicher läuft, Browser merken es sich ein Jahr.
+
+    # Ordner enden mit /, so wie die Seite verlinkt: /bauen leitet auf /bauen/
+    location / {
+        try_files $uri $uri/ =404;
+        add_header Cache-Control "no-cache";
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+        # add_header Strict-Transport-Security "max-age=31536000" always;
+    }
+
+    # Dateien mit Prüfsumme im Namen ändern sich nie
+    location /_next/static/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+        try_files $uri =404;
+    }
+
+    # Bilder, Modelle und Schriften: eine Woche, danach fragt der Browser nach
+    location ~* \.(webp|png|jpg|jpeg|svg|ico|glb|gltf|woff2)$ {
+        add_header Cache-Control "public, max-age=604800";
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+        try_files $uri =404;
+    }
+
+    # Seiten, Sitemap und llms.txt immer frisch, damit Änderungen sofort sichtbar sind
+    location ~* (\.html|\.txt|\.xml|\.json)$ {
+        add_header Cache-Control "no-cache";
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+        try_files $uri =404;
+    }
+
+    error_page 404 /404.html;
+    location = /404.html {
+        internal;
+    }
+}

@@ -1,0 +1,54 @@
+name: Eigener Server
+
+# Lädt die Seite bei jedem Push auf main auf den eigenen Server. Läuft nur,
+# wenn die Secrets SERVER_HOST, SERVER_USER und SERVER_SSH_KEY und die
+# Variable DOMAIN gesetzt sind, sonst wird der Lauf übersprungen.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: server
+  cancel-in-progress: false
+
+jobs:
+  bereit:
+    runs-on: ubuntu-latest
+    outputs:
+      da: ${{ steps.pruefen.outputs.da }}
+    steps:
+      - id: pruefen
+        run: echo "da=${{ secrets.SERVER_SSH_KEY != '' && vars.DOMAIN != '' }}" >> "$GITHUB_OUTPUT"
+
+  hochladen:
+    needs: bereit
+    if: needs.bereit.outputs.da == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: SSH-Schlüssel hinterlegen
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.SERVER_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          # Besser: den Fingerabdruck als Secret SERVER_KNOWN_HOSTS hinterlegen
+          if [ -n "${{ secrets.SERVER_KNOWN_HOSTS }}" ]; then
+            printf '%s\n' "${{ secrets.SERVER_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          else
+            ssh-keyscan -H "${{ secrets.SERVER_HOST }}" > ~/.ssh/known_hosts
+          fi
+      - run: ./deploy/hochladen.sh
+        env:
+          SERVER: ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}
+          DOMAIN: ${{ vars.DOMAIN }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}

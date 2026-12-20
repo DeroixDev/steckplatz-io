@@ -9,6 +9,14 @@
 
   body {
     @apply bg-background font-body leading-base text-body antialiased;
+    /* Feines Raster wie eine Schneidematte, fest am Fenster, damit es beim
+       Scrollen ruhig steht. Farbe und Stärke kommen aus --grid-line. */
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+    background-attachment: fixed;
   }
 
   a {

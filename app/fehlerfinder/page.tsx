@@ -1,21 +1,26 @@
 import { ShieldAlert } from "lucide-react"
 
 import PageHero from "@/components/Hero/PageHero"
+import JsonLd from "@/components/JsonLd"
 import MainArticle from "@/components/MainArticle"
 import FaultFinder from "@/components/Tools/FaultFinder"
 import { Alert, AlertContent, AlertTitle } from "@/components/ui/alert"
 
 import { getMetadata } from "@/lib/utils/metadata"
+import { pageSchema } from "@/lib/utils/schema"
 
-export const metadata = getMetadata({
+const META = {
   path: "/fehlerfinder/",
   title: "Fehlerfinder",
   description:
     "Ein paar Fragen zum Symptom, dann weißt du, welche Ursache am wahrscheinlichsten ist und was du prüfen solltest.",
-})
+}
+
+export const metadata = getMetadata(META)
 
 const Page = () => (
   <MainArticle>
+    <JsonLd data={pageSchema({ ...META, type: "WebPage" })} />
     <PageHero
       breadcrumbs={{ path: "/fehlerfinder/" }}
       title="Fehlerfinder"

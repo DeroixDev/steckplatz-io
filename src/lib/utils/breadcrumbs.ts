@@ -9,6 +9,8 @@ const PAGES: Record<string, string> = {
   glossar: "Glossar",
   quiz: "Quiz",
   fehlerfinder: "Fehlerfinder",
+  fehlercodes: "LED- und Piepcodes",
+  suchbild: "Finde den Fehler",
   bauanleitung: "Bauanleitung",
   "3d-pc": "PC in 3D",
   planer: "PC-Planer",

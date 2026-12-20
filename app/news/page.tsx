@@ -2,6 +2,7 @@ import { Rss } from "lucide-react"
 
 import PageHero from "@/components/Hero/PageHero"
 import Illustration from "@/components/Illustration"
+import JsonLd from "@/components/JsonLd"
 import MainArticle from "@/components/MainArticle"
 import NewsCard from "@/components/News/NewsCard"
 import NewsGrid from "@/components/News/NewsGrid"
@@ -16,23 +17,27 @@ import { Grid } from "@/components/ui/grid"
 import { Section } from "@/components/ui/section"
 
 import { getMetadata } from "@/lib/utils/metadata"
+import { pageSchema } from "@/lib/utils/schema"
 
 import { getNews } from "@/lib/content"
 
 const HIGHLIGHTS = 2
 
-export const metadata = getMetadata({
+const META = {
   path: "/news/",
   title: "Hardware-News",
   description:
     "Neue PC-Hardware, Preisentwicklung und Prognosen, kurz eingeordnet und mit Quellen.",
-})
+}
+
+export const metadata = getMetadata(META)
 
 const Page = () => {
   const news = getNews()
 
   return (
     <MainArticle className="mx-auto w-full max-w-screen-2xl space-y-16 pb-16 md:space-y-24">
+      <JsonLd data={pageSchema({ ...META, type: "CollectionPage" })} />
       <PageHero
         breadcrumbs={{ path: "/news/" }}
         title="Hardware-News"

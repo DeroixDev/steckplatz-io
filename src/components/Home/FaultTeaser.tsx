@@ -42,13 +42,21 @@ const FaultTeaser = () => (
           ein loser Stecker oder ein Riegel, der nicht ganz eingerastet ist.
         </p>
         <p>
-          Der Fehlerfinder stellt dir bis zu vier Fragen und sagt dann, was du
-          in welcher Reihenfolge prüfst.
+          Der Fehlerfinder stellt dir ein paar Fragen und sagt dann, was du in
+          welcher Reihenfolge prüfst.
         </p>
       </div>
-      <ButtonLink href="/fehlerfinder/" size="lg" className="w-fit">
-        Fehler eingrenzen
-      </ButtonLink>
+      <div className="flex flex-wrap gap-3">
+        <ButtonLink href="/fehlerfinder/" size="lg">
+          Fehler eingrenzen
+        </ButtonLink>
+        <ButtonLink href="/fehlercodes/" size="lg" variant="outline">
+          LED- und Piepcodes
+        </ButtonLink>
+        <ButtonLink href="/suchbild/" size="lg" variant="outline">
+          Finde den Fehler in 3D
+        </ButtonLink>
+      </div>
     </div>
   </Section>
 )

@@ -42,6 +42,8 @@ let queued = false
 let frame = 0
 let last = 0
 let failed = false
+/** Bis hierhin weiterzeichnen, etwa während ein Fehler behoben wird */
+let busy = 0
 const slots = new Map<StageSlot, number>()
 
 // ---------- Bildqualität passt sich dem Gerät an
@@ -150,7 +152,8 @@ const tick = (now: number) => {
       tell()
     }
   }
-  const running = ready.alive(time) && !calm() && (slots.get(active) ?? 1) > 0
+  const running =
+    (ready.alive(time) && !calm() && (slots.get(active) ?? 1) > 0) || now < busy
   const more =
     playing ||
     queued ||
@@ -525,4 +528,19 @@ export const zoom = (slot: StageSlot, factor: number) => {
   if (time < durations[slot.id] - 0.01 || playing || blend < 1) return
   ready.look(0, 0, factor)
   request()
+}
+
+// ---------- Suchbild
+/** Fehler unter dem Punkt in Pixeln, nur wenn das Bild steht */
+export const probe = (slot: StageSlot, x: number, y: number) => {
+  if (active !== slot || !ready || blend < 1 || playing || queued) return null
+  const { clientWidth: w, clientHeight: h } = slot.el
+  return ready.pick(x / w, y / h)
+}
+/** Diese Fehler sind gefunden und beheben sich sichtbar */
+export const markFound = (slot: StageSlot, ids: string[]) => {
+  if (!ready) return
+  ready.setFound(ids)
+  busy = performance.now() + 3400
+  if (active === slot) request()
 }

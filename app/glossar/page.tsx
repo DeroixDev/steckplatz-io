@@ -1,19 +1,24 @@
 import PageHero from "@/components/Hero/PageHero"
 import IdAnchor from "@/components/IdAnchor"
+import JsonLd from "@/components/JsonLd"
 import MainArticle from "@/components/MainArticle"
 import TableOfContents from "@/components/TableOfContents"
 import { LinkWithArrow } from "@/components/ui/Link"
 
 import { getMetadata } from "@/lib/utils/metadata"
+import { pageSchema } from "@/lib/utils/schema"
+import { getFullUrl } from "@/lib/utils/url"
 
 import { GLOSSARY, type GlossaryTerm } from "@/data/glossary"
 
-export const metadata = getMetadata({
+const META = {
   path: "/glossar/",
   title: "Glossar",
   description:
     "PC-Begriffe kurz und verständlich erklärt, von 80 PLUS bis Wärmeleitpaste.",
-})
+}
+
+export const metadata = getMetadata(META)
 
 const letterOf = (term: string) => {
   const first = term[0].normalize("NFD")[0].toUpperCase()
@@ -44,6 +49,20 @@ const Page = () => (
       <div className="flex w-full justify-between gap-x-space-3x max-lg:flex-col">
         <TableOfContents items={toc} isMobile />
         <MainArticle className="flow max-w-3xl flex-1">
+          <JsonLd
+            data={pageSchema({
+              ...META,
+              type: "DefinedTermSet",
+              extra: {
+                hasDefinedTerm: GLOSSARY.map(({ id, term, definition }) => ({
+                  "@type": "DefinedTerm",
+                  name: term,
+                  description: definition,
+                  url: getFullUrl(`/glossar/#${id}`),
+                })),
+              },
+            })}
+          />
           {[...groups].map(([letter, entries]) => (
             <section key={letter}>
               <h2
