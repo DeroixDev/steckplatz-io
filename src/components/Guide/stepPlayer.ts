@@ -1,22 +1,15 @@
-import type { Grip, MarkView, Player } from "@/three/guide/player"
+import type { MarkView, Player } from "@/three/guide/player"
 
 /**
- * Verwaltet die eine 3D-Bühne für alle Bauschritte der Seite. Nichts läuft von
- * selbst an und nichts wiederholt sich: Die Zeit bewegt sich nur, wenn jemand
- * abspielt, spult oder ein Teil im Bild zieht.
+ * Verwaltet die eine 3D-Bühne für alle Bauschritte der Seite. Wer zum nächsten
+ * Schritt geht, sieht ihn einmal bis zum Ende ablaufen. Nichts wiederholt sich.
+ * Zurück geht es nur über den Regler, der Blickwinkel ist je Schritt festgelegt.
  */
 export type StageSlot = {
   id: string
   el: HTMLElement
   /** Läuft bei jedem gezeichneten Bild, deshalb ohne React-State */
-  onFrame: (view: {
-    time: number
-    duration: number
-    marks: MarkView[]
-    /** Hier lässt sich das erste Teil anfassen, Anteile von 0 bis 1 */
-    handle: { x: number; y: number } | null
-    turned: boolean
-  }) => void
+  onFrame: (view: { time: number; duration: number; marks: MarkView[] }) => void
   onState: (state: StageState) => void
   /** Vollbild: bekommt die Bühne, solange es offen ist */
   solo?: boolean
@@ -42,11 +35,11 @@ let time = 0
 let goal: number | null = null
 let blend = 1
 let playing = false
+/** Spielt los, sobald die Teile im neuen Schritt angekommen sind */
+let queued = false
 let frame = 0
 let last = 0
 let failed = false
-const look = { yaw: 0, pitch: 0, zoom: 1 }
-let held: { line: Grip; x: number; y: number; at: number } | null = null
 const slots = new Map<StageSlot, number>()
 
 // ---------- Bildqualität passt sich dem Gerät an
@@ -104,21 +97,14 @@ const draw = (dt = 0) => {
     blend,
     ratio > 1.2 || count % 3 === 0 || (!playing && goal === null)
   )
-  const idle = !playing && goal === null && blend >= 1 && time < 0.02
-  active.onFrame({
-    time,
-    duration,
-    marks: ready.marks(time),
-    handle: idle && !held ? ready.handle() : null,
-    turned: !near(look.yaw, 0, 1) || !near(look.pitch, 0, 1) || look.zoom !== 1,
-  })
+  active.onFrame({ time, duration, marks: ready.marks(time) })
 }
 
 const tell = () => {
   if (!active) return
   const end = durations[active.id]
   active.onState(
-    playing
+    playing || queued
       ? "spielt"
       : time >= end - 0.01
         ? "ende"
@@ -136,6 +122,10 @@ const tick = (now: number) => {
   last = now
   const end = durations[active.id]
   if (blend < 1) blend = Math.min(1, blend + dt / FLOW)
+  if (queued && blend >= 1) {
+    queued = false
+    playing = true
+  }
   if (playing) {
     time += dt
     if (time >= end) {
@@ -144,27 +134,18 @@ const tick = (now: number) => {
       tell()
     }
   } else if (goal !== null) {
-    // Spulen und Ziehen laufen weich nach, lange Wege im Zeitraffer
+    // Spulen läuft weich nach, lange Wege im Zeitraffer
     const step = (goal - time) * (1 - Math.exp(-dt * 11))
     const most = dt * 7
     time += Math.max(-most, Math.min(most, step))
     if (near(time, goal, 0.004)) {
       time = goal
-      if (!held) goal = null
+      goal = null
       tell()
     }
   }
-  const { orbit } = ready
-  const k = 1 - Math.exp(-dt * 14)
-  orbit.yaw += (look.yaw - orbit.yaw) * k
-  orbit.pitch += (look.pitch - orbit.pitch) * k
-  orbit.zoom += (look.zoom - orbit.zoom) * k
-  const turning =
-    !near(look.yaw, orbit.yaw, 0.03) ||
-    !near(look.pitch, orbit.pitch, 0.03) ||
-    !near(look.zoom, orbit.zoom, 0.001)
   const running = ready.alive(time) && !calm() && (slots.get(active) ?? 1) > 0
-  const more = playing || goal !== null || blend < 1 || turning || running
+  const more = playing || queued || goal !== null || blend < 1 || running
   if (more) watchSpeed(ms)
   draw(dt)
   if (more) request()
@@ -178,8 +159,6 @@ const request = () => {
   frame = requestAnimationFrame(tick)
 }
 
-const straight = () => Object.assign(look, { yaw: 0, pitch: 0, zoom: 1 })
-
 const start = () => {
   goal = null
   playing = true
@@ -192,7 +171,7 @@ const activate = async (slot: StageSlot) => {
   if (slot.solo) origin = active
   active?.onState("standbild")
   playing = false
-  held = null
+  queued = false
   active = slot
   if (!ready) slot.onState("laden")
   try {
@@ -205,7 +184,6 @@ const activate = async (slot: StageSlot) => {
       time = 0
       goal = null
       blend = 1
-      straight()
       stage.show(slot.id)
     }
     fitSize()
@@ -218,19 +196,33 @@ const activate = async (slot: StageSlot) => {
   }
 }
 
-/** Wechselt den Schritt ohne Schnitt: Teile und Kamera wandern hinüber */
+/**
+ * Wechselt den Schritt ohne Schnitt: Teile und Kamera wandern hinüber, danach
+ * läuft der neue Schritt von selbst bis zu seinem Ende.
+ */
 export const setStep = (slot: StageSlot, id: string) => {
   if (slot.id === id) return
   slot.id = id
-  if (active !== slot || !ready) return
+  if (active !== slot) {
+    // Im Vollbild gehört die Bühne dem Vollbild, die Seite dahinter merkt sich nur den Schritt
+    const taken = [...slots.keys()].some(
+      (entry) => entry.solo && entry !== slot
+    )
+    if (taken || failed) return
+    activate(slot).then(() => {
+      if (active === slot && ready && slot.id === id && !calm()) start()
+    })
+    return
+  }
+  if (!ready) return
   shown = id
   playing = false
-  held = null
   goal = null
   time = 0
   blend = calm() ? 1 : 0
+  // Wer weniger Bewegung wünscht, startet selbst
+  queued = !calm()
   ready.show(id, !calm())
-  straight()
   tell()
   request()
 }
@@ -240,8 +232,9 @@ const pick = () => {
   if (solo) return void activate(solo)
   if (!active && origin && slots.has(origin)) return void activate(origin)
   if (active && slots.has(active)) {
-    if ((slots.get(active) ?? 0) < 0.05 && playing) {
+    if ((slots.get(active) ?? 0) < 0.05 && (playing || queued)) {
       playing = false
+      queued = false
       tell()
     } else if ((slots.get(active) ?? 0) > 0) request()
   }
@@ -299,8 +292,9 @@ export const toggle = async (slot: StageSlot) => {
     return
   }
   if (!ready) return
-  if (playing) {
+  if (playing || queued) {
     playing = false
+    queued = false
     tell()
     return
   }
@@ -313,9 +307,11 @@ export const toggle = async (slot: StageSlot) => {
   start()
 }
 
+/** Regler: hält an und spult zur Stelle, vor allem zurück */
 export const seek = (slot: StageSlot, share: number) => {
   if (active !== slot || !ready) return
   playing = false
+  queued = false
   goal = share * durations[slot.id]
   if (calm()) time = goal
   tell()
@@ -328,85 +324,9 @@ export const seekMark = async (slot: StageSlot, label: number) => {
   const from = markTimes[slot.id]?.find(([n]) => n === label)?.[1]
   if (from === undefined || active !== slot || !ready) return
   playing = false
+  queued = false
   goal = Math.min(durations[slot.id], from + 0.4)
   if (calm()) time = goal
   tell()
-  request()
-}
-
-// ---------- Anfassen: Teile ziehen, sonst den Blick drehen
-/** Greift das Teil unter dem Finger. Ohne Teil dreht das Ziehen den Blick. */
-export const hold = (slot: StageSlot, x: number, y: number) => {
-  if (active !== slot || !ready || blend < 1) return false
-  const line = ready.grip(x, y)
-  if (!line) return false
-  playing = false
-  goal = time
-  const at = (time / durations[slot.id]) * (line.length - 1)
-  const i = Math.min(line.length - 2, Math.floor(at))
-  const k = at - i
-  held = {
-    line,
-    at,
-    x: line[i].x + (line[i + 1].x - line[i].x) * k - x,
-    y: line[i].y + (line[i + 1].y - line[i].y) * k - y,
-  }
-  tell()
-  request()
-  return true
-}
-
-/** Das Teil folgt dem Finger entlang seiner Bahn, die Zeit folgt dem Teil */
-export const drag = (slot: StageSlot, x: number, y: number) => {
-  if (active !== slot || !held) return
-  const { line } = held
-  const wide = slot.el.clientWidth / slot.el.clientHeight
-  const [px, py] = [(x + held.x) * wide, y + held.y]
-  let best = held.at
-  let least = Infinity
-  for (let i = 0; i < line.length - 1; i++) {
-    const [ax, ay] = [line[i].x * wide, line[i].y]
-    const [bx, by] = [line[i + 1].x * wide - ax, line[i + 1].y - ay]
-    const size = bx * bx + by * by
-    // Wo das Teil ruht, zählt die Stelle, die zeitlich näher liegt
-    const k = size
-      ? Math.max(0, Math.min(1, ((px - ax) * bx + (py - ay) * by) / size))
-      : held.at > i
-        ? 1
-        : 0
-    const far = (i + k - held.at) / line.length
-    const cost =
-      (ax + bx * k - px) ** 2 + (ay + by * k - py) ** 2 + far * far * 0.004
-    if (cost < least) {
-      least = cost
-      best = i + k
-    }
-  }
-  held.at = best
-  goal = (best / (line.length - 1)) * durations[slot.id]
-  request()
-}
-
-export const release = () => {
-  held = null
-  request()
-}
-
-export const turn = (slot: StageSlot, dx: number, dy: number) => {
-  if (active !== slot || !ready) return
-  look.yaw -= dx * 0.35
-  look.pitch = Math.max(-45, Math.min(55, look.pitch + dy * 0.25))
-  request()
-}
-
-export const zoom = (slot: StageSlot, factor: number) => {
-  if (active !== slot || !ready) return
-  look.zoom = Math.max(0.4, Math.min(1.8, look.zoom * factor))
-  request()
-}
-
-export const resetView = (slot: StageSlot) => {
-  if (active !== slot || !ready) return
-  straight()
   request()
 }

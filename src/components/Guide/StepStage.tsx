@@ -2,7 +2,6 @@
 
 import {
   lazy,
-  type PointerEvent,
   type ReactNode,
   type RefObject,
   Suspense,
@@ -11,8 +10,6 @@ import {
   useState,
 } from "react"
 import {
-  Hand,
-  LocateFixed,
   Maximize,
   Minimize,
   Pause,
@@ -25,19 +22,13 @@ import {
 import { cn } from "@/lib/utils/cn"
 
 import {
-  drag,
-  hold,
   register,
-  release,
-  resetView,
   seek,
   seekMark,
   setStep,
   type StageSlot,
   type StageState,
   toggle,
-  turn,
-  zoom,
 } from "./stepPlayer"
 
 const StepFullView = lazy(() => import("./StepFullView"))
@@ -48,7 +39,7 @@ type StepStageProps = {
   legend: string[]
   className?: string
   priority?: boolean
-  /** Lädt die 3D-Bühne, sobald der Rahmen zu sehen ist. Läuft trotzdem nicht los. */
+  /** Lädt die 3D-Bühne, sobald der Rahmen zu sehen ist. Der erste Schritt wartet auf den Start. */
   eager?: boolean
   /** Nur im Vollbild gesetzt */
   onClose?: () => void
@@ -84,12 +75,11 @@ const StepStage = ({
 }: StepStageProps) => {
   const box = useRef<HTMLDivElement>(null)
   const bar = useRef<HTMLInputElement>(null)
-  const grip = useRef<HTMLDivElement>(null)
   const dots = useRef<(HTMLDivElement | null)[]>([])
   const slot = useRef<StageSlot | null>(null)
+  const held = useRef(false)
   const [state, setState] = useState<StageState>("standbild")
   const [current, setCurrent] = useState<number[]>([])
-  const [turned, setTurned] = useState(false)
   const [full, setFull] = useState(false)
   const solo = !!onClose
   const first = useRef(id)
@@ -105,33 +95,17 @@ const StepStage = ({
       solo,
       eager,
       onState: setState,
-      onFrame: ({ time, duration, marks: views, handle, turned: away }) => {
-        if (bar.current) {
+      onFrame: ({ time, duration, marks: views }) => {
+        // Unter dem Finger bleibt der Regler, wo der Finger ist. Das Bild zieht nach.
+        if (bar.current && !held.current) {
           bar.current.value = String((time / duration) * 1000)
           bar.current.style.setProperty("--k", `${(time / duration) * 100}%`)
         }
-        if (grip.current) {
-          grip.current.style.opacity = handle ? "1" : "0"
-          if (handle) {
-            grip.current.style.left = `${handle.x * 100}%`
-            grip.current.style.top = `${handle.y * 100}%`
-          }
-        }
-        setTurned(away)
         const on = views.filter((view) => view.on).map(({ label }) => label)
         dots.current.forEach((dot, i) => {
           const view = views.find(({ label }) => label === i + 1)
           if (!dot) return
-          // Unter dem Griff wäre die Nummer ohnehin nicht zu lesen
-          const { clientWidth: w, clientHeight: h } = entry.el
-          const hidden =
-            view &&
-            handle &&
-            Math.hypot(
-              (view.x - handle.x) * w + view.shift[0],
-              (view.y - handle.y) * h + view.shift[1]
-            ) < 48
-          dot.style.opacity = view?.on && !hidden ? "1" : "0"
+          dot.style.opacity = view?.on ? "1" : "0"
           if (!view) return
           dot.style.left = `${view.x * 100}%`
           dot.style.top = `${view.y * 100}%`
@@ -179,68 +153,6 @@ const StepStage = ({
     state === "pause" ||
     state === "ende"
 
-  // Ein Finger auf einem Teil zieht das Teil, daneben dreht er den Blick, zwei
-  // Finger zoomen. Senkrechtes Wischen neben den Teilen scrollt die Seite.
-  const fingers = useRef(new Map<number, { x: number; y: number }>())
-  const pulling = useRef(false)
-  const share = (x: number, y: number): [number, number] => {
-    const { left, top, width, height } = box.current!.getBoundingClientRect()
-    return [(x - left) / width, (y - top) / height]
-  }
-  const onDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (!live || !slot.current || e.button) return
-    fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
-    e.currentTarget.setPointerCapture(e.pointerId)
-    if (fingers.current.size > 1) {
-      if (pulling.current) release()
-      pulling.current = false
-    } else pulling.current = hold(slot.current, ...share(e.clientX, e.clientY))
-  }
-  const onMove = (e: PointerEvent) => {
-    const was = fingers.current.get(e.pointerId)
-    if (!was || !slot.current) return
-    const now = { x: e.clientX, y: e.clientY }
-    if (pulling.current) drag(slot.current, ...share(now.x, now.y))
-    else if (fingers.current.size === 1)
-      turn(slot.current, now.x - was.x, now.y - was.y)
-    else {
-      const other = [...fingers.current].find(
-        ([key]) => key !== e.pointerId
-      )![1]
-      const [a, b] = [was, now].map(({ x, y }) =>
-        Math.hypot(x - other.x, y - other.y)
-      )
-      if (a && b) zoom(slot.current, a / b)
-    }
-    fingers.current.set(e.pointerId, now)
-  }
-  const onUp = (e: PointerEvent) => {
-    fingers.current.delete(e.pointerId)
-    if (pulling.current) release()
-    pulling.current = false
-  }
-  useEffect(() => {
-    const el = box.current
-    if (!el) return
-    // Wer ein Teil hält, will nicht scrollen
-    const onTouch = (e: TouchEvent) => {
-      if (pulling.current || e.touches.length > 1) e.preventDefault()
-    }
-    const onWheel = (e: WheelEvent) => {
-      if (!solo && !e.ctrlKey) return
-      e.preventDefault()
-      if (slot.current) zoom(slot.current, Math.exp(e.deltaY * 0.0012))
-    }
-    el.addEventListener("touchstart", onTouch, { passive: false })
-    el.addEventListener("touchmove", onTouch, { passive: false })
-    el.addEventListener("wheel", onWheel, { passive: false })
-    return () => {
-      el.removeEventListener("touchstart", onTouch)
-      el.removeEventListener("touchmove", onTouch)
-      el.removeEventListener("wheel", onWheel)
-    }
-  }, [solo])
-
   const play =
     state === "spielt"
       ? "Anhalten"
@@ -258,18 +170,7 @@ const StepStage = ({
           className
         )}
       >
-        <div
-          ref={box}
-          className={cn(
-            "absolute inset-0",
-            solo ? "touch-none" : "touch-pan-y",
-            live && "cursor-grab active:cursor-grabbing"
-          )}
-          onPointerDown={onDown}
-          onPointerMove={onMove}
-          onPointerUp={onUp}
-          onPointerCancel={onUp}
-        >
+        <div ref={box} className="absolute inset-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`/anleitung/${id}.webp`}
@@ -312,19 +213,6 @@ const StepStage = ({
               </span>
             </div>
           ))}
-          <div
-            ref={grip}
-            aria-hidden
-            className={cn(
-              "pointer-events-none absolute size-0 opacity-0 transition-opacity duration-300",
-              !live && "hidden"
-            )}
-          >
-            <span className="absolute size-12 -translate-1/2 rounded-full bg-white/30 ring-2 ring-white motion-safe:animate-ping motion-safe:[animation-duration:2.2s]" />
-            <span className="absolute grid size-10 -translate-1/2 place-items-center rounded-full bg-white text-brand-700 shadow-lg">
-              <Hand className="size-5" />
-            </span>
-          </div>
         </div>
 
         {state === "laden" && (
@@ -370,23 +258,18 @@ const StepStage = ({
             max={1000}
             defaultValue={0}
             disabled={!live}
-            aria-label="Stelle im Schritt"
-            onChange={(e) =>
-              slot.current && seek(slot.current, Number(e.target.value) / 1000)
-            }
-            className="h-8 w-full min-w-0 cursor-pointer accent-copper-500 disabled:cursor-default"
+            aria-label="Im Schritt zurück- und vorspulen"
+            onChange={(e) => {
+              const share = Number(e.target.value) / 1000
+              e.target.style.setProperty("--k", `${share * 100}%`)
+              if (slot.current) seek(slot.current, share)
+            }}
+            onPointerDown={() => (held.current = true)}
+            onPointerUp={() => (held.current = false)}
+            onPointerCancel={() => (held.current = false)}
+            onBlur={() => (held.current = false)}
+            className="step-bar"
           />
-          {turned && live && (
-            <button
-              type="button"
-              aria-label="Blick zurücksetzen"
-              title="Blick zurücksetzen"
-              onClick={() => slot.current && resetView(slot.current)}
-              className={round}
-            >
-              <LocateFixed className="size-5" />
-            </button>
-          )}
           {onStep && (
             <>
               <button

@@ -33,9 +33,9 @@ const Page = () => (
         <MainArticle className="space-y-16 px-4 py-10 lg:space-y-24 lg:p-0">
           <BuildResume />
           <p className="text-body-medium">
-            Scroll durch die Schritte, die Werkstatt geht mit. Zieh ein Teil, um
-            es selbst einzubauen, und zieh daneben, um den Blick zu drehen. Von
-            allein läuft nichts los.
+            Scroll durch die Schritte, die Werkstatt geht mit. Jeder neue
+            Schritt läuft einmal bis zum Ende durch. Mit der Taste hältst du an,
+            mit dem Regler spulst du zurück.
           </p>
           {BUILD_PHASES.map(({ id, title, description, steps }, i) => (
             <section

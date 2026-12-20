@@ -286,7 +286,7 @@ export const BUILD_PHASES: BuildPhase[] = [
       {
         id: "frontpanel",
         title: "Frontpanel anschließen",
-        text: "Taster und LEDs des Gehäuses hängen an winzigen Einzelsteckern. Welcher wohin gehört, steht im Handbuch unter F_PANEL oder JFP1. Üblich ist diese Anordnung:",
+        text: "Taster und LEDs des Gehäuses hängen an winzigen Einzelsteckern. Welcher wohin gehört, steht im Handbuch unter F_PANEL oder JFP1. Der Blick von oben zeigt die übliche Anordnung:",
         legend: [
           "Einschalter (PWR_SW), Richtung egal",
           "Reset (RESET_SW), Richtung egal",

@@ -21,9 +21,6 @@ type View = {
   pitch: number
   distance: number
 }
-type Path = { item: THREE.Object3D; points: THREE.Vector3[] }
-/** Gegriffenes Teil: seine Bahn auf dem Bildschirm, gleichmäßig über die Zeit */
-export type Grip = { x: number; y: number }[]
 
 const { clamp, lerp, degToRad: rad } = THREE.MathUtils
 const ease = (k: number) => k * k * k * (k * (k * 6 - 15) + 10)
@@ -31,8 +28,6 @@ const ease = (k: number) => k * k * k * (k * (k * 6 - 15) + 10)
 const ASPECT = 4 / 3
 /** So lange braucht die Kamera für einen Wechsel */
 const TURN = 1.7
-/** Stützstellen je Schritt, aus denen die Bahnen der Teile entstehen */
-const SAMPLES = 48
 
 /**
  * Zeigt die Bauschritte in einer durchgehenden Werkstatt. Es gibt nur eine
@@ -69,12 +64,8 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
     pitch: 40,
     distance: 100,
   }
-  /** Eigene Drehung und eigener Zoom des Betrachters */
-  const orbit = { yaw: 0, pitch: 0, zoom: 1 }
   let before: { snapshot: Snapshot; view: View } | null = null
   let spin = 0
-  let current = 0
-  const paths = new Map<string, Path[]>()
 
   const aim = ([, , , , space, at]: CameraKey, out: THREE.Vector3) => {
     out.set(...at)
@@ -98,7 +89,6 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
   /** `blend` läuft beim Schrittwechsel von 0 bis 1 */
   const render = (t: number, dt = 0, blend = 1, shadows = true) => {
     world.clock += dt
-    current = t
     pose(t)
     world.space.updateMatrixWorld(true)
 
@@ -109,9 +99,9 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
     const was = keys[Math.max(0, i - 1)]
     const k = i ? ease(clamp((t - now[0] + TURN) / TURN, 0, 1)) : 1
     aim(was, view.target).lerp(aim(now, other), k)
-    view.yaw = lerp(was[1], now[1], k) + orbit.yaw
-    view.pitch = lerp(was[2], now[2], k) + orbit.pitch
-    view.distance = lerp(was[3], now[3], k) * orbit.zoom
+    view.yaw = lerp(was[1], now[1], k)
+    view.pitch = lerp(was[2], now[2], k)
+    view.distance = lerp(was[3], now[3], k)
 
     if (before && blend < 1) {
       const q = ease(blend)
@@ -167,13 +157,9 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
     highlight.draw(
       scene,
       camera,
-      [
-        ...world.glows.map((glow) => ({ ...glow, power: glow.power * fade })),
-        // Am Anfang zeigt ein zarter Umriss, welches Teil sich bewegen lässt
-        ...(!before && t < 0.02
-          ? [{ item: first()?.item, power: 0.6, skip: world.parked }]
-          : []),
-      ].filter((glow): glow is Glow => !!glow.item)
+      world.glows
+        .map((glow) => ({ ...glow, power: glow.power * fade }))
+        .filter((glow): glow is Glow => !!glow.item)
     )
   }
 
@@ -198,135 +184,10 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
       }
     })
 
-  // ---------- Teile greifen
-  const still = new Set<THREE.Object3D>([
-    ...world.arrows.flat(),
-    ...world.hints,
-    world.blob,
-    world.good,
-    world.bad,
-    world.packing,
-  ])
-  /** Weg jedes beweglichen Teils durch den Raum, einmal je Schritt berechnet */
-  const trace = () => {
-    const known = paths.get(id)
-    if (known) return known
-    const items = [
-      ...world.actors.filter((item) => !still.has(item)),
-      ...Object.values(world.cablePlugs),
-    ]
-    const middle = new Map<THREE.Object3D, THREE.Vector3>()
-    const list: Path[] = items.map((item) => ({ item, points: [] }))
-    for (let i = 0; i <= SAMPLES; i++) {
-      pose((i / SAMPLES) * MOTIONS[id].duration)
-      world.apply()
-      for (const { item, points } of list) {
-        item.updateWorldMatrix(true, false)
-        let local = middle.get(item)
-        if (!local) {
-          const bounds = new THREE.Box3().setFromObject(item)
-          local = item.worldToLocal(bounds.getCenter(new THREE.Vector3()))
-          if (bounds.isEmpty()) local.set(0, 0, 0)
-          middle.set(item, local)
-        }
-        points.push(item.localToWorld(local.clone()))
-      }
-    }
-    const moving = list.filter(({ points }) =>
-      points.some((entry) => entry.distanceTo(points[0]) > 0.6)
-    )
-    paths.set(id, moving)
-    // Zurück zu der Stelle, die gerade zu sehen ist
-    pose(current)
-    world.apply()
-    world.space.updateMatrixWorld(true)
-    return moving
-  }
-  const project = ({ points }: Path) =>
-    points.map((entry) => {
-      point.copy(entry).project(camera)
-      return { x: (point.x + 1) / 2, y: (1 - point.y) / 2 }
-    })
-  const length = (line: Grip) =>
-    line.reduce(
-      (sum, { x, y }, i) =>
-        i
-          ? sum +
-            Math.hypot((x - line[i - 1].x) * camera.aspect, y - line[i - 1].y)
-          : 0,
-      0
-    )
-  const ray = new THREE.Raycaster()
-  const bounds = new THREE.Box3()
-
-  /** Welches bewegliche Teil liegt unter dem Finger? Koordinaten 0 bis 1 */
-  const grip = (x: number, y: number): Grip | null => {
-    const list = trace()
-    ray.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), camera)
-    let best: Grip | null = null
-    let least = Infinity
-    for (const path of list) {
-      if (!path.item.visible) continue
-      bounds.setFromObject(path.item).expandByScalar(view.distance * 0.012)
-      if (!ray.ray.intersectBox(bounds, point)) continue
-      const line = project(path)
-      if (length(line) < 0.06) continue
-      // Kleine Teile gewinnen gegen das große, auf dem sie sitzen
-      const size = bounds.getSize(point).length()
-      if (size < least) {
-        least = size
-        best = line
-      }
-    }
-    return best
-  }
-
-  /** Wo man am Anfang anfassen kann: das Teil, das sich zuerst bewegt */
-  const first = () => {
-    let best: { item: THREE.Object3D; line: Grip } | null = null as {
-      item: THREE.Object3D
-      line: Grip
-    } | null
-    let soonest = Infinity
-    let most = 0
-    for (const path of trace()) {
-      if (!path.item.visible || path.item === world.tool) continue
-      const line = project(path)
-      const way = length(line)
-      const [{ x, y }] = line
-      if (way < 0.06 || Math.abs(x - 0.5) > 0.47 || Math.abs(y - 0.5) > 0.47)
-        continue
-      const from = line.findIndex(
-        (entry) => Math.hypot(entry.x - x, entry.y - y) > 0.015
-      )
-      if (from < soonest - 2 || (from <= soonest + 2 && way > most * 1.02)) {
-        soonest = Math.min(from, soonest)
-        most = way
-        best = { item: path.item, line }
-      }
-    }
-    // Hängt das Teil an etwas, das sich mitbewegt, ist das Ganze gemeint
-    for (let up = best?.item.parent; best && up; up = up.parent) {
-      const path = trace().find(({ item }) => item === up)
-      if (!path) continue
-      const line = project(path)
-      if (length(line.slice(0, soonest + 6)) > 0.03)
-        best = { item: path.item, line }
-    }
-    return best
-  }
-  const handle = (): { x: number; y: number } | null => {
-    const best = first()
-    return best && best.line[0]
-  }
-
   return {
     canvas,
-    orbit,
     render,
     marks,
-    grip,
-    handle,
     /** Lüfter laufen und Luft strömt, auch wenn die Zeit steht */
     alive: (t: number) => t > (FANS_FROM[id] ?? Infinity) || spin > 0.02,
     /** `flow`: vom jetzigen Bild aus weiterbewegen statt umzuschalten */
@@ -338,7 +199,6 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
           }
         : null
       id = next
-      Object.assign(orbit, { yaw: 0, pitch: 0, zoom: 1 })
     },
     resize: (w: number, h: number, ratio: number) => {
       renderer.setPixelRatio(ratio)

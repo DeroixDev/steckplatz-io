@@ -198,17 +198,19 @@ export const MOTIONS: Record<string, Motion> = {
   },
 
   "sockel-oeffnen": {
-    duration: 7,
-    poster: 7,
+    duration: 9.4,
+    poster: 9.4,
     camera: [
       // Nah am Haltefuß, sonst sieht man nicht, wie der Hebel freikommt
       [0, 34, 34, 20, "rig", [SX + 3.2, SY - 1.6, 0.6]],
       [3.6, 22, 44, 42, "rig", [SX + 0.6, SY + 0.6, 2]],
+      // Das Kontaktfeld einmal senkrecht von oben
+      [8.6, 0, 86, 24, "rig", [SX, SY, 0.6]],
     ],
     marks: [
       [1, [0.35, -5.9, 0.2], 0, 4.4, (w) => w.socket.lever],
       [2, [2.4, -3, 0.2], 4, 7, (w) => w.socket.frame],
-      [3, [SX, SY - 1, 0.6], 6, 7],
+      [3, [SX, SY - 1, 0.6], 6, 9.4],
     ],
     run: (w, p) => {
       board(w, 0)
@@ -226,12 +228,16 @@ export const MOTIONS: Record<string, Motion> = {
   },
 
   "cpu-einsetzen": {
-    duration: 5.2,
+    duration: 7.2,
     poster: 2,
-    camera: [[0, -16, 42, 33, "rig", [SX - 0.2, SY, 2]]],
+    camera: [
+      [0, -16, 42, 33, "rig", [SX - 0.2, SY, 2]],
+      // Von oben sieht man, dass die Ecken übereinander liegen
+      [6.6, 0, 86, 24, "rig", [SX, SY, 0.6]],
+    ],
     marks: [
       [1, [-1.8, -1.8, 0.14], 0, 4.2, (w) => w.cpu],
-      [2, [SX - 2.2, SY - 2.2, 0.7], 0.4, 5.2],
+      [2, [SX - 2.2, SY - 2.2, 0.7], 0.4, 7.2],
     ],
     run: (w, p) => {
       board(w, 1)
@@ -720,24 +726,31 @@ export const MOTIONS: Record<string, Motion> = {
   },
 
   frontpanel: {
-    duration: 8.6,
-    poster: 8.6,
-    camera: [[0, 0, 46, 14, "rig", [20.5, -29.3, 1.3]]],
+    duration: 13.2,
+    poster: 1,
+    camera: [
+      // Erst die Stiftleiste senkrecht von oben, damit die Belegung klar ist
+      [0, 0, 86, 6.6, "rig", [20.4, -29.36, 0.6]],
+      [3.6, 0, 46, 14, "rig", [20.5, -29.3, 1.3]],
+      // Zum Schluss noch einmal von oben: so sitzen die vier Stecker
+      [12.1, 0, 86, 8.4, "rig", [20.4, -29.36, 0.6]],
+    ],
     marks: [
-      [1, [0, 0.1, 1.45], 0, 8.6, (w) => w.plugs.power, [30, -46]],
-      [2, [0, -0.1, 1.45], 2, 8.6, (w) => w.plugs.reset, [52, 30]],
-      [3, [0, -0.1, 1.45], 4, 8.6, (w) => w.plugs.hdd, [-52, 34]],
-      [4, [0, 0.1, 1.45], 6, 8.6, (w) => w.plugs.led, [-46, -34]],
+      [1, [0, 0.1, 1.45], 0, 13.2, (w) => w.plugs.power, [48, -30]],
+      [2, [0, -0.1, 1.45], 0, 13.2, (w) => w.plugs.reset, [52, 30]],
+      [3, [0, -0.1, 1.45], 0, 13.2, (w) => w.plugs.hdd, [-52, 34]],
+      [4, [0, 0.1, 1.45], 0, 13.2, (w) => w.plugs.led, [-48, -30]],
     ],
     run: (w, p, t) => {
       built(w, 3)
       const { power, reset, hdd, led } = w.plugs
       ;[power, reset, hdd, led].forEach((item, i) => {
-        const from = i * 2.1
-        const k = p(from + 0.1, from + 1.7)
-        item.visible = i === 0 || p(from - 0.4, from) > 0
-        item.position.z += (1 - k) * 2
-        w.glow(w.flash(t, from + 1.5), item)
+        const from = 3.6 + i * 1.7
+        const k = p(from + 0.1, from + 1.5)
+        // Bis der Stecker kommt, zeigt seine Nummer auf die Stifte
+        item.visible = t >= from - 0.4
+        item.position.z += p(from - 0.9, from - 0.4) * (1 - k) * 2
+        w.glow(w.flash(t, from + 1.3), item)
       })
     },
   },

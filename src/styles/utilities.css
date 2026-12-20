@@ -283,3 +283,39 @@
       center / contain no-repeat;
   }
 }
+
+/* Regler unter der Bauanleitung: schmale Spur, aber eine hohe Fläche zum Treffen */
+@utility step-bar {
+  --k: 0%;
+  @apply m-0 h-12 w-full min-w-0 cursor-pointer touch-pan-y appearance-none bg-transparent disabled:cursor-default disabled:opacity-50;
+
+  &::-webkit-slider-runnable-track {
+    @apply h-2.5 rounded-full;
+    background: linear-gradient(
+      to right,
+      var(--color-copper-500) var(--k),
+      var(--color-background-medium) var(--k)
+    );
+  }
+  &::-moz-range-track {
+    @apply h-2.5 rounded-full bg-background-medium;
+  }
+  &::-moz-range-progress {
+    @apply h-2.5 rounded-full bg-copper-500;
+  }
+  &::-webkit-slider-thumb {
+    @apply -mt-2 size-6.5 appearance-none rounded-full border-3 border-white bg-copper-600 shadow-md;
+  }
+  &::-moz-range-thumb {
+    @apply size-5 rounded-full border-3 border-white bg-copper-600 shadow-md;
+  }
+  &:focus-visible {
+    @apply outline-none;
+  }
+  &:focus-visible::-webkit-slider-thumb {
+    @apply outline-4 outline-primary-hover;
+  }
+  &:focus-visible::-moz-range-thumb {
+    @apply outline-4 outline-primary-hover;
+  }
+}

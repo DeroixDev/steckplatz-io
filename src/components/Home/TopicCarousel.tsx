@@ -29,7 +29,7 @@ const SLIDES: Slide[] = [
     tag: "Bauen",
     title: "Sieh genau, wo du hinfassen musst",
     text: [
-      "Alle Schritte spielen in einer 3D-Werkstatt ohne Schnitte. Du ziehst die Teile selbst an ihren Platz, und der Blick steht immer so, dass du den Handgriff erkennst.",
+      "Alle Schritte spielen in einer 3D-Werkstatt ohne Schnitte. Jeder Schritt läuft von selbst durch, du kannst anhalten und zurückspulen. Der Blick steht immer so, dass du den Handgriff erkennst.",
     ],
     href: "/bauanleitung/",
     cta: "Zur Bauanleitung",
