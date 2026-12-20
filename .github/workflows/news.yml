@@ -13,7 +13,18 @@ permissions:
 concurrency: news
 
 jobs:
+  # Ohne hinterlegten Schlüssel wird der Lauf übersprungen statt jeden Tag zu scheitern
+  schluessel:
+    runs-on: ubuntu-latest
+    outputs:
+      da: ${{ steps.pruefen.outputs.da }}
+    steps:
+      - id: pruefen
+        run: echo "da=${{ secrets.ANTHROPIC_API_KEY != '' }}" >> "$GITHUB_OUTPUT"
+
   news:
+    needs: schluessel
+    if: needs.schluessel.outputs.da == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
