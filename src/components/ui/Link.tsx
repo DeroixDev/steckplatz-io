@@ -4,6 +4,7 @@ import { AnchorHTMLAttributes, ComponentProps, forwardRef } from "react"
 import { ExternalLink, Mail } from "lucide-react"
 import { useTranslations } from "next-intl"
 
+import { asset } from "@/lib/utils/asset"
 import { cn } from "@/lib/utils/cn"
 import { getRelativePath } from "@/lib/utils/relativePath"
 import * as url from "@/lib/utils/url"
@@ -124,7 +125,14 @@ export const BaseLink = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
   // Dateien wie der RSS-Feed sind keine Seiten, der Router soll sie nicht vorladen
   if (isInternalFile) {
     return (
-      <a target="_blank" rel="noopener" {...commonProps} onClick={onClick}>
+      <a
+        target="_blank"
+        rel="noopener"
+        {...commonProps}
+        // Kein Router dazwischen, deshalb den Unterordner selbst voranstellen
+        href={asset(href)}
+        onClick={onClick}
+      >
         {children}
       </a>
     )

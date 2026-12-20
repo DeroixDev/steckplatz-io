@@ -7,6 +7,8 @@ import remarkHeadingId from "remark-heading-id"
 
 import type { ToCItem, TocNodeType } from "@/lib/types"
 
+import { BASE_PATH } from "@/lib/utils/asset"
+
 import { escapeHeadingIds } from "@/lib/md/escapeHeadingIds"
 import rehypeImg from "@/lib/md/rehypeImg"
 import remarkInferToc from "@/lib/md/remarkInferToc"
@@ -37,7 +39,10 @@ export const compile = async (
     rehypePlugins: [
       [
         rehypeImg,
-        { dir: join("public/content", slug), srcPath: join("/content", slug) },
+        {
+          dir: join("public/content", slug),
+          srcPath: join(BASE_PATH, "/content", slug),
+        },
       ],
     ],
   } satisfies Options["mdxOptions"]

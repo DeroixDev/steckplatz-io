@@ -27,7 +27,9 @@ export const addSlashes = (href: string): string =>
   isExternal(href) ? href : join("/", href, "/")
 
 export const getFullUrl = (path: string) => {
-  const url = new URL(path, SITE_URL)
+  // Pfade hängen an die Adresse an, damit ein Unterordner wie /steckplatz-io erhalten bleibt
+  const base = SITE_URL.replace(/\/$/, "")
+  const url = new URL(path.startsWith("/") ? base + path : path, base + "/")
   if (!url.pathname.endsWith("/") && !isFile(url.pathname)) url.pathname += "/"
   return url.href
 }

@@ -1,3 +1,4 @@
+import { asset } from "@/lib/utils/asset"
 import { cn } from "@/lib/utils/cn"
 
 /** Breite und Höhe der Dateien in public/modelle */
@@ -35,7 +36,7 @@ const PartImage = ({ name, alt = "", className }: PartImageProps) => {
     // Schon als WebP in passender Größe, next/image brächte hier nichts
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`/modelle/${name}.webp`}
+      src={asset(`/modelle/${name}.webp`)}
       alt={alt}
       width={width}
       height={height}

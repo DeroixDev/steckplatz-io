@@ -39,7 +39,7 @@ export const getMetadata = ({
       url,
       locale: "de_DE",
       siteName: SITE_TITLE,
-      images: ["/og.png"],
+      images: [getFullUrl("/og.png")],
       ...(published
         ? { type: "article", publishedTime: published }
         : { type: "website" }),

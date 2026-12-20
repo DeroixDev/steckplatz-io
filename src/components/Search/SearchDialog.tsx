@@ -5,6 +5,7 @@ import { Command as CommandPrimitive } from "cmdk"
 import { Search } from "lucide-react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 
+import { asset } from "@/lib/utils/asset"
 import { cn } from "@/lib/utils/cn"
 
 import { useRouter } from "@/i18n/navigation"
@@ -56,7 +57,7 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
 
   useEffect(() => {
     if (cache) return
-    fetch("/suche.json")
+    fetch(asset("/suche.json"))
       .then((response) => {
         if (!response.ok) throw new Error(String(response.status))
         return response.json()

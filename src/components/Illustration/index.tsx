@@ -1,3 +1,4 @@
+import { asset } from "@/lib/utils/asset"
 import { cn } from "@/lib/utils/cn"
 
 import manifest from "@/illustrations/manifest.json"
@@ -30,7 +31,7 @@ const Illustration = ({
     // SVG braucht keine Bildoptimierung, next/image brächte hier nichts
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`/illustrationen/${scene}.svg`}
+      src={asset(`/illustrationen/${scene}.svg`)}
       alt={alt}
       width={width}
       height={height}

@@ -6,6 +6,8 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts")
 const nextConfig = {
   // Reines HTML nach `out/`: läuft auf jedem Webspace, kein Server nötig
   output: "export",
+  // Bei GitHub Pages liegt die Seite unter /steckplatz-io, lokal direkt unter /
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   trailingSlash: true,
   reactStrictMode: true,
   images: { unoptimized: true },

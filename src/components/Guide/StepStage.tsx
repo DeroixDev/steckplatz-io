@@ -19,6 +19,7 @@ import {
   SkipForward,
 } from "lucide-react"
 
+import { asset } from "@/lib/utils/asset"
 import { cn } from "@/lib/utils/cn"
 
 import {
@@ -173,7 +174,7 @@ const StepStage = ({
         <div ref={box} className="absolute inset-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={`/anleitung/${id}.webp`}
+            src={asset(`/anleitung/${id}.webp`)}
             alt={`${title}. Markiert sind: ${legend.join("; ")}`}
             width={1200}
             height={900}
