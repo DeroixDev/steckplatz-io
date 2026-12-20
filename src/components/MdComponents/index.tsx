@@ -1,5 +1,11 @@
 import type { HTMLAttributes } from "react"
 
+import { Bars, Compare, Flow, PartsList } from "@/components/Article/blocks"
+import Calc from "@/components/Article/Calc"
+import Checklist from "@/components/Article/Checklist"
+import Decide from "@/components/Article/Decide"
+import Diagram from "@/components/Article/Diagram"
+import Model3d from "@/components/Article/Model3d"
 import Codeblock from "@/components/Codeblock"
 import ExpandableCard from "@/components/ExpandableCard"
 import GlossaryTooltip from "@/components/Glossary/GlossaryTooltip"
@@ -8,6 +14,7 @@ import Figure from "@/components/Guide/Figure"
 import IdAnchor from "@/components/IdAnchor"
 import MarkdownImage from "@/components/Image/MarkdownImage"
 import QuizWidget from "@/components/Quiz/QuizWidget"
+import GpuPriceChart from "@/components/Tools/GpuPriceChart"
 import * as AlertComponents from "@/components/ui/alert"
 import Blockquote from "@/components/ui/blockquote"
 import { ButtonLink } from "@/components/ui/buttons/Button"
@@ -59,13 +66,23 @@ const MdComponents = {
   ul: UnorderedList,
   ...mdxTableComponents,
   ...AlertComponents,
+  Bars,
   BuildStep: BuildStepCard,
   ButtonLink,
+  Calc,
+  Checklist,
+  Compare,
+  Decide,
+  Diagram,
   Divider,
   ExpandableCard,
   Figure,
+  Flow,
   GlossaryTooltip,
+  GpuPriceChart,
   Grid,
+  Model3d,
+  PartsList,
   Quiz: QuizWidget,
   Tag,
 }

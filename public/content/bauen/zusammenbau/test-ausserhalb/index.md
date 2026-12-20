@@ -2,6 +2,10 @@
 title: "Testlauf außerhalb des Gehäuses"
 description: "Fehler finden, bevor alles verschraubt ist."
 updated: 2026-12-19
+related:
+  - /fehler/diagnose/debug-leds-und-pieptoene/
+  - /bauen/zusammenbau/gehaeuse-vorbereiten/
+  - /fehler/diagnose/minimalsystem/
 ---
 
 Bevor alles im Gehäuse verschwindet, kannst du Board, CPU, RAM und Netzteil auf dem Tisch starten. Das kostet eine Viertelstunde und ist freiwillig. Es erspart dir aber, bei einem Fehler alles wieder auszubauen.

@@ -2,6 +2,10 @@
 title: "BIOS-Grundeinstellungen"
 description: "Die wenigen Optionen, die du wirklich anfassen solltest."
 updated: 2026-12-19
+related:
+  - /grundlagen/kompatibilitaet/ram-kompatibilitaet/
+  - /bauen/erster-start/windows-installieren/
+  - /bauen/optimieren/luefterkurven/
 ---
 
 Im <GlossaryTooltip termKey="bios">BIOS</GlossaryTooltip> gibt es Hunderte Optionen. Für einen normalen PC brauchst du vier davon. Alles andere darf auf Auto stehen bleiben.

@@ -2,6 +2,7 @@ import { Construction, Gauge, Timer } from "lucide-react"
 
 import type { ChildOnlyProp, Frontmatter, ToCItem } from "@/lib/types"
 
+import { Related, Sources } from "@/components/Article/blocks"
 import Breadcrumbs from "@/components/Breadcrumbs"
 import DocsNav from "@/components/DocsNav"
 import Illustration from "@/components/Illustration"
@@ -86,6 +87,12 @@ export const ArticleLayout = ({
 
             <TableOfContents items={toc} maxDepth={1} isMobile />
             {children}
+            {!!frontmatter.sources?.length && (
+              <Sources sources={frontmatter.sources} />
+            )}
+            {!!frontmatter.related?.length && (
+              <Related links={frontmatter.related} />
+            )}
           </MainArticle>
 
           <div className="max-w-3xl">

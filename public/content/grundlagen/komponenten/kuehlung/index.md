@@ -1,17 +1,44 @@
 ---
 title: "Kühlung"
 description: "Luft, Wasser und Gehäuselüfter: wie Wärme aus dem PC kommt."
-incomplete: true
+updated: 2026-12-20
+related:
+  - /kaufen/kaufberatung/kuehler-kaufen/
+  - /bauen/optimieren/luefterkurven/
+  - /fehler/leistung-und-temperatur/pc-zu-heiss/
 ---
+
+Jedes Watt, das dein PC aus der Steckdose zieht, wird zu Wärme. Ein Gaming-PC mit 450 Watt heizt wie ein kleiner Heizlüfter auf halber Stufe. Kühlung heißt nicht, Kälte zu erzeugen, sondern diese Wärme schnell genug wegzutragen.
 
 ## Der Weg der Wärme {#der-weg-der-waerme}
 
-_Text folgt._
+<Flow title="Vom Chip in dein Zimmer" steps={[
+["Chip", "Ein paar Quadratzentimeter, auf denen über 100 Watt entstehen."],
+["Metalldeckel und Wärmeleitpaste", "Die Paste füllt winzige Unebenheiten. Ohne sie bleibt Luft dazwischen, und Luft isoliert."],
+["Bodenplatte und Heatpipes", "In den Röhren verdampft etwas Flüssigkeit, steigt auf und kondensiert in den Lamellen."],
+["Lamellen", "Viel Fläche auf wenig Raum, damit die Luft die Wärme aufnehmen kann."],
+["Gehäuselüfter", "Sie tauschen die warme Luft gegen kühle aus dem Raum."]
+]} />
+
+An jeder Station kann es klemmen. Kommt kein Kontakt zustande, wird der Chip in Sekunden heiß. Fehlt am Ende der Luftwechsel, steigen die Temperaturen langsam über Minuten. Daran erkennst du bei [einem zu heißen PC](/fehler/leistung-und-temperatur/pc-zu-heiss/) die Ursache.
 
 ## Luftkühler und AiO {#luftkuehler-und-aio}
 
-_Text folgt._
+<Model3d swap="cooler" air caption="Flacher Kühler, Doppelturm und Wasserkühlung im selben Gehäuse. Achte darauf, wohin die warme Luft geht." />
+
+Eine <GlossaryTooltip termKey="aio">AiO</GlossaryTooltip> kühlt nicht besser, weil Wasser im Spiel ist. Sie verlegt den Wärmetauscher an den Gehäuserand, wo mehr Platz für Lamellen ist. Ein großer Doppelturm hält mit einer kleinen AiO mit, kostet weniger und hat keine Pumpe, die ausfallen kann.
+
+| | Turmkühler | AiO |
+| --- | --- | --- |
+| Verschleißteile | Lüfter | Lüfter und Pumpe |
+| Lebensdauer | sehr lang, Lüfter tauschbar | meist 5 bis 7 Jahre |
+| Platz | hoch, kann RAM überragen | am Radiatorplatz |
+| Geräusch im Leerlauf | fast unhörbar | Pumpe manchmal hörbar |
 
 ## Gehäuselüfter und Luftdruck {#gehaeuseluefter-und-luftdruck}
 
-_Text folgt._
+Saugen die Lüfter mehr Luft hinein als hinaus, entsteht **Überdruck**. Die überschüssige Luft drückt durch alle Ritzen nach außen, Staub kommt dann nur durch die Filter. Bei **Unterdruck** zieht das Gehäuse durch jede Öffnung Luft an, auch ungefiltert.
+
+Leichter Überdruck ist ideal, zum Beispiel zwei oder drei Lüfter vorn und einer hinten. Für die Temperatur ist der Unterschied klein. Wichtiger ist, dass überhaupt genug Luft durchkommt.
+
+Große Lüfter bewegen dieselbe Luft bei weniger Drehzahl. Ein 140er ist deshalb oft leiser als ein 120er. Ob die Drehzahl zur Temperatur passt, regelst du über die [Lüfterkurve](/bauen/optimieren/luefterkurven/).

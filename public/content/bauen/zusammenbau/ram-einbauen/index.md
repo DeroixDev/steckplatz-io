@@ -2,6 +2,10 @@
 title: "RAM einbauen"
 description: "Die richtigen Slots und das Klicken, auf das du wartest."
 updated: 2026-12-19
+related:
+  - /grundlagen/komponenten/arbeitsspeicher/
+  - /grundlagen/kompatibilitaet/ram-kompatibilitaet/
+  - /fehler/startprobleme/ram-nicht-vollstaendig/
 ---
 
 Arbeitsspeicher ist schnell eingebaut. Zwei Fehler passieren dabei besonders oft: die falschen Slots und ein Riegel, der nicht ganz eingerastet ist.

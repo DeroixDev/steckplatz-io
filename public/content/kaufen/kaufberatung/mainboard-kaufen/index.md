@@ -1,17 +1,54 @@
 ---
 title: "Mainboard kaufen"
 description: "Genug Anschlüsse, ordentliche Spannungswandler, kein Aufpreis für Deko."
-incomplete: true
+updated: 2026-12-20
+related:
+  - /grundlagen/komponenten/mainboard/
+  - /grundlagen/kompatibilitaet/sockel-und-chipsatz/
+  - /grundlagen/kompatibilitaet/ram-kompatibilitaet/
 ---
+
+Beim Mainboard wird am meisten Geld für Dinge ausgegeben, die man nie benutzt. Mach deshalb eine Liste mit dem, was du wirklich brauchst, und kauf das günstigste Board, das alles abhakt.
 
 ## Anschlüsse zählen {#anschluesse-zaehlen}
 
-_Text folgt._
+<Checklist id="board" title="Was muss dein Board haben?" items={[
+"Sockel passend zur CPU",
+"Format passend zum Gehäuse",
+"Mindestens zwei M.2-Slots, besser drei",
+"WLAN eingebaut, falls kein Netzwerkkabel liegt",
+"Genug USB-Anschlüsse hinten: durchzählen, was heute bei dir steckt",
+"Anschluss für USB-C an der Gehäusefront, wenn dein Gehäuse eine Buchse hat",
+"Mindestens vier Anschlüsse für Lüfter",
+"BIOS Flashback, falls die CPU neuer ist als das Board",
+"Status-LEDs oder Anzeige für die Fehlersuche"
+]} />
+
+Die letzten beiden Punkte kosten kaum etwas und sparen im Ernstfall einen halben Tag.
+
+<Figure scene="mainboard-oben" alt="Mainboard von oben mit Sockel, RAM-Slots und M.2-Steckplätzen" />
 
 ## Chipsatz wählen {#chipsatz-waehlen}
 
-_Text folgt._
+| Du willst | AMD | Intel |
+| --- | --- | --- |
+| Günstig, eine SSD, keine Extras | A620 | H810 |
+| Gaming und Alltag | B650 oder B850 | B860 |
+| Viele SSDs, USB4, Übertakten | X870 oder X870E | Z890 |
+
+B850 ist im Kern ein aufgefrischtes B650. Ist ein B650-Board deutlich billiger und hat alles auf deiner Liste, nimm es. Gute B850-Boards mit WLAN lagen im November 2026 bei rund 170 Euro.
 
 ## Teure Extras ohne Nutzen {#teure-extras-ohne-nutzen}
 
-_Text folgt._
+- **18 Spannungsphasen** für eine CPU mit 100 Watt
+- **PCIe 5.0 für die Grafikkarte:** heute wenige Prozent, oft gar keine
+- **Zwei Netzwerkanschlüsse** im Wohnzimmer
+- **"Gaming"-Soundchip** bei USB-Headset oder Monitorlautsprechern
+- **Panzerung und Beleuchtung**, sofern das Gehäuse kein Fenster hat
+
+<Compare sides={[
+["Aufpreis, der etwas bringt", ["Drittes M.2 mit Kühlkörper", "WLAN ab Werk", "BIOS Flashback", "Werkzeugloser Verschluss für SSD und Grafikkarte"], []],
+["Aufpreis fürs Datenblatt", [], ["Höchster RAM-Takt jenseits von 8.000", "10-Gigabit-LAN ohne passenden Router", "Mehr als vier M.2-Slots"]]
+]} />
+
+Wie viel du überhaupt fürs Board einplanen solltest, zeigt [Budget sinnvoll aufteilen](/kaufen/planung/budget-aufteilen/). Prüf zum Schluss die [CPU-Supportliste](/grundlagen/kompatibilitaet/sockel-und-chipsatz/#cpu-supportliste-pruefen).

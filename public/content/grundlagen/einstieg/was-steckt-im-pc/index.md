@@ -2,6 +2,10 @@
 title: "Was steckt in einem PC?"
 description: "Alle Bauteile eines Desktop-PCs und ihre Aufgabe im Überblick."
 updated: 2026-12-19
+related:
+  - /grundlagen/einstieg/wie-teile-zusammenarbeiten/
+  - /grundlagen/einstieg/selbst-bauen-oder-fertig-kaufen/
+  - /kaufen/planung/bedarf-klaeren/
 ---
 
 <Figure scene="board" alt="Mainboard mit CPU-Kühler, zwei RAM-Riegeln und eingesteckter Grafikkarte" caption="So sieht das Herz des PCs aus, bevor es ins Gehäuse wandert." />

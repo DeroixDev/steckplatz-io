@@ -207,6 +207,12 @@ export const GLOSSARY: GlossaryTerm[] = [
     "Liste der vom Mainboard-Hersteller getesteten RAM-Kits. Was nicht draufsteht, kann trotzdem laufen."
   ),
   g(
+    "ram",
+    "RAM",
+    "Arbeitsspeicher. Hält alles bereit, womit der PC gerade arbeitet, und vergisst es ohne Strom.",
+    `${K}/arbeitsspeicher/`
+  ),
+  g(
     "rma",
     "RMA",
     "Rücksendenummer oder Vorgang für eine Reklamation beim Händler oder Hersteller.",

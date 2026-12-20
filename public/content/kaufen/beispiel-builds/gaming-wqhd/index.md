@@ -1,17 +1,45 @@
 ---
 title: "Build: Gaming in WQHD"
 description: "Der Punkt mit dem besten Verhältnis aus Bild und Preis."
-incomplete: true
+updated: 2026-12-20
+related:
+  - /kaufen/beispiel-builds/gaming-4k/
+  - /kaufen/beispiel-builds/gaming-full-hd/
+  - /kaufen/kaufberatung/monitor-kaufen/
+sources:
+  - title: "GameStar: Gaming-PC selbst zusammenstellen, Stand November 2026"
+    url: "https://www.gamestar.de/artikel/der-beste-gaming-pc-selbstbau-zusammenstellung-konfiguration-2026,1955515.html"
+  - title: "Caseking: Preisentwicklung RTX 5000 und RX 9000"
+    url: "https://www.caseking.de/blog/rx-9000-und-rtx-5000-preisentwicklung"
 ---
+
+<Model3d poster="build-wqhd" build={{ case: "atx-mesh", cooler: "turm", card: "premium-2", fans: "premium" }} air caption="Midi-Tower mit offener Front und Doppelturm, der Standardaufbau für WQHD." />
 
 ## Anforderungen {#anforderungen}
 
-_Text folgt._
+2560 x 1440 bei hohen Details und 100 bis 144 FPS, in sehr aufwendigen Spielen mit Upscaling. Dazu Browser, Chat und Musik nebenher. Der PC soll aufrüstbar sein, deshalb geht es hier auf <GlossaryTooltip termKey="am5">AM5</GlossaryTooltip>.
 
 ## Teileliste und Begründung {#teileliste-und-begruendung}
 
-_Text folgt._
+<PartsList note="Zusammenstellung und Preise angelehnt an GameStar, Stand Oktober und November 2026. Ohne Windows, Monitor und Versand. Grafikkarten und RAM sind seither teils teurer geworden." rows={[
+["Grafikkarte", "Radeon RX 9070 GRE 12 GB", "Solide WQHD-Klasse. Alternative: GeForce RTX 5070, am 8. Dezember bei Caseking ab 827 €.", 792],
+["Arbeitsspeicher", "32 GB DDR5-6000 CL36, 2 x 16 GB", "CL30 bringt kaum mehr und kostet deutlich extra.", 499],
+["SSD", "2 TB NVMe, PCIe 4.0", "Platz für die Spielesammlung. Mit 1 TB sparst du über 100 €.", 311],
+["Prozessor", "Ryzen 7 7800X3D", "Acht Kerne mit großem Cache. Hält auch die nächste Grafikkarte aus.", 274],
+["Mainboard", "B850 mit WLAN", "Drei M.2-Slots, Flashback, genug USB.", 172],
+["Netzteil", "650 W, 80 PLUS Gold, ATX 3.x", "Für die Karte passend. Mit Blick auf später sind 750 W klug.", 101],
+["Gehäuse", "Airflow-Gehäuse mit vier bis fünf Lüftern", "Lüfter schon dabei, das spart Geld.", 80],
+["Kühler", "Guter Turmkühler", "Die CPU bleibt sparsam, der Kühler leise.", 56]
+]} />
+
+**Warum nicht die größere Karte?** Für rund 200 Euro mehr gab es im Herbst die RX 9070 XT mit 16 GB. Wer Raytracing nutzt oder fünf Jahre plant, ist damit besser dran. Das Geld dafür lässt sich bei CPU (Ryzen 5 7500X3D statt 7800X3D) und Kühler teilweise einsparen.
+
+<Calc kind="fps-euro" />
 
 ## Sinnvolle Erweiterungen {#sinnvolle-erweiterungen}
 
-_Text folgt._
+- **Grafikkarte** nach drei bis vier Jahren. CPU und Netzteil bleiben.
+- **CPU** gegen eine spätere AM5-Generation, ohne Board und RAM zu wechseln.
+- **Monitor:** Mit 60 Hz verschenkst du diesen PC. Passende Modelle beschreibt [Monitor kaufen](/kaufen/kaufberatung/monitor-kaufen/).
+
+Prüf deine eigene Variante im [PC-Planer](/planer/), bevor du bestellst.

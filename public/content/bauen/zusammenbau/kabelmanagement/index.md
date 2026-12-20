@@ -2,6 +2,10 @@
 title: "Kabelmanagement"
 description: "Ordnung für Luftstrom und spätere Wartung."
 updated: 2026-12-19
+related:
+  - /bauen/erster-start/erstes-einschalten/
+  - /grundlagen/komponenten/gehaeuse/
+  - /bauen/optimieren/reinigen-und-warten/
 ---
 
 Ordentliche Kabel machen den PC nicht schneller. Sie sorgen dafür, dass kein Kabel einen Lüfter blockiert, die Seitenwand zugeht und du in zwei Jahren noch weißt, was wohin führt.

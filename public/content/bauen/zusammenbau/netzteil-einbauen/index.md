@@ -2,6 +2,10 @@
 title: "Netzteil einbauen und verkabeln"
 description: "Ausrichtung des Lüfters und alle Stromstecker."
 updated: 2026-12-19
+related:
+  - /bauen/zusammenbau/kabelmanagement/
+  - /grundlagen/kompatibilitaet/stecker-und-anschluesse/
+  - /kaufen/kaufberatung/netzteil-kaufen/
 ---
 
 Das Netzteil ist schnell eingebaut. Wichtig sind die Kabel: Alle großen Stecker rasten ein, und zwei davon sehen sich gefährlich ähnlich.

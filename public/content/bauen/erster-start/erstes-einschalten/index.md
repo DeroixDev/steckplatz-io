@@ -2,6 +2,10 @@
 title: "Das erste Einschalten"
 description: "Checkliste vor dem Knopfdruck und was danach normal ist."
 updated: 2026-12-19
+related:
+  - /bauen/erster-start/bios-grundeinstellungen/
+  - /fehler/diagnose/debug-leds-und-pieptoene/
+  - /fehler/startprobleme/kein-bild/
 ---
 
 Der Moment, auf den alles hinauslief. Nimm dir vorher zwei Minuten für die Checkliste, denn die meisten gescheiterten Erststarts liegen an einem vergessenen Stecker.

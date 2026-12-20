@@ -1,17 +1,70 @@
 ---
 title: "Daten retten"
 description: "Erst sichern, dann reparieren."
-incomplete: true
+updated: 2026-12-20
+related:
+  - /fehler/startprobleme/laufwerk-nicht-erkannt/
+  - /fehler/diagnose/diagnose-tools/
+  - /grundlagen/komponenten/ssd-und-hdd/
 ---
+
+<Alert variant="error">
+<AlertContent>
+<AlertTitle>Als Erstes: Hände weg</AlertTitle>
+
+Schalte den PC aus oder zieh das Laufwerk ab. Jede Minute, die Windows weiterläuft, kann genau die Stellen überschreiben, die du retten willst.
+
+</AlertContent>
+</Alert>
+
+<Decide question="Was ist passiert?" options={[
+["Dateien versehentlich gelöscht", "Gute Chancen auf Festplatten, schlechte auf SSDs", "SSDs löschen freigegebene Bereiche im Hintergrund endgültig (TRIM). Schnell ausschalten ist hier alles. Zuerst Papierkorb, Cloud und Dateiversionsverlauf prüfen."],
+["Windows startet nicht", "Daten sind meist noch da", "Laufwerk an einen anderen PC anschließen oder von einem Linux-Stick starten und kopieren."],
+["Laufwerk klickt, kratzt oder brummt", "Sofort aus, nicht noch einmal einschalten", "Mechanischer Schaden. Jeder weitere Versuch zerkratzt die Scheiben.", "#wann-ein-profi-ran-muss", "Wann ein Profi ran muss"],
+["SSD wird gar nicht mehr erkannt", "Erst Anschluss ausschließen", "Anderer Slot, anderer PC, USB-Gehäuse. Bleibt sie stumm, ist der Controller tot.", "/fehler/startprobleme/laufwerk-nicht-erkannt/", "SSD wird nicht erkannt"],
+["BitLocker fragt nach einem Schlüssel", "Kein Defekt", "Der Schlüssel liegt meist in deinem Microsoft-Konto unter Geräte."]
+]} />
 
 ## Nicht weiter schreiben {#nicht-weiter-schreiben}
 
-_Text folgt._
+- Kein Rettungsprogramm auf dem betroffenen Laufwerk installieren.
+- Kein `chkdsk /f`. Es macht das Dateisystem wieder gültig, nicht die Dateien wieder ganz.
+- Nicht formatieren, auch wenn Windows es vorschlägt.
+- Gerettetes immer auf ein **anderes** Laufwerk speichern.
 
 ## Abbild erstellen {#abbild-erstellen}
 
-_Text folgt._
+Profis arbeiten nie am Original. Sie kopieren das ganze Laufwerk Bit für Bit und suchen danach in der Kopie. Das kannst du auch.
+
+<Flow title="Mit einem Linux-Stick und ddrescue" steps={[
+["Zweites Laufwerk besorgen", "Mindestens so groß wie das kaputte."],
+["Linux vom USB-Stick starten", "Zum Beispiel SystemRescue, dort ist alles dabei."],
+["Laufwerke eindeutig bestimmen", "Mit lsblk nach Größe und Modell. Verwechslung bedeutet Totalverlust."],
+["Abbild ziehen", "Erst alles Lesbare, danach die schwierigen Stellen."],
+["Im Abbild suchen", "Mit TestDisk für Partitionen, mit PhotoRec für einzelne Dateien."]
+]} />
+
+```bash
+lsblk -o NAME,SIZE,MODEL                     # Quelle sicher bestimmen
+ddrescue -n /dev/sdX /mnt/ziel/platte.img /mnt/ziel/platte.log
+ddrescue -r3 /dev/sdX /mnt/ziel/platte.img /mnt/ziel/platte.log
+```
+
+`sdX` ist das kaputte Laufwerk, `/mnt/ziel` der Ordner auf dem gesunden. Die Protokolldatei sorgt dafür, dass du jederzeit abbrechen und weitermachen kannst.
+
+Startet nur Windows nicht und das Laufwerk ist gesund, geht es einfacher: ausbauen, in ein USB-Gehäuse stecken und an einem anderen PC die Ordner unter `Benutzer` kopieren.
 
 ## Wann ein Profi ran muss {#wann-ein-profi-ran-muss}
 
-_Text folgt._
+Bei mechanischen Geräuschen, nach Wasser oder Sturz und wenn das Laufwerk gar nicht mehr erkannt wird, aber etwas Unersetzliches darauf ist. Rechne mit einigen hundert bis über tausend Euro. Achte auf kostenlose Diagnose, einen festen Preis vorab und Zahlung nur bei Erfolg. Ein Anbieter, der das Laufwerk erst nach Vorkasse ansieht, ist der falsche.
+
+<Compare sides={[
+["Selbst versuchen", ["Versehentlich gelöscht", "Windows defekt, Laufwerk gesund", "Einzelne Lesefehler, Verlust wäre verkraftbar"], []],
+["Zum Profi", [], ["Klicken oder Kratzen", "SSD ohne jede Reaktion", "Einzige Kopie der Hochzeitsfotos oder der Abschlussarbeit"]]
+]} />
+
+### Damit es nie wieder nötig ist {#damit-es-nie-wieder-noetig-ist}
+
+<Checklist id="backup" title="Die 3-2-1-Regel" items={["Drei Kopien: das Original und zwei Sicherungen", "Zwei verschiedene Geräte, zum Beispiel SSD und externe Festplatte", "Eine davon außer Haus oder in der Cloud", "Externe Platte nach der Sicherung abgezogen, schützt vor Verschlüsselungstrojanern", "Einmal ausprobiert, ob sich die Sicherung wirklich zurückspielen lässt"]} />
+
+Wie du den Zustand eines Laufwerks rechtzeitig erkennst, steht unter [SSD prüfen](/fehler/diagnose/diagnose-tools/#ssd-pruefen). Ist nur der Anschluss schuld, hilft [SSD wird nicht erkannt](/fehler/startprobleme/laufwerk-nicht-erkannt/).

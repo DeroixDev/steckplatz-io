@@ -2,6 +2,10 @@
 title: "Gehäuse vorbereiten"
 description: "Abstandshalter, Anschlussblende und Lüfterposition."
 updated: 2026-12-19
+related:
+  - /bauen/zusammenbau/mainboard-einbauen/
+  - /grundlagen/komponenten/gehaeuse/
+  - /grundlagen/kompatibilitaet/formfaktoren-und-masse/
 ---
 
 Zehn Minuten Vorbereitung ersparen dir hier viel Fummelei. Du schaffst Platz, setzt die Abstandshalter und legst fest, wie die Luft durchs Gehäuse strömt.

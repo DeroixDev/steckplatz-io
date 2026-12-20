@@ -2,6 +2,10 @@
 title: "Grafikkarte einbauen"
 description: "Slotblenden, Einrasten und der sichere Sitz des Stromsteckers."
 updated: 2026-12-19
+related:
+  - /grundlagen/komponenten/grafikkarte/
+  - /fehler/startprobleme/kein-bild/
+  - /bauen/optimieren/undervolting/
 ---
 
 Die Grafikkarte kommt fast zum Schluss, weil sie viele Anschlüsse verdeckt. Schalt vorher das Netzteil aus und zieh das Netzkabel.

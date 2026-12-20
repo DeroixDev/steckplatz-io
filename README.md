@@ -43,6 +43,22 @@ Menü, Footer, Übersichten, Suche und Sitemap entstehen aus `guide.ts`. Dort wi
 2. `pnpm artikel` legt das Gerüst an. Vorhandene Dateien werden nie überschrieben.
 3. Text schreiben und `incomplete: true` entfernen. Damit verschwindet der Hinweis "in Arbeit".
 
+Ans Ende gehören `related` (drei Adressen, werden zu Karten) und, wo Fakten aus dem Netz stammen, `sources` mit Titel und Adresse. Beides steht im Kopf der Datei.
+
+### Bausteine für Artikel
+
+Sie liegen in `src/components/Article` und funktionieren in jedem Artikel ohne Import. Faustregel: mindestens zwei je Artikel.
+
+| Baustein                                                                 | Wofür                                                                                                   |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `<Model3d swap="case" air caption="…" />`                                | 3D-Modell, lädt erst auf Klick. `part` zeigt ein Teil, `swap` lässt tauschen, `air` zeigt den Luftstrom |
+| `<Diagram name="limit" />`                                               | interaktive Schaubilder, Namen stehen unten in `Diagram.tsx`                                            |
+| `<Calc kind="strom" />`                                                  | Rechner: strom, netzteil, fps-euro, tb-preis, ppi, kabel, latenz                                        |
+| `<Decide question="…" options={[…]} />`                                  | eine Frage, eine Antwort, ein Link                                                                      |
+| `<Checklist id="…" items={[…]} />`                                       | zum Abhaken, der Stand bleibt im Browser                                                                |
+| `<Flow steps={[…]} />`, `<Bars rows={[…]} />`, `<Compare sides={[…]} />` | Ablauf, Balken, Gegenüberstellung                                                                       |
+| `<PartsList rows={[…]} note="…" />`                                      | Teileliste mit Preisen. Ohne belegten Preis `null` eintragen                                            |
+
 ### Illustrationen und Banner
 
 Jede Kategorie und jeder Artikel hat ein eigenes Banner. Alle Bilder entstehen aus Maßen in Zentimetern und werden als SVG nach `public/illustrationen` geschrieben.

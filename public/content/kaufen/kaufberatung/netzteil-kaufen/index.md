@@ -2,6 +2,10 @@
 title: "Netzteil kaufen"
 description: "Die richtige Wattzahl und Qualität ohne Angstzuschlag."
 updated: 2026-12-19
+related:
+  - /grundlagen/komponenten/netzteil/
+  - /grundlagen/leistung/tdp-und-verbrauch/
+  - /bauen/zusammenbau/netzteil-einbauen/
 ---
 
 <Figure scene="netzteil" alt="Netzteil mit Lüfter, Typenschild und modularen Anschlüssen" />

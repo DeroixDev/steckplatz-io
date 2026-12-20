@@ -1,21 +1,71 @@
 ---
 title: "Diagnose-Tools"
 description: "Bewährte Programme für RAM, SSD, Temperatur und Last."
-incomplete: true
+updated: 2026-12-20
+related:
+  - /bauen/erster-start/stabilitaetstest/
+  - /fehler/diagnose/protokolle-auswerten/
+  - /fehler/diagnose/systematisch-vorgehen/
 ---
+
+Acht kostenlose Programme decken praktisch alles ab. Lade sie direkt beim Hersteller und nicht über Downloadportale, dort hängt oft Werbung dran.
+
+| Programm | Wofür |
+| --- | --- |
+| HWiNFO | Temperaturen, Takt, Verbrauch, Drehzahlen |
+| CPU-Z, GPU-Z | Was ist verbaut, und wie ist es angebunden? |
+| MemTest86, Memtest86+ | RAM testen, ohne Windows |
+| CrystalDiskInfo | Zustand von SSD und Festplatte |
+| CrystalDiskMark | Tempo des Laufwerks |
+| OCCT | Gezielte Last für CPU, GPU, RAM und Netzteil |
+| CapFrameX | Bildzeiten in Spielen |
+| DDU | Grafiktreiber restlos entfernen |
 
 ## Werte auslesen {#werte-auslesen}
 
-_Text folgt._
+<Flow title="HWiNFO in einer Minute" steps={[
+["'Sensors-only' anhaken und starten", "Den Rest brauchst du selten."],
+["PC fünf Minuten in Ruhe lassen", "Das sind deine Leerlaufwerte."],
+["Uhr-Symbol unten drücken", "Setzt Minimum und Maximum zurück."],
+["Spiel oder Test starten", "Danach nur die Spalte 'Maximum' ansehen."],
+["Aufzeichnen", "Das Symbol mit dem Plus schreibt alles in eine Tabelle, ideal bei Abstürzen."]
+]} />
 
 ## RAM testen {#ram-testen}
 
-_Text folgt._
+Der Windows-eigene Test übersieht viel. Nimm **MemTest86** oder **Memtest86+**. Beide starten vom USB-Stick, noch vor Windows. Ein kompletter Durchlauf dauert je nach Menge ein bis drei Stunden.
+
+Die Auswertung ist einfach: **Null Fehler** ist das einzige gute Ergebnis. Taucht einer auf, teste ohne Speicherprofil und danach jeden Riegel einzeln, wie unter [RAM wird nicht vollständig erkannt](/fehler/startprobleme/ram-nicht-vollstaendig/) beschrieben.
 
 ## SSD prüfen {#ssd-pruefen}
 
-_Text folgt._
+CrystalDiskInfo liest die SMART-Werte. Darauf kommt es an:
+
+| Wert | In Ordnung | Bedenklich |
+| --- | --- | --- |
+| Gesamtzustand | Gut, 100 bis 80 % | Vorsicht oder unter 20 % |
+| Medien- und Datenintegritätsfehler | 0 | jeder andere Wert |
+| Temperatur | unter 70 °C | dauerhaft über 80 °C |
+| Schwebende Sektoren (HDD) | 0 | jeder andere Wert |
+
+<Alert variant="error">
+<AlertContent>
+<AlertTitle>Schlechte Werte? Zuerst sichern</AlertTitle>
+
+Keine weiteren Tests, keine Reparaturprogramme. Jeder Zugriff kann der letzte sein. Weiter mit [Daten retten](/fehler/reparatur/daten-retten/).
+
+</AlertContent>
+</Alert>
 
 ## Last erzeugen {#last-erzeugen}
 
-_Text folgt._
+<Decide question="Was willst du herausfinden?" options={[
+["Reicht die Kühlung?", "Cinebench, 10 Minuten", "Näher am echten Leben als Prime95. Die Temperatur sollte nach einigen Minuten stehen bleiben."],
+["Ist die Grafikkarte stabil?", "3DMark oder Unigine Superposition", "20 Minuten in Schleife. Auf Bildfehler achten, nicht nur auf Abstürze."],
+["Schafft es das Netzteil?", "OCCT, Test 'Power'", "Belastet CPU und Grafikkarte gleichzeitig. Härter als jedes Spiel, nach 15 Minuten weißt du Bescheid."],
+["Warum ruckelt es?", "CapFrameX im Spiel", "Lasttests helfen hier nicht.", "/fehler/leistung-und-temperatur/ruckler/", "Ruckler trotz hoher FPS"]
+]} />
+
+<Checklist id="toolstick" title="USB-Stick für den Notfall" items={["MemTest86, startfähig", "Windows-Installationsstick", "LAN- und WLAN-Treiber deines Boards", "Aktuelles BIOS", "HWiNFO und CrystalDiskInfo als portable Version"]} />
+
+Wie du die Ergebnisse einordnest, steht unter [Stabilität und Temperaturen testen](/bauen/erster-start/stabilitaetstest/).

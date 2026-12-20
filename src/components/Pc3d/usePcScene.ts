@@ -65,6 +65,7 @@ const start = async (
   canvas.style.touchAction = "pan-y"
 
   let settings = initial
+  let fresh = true
   let explode = initial.explode
   let zoom = 1
   /** Laufende Kamerafahrt, endet sobald jemand selbst dreht */
@@ -291,7 +292,11 @@ const start = async (
 
   return {
     apply: (next) => {
-      const changed = next.selected !== settings.selected
+      // Beim ersten Mal gilt auch eine Auswahl, die von Anfang an feststeht
+      const changed =
+        next.selected !== settings.selected || (fresh && !!next.selected)
+      if (fresh && !next.selected) pc.setExplode(explode)
+      fresh = false
       const rebuilt = next.build !== settings.build
       settings = next
       pc.setTheme(next)

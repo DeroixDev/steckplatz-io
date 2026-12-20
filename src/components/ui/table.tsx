@@ -7,9 +7,9 @@ import { tv, type VariantProps } from "tailwind-variants"
 import { cn } from "@/lib/utils/cn"
 
 const baseStyles = {
-  th: "text-start border-b border-body text-body normal-case align-bottom p-4 text-sm font-semibold whitespace-normal break-words",
+  th: "text-start border-b border-body text-body normal-case align-bottom p-4 max-sm:px-2 text-sm font-semibold whitespace-normal break-words hyphens-auto",
   tr: "not-[:last-of-type]:[&_th]:border-e-2 not-[:last-of-type]:[&_th]:border-e-background not-[:last-of-type]:[&_td]:border-e-2 not-[:last-of-type]:[&_td]:border-e-background",
-  td: "p-4 text-sm align-top whitespace-normal break-words",
+  td: "p-4 max-sm:px-2 text-sm align-top whitespace-normal break-words hyphens-auto",
   tbody: "[&_tr]:align-top [&_tr:hover]:bg-background-highlight",
 }
 

@@ -2,6 +2,10 @@
 title: "Mainboard einbauen"
 description: "Absetzen, ausrichten, handfest verschrauben."
 updated: 2026-12-19
+related:
+  - /bauen/zusammenbau/frontpanel-anschliessen/
+  - /grundlagen/komponenten/mainboard/
+  - /fehler/startprobleme/pc-geht-nicht-an/
 ---
 
 Jetzt wandert das bestückte Board ins Gehäuse. Leg das Gehäuse dafür flach hin, dann arbeitet die Schwerkraft mit dir.

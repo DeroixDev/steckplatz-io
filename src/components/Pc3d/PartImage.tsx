@@ -2,6 +2,11 @@ import { cn } from "@/lib/utils/cn"
 
 /** Breite und Höhe der Dateien in public/modelle */
 const SIZES = {
+  "build-4k": [909, 960],
+  "build-full-hd": [920, 960],
+  "build-kreativ": [934, 960],
+  "build-office": [920, 960],
+  "build-wqhd": [905, 960],
   cpu: [795, 887],
   explosion: [960, 857],
   gehaeuse: [876, 960],

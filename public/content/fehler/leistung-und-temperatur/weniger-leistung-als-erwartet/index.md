@@ -1,17 +1,48 @@
 ---
 title: "Weniger Leistung als erwartet"
 description: "Speicherprofil, Anbindung und Energieplan prüfen."
-incomplete: true
+updated: 2026-12-20
+related:
+  - /grundlagen/kompatibilitaet/ram-kompatibilitaet/
+  - /grundlagen/kompatibilitaet/pcie-lanes/
+  - /grundlagen/leistung/benchmarks-lesen/
 ---
+
+Dein neuer PC bringt 80 FPS, im Test sind es 120. Oft liegt es an einer Einstellung, die fünf Sekunden kostet. Manchmal ist auch die Erwartung falsch. Kläre das zuerst.
 
 ## Vergleichswert finden {#vergleichswert-finden}
 
-_Text folgt._
+<Flow steps={[
+["3DMark Steel Nomad laufen lassen", "Kostenlos bei Steam. Er vergleicht dich mit PCs, die dieselbe Grafikkarte und CPU haben."],
+["Abweichung ablesen", "Bis 5 Prozent darunter ist normale Streuung. Ab 10 Prozent lohnt die Suche."],
+["Cinebench für die CPU", "Den Wert mit einem Test deiner CPU vergleichen."],
+["Spiel vergleichen", "Gleiche Auflösung, gleiche Details, Upscaling gleich, gleiche Szene."]
+]} />
+
+Der letzte Punkt erklärt viele Enttäuschungen. In Testtabellen steht oft Upscaling oder Frame Generation im Kleingedruckten, siehe [Benchmarks richtig lesen](/grundlagen/leistung/benchmarks-lesen/).
 
 ## Speicherprofil und Dual Channel {#speicherprofil-und-dual-channel}
 
-_Text folgt._
+Die beiden häufigsten Ursachen bei neuen PCs:
+
+| Prüfen | Wo | Soll |
+| --- | --- | --- |
+| Geschwindigkeit | Task-Manager, Leistung, Arbeitsspeicher | Wert auf der Packung |
+| Kanäle | CPU-Z, Memory, Channel # | 2 x 64 oder 4 x 32 Bit |
+| Steckplätze | Blick auf das Board | Zweiter und vierter Slot |
+
+<Bars title="Was Fehler beim RAM kosten können" unit=" %" max={100} rows={[["Richtig eingerichtet", 100], ["Ohne Speicherprofil", 90, "5 bis 15 Prozent weniger"], ["Nur ein Riegel", 80, "10 bis 30 Prozent weniger"]]} note="Grobe Spanne in Spielen, die an der CPU hängen. Am GPU-Limit fällt es weniger auf." />
 
 ## PCIe-Anbindung und Drosselung {#pcie-anbindung-und-drosselung}
 
-_Text folgt._
+**Anbindung.** GPU-Z zeigt unter "Bus Interface" zum Beispiel `PCIe x16 5.0 @ x16 4.0`. Vorn steht, was die Karte kann, hinten, was gerade anliegt. Klick auf das Fragezeichen und starte den Test, sonst siehst du den Stromsparmodus. Steht hinten x4 oder x1, sitzt die Karte schief, im falschen Slot oder teilt sich Leitungen: [PCIe: Generationen und Lanes](/grundlagen/kompatibilitaet/pcie-lanes/).
+
+**Drosselung.** In HWiNFO gibt es Zeilen wie "Thermal Throttling" und "Power Limit Exceeded". Ein Ja bei Temperatur heißt: erst kühlen. Das Leistungslimit zu erreichen ist bei Grafikkarten dagegen normal.
+
+<Decide question="Wie ist die Auslastung der Grafikkarte im Spiel?" options={[
+["95 bis 100 Prozent, aber wenig FPS", "Karte arbeitet, ist aber gebremst", "Takt und Temperatur ansehen. Liegt der Takt weit unter dem Datenblatt, drosselt sie.", "/fehler/leistung-und-temperatur/pc-zu-heiss/#grafikkarte-zu-heiss", "Grafikkarte zu heiß"],
+["Deutlich unter 90 Prozent", "Etwas anderes bremst", "CPU, RAM, eine FPS-Grenze oder V-Sync.", "/grundlagen/leistung/flaschenhals/", "Limit erkennen"],
+["Nahe null", "Falsche Grafikeinheit", "Das Monitorkabel steckt am Mainboard, oder Windows nimmt die Grafik der CPU. Unter Einstellungen, Bildschirm, Grafik umstellen."]
+]} />
+
+<Checklist id="leistung" title="Fünf-Minuten-Liste" items={["Monitorkabel an der Grafikkarte", "Speicherprofil aktiv", "Zwei Riegel in Slot 2 und 4", "Grafikkarte im obersten Slot mit x16", "Energieplan nicht auf 'Energiesparen'", "Keine vergessene FPS-Grenze im Treiber", "Chipsatztreiber installiert", "Bildrate des Monitors richtig eingestellt"]} />

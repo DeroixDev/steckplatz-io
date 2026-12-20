@@ -2,6 +2,10 @@
 title: "PC läuft, aber kein Bild"
 description: "Lüfter drehen, Monitor bleibt schwarz."
 updated: 2026-12-19
+related:
+  - /fehler/diagnose/debug-leds-und-pieptoene/
+  - /bauen/zusammenbau/ram-einbauen/
+  - /fehler/startprobleme/bootschleife/
 ---
 
 Lüfter und Lichter laufen, aber der Monitor meldet kein Signal. In den meisten Fällen ist nichts defekt. Geh die Punkte der Reihe nach durch, sie sind nach Wahrscheinlichkeit und Aufwand sortiert.

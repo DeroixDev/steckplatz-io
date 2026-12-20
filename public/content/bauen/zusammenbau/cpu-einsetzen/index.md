@@ -2,6 +2,10 @@
 title: "CPU einsetzen"
 description: "Ausrichten, einlegen, verriegeln, ganz ohne Kraft."
 updated: 2026-12-19
+related:
+  - /bauen/zusammenbau/cpu-kuehler-montieren/
+  - /fehler/reparatur/verbogene-pins/
+  - /grundlagen/komponenten/prozessor/
 ---
 
 Das Einsetzen der CPU dauert keine zwei Minuten. Es ist der heikelste Schritt, weil die Kontakte im Sockel sehr fein sind, aber auch einer der einfachsten: Die CPU passt nur in einer Richtung und fällt von selbst an ihren Platz.

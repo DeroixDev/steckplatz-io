@@ -2,6 +2,10 @@
 title: "Frontpanel anschließen"
 description: "Power, Reset, LEDs, USB und Audio ohne Handbuchfrust."
 updated: 2026-12-19
+related:
+  - /grundlagen/kompatibilitaet/stecker-und-anschluesse/
+  - /fehler/startprobleme/pc-geht-nicht-an/
+  - /fehler/anschluesse-und-netzwerk/usb-probleme/
 ---
 
 Hier scheitern selbst geübte Hände kurz an der Geduld: winzige Stecker, winzige Beschriftung. Zum Glück kannst du wenig kaputt machen, denn auf diesen Pins liegen nur wenige Volt an.

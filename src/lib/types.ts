@@ -34,6 +34,8 @@ export type Frontmatter = {
   /** Automatisch erstellte Meldungen tragen diese Markierung sichtbar */
   auto?: boolean
   sources?: { title: string; url: string }[]
+  /** Adressen passender Artikel, erscheinen als Karten am Ende */
+  related?: string[]
 }
 
 export type HeroButton = Omit<ButtonLinkProps, "children" | "content"> & {

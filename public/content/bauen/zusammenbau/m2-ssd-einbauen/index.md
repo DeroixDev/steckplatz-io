@@ -2,6 +2,10 @@
 title: "M.2-SSD einbauen"
 description: "Kühlkörper, Schutzfolie und die winzige Schraube."
 updated: 2026-12-19
+related:
+  - /grundlagen/komponenten/ssd-und-hdd/
+  - /grundlagen/kompatibilitaet/pcie-lanes/
+  - /fehler/startprobleme/laufwerk-nicht-erkannt/
 ---
 
 Eine <GlossaryTooltip termKey="m2">M.2</GlossaryTooltip>-SSD braucht weder Strom- noch Datenkabel, sie steckt direkt auf dem Mainboard. Setz sie vor der Grafikkarte und am besten auch vor dem Kühler ein, danach kommst du kaum noch an den Slot.
