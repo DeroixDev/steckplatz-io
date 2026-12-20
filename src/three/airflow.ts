@@ -466,10 +466,17 @@ export const createFlow = () => {
   return {
     mesh,
     lay,
+    /**
+     * `power` ist das Ziel. Die Ströme blenden in etwa einer Drittelsekunde
+     * dorthin über, statt beim Zerlegen schlagartig zu verschwinden.
+     */
     tick: (seconds: number, power: number) => {
       material.uniforms.time.value += seconds
-      material.uniforms.power.value = power
-      mesh.visible = power > 0.02
+      const now = material.uniforms.power.value as number
+      const step = seconds > 0 ? Math.min(1, seconds * 6) : 0
+      material.uniforms.power.value = now + (power - now) * step
+      mesh.visible = material.uniforms.power.value > 0.01
+      return Math.abs(power - material.uniforms.power.value) > 0.01
     },
   }
 }

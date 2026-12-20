@@ -2,6 +2,7 @@ import * as THREE from "three"
 
 import { COOLER_NUTS, HOLES, RAM_X, SOCKET } from "../board"
 import { MOUNT, SLOT_TOP } from "../case"
+import { ramp } from "../fade"
 import { PSU_HOLES } from "../parts"
 
 import { CASE_AT, HX, HY, HZ, type World } from "./world"
@@ -280,7 +281,8 @@ export const MOTIONS: Record<string, Motion> = {
       )
       // Die Kappe springt ab, sobald der Rahmen Druck bekommt
       const pop = p(2.6, 4.2)
-      w.socket.cap.visible = pop < 0.98
+      w.socket.cap.visible = true
+      w.fade(w.socket.cap, 1 - ramp(pop, 0.55, 0.98))
       w.socket.cap.position.z += pop * 9
       w.socket.cap.position.x -= pop * 7
       w.socket.cap.rotation.x = pop * 2.4
@@ -301,7 +303,8 @@ export const MOTIONS: Record<string, Motion> = {
       board(w, 1)
       w.hints.forEach((item, i) => {
         const k = p(0.2 + i * 0.8, 0.9 + i * 0.8)
-        item.visible = k > 0
+        item.visible = true
+        w.fade(item, ramp(k, 0, 0.35))
         item.scale.z = Math.max(k, 0.01)
       })
       for (const [i, slot] of [1, 3].entries()) {
@@ -465,7 +468,8 @@ export const MOTIONS: Record<string, Motion> = {
       board(w, 5)
       const k = p(0.2, 2.4)
       w.cooler.position.z += (1 - k) * 9
-      w.blob.visible = k < 0.96
+      w.blob.visible = true
+      w.fade(w.blob, 1 - ramp(k, 0.82, 0.96))
       w.blob.scale.set(0.47, 0.47, 0.34)
       // Abwechselnd anziehen, je zwei Durchgänge
       const times = [3.6, 5.6, 7.6, 9.6]
@@ -528,7 +532,8 @@ export const MOTIONS: Record<string, Motion> = {
       }
       for (const [i, lead] of w.leads.entries()) {
         const from = 4.9 + i * 1.1
-        lead.visible = p(4, 4.4) > 0
+        lead.visible = true
+        w.fade(lead, p(4, 4.4))
         lead.position.z += (1 - p(from, from + 0.9)) * 2.4
         w.glow(w.flash(t, from + 0.8), lead)
       }
@@ -538,7 +543,8 @@ export const MOTIONS: Record<string, Motion> = {
           const row = (i % 3) - 1
           const run =
             (w.clock * 0.42 + Math.floor(i / 3) / 3 + (i % 3) * 0.11) % 1
-          item.visible = flow > 0
+          item.visible = true
+          w.fade(item, flow)
           item.position.set(
             SX + (warm ? -6 - run * 15 : 22 - run * 15),
             SY + row * 3.7,
@@ -748,7 +754,8 @@ export const MOTIONS: Record<string, Motion> = {
         const from = 3.6 + i * 1.7
         const k = p(from + 0.1, from + 1.5)
         // Bis der Stecker kommt, zeigt seine Nummer auf die Stifte
-        item.visible = t >= from - 0.4
+        item.visible = true
+        w.fade(item, ramp(t, from - 0.7, from - 0.3))
         item.position.z += p(from - 0.9, from - 0.4) * (1 - k) * 2
         w.glow(w.flash(t, from + 1.3), item)
       })
@@ -820,7 +827,8 @@ export const MOTIONS: Record<string, Motion> = {
       w.ties.forEach((item, i) => {
         const from = 4.3 + i * 0.5
         const k = p(from, from + 0.9)
-        item.visible = k > 0
+        item.visible = true
+        w.fade(item, ramp(k, 0, 0.3))
         item.position.z -= (1 - k) * 8
         w.glow(
           p(from + 0.7, from + 0.9) * (1 - p(from + 1.2, from + 1.8)),
@@ -848,9 +856,11 @@ export const MOTIONS: Record<string, Motion> = {
       w.video.position.x -= (1 - p(0.1, 2)) * 12
       const yes = p(2, 2.6)
       const no = p(3, 3.6)
-      w.good.visible = yes > 0
+      w.good.visible = true
+      w.fade(w.good, yes)
       w.good.scale.setScalar(Math.max(yes, 0.01))
-      w.bad.visible = no > 0
+      w.bad.visible = true
+      w.fade(w.bad, no)
       w.bad.scale.setScalar(Math.max(no, 0.01))
       w.cord.visible = p(3.8, 4.2) > 0
       w.cord.position.x -= (1 - p(4.2, 6.2)) * 12

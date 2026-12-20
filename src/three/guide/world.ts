@@ -12,6 +12,7 @@ import {
   ssd,
 } from "../board"
 import { CASE, MOUNT, SLOT_PITCH, SLOT_TOP, tower } from "../case"
+import { clearFade, ramp, setFade } from "../fade"
 import type { Rotor } from "../fans"
 import { box, type Materials, plate, screw, setGlow, shapeOf } from "../kit"
 import {
@@ -401,7 +402,16 @@ export const createWorld = (m: Materials) => {
   }
 
   let seat: Park | null = null
+  /** Was gerade überblendet ist; zu Beginn jedes Bilds wieder deckend */
+  const faded = new Set<THREE.Object3D>()
+  /** Blendet ein Teil weich ein (1) oder aus (0) */
+  const fade = (item: THREE.Object3D, amount: number) => {
+    setFade(item, amount)
+    if (amount < 0.997) faded.add(item)
+  }
   const reset = () => {
+    for (const item of faded) clearFade(item)
+    faded.clear()
     seat = null
     for (const [item, home] of homes) {
       item.position.copy(home.position)
@@ -594,8 +604,9 @@ export const createWorld = (m: Materials) => {
       }
       spin = k * Math.PI * 2 * (job.turns ?? 4)
       if (job.item) {
-        job.item.visible = come > 0.35
-        const size = ease((come - 0.35) / 0.4)
+        // Die Schraube erscheint am Bit, weich statt schlagartig
+        job.item.visible = true
+        const size = ease((come - 0.3) / 0.45)
         setWorld(
           job.item,
           pose.position
@@ -606,7 +617,8 @@ export const createWorld = (m: Materials) => {
           pose.quaternion
         )
         job.item.rotateZ(spin)
-        job.item.scale.setScalar(Math.max(size, 0.01))
+        job.item.scale.setScalar(0.7 + 0.3 * size)
+        fade(job.item, size)
       }
     }
     const last = jobs[jobs.length - 1]
@@ -713,15 +725,15 @@ export const createWorld = (m: Materials) => {
         item.scale.lerpVectors(was.scale, item.scale, k)
         continue
       }
-      // Kleinteile und Kabel wachsen ins Bild oder verschwinden weich
-      const size = item.visible ? ease(k * 1.6 - 0.6) : 1 - ease(k * 2)
+      // Kleinteile und Kabel blenden weich ein oder aus, mit einem Hauch Größe
+      const show = item.visible ? ramp(k, 0.3, 1) : 1 - ramp(k, 0, 0.6)
       if (!item.visible) {
         item.position.copy(was.position)
         item.quaternion.copy(was.quaternion)
         item.scale.copy(was.scale)
       }
-      item.visible = size > 0.01
-      item.scale.multiplyScalar(Math.max(size, 0.01))
+      item.scale.multiplyScalar(0.94 + 0.06 * show)
+      fade(item, show)
     }
     for (const key of Object.keys(values) as (keyof Values)[])
       values[key] = THREE.MathUtils.lerp(old.values[key], values[key], k)
@@ -751,6 +763,7 @@ export const createWorld = (m: Materials) => {
     bench,
     mount,
     bring,
+    fade,
     operate,
     drive: drive_,
     above,

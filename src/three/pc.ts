@@ -14,6 +14,7 @@ import { type Card, cardOf, resistanceOf } from "./cards"
 import { type CaseSpec, mountOf, psuAt, tower } from "./case"
 import { CASES } from "./cases"
 import { flatCooler, liquidCooler } from "./coolers"
+import { ramp, setFade } from "./fade"
 import { fan, type Rotor } from "./fans"
 import { type Check, fitOf } from "./fit"
 import {
@@ -614,8 +615,9 @@ export const createPc = (theme: Theme, first: Rig) => {
   let explode = 0
   let solo: PartId | null = null
   let stage = 0
-  let windy = 0
   let airy = true
+  /** Luftströme blenden noch über */
+  let flowBusy = false
 
   const layout = () => {
     const e = explode
@@ -632,13 +634,15 @@ export const createPc = (theme: Theme, first: Rig) => {
     const arriving = Object.values(parts).some(({ enter }) => enter > 0.02)
     for (const [id, { group }] of Object.entries(parts))
       group.visible = !solo || solo === id
-    wires.visible = !solo && e < 0.02 && parts.grafikkarte.enter < 0.02
-    if (bridge) bridge.visible = wires.visible
-    zones.visible = !solo && e < 0.02 && !arriving
-    shell.glass.visible =
-      (!solo || solo === "gehaeuse") && e < 0.75 && !arriving
-    shell.cover.visible = (!solo || solo === "gehaeuse") && e < 0.6
-    flow.tick(0, airy && !solo && e < 0.02 ? windy : 0)
+    // Kabel, Warnzonen, Scheibe und Abdeckung blenden beim Zerlegen weich aus
+    const whole = solo ? 0 : 1 - ramp(e, 0, 0.12)
+    const plugged = whole * (1 - ramp(parts.grafikkarte.enter, 0, 0.25))
+    setFade(wires, plugged)
+    if (bridge) setFade(bridge, plugged)
+    setFade(zones, arriving ? 0 : whole)
+    const own = !solo || solo === "gehaeuse"
+    setFade(shell.glass, own && !arriving ? 1 - ramp(e, 0.45, 0.75) : 0)
+    setFade(shell.cover, own ? 1 - ramp(e, 0.35, 0.6) : 0)
     shine()
   }
   /** Helligkeit der Beleuchtung und Farbe der Lampen, bei Effekten in jedem Bild neu */
@@ -717,7 +721,7 @@ export const createPc = (theme: Theme, first: Rig) => {
       layout()
     },
     /** Läuft ein Lichteffekt, der neue Bilder braucht? */
-    animated: () => lightingMoves(lighting),
+    animated: () => lightingMoves(lighting) || flowBusy,
     setExplode: (value: number) => {
       explode = value
       layout()
@@ -731,16 +735,15 @@ export const createPc = (theme: Theme, first: Rig) => {
     },
     /** Drehzahl von 0 bis 1 und Zeit seit dem letzten Bild */
     run: (rate: number, seconds: number) => {
-      windy = rate
       if (lightingMoves(lighting)) {
         phase += seconds
         shine()
       }
       for (const { item, speed } of rotors)
         item.rotation.z += speed * 2.2 * rate * seconds
-      flow.tick(
+      flowBusy = flow.tick(
         seconds * (0.25 + 0.75 * rate),
-        airy && !solo && explode < 0.02 ? rate : 0
+        airy && !solo ? rate * (1 - ramp(explode, 0, 0.15)) : 0
       )
     },
     /** Selbsttest auf dem Board: 0 aus, 1 bis 4 Prüfstufe, 5 läuft */
