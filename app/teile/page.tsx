@@ -7,11 +7,15 @@ import { getMetadata } from "@/lib/utils/metadata"
 import { pageSchema } from "@/lib/utils/schema"
 
 import {
+  CPUS,
   DATENSTAND,
   DATENSTAND_TEXT,
   GEHAEUSE,
   GPU_CHIPS,
   GRAFIKKARTEN,
+  KUEHLER,
+  NETZTEILE,
+  shortName,
 } from "@/data/teile"
 
 const META = {
@@ -74,7 +78,7 @@ const Page = () => (
         Einschränkungen, etwa weniger Platz mit Radiator vorn. Ausprobieren geht
         im <InlineLink href="/planer/">PC-Planer</InlineLink> und im{" "}
         <InlineLink href="/3d-pc/">3D-Sandkasten</InlineLink>. Die Datenbank
-        wächst: weitere Karten, Kühler, Netzteile und Prozessoren folgen.
+        wächst: neue Teile kommen mit dem nächsten Datenstand dazu.
       </p>
 
       <section className="space-y-4">
@@ -103,7 +107,7 @@ const Page = () => (
                   <td className={td}>{chip.name.replace("GeForce ", "")}</td>
                   <td className={td}>
                     {card.brand}{" "}
-                    {card.name.replace(/^(GeForce|AMD Radeon) /, "")}
+                    {shortName(card)}
                   </td>
                   <td className={num}>{card.length}</td>
                   <td className={num}>{card.height}</td>
@@ -179,6 +183,129 @@ const Page = () => (
         </Table>
       </section>
 
+      {KUEHLER.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-2xl font-black" id="kuehler">
+            CPU-Kühler ({KUEHLER.length})
+          </h2>
+          <Table
+            caption="CPU-Kühler mit Maßen laut Hersteller"
+            head={[
+              "Modell",
+              "Art",
+              "Höhe mm",
+              "Radiator mm",
+              "RAM-Freiraum mm",
+              "Sockel",
+              "",
+            ]}
+          >
+            {KUEHLER.map((item) => (
+              <tr key={item.id} className="border-t" id={item.id}>
+                <td className={td}>
+                  {item.brand} {item.name}
+                </td>
+                <td className={td}>
+                  {item.typ === "aio" ? "Wasser (AIO)" : "Luft"}
+                </td>
+                <td className={num}>{item.height ?? ""}</td>
+                <td className={num}>{item.radiator ?? ""}</td>
+                <td className={num}>{item.ramFrei ?? ""}</td>
+                <td className={td}>{item.sockets?.join(", ")}</td>
+                <td className={td}>
+                  <Quelle href={item.src} />
+                </td>
+              </tr>
+            ))}
+          </Table>
+        </section>
+      )}
+
+      {NETZTEILE.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-2xl font-black" id="netzteile">
+            Netzteile ({NETZTEILE.length})
+          </h2>
+          <Table
+            caption="Netzteile mit Maßen und Anschlüssen laut Hersteller"
+            head={[
+              "Modell",
+              "Watt",
+              "Format",
+              "Tiefe mm",
+              "12V-2x6",
+              "PCIe 8-Pin",
+              "Effizienz",
+              "",
+            ]}
+          >
+            {[...NETZTEILE]
+              .sort((a, b) => a.watt - b.watt)
+              .map((item) => (
+                <tr key={item.id} className="border-t" id={item.id}>
+                  <td className={td}>
+                    {item.brand} {item.name}
+                  </td>
+                  <td className={num}>{item.watt}</td>
+                  <td className={td}>{item.form ?? ""}</td>
+                  <td className={num}>{item.length ?? ""}</td>
+                  <td className={num}>{item.pin12v2x6 ?? ""}</td>
+                  <td className={num}>{item.pcie8 ?? ""}</td>
+                  <td className={td}>{item.effizienz ?? ""}</td>
+                  <td className={td}>
+                    <Quelle href={item.src} />
+                  </td>
+                </tr>
+              ))}
+          </Table>
+        </section>
+      )}
+
+      {CPUS.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-2xl font-black" id="prozessoren">
+            Prozessoren ({CPUS.length})
+          </h2>
+          <Table
+            caption="Desktop-Prozessoren laut AMD und Intel"
+            head={[
+              "Modell",
+              "Sockel",
+              "Kerne",
+              "Threads",
+              "Boost GHz",
+              "TDP W",
+              "Max. W",
+              "Grafik",
+              "",
+            ]}
+          >
+            {CPUS.map((item) => (
+              <tr key={item.id} className="border-t" id={item.id}>
+                <td className={td}>{item.name}</td>
+                <td className={td}>{item.sockel}</td>
+                <td className={num}>
+                  {item.kerne ?? ""}
+                  {item.pKerne
+                    ? ` (${item.pKerne}P + ${item.eKerne ?? 0}E)`
+                    : ""}
+                </td>
+                <td className={num}>{item.threads ?? ""}</td>
+                <td className={num}>
+                  {item.boostGhz?.toLocaleString("de-DE") ?? ""}
+                </td>
+                <td className={num}>{item.tdp ?? ""}</td>
+                <td className={num}>{item.maxWatt ?? ""}</td>
+                <td className={td}>{item.grafik ?? "keine"}</td>
+                <td className={td}>
+                  <Quelle href={item.src} />
+                </td>
+              </tr>
+            ))}
+          </Table>
+        </section>
+      )}
+
       <section className="space-y-4">
         <h2 className="text-2xl font-black" id="chips">
           Grafikchips ({GPU_CHIPS.length})
@@ -200,8 +327,8 @@ const Page = () => (
           {GPU_CHIPS.map((chip) => (
             <tr key={chip.id} className="border-t" id={chip.id}>
               <td className={td}>{chip.name}</td>
-              <td className={num}>{chip.shader.toLocaleString("de-DE")}</td>
-              <td className={num}>{chip.boostGhz.toLocaleString("de-DE")}</td>
+              <td className={num}>{chip.shader?.toLocaleString("de-DE")}</td>
+              <td className={num}>{chip.boostGhz?.toLocaleString("de-DE")}</td>
               <td className={td}>
                 {chip.vramGb} GB {chip.vramTyp}
               </td>

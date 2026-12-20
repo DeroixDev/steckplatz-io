@@ -2,6 +2,8 @@
  * Daten des 3D-Sandkastens ohne three.js. Seiten, die nur Knöpfe und Texte
  * zeigen, laden damit nicht die ganze 3D-Bibliothek.
  */
+import { GEHAEUSE, type Gehaeuse } from "@/data/teile/gehaeuse"
+
 import type { CoolerId, FanTier } from "@/three/airflow"
 
 /** Gehäuse in fester Reihenfolge, sie steckt auch in geteilten Links */
@@ -185,6 +187,8 @@ export type RiserGen = 3 | 4 | 5
  */
 export type Rig = {
   case: CaseId
+  /** Echtes Gehäuse aus der Teiledatenbank: dessen Außenmaße, Bauart von `case` */
+  real?: string
   cooler: CoolerId
   /** Länge des Radiators einer Wasserkühlung */
   radiator: 24 | 36
@@ -226,7 +230,38 @@ export const rigOf = (build: PcBuild): Rig => ({
 
 /** Radiator, wie er tatsächlich ins Gehäuse passt */
 export const radiatorOf = (rig: Rig) =>
-  Math.min(rig.radiator, RADIATORS[rig.case].length) as 24 | 36
+  Math.min(rig.radiator, radiatorSpot(rig).length) as 24 | 36
+
+/** Wo und wie lang ein Radiator sitzen darf, beim echten Gehäuse laut Hersteller */
+export const radiatorSpot = (
+  rig: Pick<Rig, "case" | "real">
+): { place: "top" | "front"; length: 24 | 36 } => {
+  const real = GEHAEUSE.find(({ id }) => id === rig.real)
+  if (!real?.radiator) return RADIATORS[rig.case]
+  const { oben = 0, vorn = 0 } = real.radiator
+  if (oben >= 360) return { place: "top", length: 36 }
+  if (vorn >= 360) return { place: "front", length: 36 }
+  if (oben >= 240) return { place: "top", length: 24 }
+  if (vorn >= 240) return { place: "front", length: 24 }
+  return RADIATORS[rig.case]
+}
+
+/** Welche Bauart dem echten Gehäuse am nächsten kommt */
+export const kindOf = (item: Gehaeuse): CaseId => {
+  const largest = item.boards[0]
+  if (item.zweiKammern)
+    return largest === "matx" ||
+      largest === "itx" ||
+      (item.size?.h ?? 999) < 420
+      ? "matx-panorama"
+      : "eatx-panorama"
+  if (/silent|define|pure base|shadow base/i.test(item.name))
+    return "atx-silent"
+  if (largest === "matx" || largest === "itx") return "matx-mesh"
+  // Viele Midi-Tower nehmen E-ATX auf, wirken aber wie ein ATX-Gehäuse
+  const big = largest === "eatx" && (!item.size || item.size.h >= 500)
+  return big ? "eatx-mesh" : "atx-mesh"
+}
 
 // ---------- Teilen per Adresse
 const COOLERS: CoolerId[] = ["flach", "turm", "aio"]
@@ -256,12 +291,16 @@ export const encodeRig = (rig: Rig) =>
     rig.ram.rgb ? 1 : 0,
     rig.psu,
     SLEEVE_IDS.indexOf(rig.sleeve),
+    GEHAEUSE.findIndex(({ id }) => id === rig.real) + 1,
   ].join("-")
 
 /** Liest die Kurzform wieder ein. Unsinnige Werte werden auf Grenzen gezogen. */
 export const decodeRig = (text: string): Rig | null => {
   const v = text.split("-").map(Number)
-  if (v.length !== 17 || v.some((n) => !Number.isFinite(n))) return null
+  // Ältere Links haben 17 Werte, ohne echtes Gehäuse
+  if (![17, 18].includes(v.length) || v.some((n) => !Number.isFinite(n)))
+    return null
+  const real = v[17] ? GEHAEUSE[v[17] - 1]?.id : undefined
   return {
     case: CASE_IDS[clamp(v[0], 0, CASE_IDS.length - 1)],
     cooler: COOLERS[clamp(v[1], 0, 2)],
@@ -283,6 +322,7 @@ export const decodeRig = (text: string): Rig | null => {
     ram: { count: v[13] === 4 ? 4 : 2, rgb: !!v[14] },
     psu: clamp(round(v[15], 1), 14, 20),
     sleeve: SLEEVE_IDS[clamp(v[16], 0, SLEEVE_IDS.length - 1)],
+    ...(real && { real }),
   }
 }
 

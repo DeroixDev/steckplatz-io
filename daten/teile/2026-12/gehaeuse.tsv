@@ -1,0 +1,34 @@
+id	name	brand	L	W	H	boards	gpuMax	gpuNote	coolerMax	coolerNote	psuMax	psuForm	radFront	radTop	radSide	radBottom	twoChamber	src
+fractal-north	North	Fractal Design	447	215	469	atx,matx,itx	355	300 mit 360er Radiator vorn	170		255		360	240				https://assets.fractal-design.com/files/uxzbxy2o/production/23a01a08f4b1cecd7b3efda20f85d8dcee09d891.pdf
+fractal-north-xl	North XL	Fractal Design	503	240	509	eatx,atx,matx,itx	413		169		290	ATX	420	360				https://www.fractal-design.com/products/cases/north/north-xl/chalk-white-tg-clear/
+fractal-pop-air	Pop Air	Fractal Design	473.5	215	454	atx,matx,itx	405		170		170	ATX	280	240				https://fractal-design.com/products/cases/pop/pop-air/rgb-orange-core
+fractal-pop-silent	Pop Silent	Fractal Design	473.5	215	454	atx,matx,itx	380		170		170	ATX	280					https://www.fractal-design.com/products/cases/pop/pop-silent/black-solid/
+fractal-meshify-2	Meshify 2	Fractal Design	542	240	474	eatx,atx,matx,itx	470		185		250	ATX	360	420		280		https://www.fractal-design.com/products/cases/meshify/meshify-2/
+fractal-meshify-2-compact	Meshify 2 Compact	Fractal Design	424	210	475	atx,matx,itx	341		169		200	ATX	360	240		120		https://www.fractal-design.com/products/cases/meshify/meshify-2-compact/
+fractal-define-7	Define 7	Fractal Design	547	240	475	eatx,atx,matx,itx	470		185		250	ATX	360	420		280		https://fractal-design.com/products/cases/define/define-7/gray
+fractal-define-7-compact	Define 7 Compact	Fractal Design	427	210	474	atx,matx,itx	341		169		200	ATX	360	240		120		https://www.fractal-design.com/products/cases/define/define-7-compact/white-tg-clear-tint/
+fractal-torrent	Torrent	Fractal Design	544	242	530	eatx,atx,matx,itx	461	423 mit Frontlüfter	188		230		420					https://www.fractal-design.com/products/cases/torrent/torrent/black-tg-light-tint/
+fractal-terra	Terra	Fractal Design	343	153	218	itx	322	bei 48 mm CPU-Kühler	77	77 mm bei kleinerer GPU	130	SFX						https://assets.fractal-design.com/files/uxzbxy2o/production/391efea65d814bee3d8774ce5cab5d10d8719c7c.pdf
+fractal-ridge	Ridge	Fractal Design	374	110	395.4	itx	335		70		130	SFX			120			https://www.fractal-design.com/products/cases/ridge/ridge/white/
+lian-li-o11-dynamic-evo	O11 Dynamic EVO	Lian Li	465	285	459	eatx,atx,matx,itx	426		167				360	360			ja	https://lian-li.com/product/o11-dynamic-evo/
+lian-li-o11-vision	O11 Vision	Lian Li	480	304	464.5	eatx,atx,matx,itx	430		174		232	ATX			360	360		https://lian-li.com/product/o11-vision/
+lian-li-lancool-207	Lancool 207	Lian Li	455.6	219	456	atx,matx,itx	375		180			ATX		360				https://lian-li.com/product/lancool-207/
+lian-li-lancool-216	Lancool 216	Lian Li	480.9	235	491.7	eatx,atx,matx,itx	392		180.5			ATX	360	360		240		https://lian-li.com/product/lancool-216/
+lian-li-lancool-217	Lancool 217	Lian Li	482	238	503	eatx,atx,matx,itx	380		180		220	ATX		360				https://lian-li.com/product/lancool-217/
+lian-li-lancool-iii	Lancool III	Lian Li	526	238	523	eatx,atx,matx,itx	435		187		220	ATX	420	420		360		https://lian-li.com/product/lancool-iii/
+lian-li-a3-matx	A3-mATX	Lian Li	443	194	321.5	matx,itx	415		165		220	ATX, SFX		360	360	360		https://lian-li.com/product/a3-matx/
+be-quiet-pure-base-500dx	Pure Base 500DX	be quiet!	450	232	443	atx,matx,itx			190		258	ATX	360	240				https://bert.bequiet.com/en/case/1854
+be-quiet-light-base-600-dx	Light Base 600 DX	be quiet!	450	305	455	atx,matx	400		170					360	240	360	ja	https://www.bequiet.com/en/case/5296
+be-quiet-shadow-base-800	Shadow Base 800	be quiet!	550	247	503	eatx,atx,matx,itx	430		180		305	ATX	420	420				https://www.bequiet.com/en/case/4478
+be-quiet-silent-base-802	Silent Base 802	be quiet!	539	245	537	eatx,atx,matx,itx	432	287 mit HDD-Käfig	185		288	ATX	420	360				https://www.bequiet.com/en/case/2049
+nzxt-h5-flow	H5 Flow	NZXT	430	225	465	eatx,atx,matx,itx	410		170		200	ATX	360	240				https://nzxt.com/en-intl/products/h5-flow
+nzxt-h6-flow	H6 Flow	NZXT	415	287	435	atx,matx,itx	365		163		200			360			ja	https://support.nzxt.com/hc/en-us/articles/40183529624347-H6-Flow-2023-Specs
+nzxt-h7-flow	H7 Flow	NZXT	468	244	544	eatx,atx,matx,itx	410		185		200	ATX	420	360				https://nzxt.com/products/h7-flow
+nzxt-h9-flow	H9 Flow	NZXT	481	315	506	eatx,atx,matx,itx	459		165		200	ATX	420	420		360	ja	https://nzxt.com/products/h9-flow
+corsair-4000d-airflow	4000D Airflow	Corsair	453	230	466	eatx,atx,matx,itx	360		170		220	ATX	360	280				https://www.corsair.com/us/en/p/pc-cases/cc-9011200-ww/4000d-airflow-tempered-glass-mid-tower-atx-case-black-cc-9011200-ww
+corsair-3500x	3500X	Corsair	460	240	506	eatx,atx,matx,itx	425		170		180	ATX		360				https://www.corsair.com/us/en/p/pc-cases/cc-9011276-ww/3500x-mid-tower-pc-case-cc-9011276-ww
+corsair-5000d	5000D	Corsair	520	245	520	eatx,atx,matx,itx	420		170		250	ATX	360	360				https://www.corsair.com/us/en/p/pc-cases/cc-9011208-ww/5000d-tempered-glass-mid-tower-atx-pc-case-black-cc-9011208-ww
+phanteks-nv7	NV7	Phanteks	532	253	586	eatx,atx,matx,itx	450		185		255			360	360	360		https://phanteks.com/manuals/NV7_Manual_v1.1.pdf
+phanteks-xt-pro	XT Pro	Phanteks				eatx,atx,matx,itx	415		184		270		240	360				https://phanteks.com/product/xt-pro-black/
+cooler-master-nr200p	MasterBox NR200P	Cooler Master	360	185	274	itx	330		155		130	SFX						https://www.coolermaster.com/en-global/products/masterbox-nr200p.html
+jonsbo-d41-mesh	D41 MESH	Jonsbo	452	205	407	atx,matx	400	Spanne 330-400 mm laut Hersteller	168			ATX		360		360		https://www.jonsbo.com/en/products/D41MESHBlack.html

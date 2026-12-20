@@ -20,10 +20,16 @@ import { cn } from "@/lib/utils/cn"
 import {
   cardLabel,
   caseLabel,
+  coolerLabel,
+  cpuLabel,
+  CPUS,
   DATENSTAND_TEXT,
   GEHAEUSE,
   GPU_CHIPS,
   GRAFIKKARTEN,
+  KUEHLER,
+  NETZTEILE,
+  psuLabel,
 } from "@/data/teile"
 
 import { useStored } from "@/hooks/useStored"
@@ -42,6 +48,17 @@ import { encodeRig, rigFromPlan } from "@/lib/sandbox"
 /** Felder, die eine gewählte Karte oder ein Gehäuse aus der Datenbank füllt */
 const GPU_KEYS: (keyof Build)[] = ["gpu", "gpuLength", "gpuWatts", "gpuPlug"]
 const CASE_KEYS: (keyof Build)[] = ["caseFormat", "caseGpu", "caseCooler"]
+const CPU_KEYS: (keyof Build)[] = ["cpuSocket", "cpuWatts", "igpu"]
+const COOLER_KEYS: (keyof Build)[] = ["coolerHeight"]
+const PSU_KEYS: (keyof Build)[] = ["psuWatts", "psu8pin", "psu12v"]
+
+/** Prozessoren nach Sockel, Sockel in der Reihenfolge des Planers */
+const CPU_GROUPS = Object.keys(SOCKETS)
+  .map((socket) => ({
+    socket,
+    cpus: CPUS.filter((cpu) => cpu.sockel === socket),
+  }))
+  .filter(({ cpus }) => cpus.length)
 
 /** Karten nach Chip gruppiert, Chips in der Reihenfolge der Datenbank */
 const CARD_GROUPS = GPU_CHIPS.map((chip) => ({
@@ -264,7 +281,18 @@ const PcPlanner = () => {
       ...build,
       [key]: value,
       ...(GPU_KEYS.includes(key) && { gpuId: "" }),
-      ...(CASE_KEYS.includes(key) && { caseId: "" }),
+      ...(CASE_KEYS.includes(key) && {
+        caseId: "",
+        casePsu: null,
+        caseRadiator: undefined,
+      }),
+      ...(CPU_KEYS.includes(key) && { cpuId: "" }),
+      ...(COOLER_KEYS.includes(key) && {
+        coolerId: "",
+        coolerSockets: [],
+        coolerRadiator: null,
+      }),
+      ...(PSU_KEYS.includes(key) && { psuId: "", psuLength: null }),
     })
 
   const card = GRAFIKKARTEN.find(({ id }) => id === build.gpuId)
@@ -285,6 +313,60 @@ const PcPlanner = () => {
     })
   }
 
+  const cpu = CPUS.find(({ id }) => id === build.cpuId)
+  const cooler = KUEHLER.find(({ id }) => id === build.coolerId)
+  const psu = NETZTEILE.find(({ id }) => id === build.psuId)
+
+  const pickCpu = (id: string) => {
+    const next = CPUS.find((entry) => entry.id === id)
+    if (!next) return setBuild({ ...EMPTY_BUILD, ...build, cpuId: "" })
+    setBuild({
+      ...EMPTY_BUILD,
+      ...build,
+      cpuId: next.id,
+      cpuSocket:
+        next.sockel in SOCKETS ? (next.sockel as Build["cpuSocket"]) : "",
+      cpuWatts: next.maxWatt ?? next.tdp ?? null,
+      igpu: next.grafik ? "ja" : "nein",
+    })
+  }
+
+  const pickCooler = (id: string) => {
+    const next = KUEHLER.find((entry) => entry.id === id)
+    if (!next)
+      return setBuild({
+        ...EMPTY_BUILD,
+        ...build,
+        coolerId: "",
+        coolerSockets: [],
+        coolerRadiator: null,
+      })
+    setBuild({
+      ...EMPTY_BUILD,
+      ...build,
+      coolerId: next.id,
+      coolerHeight: next.height ?? null,
+      coolerSockets: next.sockets ?? [],
+      coolerRadiator: next.typ === "aio" ? (next.radiator ?? null) : null,
+    })
+  }
+
+  const pickPsu = (id: string) => {
+    const next = NETZTEILE.find((entry) => entry.id === id)
+    if (!next)
+      return setBuild({ ...EMPTY_BUILD, ...build, psuId: "", psuLength: null })
+    setBuild({
+      ...EMPTY_BUILD,
+      ...build,
+      psuId: next.id,
+      psuWatts: next.watt,
+      psu8pin: next.pcie8 ?? null,
+      psu12v:
+        next.pin12v2x6 === undefined ? "" : next.pin12v2x6 > 0 ? "ja" : "nein",
+      psuLength: next.length ?? null,
+    })
+  }
+
   const pickCase = (id: string) => {
     const next = GEHAEUSE.find((entry) => entry.id === id)
     if (!next) return setBuild({ ...EMPTY_BUILD, ...build, caseId: "" })
@@ -296,6 +378,8 @@ const PcPlanner = () => {
       caseFormat: largest === "eatx" ? "atx" : largest,
       caseGpu: next.gpuMax,
       caseCooler: next.coolerMax,
+      casePsu: next.psuMax ?? null,
+      caseRadiator: Math.max(0, ...Object.values(next.radiator ?? {})),
     })
   }
 
@@ -369,6 +453,66 @@ const PcPlanner = () => {
                           {cardLabel(entry)}
                         </option>
                       ))}
+                    </optgroup>
+                  ))}
+                </Picker>
+              )}
+              {title === "Prozessor" && CPU_GROUPS.length > 0 && (
+                <Picker
+                  id={`${base}-cpu`}
+                  label="Echten Prozessor wählen"
+                  value={build.cpuId ?? ""}
+                  onChange={pickCpu}
+                  source={cpu?.src}
+                >
+                  {CPU_GROUPS.map(({ socket, cpus }) => (
+                    <optgroup key={socket} label={socket}>
+                      {cpus.map((entry) => (
+                        <option key={entry.id} value={entry.id}>
+                          {cpuLabel(entry)}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </Picker>
+              )}
+              {title === "Netzteil" && NETZTEILE.length > 0 && (
+                <Picker
+                  id={`${base}-netzteil`}
+                  label="Echtes Netzteil wählen"
+                  value={build.psuId ?? ""}
+                  onChange={pickPsu}
+                  source={psu?.src}
+                >
+                  {NETZTEILE.map((entry) => (
+                    <option key={entry.id} value={entry.id}>
+                      {psuLabel(entry)}
+                    </option>
+                  ))}
+                </Picker>
+              )}
+              {title === "Gehäuse und Kühler" && KUEHLER.length > 0 && (
+                <Picker
+                  id={`${base}-kuehler`}
+                  label="Echten Kühler wählen"
+                  value={build.coolerId ?? ""}
+                  onChange={pickCooler}
+                  source={cooler?.src}
+                >
+                  {(["luft", "aio"] as const).map((typ) => (
+                    <optgroup
+                      key={typ}
+                      label={
+                        typ === "luft" ? "Luftkühler" : "Wasserkühlung (AIO)"
+                      }
+                    >
+                      {KUEHLER.filter((entry) => entry.typ === typ).map(
+                        (entry) => (
+                          <option key={entry.id} value={entry.id}>
+                            {coolerLabel(entry)}
+                          </option>
+                        )
+                      )}
                     </optgroup>
                   ))}
                 </Picker>

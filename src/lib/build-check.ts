@@ -45,6 +45,18 @@ export type Build = {
   gpuId?: string
   /** Gewähltes Gehäuse aus der Teiledatenbank */
   caseId?: string
+  /** Weitere Teile aus der Datenbank und was nur sie wissen */
+  cpuId?: string
+  coolerId?: string
+  psuId?: string
+  /** Tiefe des Netzteils und Platz dafür im Gehäuse, mm */
+  psuLength?: number | null
+  casePsu?: number | null
+  /** Sockel, für die der Kühler laut Hersteller Halterungen hat */
+  coolerSockets?: string[]
+  /** Länge des Radiators einer Wasserkühlung und größter Platz im Gehäuse */
+  coolerRadiator?: number | null
+  caseRadiator?: number | null
 }
 
 export const EMPTY_BUILD: Build = {
@@ -401,6 +413,61 @@ export const checkBuild = (build: Build): Check[] => {
       )
     }
   }
+
+  // Was nur Teile aus der Datenbank wissen: erscheint nur, wenn beide Seiten bekannt sind
+  if (build.psuLength && build.casePsu)
+    checks.push(
+      clearance(
+        "netzteil-platz",
+        "Netzteil im Gehäuse",
+        build.psuLength,
+        build.casePsu,
+        10,
+        {
+          part: "Das Netzteil",
+          space: "Netzteilfach",
+          missing: "",
+          tight: "Für die Kabel hinter dem Netzteil bleibt wenig Platz.",
+        },
+        "/bauen/zusammenbau/netzteil-einbauen/"
+      )
+    )
+  if (build.coolerSockets?.length && build.cpuSocket)
+    checks.push(
+      build.coolerSockets.includes(build.cpuSocket)
+        ? {
+            id: "kuehler-sockel",
+            state: "passt",
+            title: "Kühler auf dem Sockel",
+            text: `Der Hersteller listet eine Halterung für ${build.cpuSocket}.`,
+          }
+        : {
+            id: "kuehler-sockel",
+            state: "achtung",
+            title: "Kühler auf dem Sockel",
+            text: `Der Hersteller listet keine Halterung für ${build.cpuSocket}. Frag nach einem Montagekit, bevor du bestellst.`,
+            href: "/kaufen/kaufberatung/kuehler-kaufen/",
+          }
+    )
+  if (build.coolerRadiator && build.caseRadiator !== undefined)
+    checks.push(
+      !build.caseRadiator || build.coolerRadiator > build.caseRadiator
+        ? {
+            id: "radiator",
+            state: "fehler",
+            title: "Radiator im Gehäuse",
+            text: build.caseRadiator
+              ? `Der Radiator ist ${build.coolerRadiator} mm lang, ins Gehäuse passen höchstens ${build.caseRadiator} mm.`
+              : "Der Hersteller nennt für dieses Gehäuse keinen Platz für einen Radiator.",
+            href: "/kaufen/kaufberatung/kuehler-kaufen/",
+          }
+        : {
+            id: "radiator",
+            state: "passt",
+            title: "Radiator im Gehäuse",
+            text: `${build.coolerRadiator} mm Radiator, Platz für bis zu ${build.caseRadiator} mm.`,
+          }
+    )
 
   // Netzteil
   const need = powerNeed(build)

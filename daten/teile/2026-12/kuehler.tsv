@@ -1,0 +1,28 @@
+id	name	brand	type	height	width	depth	fans	fanSize	radiator	radThickness	ramClearance	sockets	tdp	src
+noctua-nh-d15-g2	NH-D15 G2	Noctua	luft	168	150	152	2	140				AM5,AM4,LGA1700,LGA1851,LGA1200		https://www.noctua.at/en/products/nh-d15-g2/specifications
+noctua-nh-d15	NH-D15	Noctua	luft	168	150	161	2	140			32	AM5,AM4,LGA1700,LGA1851,LGA1200		https://www.noctua.at/en/products/nh-d15/specifications
+noctua-nh-u12s-redux	NH-U12S redux	Noctua	luft	158	125	71	1	120				AM5,AM4,LGA1700,LGA1851,LGA1200		https://www.noctua.at/en/products/nh-u12s-redux/specifications
+noctua-nh-u12a	NH-U12A	Noctua	luft	158	125	112	2	120				AM5,AM4,LGA1700,LGA1851,LGA1200		https://www.noctua.at/en/products/nh-u12a/specifications
+noctua-nh-l9a	NH-L9a	Noctua	luft	37	114	92	1	92						https://www.noctua.at/en/products/nh-l9a/specifications
+noctua-nh-l9i	NH-L9i	Noctua	luft	37	95	92	1	92				LGA1200		https://noctua.at/en/nh-l9i/specification
+noctua-nh-l12s	NH-L12S	Noctua	luft	86	128	146	1	120				AM5,AM4,LGA1700,LGA1851,LGA1200		https://www.noctua.at/en/products/nh-l12s/specifications
+be-quiet-dark-rock-pro-5	Dark Rock Pro 5	be quiet!	luft	168	136	145	2	120/135				AM5,AM4,LGA1700,LGA1200	270	https://www.bequiet.com/en/cpucooler/4466
+be-quiet-dark-rock-5	Dark Rock 5	be quiet!	luft	161	136	101	1	120				AM5,AM4,LGA1700,LGA1200,LGA1851	210	https://www.bequiet.com/en/cpucooler/5110
+be-quiet-pure-rock-3	Pure Rock 3	be quiet!	luft	154	124	71	1	120				AM5,AM4,LGA1700,LGA1200,LGA1851	190	https://www.bequiet.com/en/cpucooler/5591
+thermalright-peerless-assassin-120-se	Peerless Assassin 120 SE	Thermalright	luft	155	110	125	1	120				AM5,AM4,LGA1700,LGA1851,LGA1200		https://www.thermalright.com/product/peerless-assassin-120-se/
+thermalright-phantom-spirit-120-se	Phantom Spirit 120 SE	Thermalright	luft	154	125	110	1	120				AM5,AM4,LGA1700,LGA1851,LGA1200		https://www.thermalright.com/product/phantom-spirit-120-se/
+thermalright-assassin-x-120-refined-se	Assassin X 120 Refined SE	Thermalright	luft	148	46	120		120				AM5,AM4,LGA1700,LGA1851,LGA1200		https://www.thermalright.com/product/assassin-x-120-refined-se/
+thermalright-axp90-x47	AXP90-X47	Thermalright	luft		95	94.5		92				AM5,AM4,LGA1700,LGA1851,LGA1200		https://www.thermalright.com/product/axp90-x47/
+arctic-freezer-36	Freezer 36	Arctic	luft	159	126	104	2					AM5,AM4,LGA1700,LGA1851		https://www.arctic.de/media/6b/50/57/1709195123/Spec_Sheet_Freezer_36_EN.pdf
+arctic-freezer-7-x	Freezer 7 X	Arctic	luft	132.5	112	74.3	1	100				AM5,AM4,LGA1700,LGA1200		https://www.arctic.de/media/e5/ee/fe/1708069696/Spec_Sheet_Freezer_7X_EN.pdf
+deepcool-ak620	AK620	DeepCool	luft	160	138	129	2	120			43	AM5,AM4,LGA1700,LGA1200	260	https://global.deepcool.com/products/Cooling/cpuaircoolers/AK620-High-Performance-CPU-Cooler/2021/13067.shtml
+deepcool-ak400	AK400	DeepCool	luft	155	97	127	1	120				AM5,AM4,LGA1700,LGA1200,LGA1851	220	https://www.deepcool.com/products/Cooling/cpuaircoolers/AK400-Performance-CPU-Cooler-1851-1700-AM5/2024/15222.shtml
+deepcool-ag400	AG400	DeepCool	luft	150	92	125	1	120				AM5,AM4,LGA1700,LGA1200,LGA1851	220	https://www.deepcool.com/products/Cooling/cpuaircoolers/GAMMAXX-AG400-Single-Tower-CPU-Cooler-1851-1700-AM5/2024/15898.shtml
+deepcool-ls720	LS720	DeepCool	aio	57			3	120	360	27		AM5,AM4,LGA1700,LGA1851,LGA1200		https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LS720-High-Performance-360mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/15826.shtml
+arctic-liquid-freezer-iii-240	Liquid Freezer III 240	Arctic	aio				2		240	38		AM5,AM4,LGA1700,LGA1851		https://www.arctic.de/media/8e/66/69/1708429821/Spec_Sheet_Liquid_Freezer_III_240_A-RGB_EN.pdf
+arctic-liquid-freezer-iii-280	Liquid Freezer III 280	Arctic	aio				2		280	38		AM5,AM4,LGA1700,LGA1851		https://www.arctic.de/media/5f/f8/f1/1708429821/Spec_Sheet_Liquid_Freezer_III_280_Black_EN.pdf
+arctic-liquid-freezer-iii-360	Liquid Freezer III 360	Arctic	aio				3		360	38		AM5,AM4,LGA1700,LGA1851		https://www.arctic.de/media/d4/9f/04/1708429821/Spec_Sheet_Liquid_Freezer_III_360_A-RGB_EN.pdf
+corsair-icue-h150i-elite-lcd-xt	iCUE H150i ELITE LCD XT	Corsair	aio				3	120	360			AM5,AM4,LGA1700,LGA1851,LGA1200		https://www.corsair.com/us/en/p/cpu-coolers/cw-9060075-ww/icue-h150i-elite-lcd-xt-display-liquid-cpu-cooler
+nzxt-kraken-elite-360	Kraken Elite 360	NZXT	aio	65			3	120	360	27		AM5,AM4,LGA1700,LGA1851,LGA1200		https://nzxt.com/de-intl/products/kraken-360-elite-aio
+be-quiet-light-loop-360	Light Loop 360	be quiet!	aio				3	120	360	27		AM5,AM4,LGA1700,LGA1851,LGA1200		https://www.bequiet.com/en/watercooler/5184
+lian-li-galahad-ii-lcd-360	Galahad II LCD 360	Lian Li	aio					120	360	30		AM5,AM4,LGA1700,LGA1851,LGA1200		https://lian-li.com/product/galahad-ii-lcd/

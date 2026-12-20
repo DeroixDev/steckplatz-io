@@ -12,7 +12,7 @@ import { cpu, ram, RAM_X, SLOT_Y, SOCKET, ssd } from "./board"
 import { board } from "./boards"
 import { type Card, cardOf, resistanceOf } from "./cards"
 import { type CaseSpec, mountOf, psuAt, tower } from "./case"
-import { CASES } from "./cases"
+import { specOf } from "./cases"
 import { flatCooler, liquidCooler } from "./coolers"
 import { ramp, setFade } from "./fade"
 import { fan, type Rotor } from "./fans"
@@ -249,7 +249,7 @@ export const createPc = (theme: Theme, first: Rig) => {
   const assemble = (next: Rig) => {
     build = next
     const initial = !keys.case
-    const { spec: base, format } = CASES[next.case]
+    const { spec: base, format } = specOf(next)
     // Radiator in der gewählten Länge, höchstens so lang, wie das Gehäuse erlaubt
     const spec: CaseSpec = {
       ...base,
@@ -263,7 +263,7 @@ export const createPc = (theme: Theme, first: Rig) => {
     const upright = next.mount === "senkrecht"
     const [hx, hy, hz] = [spec.size.x / 2, spec.size.y / 2, spec.size.z / 2]
 
-    if (changed("case", [next.case, next.fans, liquid].join())) {
+    if (changed("case", [next.case, next.real, next.fans, liquid].join())) {
       drop(shell?.group)
       drop(shell?.glass)
       drop(shell?.cover)
@@ -692,7 +692,7 @@ export const createPc = (theme: Theme, first: Rig) => {
     checks: () => checks,
     /** Halbmesser der Kugel, in die das Gehäuse passt */
     reach: () => {
-      const { x, y, z } = CASES[build.case].spec.size
+      const { x, y, z } = specOf(build).spec.size
       return Math.hypot(x, y, z) * 0.46
     },
     /** Neue Teile gleiten herein. Liefert, ob noch etwas unterwegs ist. */

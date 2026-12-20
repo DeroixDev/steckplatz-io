@@ -16,9 +16,13 @@ import { cn } from "@/lib/utils/cn"
 import { BUILD_GROUPS, FIRST_BUILD } from "@/data/builds-3d"
 import {
   cardLabel,
+  caseLabel,
+  coolerLabel,
   DATENSTAND_TEXT,
+  GEHAEUSE,
   GPU_CHIPS,
   GRAFIKKARTEN,
+  KUEHLER,
 } from "@/data/teile"
 
 import { ClimateBar } from "./ClimateBar"
@@ -30,10 +34,12 @@ import {
   depthOf,
   EFFECTS,
   encodeRig,
+  kindOf,
   type Lighting,
   LIMITS,
   presetOf,
   RADIATORS,
+  radiatorSpot,
   type Rig,
   rigOf,
   type SleeveId,
@@ -305,6 +311,54 @@ const SandboxPanel = ({
   const [tab, setTab] = useState<Tab>("gehaeuse")
   const [copied, setCopied] = useState<"ja" | "nein" | null>(null)
   const [realCard, setRealCard] = useState("")
+  const [realCooler, setRealCooler] = useState("")
+  const pickedCooler = KUEHLER.find(({ id }) => id === realCooler)
+  const realCase = GEHAEUSE.find(({ id }) => id === rig.real)
+  /** Grenzen laut Hersteller gegen die eingestellten Teile, alles in mm */
+  const makerChecks = realCase
+    ? [
+        {
+          label: "Grafikkarte",
+          space: realCase.gpuMax,
+          part: Math.round(rig.card.length * 10),
+          note: realCase.gpuHinweis,
+        },
+        ...(pickedCooler?.typ === "luft" && pickedCooler.height
+          ? [
+              {
+                label: "Kühler",
+                space: realCase.coolerMax,
+                part: pickedCooler.height,
+                note: realCase.coolerHinweis,
+              },
+            ]
+          : []),
+        ...(realCase.psuMax
+          ? [{ label: "Netzteil", space: realCase.psuMax, part: rig.psu * 10 }]
+          : []),
+      ].map(
+        ({
+          label,
+          space,
+          part,
+          note,
+        }: {
+          label: string
+          space: number
+          part: number
+          note?: string
+        }) => {
+          const rest = space - part
+          return {
+            label,
+            ok: rest < 0 ? "nein" : rest < 15 ? "eng" : "ok",
+            text: `${part} mm bei höchstens ${space} mm${
+              rest < 0 ? `, ${-rest} mm zu lang` : ""
+            }${note ? ` (${note})` : ""}`,
+          }
+        }
+      )
+    : []
   const picked = GRAFIKKARTEN.find(({ id }) => id === realCard)
   /** Übernimmt die Herstellermaße einer echten Karte in mm */
   const applyCard = (id: string) => {
@@ -341,7 +395,7 @@ const SandboxPanel = ({
   const coolerGroup = BUILD_GROUPS.find(({ key }) => key === "cooler")!
   const fanGroup = BUILD_GROUPS.find(({ key }) => key === "fans")!
   const preset = presetOf(rig.card)
-  const maxRadiator = RADIATORS[rig.case].length
+  const maxRadiator = radiatorSpot(rig).length
 
   const panes: Record<Tab, ReactNode> = {
     gehaeuse: (
@@ -356,11 +410,82 @@ const SandboxPanel = ({
           onChange={(id) =>
             set({
               case: id,
+              real: undefined,
               radiator: Math.min(rig.radiator, RADIATORS[id].length) as 24 | 36,
             })
           }
-          note={caseGroup.options.find(({ id }) => id === rig.case)?.note}
+          note={
+            realCase
+              ? `Bauart wie ${realCase.brand} ${realCase.name}`
+              : caseGroup.options.find(({ id }) => id === rig.case)?.note
+          }
         />
+        <label className="flex flex-col gap-1.5">
+          <span className="text-sm font-bold">Echtes Gehäuse</span>
+          <select
+            value={rig.real ?? ""}
+            onChange={(e) => {
+              const next = GEHAEUSE.find(({ id }) => id === e.target.value)
+              if (!next) return set({ real: undefined })
+              const kind = kindOf(next)
+              const spot = radiatorSpot({ case: kind, real: next.id })
+              set({
+                case: kind,
+                real: next.id,
+                radiator: Math.min(rig.radiator, spot.length) as 24 | 36,
+              })
+            }}
+            className={cn(
+              "h-10 w-full rounded-lg border px-3 text-sm",
+              dark ? "border-white/25 bg-black/40 text-white" : "bg-background"
+            )}
+          >
+            <option value="">Keins, nur die Vorlage</option>
+            {GEHAEUSE.map((item) => (
+              <option key={item.id} value={item.id}>
+                {caseLabel(item)}
+              </option>
+            ))}
+          </select>
+          {realCase && (
+            <>
+              <span className={cn("text-xs", muted)}>
+                {realCase.size
+                  ? `Außenmaße ${realCase.size.l} x ${realCase.size.w} x ${realCase.size.h} mm laut `
+                  : "Außenmaße nennt der Hersteller nicht, das Modell bleibt bei der Vorlage. Grenzen laut "}
+                <a
+                  href={realCase.src}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline"
+                >
+                  Hersteller
+                </a>
+                , Stand {DATENSTAND_TEXT}. Innen ist das Modell eine Annäherung.
+              </span>
+              <ul className="m-0 flex list-none flex-col gap-1 p-0 text-sm">
+                {makerChecks.map(({ label, text, ok }) => (
+                  <li key={label} className="m-0 flex gap-2">
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "mt-1.5 size-2.5 shrink-0 rounded-full",
+                        ok === "ok"
+                          ? "bg-green-500"
+                          : ok === "eng"
+                            ? "bg-amber-400"
+                            : "bg-red-500"
+                      )}
+                    />
+                    <span>
+                      <strong>{label}:</strong> {text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </label>
         <Choice
           dark={dark}
           label="Farbe"
@@ -398,9 +523,69 @@ const SandboxPanel = ({
               label,
             ]
           )}
-          onChange={(cooler) => set({ cooler })}
-          note={coolerGroup.options.find(({ id }) => id === rig.cooler)?.note}
+          onChange={(cooler) => {
+            setRealCooler("")
+            set({ cooler })
+          }}
+          note={
+            pickedCooler
+              ? `Bauart wie ${pickedCooler.brand} ${pickedCooler.name}`
+              : coolerGroup.options.find(({ id }) => id === rig.cooler)?.note
+          }
         />
+        <label className="flex flex-col gap-1.5">
+          <span className="text-sm font-bold">Echter Kühler</span>
+          <select
+            value={realCooler}
+            onChange={(e) => {
+              setRealCooler(e.target.value)
+              const next = KUEHLER.find(({ id }) => id === e.target.value)
+              if (!next) return
+              if (next.typ === "aio")
+                set({
+                  cooler: "aio",
+                  radiator: (next.radiator ?? 360) >= 360 ? 36 : 24,
+                })
+              else
+                set({
+                  cooler: next.height && next.height < 90 ? "flach" : "turm",
+                })
+            }}
+            className={cn(
+              "h-10 w-full rounded-lg border px-3 text-sm",
+              dark ? "border-white/25 bg-black/40 text-white" : "bg-background"
+            )}
+          >
+            <option value="">Keiner, nur die Vorlage</option>
+            {(["luft", "aio"] as const).map((typ) => (
+              <optgroup
+                key={typ}
+                label={typ === "luft" ? "Luftkühler" : "Wasserkühlung (AIO)"}
+              >
+                {KUEHLER.filter((item) => item.typ === typ).map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {coolerLabel(item)}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+          {pickedCooler && (
+            <span className={cn("text-xs", muted)}>
+              Daten laut{" "}
+              <a
+                href={pickedCooler.src}
+                target="_blank"
+                rel="noreferrer"
+                className="underline"
+              >
+                Hersteller
+              </a>
+              , Stand {DATENSTAND_TEXT}. Das Modell zeigt die Bauart, die Höhe
+              prüft die Liste beim Gehäuse.
+            </span>
+          )}
+        </label>
         {rig.cooler === "aio" && (
           <Choice
             dark={dark}
@@ -414,7 +599,7 @@ const SandboxPanel = ({
             note={
               maxRadiator < 36
                 ? "In dieses Gehäuse passen höchstens 240 mm."
-                : `Sitzt ${RADIATORS[rig.case].place === "top" ? "im Deckel und bläst nach oben hinaus" : "vorn und wärmt die Zuluft vor"}.`
+                : `Sitzt ${radiatorSpot(rig).place === "top" ? "im Deckel und bläst nach oben hinaus" : "vorn und wärmt die Zuluft vor"}.`
             }
           />
         )}

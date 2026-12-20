@@ -12,7 +12,8 @@
     "format": "prettier \"{app,src,scripts}/**/*.{ts,tsx,css}\" --write",
     "artikel": "tsx scripts/artikel.ts",
     "illustrationen": "tsx scripts/illustrationen.ts",
-    "news": "tsx scripts/news/index.ts"
+    "news": "tsx scripts/news/index.ts",
+    "teile": "tsx scripts/teile.ts"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.12",

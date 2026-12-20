@@ -1,0 +1,61 @@
+id	name	vendor	series	shader	boostGhz	vramGb	vramTyp	busBit	watt	psu	stecker	src
+rtx5090	GeForce RTX 5090	nvidia	RTX 50	21760	2.41	32	GDDR7	512	575	1000	12V-2x6 (600 W) oder 4x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx5080	GeForce RTX 5080	nvidia	RTX 50	10752	2.62	16	GDDR7	256	360	850	12V-2x6 (450 W) oder 3x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx5070ti	GeForce RTX 5070 Ti	nvidia	RTX 50	8960	2.45	16	GDDR7	256	300	750	12V-2x6 (300 W) oder 2x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx5070	GeForce RTX 5070	nvidia	RTX 50	6144	2.51	12	GDDR7	192	250	650	12V-2x6 (300 W) oder 2x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx5060ti	GeForce RTX 5060 Ti	nvidia	RTX 50	4608	2.57	16	GDDR7	128	180	600	12V-2x6 (300 W) oder 1x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx5060	GeForce RTX 5060	nvidia	RTX 50	3840	2.5	8	GDDR7	128	145	550	12V-2x6 (300 W) oder 1x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx5050	GeForce RTX 5050	nvidia	RTX 50	2560	2.57	8	GDDR6	128	130	550	12V-2x6 (300 W) oder 1x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx4090	GeForce RTX 4090	nvidia	RTX 40	16384	2.52	24	GDDR6X	384	450	850	12V-2x6 (450 W) oder 3x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx4080s	GeForce RTX 4080 SUPER	nvidia	RTX 40	10240	2.55	16	GDDR6X	256	320	750	12V-2x6 (450 W) oder 3x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx4080	GeForce RTX 4080	nvidia	RTX 40	9728	2.51	16	GDDR6X	256	320	750	12V-2x6 (450 W) oder 3x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx4070tis	GeForce RTX 4070 Ti SUPER	nvidia	RTX 40	8448	2.61	16	GDDR6X	256	285	700	12V-2x6 (300 W) oder 2x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx4070ti	GeForce RTX 4070 Ti	nvidia	RTX 40	7680	2.61	12	GDDR6X	192	285	700	12V-2x6 (300 W) oder 2x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx4070s	GeForce RTX 4070 SUPER	nvidia	RTX 40	7168	2.48	12	GDDR6X	192	220	650	12V-2x6 (300 W) oder 2x 8-Pin, teils 1x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx4070	GeForce RTX 4070	nvidia	RTX 40	5888	2.48	12	GDDR6X oder GDDR6	192	200	650	12V-2x6 (300 W) oder 2x 8-Pin, teils 1x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx4060ti16	GeForce RTX 4060 Ti 16 GB	nvidia	RTX 40	4352	2.54	16	GDDR6	128	165	550	1x 8-Pin oder 12V-2x6	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx4060ti8	GeForce RTX 4060 Ti 8 GB	nvidia	RTX 40	4352	2.54	8	GDDR6	128	160	550	1x 8-Pin oder 12V-2x6	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx4060	GeForce RTX 4060	nvidia	RTX 40	3072	2.46	8	GDDR6	128	115	550	1x 8-Pin, teils 6-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx3090ti	GeForce RTX 3090 Ti	nvidia	RTX 30	10752	1.86	24	GDDR6X	384	450	850	12V-2x6 (450 W) oder 3x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx3090	GeForce RTX 3090	nvidia	RTX 30	10496	1.7	24	GDDR6X	384	350	750	2x 8-Pin, Founders Edition 12-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx3080ti	GeForce RTX 3080 Ti	nvidia	RTX 30	10240	1.67	12	GDDR6X	384	350	750	2x 8-Pin, Founders Edition 12-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx3080-12	GeForce RTX 3080 12 GB	nvidia	RTX 30	8960	1.71	12	GDDR6X	384	350	750	2x 8-Pin, Founders Edition 12-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx3080-10	GeForce RTX 3080 10 GB	nvidia	RTX 30	8704	1.71	10	GDDR6X	320	320	750	2x 8-Pin, Founders Edition 12-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx3070ti	GeForce RTX 3070 Ti	nvidia	RTX 30	6144	1.77	8	GDDR6X	256	290	750	2x 8-Pin, Founders Edition 12-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx3070	GeForce RTX 3070	nvidia	RTX 30	5888	1.73	8	GDDR6	256	220	650	1x 8-Pin, Founders Edition 12-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx3060ti	GeForce RTX 3060 Ti	nvidia	RTX 30	4864	1.67	8	GDDR6 oder GDDR6X	256	200	600	1x 8-Pin, Founders Edition 12-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx3060-12	GeForce RTX 3060 12 GB	nvidia	RTX 30	3584	1.78	12	GDDR6	192	170	550	1x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx3060-8	GeForce RTX 3060 8 GB	nvidia	RTX 30	3584	1.78	8	GDDR6	128	170	550	1x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx3050-8	GeForce RTX 3050 8 GB	nvidia	RTX 30	2560	1.78	8	GDDR6	128	130	550	1x 8-Pin	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rtx3050-6	GeForce RTX 3050 6 GB	nvidia	RTX 30	2304	1.47	6	GDDR6	96	70	300	keiner	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
+rx9070xt	Radeon RX 9070 XT	amd	RX 9000	4096	2.97	16	GDDR6	256	304	750	2x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html
+rx9070	Radeon RX 9070	amd	RX 9000	3584	2.52	16	GDDR6	256	220	650	2x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html
+rx9060xt16	Radeon RX 9060 XT 16 GB	amd	RX 9000	2048	3.13	16	GDDR6	128	160	450	1x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html
+rx7900xtx	Radeon RX 7900 XTX	amd	RX 7000	6144	2.5	24	GDDR6	384	355	800	2x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html
+rx6700xt	Radeon RX 6700 XT	amd	RX 6000	2560	2.58	12	GDDR6	192	230	650	1x 8-Pin und 1x 6-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6700-xt.html
+rx9060xt8	Radeon RX 9060 XT 8 GB	amd	RX 9000	2048	3.13	8	GDDR6	128	150	450	1x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt-8gb.html
+rx9060	Radeon RX 9060	amd	RX 9000	1792	2.99	8	GDDR6	128	132	450	1x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060.html
+rx7900xt	Radeon RX 7900 XT	amd	RX 7000	5376	2.4	20	GDDR6		315	750	2x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xt.html
+rx7900gre	Radeon RX 7900 GRE	amd	RX 7000	5120	2.245	16	GDDR6	256	260		2x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900-gre.html
+rx7800xt	Radeon RX 7800 XT	amd	RX 7000	3840	2.43	16	GDDR6	256	263	700	2x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7800-xt.html
+rx7700xt	Radeon RX 7700 XT	amd	RX 7000	3456	2.544	12	GDDR6	192	245	700	2x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7700-xt.html
+rx7600xt	Radeon RX 7600 XT	amd	RX 7000	2048	2.755	16	GDDR6	128	190	600	2x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600-xt.html
+rx7600	Radeon RX 7600	amd	RX 7000	2048	2.655	8	GDDR6	128	165	550	1x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600.html
+rx6950xt	Radeon RX 6950 XT	amd	RX 6000	5120	2.31	16	GDDR6	256	335	850	2x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6950-xt.html
+rx6900xt	Radeon RX 6900 XT	amd	RX 6000	5120	2.25	16	GDDR6	256	300	850	2x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6900-xt.html
+rx6800xt	Radeon RX 6800 XT	amd	RX 6000	4608	2.25	16	GDDR6	256	300	750	2x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6800-xt.html
+rx6800	Radeon RX 6800	amd	RX 6000	3840	2.105	16	GDDR6	256	250	650	2x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6800.html
+rx6750xt	Radeon RX 6750 XT	amd	RX 6000	2560	2.6	12	GDDR6	192	250	650	1x 8-Pin + 1x 6-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6750-xt.html
+rx6700	Radeon RX 6700	amd	RX 6000	2304	2.45	10	GDDR6	160	175	600	1x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6700.html
+rx6650xt	Radeon RX 6650 XT	amd	RX 6000	2048	2.635	8	GDDR6	128	180	500	1x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6650-xt.html
+rx6600xt	Radeon RX 6600 XT	amd	RX 6000	2048	2.589	8	GDDR6	128	160	500	1x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6600-xt.html
+rx6600	Radeon RX 6600	amd	RX 6000	1792	2.491	8	GDDR6	128	132	450	1x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6600.html
+rx6500xt	Radeon RX 6500 XT	amd	RX 6000	1024	2.815		GDDR6	64	113	400	1x 6-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6500-xt.html
+rx6400	Radeon RX 6400	amd	RX 6000	768	2.321	4	GDDR6	64	53	350	keiner	https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6400.html
+arcb580	Arc B580	intel	Arc B			12	GDDR6	192	190	600	1x 8-Pin	https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html
+arcb570	Arc B570	intel	Arc B			10	GDDR6	160	150			https://www.intel.com/content/www/us/en/products/sku/241676/intel-arc-b570-graphics/specifications.html
+arca770-16	Arc A770 16 GB	intel	Arc A			16	GDDR6	256	225			https://www.intel.com/content/www/us/en/products/sku/229151/intel-arc-a770-graphics-16gb/specifications.html
+arca770-8	Arc A770 8 GB	intel	Arc A			8	GDDR6	256	225			https://www.intel.com/content/www/us/en/products/sku/227955/intel-arc-a770-graphics-8gb/specifications.html
+arca750	Arc A750	intel	Arc A			8	GDDR6	256	225			https://www.intel.com/content/www/us/en/products/sku/227954/intel-arc-a750-graphics/specifications.html
+arca580	Arc A580	intel	Arc A			8	GDDR6	256	185			https://www.intel.com/content/www/us/en/products/sku/227961/intel-arc-a580-graphics/specifications.html
+arca380	Arc A380	intel	Arc A			6	GDDR6	96	75			https://www.intel.com/content/www/us/en/products/sku/227959/intel-arc-a380-graphics/specifications.html

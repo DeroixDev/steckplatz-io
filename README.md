@@ -153,6 +153,14 @@ Feeds und Stichwörter stehen in `scripts/news/feeds.ts`. `pnpm news --auswahl` 
 
 Die Preisreihen in `src/data/prices.ts` werden von Hand gepflegt, jeder Wert mit Quelle.
 
+## Teiledatenbank
+
+Echte Teile mit Herstellerwerten liegen als Tabellen in `daten/teile/<Datenstand>/`, ein Ordner pro Stand, etwa `2026-12`: `chips.tsv`, `karten.tsv`, `gehaeuse.tsv`, `kuehler.tsv`, `netzteile.tsv`, `cpus-amd.tsv`, `cpus-intel.tsv`. Tab-getrennt, erste Zeile die Spalten, jede Zeile mit Quelle in `src`.
+
+`pnpm teile` liest den neuesten Stand und schreibt `src/data/teile/generiert/*.json`. Ohne Quelle bricht das Skript ab, doppelte Ids und unbekannte Chips meldet es. Die JSON-Dateien werden eingecheckt. Planer, 3D-Sandkasten und `/teile/` lesen nur von dort.
+
+Neuer Stand: Ordner kopieren, ändern, `pnpm teile`. Werte stammen nur von Herstellerseiten oder deren Datenblättern.
+
 ## Eigener Server (Oracle Cloud)
 
 Die Seite ist reines HTML, auf dem Server läuft nur nginx. Alles Nötige liegt in `deploy/`.

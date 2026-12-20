@@ -1,7 +1,9 @@
+import { GEHAEUSE } from "@/data/teile/gehaeuse"
+
 import { HOLES } from "./board"
 import { type CaseSpec, type FanSpot, MIDI, mountOf } from "./case"
 
-import { type CaseId, RADIATORS } from "@/lib/sandbox"
+import { type CaseId, RADIATORS, radiatorSpot, type Rig } from "@/lib/sandbox"
 
 type P2 = [number, number]
 
@@ -31,6 +33,15 @@ const draft = (
     fans: fans({ hx: x / 2, hy: y / 2, hz: z / 2, back }),
   }
 }
+type FanFn = (edge: {
+  hx: number
+  hy: number
+  hz: number
+  back: number
+}) => FanSpot[]
+/** Bauart: Maßblatt ohne Lüfter und die Regel, wo die Lüfter sitzen */
+const kind = (base: Draft, fans: FanFn) => ({ base, fans })
+
 /** Hecklüfter neben der Anschlussblende */
 const tail = (
   hx: number,
@@ -50,7 +61,7 @@ const tail = (
 })
 
 /** Kompakter mATX-Tower mit Wabenfront */
-const MIKRO_MESH = draft(
+const MIKRO_MESH_K = kind(
   {
     size: { x: 40.5, y: 41, z: 21.5 },
     behind: 2.8,
@@ -71,9 +82,10 @@ const MIKRO_MESH = draft(
     tail(hx, hy, back, hz),
   ]
 )
+const MIKRO_MESH = draft(MIKRO_MESH_K.base, MIKRO_MESH_K.fans)
 
 /** mATX-Schaukasten: Glas über Eck, Netzteil in der hinteren Kammer */
-const MIKRO_PANORAMA = draft(
+const MIKRO_PANORAMA_K = kind(
   {
     size: { x: 44.5, y: 39, z: 29.5 },
     behind: 10,
@@ -100,9 +112,10 @@ const MIKRO_PANORAMA = draft(
     tail(hx, hy, back, hz),
   ]
 )
+const MIKRO_PANORAMA = draft(MIKRO_PANORAMA_K.base, MIKRO_PANORAMA_K.fans)
 
 /** ATX mit gedämmter, geschlossener Front und geschlossenem Deckel */
-const MIDI_SILENT = draft(
+const MIDI_SILENT_K = kind(
   {
     size: { x: 48, y: 47, z: 23 },
     behind: 3,
@@ -123,9 +136,10 @@ const MIDI_SILENT = draft(
     tail(hx, hy, back, hz),
   ]
 )
+const MIDI_SILENT = draft(MIDI_SILENT_K.base, MIDI_SILENT_K.fans)
 
 /** Großer E-ATX-Tower: drei 140er vorn, zwei im Deckel, einer hinten */
-const MAXI_MESH = draft(
+const MAXI_MESH_K = kind(
   {
     size: { x: 56, y: 56, z: 24.5 },
     behind: 3,
@@ -152,9 +166,10 @@ const MAXI_MESH = draft(
     tail(hx, hy, back, hz, 14),
   ]
 )
+const MAXI_MESH = draft(MAXI_MESH_K.base, MAXI_MESH_K.fans)
 
 /** E-ATX-Schaukasten mit Lüftern seitlich und im Boden */
-const MAXI_PANORAMA = draft(
+const MAXI_PANORAMA_K = kind(
   {
     size: { x: 52, y: 48.5, z: 31 },
     behind: 10,
@@ -181,6 +196,39 @@ const MAXI_PANORAMA = draft(
     tail(hx, hy, back, hz),
   ]
 )
+const MAXI_PANORAMA = draft(MAXI_PANORAMA_K.base, MAXI_PANORAMA_K.fans)
+
+/** Wie MIDI, aber mit Lüftern relativ zu den Kanten, damit es mitwächst */
+const MIDI_K = kind(
+  {
+    size: MIDI.size,
+    behind: MIDI.behind,
+    front: MIDI.front,
+    top: MIDI.top,
+    slots: MIDI.slots,
+    holes: MIDI.holes,
+    pass: MIDI.pass,
+    radiator: MIDI.radiator,
+  },
+  ({ hx, hy, hz, back }) => [
+    ...[hy - 9.4, hy - 22.2, hy - 35].map((y): FanSpot => ({
+      role: "front",
+      at: [hx - 1.9, y, -0.2],
+      way: "-x",
+      size: 12.4,
+    })),
+    tail(hx, hy, back, hz),
+  ]
+)
+
+const KINDS = {
+  "matx-mesh": MIKRO_MESH_K,
+  "matx-panorama": MIKRO_PANORAMA_K,
+  "atx-mesh": MIDI_K,
+  "atx-silent": MIDI_SILENT_K,
+  "eatx-mesh": MAXI_MESH_K,
+  "eatx-panorama": MAXI_PANORAMA_K,
+} satisfies Record<CaseId, ReturnType<typeof kind>>
 
 export type BoardFormat = "matx" | "atx" | "eatx"
 /** Radiatoren kommen aus der gemeinsamen Tabelle, damit Knöpfe und Modell übereinstimmen */
@@ -203,3 +251,29 @@ export const CASES = {
   },
 } satisfies Record<CaseId, { format: BoardFormat; spec: CaseSpec }>
 export type { CaseId }
+
+/**
+ * Maßblatt für ein echtes Gehäuse: Bauart und Lüfterregel der Vorlage, Außenmaße
+ * laut Hersteller. Innen bleibt es eine Annäherung, die Grenzen für Karte,
+ * Kühler und Netzteil prüft der Planer mit den Herstellerangaben.
+ */
+export const specOf = (rig: Pick<Rig, "case" | "real">) => {
+  const base = CASES[rig.case]
+  const real = GEHAEUSE.find(({ id }) => id === rig.real)
+  if (!real?.size) return base
+  const { base: draftBase, fans } = KINDS[rig.case]
+  // Achsen des Modells: x Tiefe, y Höhe, z Breite, in cm. Nie kleiner als
+  // das Board samt Rand, sonst ragt es aus dem Blech.
+  const size = {
+    x: Math.max(real.size.l / 10, draftBase.size.x * 0.82),
+    y: Math.max(real.size.h / 10, draftBase.size.y * 0.82),
+    z: Math.max(real.size.w / 10, draftBase.size.z * 0.82),
+  }
+  return {
+    format: base.format,
+    spec: {
+      ...draft({ ...draftBase, size }, fans),
+      radiator: radiatorSpot(rig),
+    } as CaseSpec,
+  }
+}
