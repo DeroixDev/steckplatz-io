@@ -19,6 +19,13 @@ sources:
 
 <Diagram name="formate" />
 
+<Facts items={[
+["Ziel", "WQHD-Gaming", "in 10 bis 20 Litern"],
+["Schwierigkeit", "Fortgeschritten", "Reihenfolge ist entscheidend"],
+["Bauzeit", "Doppelt so lang", "wie im Tower"],
+["Aufpreis", "Spürbar", "für Board, Netzteil, Gehäuse"]
+]} />
+
 ## Anforderungen {#anforderungen}
 
 WQHD-Gaming in einem Gehäuse mit 10 bis 20 Litern, das auf dem Tisch stehen oder in einen Rucksack passen darf. Dafür bezahlst du doppelt: mit einem Aufpreis für kleine Teile und mit Geduld beim Einbau. Als erster Selbstbau ist <GlossaryTooltip termKey="mini-itx">Mini-ITX</GlossaryTooltip> nicht zu empfehlen.
@@ -52,3 +59,25 @@ WQHD-Gaming in einem Gehäuse mit 10 bis 20 Litern, das auf dem Tisch stehen ode
 ]} />
 
 Wärme ist das eigentliche Thema. [Undervolting](/bauen/optimieren/undervolting/) von CPU und Grafikkarte bringt hier mehr als jeder zusätzliche Lüfter. Vorab solltest du jedes Maß zweimal prüfen: [Formfaktoren und Einbaumaße](/grundlagen/kompatibilitaet/formfaktoren-und-masse/). Der Testlauf ist unter [Testlauf außerhalb des Gehäuses](/bauen/zusammenbau/test-ausserhalb/) beschrieben.
+
+<Causes title="Woran kleine Builds scheitern" items={[
+["Grafikkarte zu dick oder zu lang", "oft", "Die Länge passt laut Datenblatt, die Karte ist aber einen halben Slot zu dick.", "Länge, Dicke und Höhe prüfen. Viele Kompaktgehäuse listen passende Modelle auf."],
+["Kühler zu hoch", "oft", "Das Seitenteil schließt nicht. In kleinen Gehäusen sind oft nur 50 bis 70 mm frei.", "Flachkühler mit passender Höhe oder eine kompakte Wasserkühlung."],
+["Kabel zu lang und zu steif", "manchmal", "Die Kabel eines normalen Netzteils lassen sich nicht unterbringen und drücken auf Lüfter.", "SFX-Netzteil mit kurzen, flexiblen Kabeln wählen."],
+["Wärmestau", "manchmal", "Hohe Temperaturen und laute Lüfter, obwohl alles richtig sitzt.", "Lüfter so drehen, dass frische Luft direkt auf die Karte trifft. CPU und Karte untervolten."]
+]} />
+
+<Checklist id="build-itx" title="Vor dem Kauf eines Kompaktgehäuses" items={[
+"Maximale Kartenlänge, Kartendicke in Slots und Kartenhöhe notiert",
+"Maximale Kühlerhöhe notiert",
+"Netzteilformat geklärt: SFX, SFX-L oder ATX",
+"Board hat alle Anschlüsse, die du brauchst, nachrüsten geht kaum",
+"Zwei M.2-Slots, einer liegt oft auf der Rückseite",
+"Einbauvideo zum Gehäuse angesehen"
+]} />
+
+<Faq items={[
+["Ist ein kleiner PC langsamer?", "Nein. Die Teile sind dieselben. Er wird nur wärmer und unter Last lauter, wenn man nicht gegensteuert."],
+["Kann ich später aufrüsten?", "Eingeschränkt. Grafikkarte und SSD ja, solange die Maße passen. Für alles andere gibt es nur einen Slot."],
+["Gibt es einen Mittelweg?", "Ja: Micro-ATX. Die Gehäuse sind deutlich kleiner als ein Tower, die Teile günstiger und der Bau viel entspannter."]
+]} />

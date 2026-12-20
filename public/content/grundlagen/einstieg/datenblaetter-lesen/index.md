@@ -25,6 +25,16 @@ Das sind die Werte, an denen ein Build scheitert, wenn du sie übersiehst:
 | Gehäuse | Boardformat, Kartenlänge, Kühlerhöhe | Front, mitgelieferte Lüfter |
 | Kühler | Sockel, Höhe | Größe des Lamellenpakets, Tests |
 
+Welche Zeilen du zuerst suchst, hängt vom Bauteil ab:
+
+<Tabs title="Die drei Zeilen, die du zuerst liest" tabs={[
+["Prozessor", ["Sockel: muss zum Mainboard passen, sonst geht gar nichts", "Leistungsaufnahme unter Last, nicht die TDP: danach richtet sich der Kühler", "Integrierte Grafik ja oder nein: ohne sie brauchst du zwingend eine Grafikkarte"]],
+["Mainboard", ["Sockel und Chipsatz: legt fest, welche Prozessoren laufen", "Formfaktor: ATX, Micro-ATX oder Mini-ITX muss ins Gehäuse passen", "Anzahl der M.2-Slots und was sich mit ihnen eine Leitung teilt"]],
+["Grafikkarte", ["Länge und Dicke in Millimetern und in Slots", "Stromstecker: Anzahl und Art", "Empfohlenes Netzteil als grober Anhaltspunkt"]],
+["Netzteil", ["Leistung auf der 12-Volt-Schiene, nicht nur die Gesamtleistung", "Anzahl der Stecker für CPU und Grafikkarte", "Liste der Schutzschaltungen und die Länge der Garantie"]],
+["Monitor", ["Auflösung und Bildwiederholrate zusammen, nicht einzeln", "Paneltyp: IPS, VA oder OLED", "Welcher Anschluss die volle Bildrate schafft"]]
+]} />
+
 ## Typische Marketingzahlen {#typische-marketingzahlen}
 
 - **Bis zu 5,7 GHz.** Das ist der höchste Takt eines einzelnen Kerns für kurze Zeit. Unter Last auf allen Kernen liegt er niedriger.
@@ -42,6 +52,24 @@ Steht "bis zu" davor, beschreibt die Zahl den günstigsten Moment. Frag dich imm
 
 </AlertContent>
 </Alert>
+
+## Das Handbuch schlägt die Produktseite {#das-handbuch-schlaegt-die-produktseite}
+
+Die Produktseite ist Werbung, das Handbuch ist die Wahrheit. Beide stammen vom selben Hersteller, aber nur im Handbuch stehen die Einschränkungen. Du findest es als PDF auf der Support-Seite jedes Mainboards, auch ohne das Board zu besitzen.
+
+Drei Stellen lohnen sich fast immer:
+
+- **Die Tabelle zu den M.2-Slots.** Dort steht, welcher Slot an der CPU hängt, welcher am Chipsatz und welche anderen Anschlüsse sich abschalten, wenn er belegt ist.
+- **Die Speicherliste, kurz QVL.** Sie nennt RAM-Kits, die der Hersteller getestet hat. Ein Kit außerhalb der Liste läuft meistens auch, aber bei vier Riegeln oder sehr hohem Takt ist die Liste Gold wert.
+- **Die Fußnoten.** Ein Sternchen hinter „USB 20 Gbit/s“ oder „PCIe 5.0“ führt oft zu einem Satz wie „nur mit bestimmten Prozessoren“.
+
+<Example title="Zwei SSDs eingebaut, zwei Festplatten verschwunden">
+
+Ein PC bekommt eine zweite M.2-SSD. Danach tauchen zwei der vier SATA-Festplatten nicht mehr auf. Kabel und Platten sind in Ordnung.
+
+Im Handbuch steht es in einer Fußnote: Der zweite M.2-Slot teilt sich seine Leitungen mit den SATA-Anschlüssen 5 und 6. Ist er belegt, sind sie abgeschaltet. Die Lösung war, die Platten auf freie Anschlüsse umzustecken. Mehr dazu unter [PCIe: Generationen und Lanes](/grundlagen/kompatibilitaet/pcie-lanes/).
+
+</Example>
 
 ## Ein Datenblatt Zeile für Zeile {#ein-datenblatt-zeile-fuer-zeile}
 

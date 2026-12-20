@@ -10,6 +10,13 @@ related:
 
 Dein neuer PC bringt 80 FPS, im Test sind es 120. Oft liegt es an einer Einstellung, die fünf Sekunden kostet. Manchmal ist auch die Erwartung falsch. Kläre das zuerst.
 
+<Facts items={[
+["Häufigste Ursache", "RAM im Schongang", "Profil nicht aktiv"],
+["Zweithäufigste", "Falscher Vergleich", "andere Einstellungen als im Test"],
+["Normal", "Bis 10 % Abweichung", "zwischen zwei Systemen"],
+["Dauer", "5 bis 30 Minuten", "die Liste abarbeiten"]
+]} />
+
 ## Vergleichswert finden {#vergleichswert-finden}
 
 <Flow steps={[
@@ -20,6 +27,15 @@ Dein neuer PC bringt 80 FPS, im Test sind es 120. Oft liegt es an einer Einstell
 ]} />
 
 Der letzte Punkt erklärt viele Enttäuschungen. In Testtabellen steht oft Upscaling oder Frame Generation im Kleingedruckten, siehe [Benchmarks richtig lesen](/grundlagen/leistung/benchmarks-lesen/).
+
+<Causes items={[
+["Speicherprofil nicht aktiv oder nur ein Kanal", "oft", "Im Task-Manager steht eine niedrige Geschwindigkeit oder nur ein belegter Steckplatz.", "Profil im BIOS einschalten, Riegel richtig stecken."],
+["Vergleich mit anderen Einstellungen", "oft", "Der Test nutzte Upscaling, Zwischenbilder oder eine andere Szene.", "Exakt dieselben Einstellungen und denselben eingebauten Benchmark verwenden."],
+["Monitor am Mainboard angeschlossen", "manchmal", "Die Grafikkarte ist kaum ausgelastet, das Bild kommt über die Prozessorgrafik.", "Kabel an die Grafikkarte stecken."],
+["Drosselung durch Hitze oder Leistungslimit", "manchmal", "Die FPS starten hoch und sinken nach einigen Minuten.", "Temperaturen und Limits auslesen, Kühlung prüfen."],
+["Karte im falschen Slot", "selten", "Die Anbindung zeigt x4 oder x8 statt x16.", "In den obersten langen Slot umstecken."],
+["Stromsparmodus oder Treiberreste", "selten", "Leistung in allen Programmen gleichmäßig zu niedrig.", "Energiemodus prüfen, Grafiktreiber sauber neu installieren."]
+]} />
 
 ## Speicherprofil und Dual Channel {#speicherprofil-und-dual-channel}
 
@@ -46,3 +62,13 @@ Die beiden häufigsten Ursachen bei neuen PCs:
 ]} />
 
 <Checklist id="leistung" title="Fünf-Minuten-Liste" items={["Monitorkabel an der Grafikkarte", "Speicherprofil aktiv", "Zwei Riegel in Slot 2 und 4", "Grafikkarte im obersten Slot mit x16", "Energieplan nicht auf 'Energiesparen'", "Keine vergessene FPS-Grenze im Treiber", "Chipsatztreiber installiert", "Bildrate des Monitors richtig eingestellt"]} />
+
+<Example title="Die Grafikkarte, die nur zusah">
+
+Ein neuer Rechner erreicht in Spielen kaum 30 FPS. Die Auslastung der Grafikkarte liegt bei null bis fünf Prozent, der Prozessor ist am Anschlag.
+
+Das Monitorkabel steckte in einer Buchse des Mainboards. Das Bild wurde von der kleinen Grafikeinheit im Prozessor berechnet, die teure Karte hatte nichts zu tun. Ein Griff zum Kabel, und die Bildrate vervierfachte sich.
+
+</Example>
+
+<Rule text="Vergleich nie mit einer Zahl, deren Einstellungen du nicht kennst. Ohne gleiche Bedingungen gibt es kein „zu wenig“." />

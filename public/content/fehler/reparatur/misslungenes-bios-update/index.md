@@ -10,6 +10,13 @@ related:
 
 Schwarzer Bildschirm nach dem Update heißt noch nicht, dass das Board tot ist. Warte **dreißig Minuten**, bevor du irgendetwas tust. Manche Boards aktualisieren danach noch Teile der CPU-Verwaltung und trainieren den Speicher neu, ganz ohne Anzeige.
 
+<Facts items={[
+["Erste Regel", "Nicht in Panik", "die meisten Boards sind zu retten"],
+["Bester Weg", "Taster am Board", "funktioniert ohne Bild und CPU"],
+["Du brauchst", "USB-Stick", "klein, alt, FAT32"],
+["Dauer", "5 bis 10 Minuten", "nicht unterbrechen"]
+]} />
+
 <Decide question="Was macht das Board jetzt?" options={[
 ["Startet immer wieder neu", "Vielleicht nur Einstellungen", "BIOS zurücksetzen: Strom weg, CLR_CMOS überbrücken. Mit einem RAM-Riegel starten.", "/fehler/startprobleme/kein-bild/#bios-zuruecksetzen", "BIOS zurücksetzen"],
 ["LEDs an, kein Bild, auch nach 30 Minuten", "Flashback versuchen", "Das ist der einfachste Rettungsweg und braucht keine funktionierende CPU."],
@@ -31,6 +38,14 @@ Hat dein Board eine Taste mit der Aufschrift <GlossaryTooltip termKey="bios-flas
 ]} />
 
 Blinkt sie nur kurz und geht aus, wurde die Datei nicht angenommen. Versuch einen anderen Stick. Dieser Schritt scheitert häufiger am Stick als am Board.
+
+<Causes title="Warum das Update über den Taster nicht anläuft" items={[
+["Falscher Dateiname", "oft", "Die LED blinkt wenige Sekunden und geht aus oder leuchtet dauerhaft.", "Datei exakt so benennen, wie es das Handbuch vorgibt. Auf doppelte Endungen achten."],
+["Stick falsch formatiert", "oft", "Dasselbe Bild: kurzes Blinken, dann nichts.", "Stick mit FAT32 formatieren. Sticks über 32 GB in Windows vorher verkleinern oder einen kleineren nehmen."],
+["Falsche USB-Buchse", "manchmal", "Die LED reagiert gar nicht.", "Nur die eigens markierte Buchse an der Rückseite funktioniert."],
+["Stromstecker fehlen", "manchmal", "Keine Reaktion auf den Taster.", "Der breite Stecker und der CPU-Stromstecker müssen sitzen, das Netzteil eingeschaltet sein."],
+["Stick wird nicht gelesen", "manchmal", "Die LED am Stick blinkt nie.", "Anderen, älteren USB-2.0-Stick probieren. Sehr neue und sehr große werden oft nicht erkannt."]
+]} />
 
 ## Dual-BIOS {#dual-bios}
 
@@ -55,3 +70,20 @@ Traust du dir das nicht zu, beschreiben Fachbetriebe den Chip zum Festpreis. Her
 <Checklist id="bios-rettung" title="Damit es nicht noch einmal passiert" items={["Nur die Datei für genau dieses Modell und diese Revision", "Speicherprofil vor dem Update ausgeschaltet", "Nicht unter Windows aktualisiert, sondern im BIOS", "Nächstes Board mit Flashback gekauft"]} />
 
 Der sichere Ablauf steht unter [BIOS aktualisieren](/bauen/erster-start/bios-update/).
+
+<Example title="Stromausfall bei siebzig Prozent">
+
+Während eines BIOS-Updates fällt im Haus kurz der Strom aus. Danach bleibt der Bildschirm schwarz, die Lüfter drehen, keine LED wechselt.
+
+Das Board hatte einen Taster für das Update ohne CPU. Mit der umbenannten Datei auf einem alten Stick lief der Vorgang in sechs Minuten durch, der PC startete wieder. Wer häufig Stromschwankungen hat, macht Updates am besten nicht bei Gewitter und nicht, wenn im Haus gerade gearbeitet wird.
+
+</Example>
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Wie lange darf die LED blinken?", "Drei bis acht Minuten sind üblich. Danach startet das Board meist von selbst neu oder die LED erlischt."],
+["Kann ich während des Vorgangs etwas tun?", "Nein. Nicht ausschalten, den Stick nicht abziehen, nichts drücken."],
+["Das Board hat weder Taster noch zweites BIOS.", "Dann bleiben der Hersteller, eine Fachwerkstatt oder das Programmiergerät. Frag zuerst beim Hersteller an, viele helfen kulant."],
+["Wie vermeide ich das künftig?", "Datei nur von der Seite des Herstellers, für die exakt richtige Revision. Update im BIOS vom Stick starten und währenddessen die Finger vom PC lassen."]
+]} />

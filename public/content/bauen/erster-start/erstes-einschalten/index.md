@@ -1,7 +1,7 @@
 ---
 title: "Das erste Einschalten"
 description: "Checkliste vor dem Knopfdruck und was danach normal ist."
-updated: 2026-12-19
+updated: 2026-12-20
 related:
   - /bauen/erster-start/bios-grundeinstellungen/
   - /fehler/diagnose/debug-leds-und-pieptoene/
@@ -9,6 +9,13 @@ related:
 ---
 
 Der Moment, auf den alles hinauslief. Nimm dir vorher zwei Minuten für die Checkliste, denn die meisten gescheiterten Erststarts liegen an einem vergessenen Stecker.
+
+<Facts items={[
+["Dauer", "5 Minuten", "beim ersten Mal bis 10"],
+["Vorher", "Checkliste", "zwei Minuten Kontrolle"],
+["Normal", "Minutenlang kein Bild", "Speicher wird ausgemessen"],
+["Sofort aus bei", "Geruch, Rauch, Knistern", "Schalter am Netzteil"]
+]} />
 
 ## Checkliste {#checkliste}
 
@@ -43,6 +50,14 @@ Bei verbranntem Geruch, Rauch oder Knistern: Schalter am Netzteil auf 0 und Netz
 </AlertContent>
 </Alert>
 
+<Timeline title="Die ersten Minuten, wenn alles stimmt" items={[
+["Sekunde 0", "Druck auf den Taster", "Lüfter laufen an, oft kurz mit voller Drehzahl. Beleuchtung geht an."],
+["Sekunde 1 bis 5", "Selbsttest", "Die Debug-LEDs wechseln durch: CPU, Speicher, Grafik, Laufwerk."],
+["Bis Minute 3", "Speicher wird ausgemessen", "Schwarzes Bild, die LED für den Speicher leuchtet. Der PC startet dabei manchmal von selbst neu."],
+["Danach", "Erstes Bild", "Logo des Boardherstellers, dann das BIOS oder die Meldung, dass kein Betriebssystem gefunden wurde."],
+["Zum Schluss", "Kurzer Blick ins BIOS", "CPU, Speichermenge, SSD und Temperatur prüfen. Dann geht es an die Einstellungen."]
+]} />
+
 ## Memory Training abwarten {#memory-training-abwarten}
 
 Das Board misst beim ersten Start aus, mit welchen Zeiten und Spannungen deine RAM-Riegel zuverlässig laufen. Dieses <GlossaryTooltip termKey="memory-training">Memory Training</GlossaryTooltip> dauert mit DDR5 oft einige Minuten, mit viel Speicher auch länger. Das Ergebnis wird gespeichert, spätere Starts gehen deshalb viel schneller.
@@ -59,3 +74,12 @@ Nach zehn Minuten immer noch schwarz? Dann geht es [hier weiter](/fehler/startpr
 4. Bleibt die CPU-Temperatur stabil, meist zwischen 30 und 55 Grad?
 
 Passt alles, machst du mit den [BIOS-Grundeinstellungen](/bauen/erster-start/bios-grundeinstellungen/) weiter.
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Der PC geht an und sofort wieder aus, mehrmals hintereinander.", "Ein bis drei solcher Versuche sind beim allerersten Start normal. Hört es nicht auf, hilft der Artikel zur Bootschleife."],
+["Es riecht leicht nach neuer Elektronik.", "Ein schwacher Geruch nach warmem Kunststoff in den ersten Stunden ist üblich. Stechender, verbrannter Geruch ist es nicht: sofort ausschalten."],
+["Die Lüfter der Grafikkarte drehen nicht.", "Viele Karten lassen sie im Leerlauf stehen. Sie laufen an, sobald die Karte warm wird."],
+["Soll ich das Seitenteil für den ersten Start offen lassen?", "Ja. So siehst du die LEDs und alle Lüfter und kannst sofort eingreifen."]
+]} />

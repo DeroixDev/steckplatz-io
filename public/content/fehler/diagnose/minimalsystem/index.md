@@ -1,7 +1,7 @@
 ---
 title: "Minimalsystem aufbauen"
 description: "Mit so wenig Teilen wie möglich den Schuldigen finden."
-updated: 2026-12-19
+updated: 2026-12-20
 related:
   - /fehler/diagnose/systematisch-vorgehen/
   - /fehler/diagnose/debug-leds-und-pieptoene/
@@ -9,6 +9,13 @@ related:
 ---
 
 Ein PC besteht aus vielen möglichen Fehlerquellen. Das Minimalsystem dreht die Suche um: Du nimmst alles weg, was zum Starten nicht nötig ist, und fügst danach ein Teil nach dem anderen hinzu. Tritt der Fehler wieder auf, war es das letzte Teil.
+
+<Facts items={[
+["Idee", "Alles raus, was nicht nötig ist", "dann einzeln zurück"],
+["Dauer", "30 bis 60 Minuten", "gründlich statt schnell"],
+["Kosten", "Keine", "nur Geduld"],
+["Ergebnis", "Ein schuldiges Teil", "oder der Beweis, dass keines es ist"]
+]} />
 
 ## Was bleibt drin {#was-bleibt-drin}
 
@@ -35,6 +42,14 @@ Startet das Minimalsystem bis ins BIOS, baust du in dieser Reihenfolge wieder au
 
 Immer nur ein Teil, dann testen. Zwei auf einmal sparen eine Minute und kosten dich am Ende die Antwort.
 
+<Example title="Schuld war das Gehäuse">
+
+Ein PC startet nicht. Als Minimalsystem auf dem Karton läuft er sofort. Zurück im Gehäuse: wieder nichts. Board, CPU, RAM und Netzteil waren also in Ordnung.
+
+Der Fehler steckte im Gehäuse selbst. Der Einschalter an der Front hatte einen Wackelkontakt. Ein Teil gar nicht erst auf die Liste der Verdächtigen zu setzen, ist der häufigste Denkfehler bei der Suche. Das Minimalsystem prüft auch Dinge, an die niemand denkt: Taster, Abstandshalter, Kabel der Front.
+
+</Example>
+
 ## Wenn auch das nicht startet {#wenn-auch-das-nicht-startet}
 
 Dann bleiben fünf Verdächtige. Geh sie nach Aufwand durch:
@@ -59,3 +74,21 @@ Immer auch dessen eigene Kabel verwenden. Kabel eines anderen Modells können Ba
 </Alert>
 
 Hast du kein zweites System, frag bei einem PC-Laden in der Nähe nach. Ein solcher Test kostet meist weniger als ein falsch bestelltes Ersatzteil.
+
+<Matrix title="Was ein Kreuztest beweist" corner="Ergebnis" cols={["Das Teil ist", "Nächster Schritt"]} rows={[
+["Fehler wandert mit dem Teil in den zweiten PC", "defekt", "reklamieren"],
+["Teil läuft im zweiten PC einwandfrei", "in Ordnung", "im eigenen PC weitersuchen"],
+["Fremdes Teil läuft im eigenen PC", "eigenes Teil verdächtig", "Gegenprobe im zweiten PC"],
+["Fremdes Teil zeigt denselben Fehler im eigenen PC", "nicht schuld", "Board, Netzteil, Einstellungen prüfen"]
+]} />
+
+<Rule text="Ein Teil ist erst dann defekt, wenn der Fehler mit ihm umzieht." />
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Ich habe keinen zweiten PC und keine Ersatzteile.", "Dann hilft das Ausschlussverfahren trotzdem weit: einzelne Riegel, andere Slots, Prozessorgrafik statt Karte. Für den Rest fragen viele kleine PC-Läden nur eine geringe Prüfpauschale."],
+["Muss ich das Board dafür ausbauen?", "Zuerst nicht. Teile abziehen genügt. Startet es auch dann nicht, lohnt der Aufbau auf dem Karton, weil er das Gehäuse als Ursache ausschließt."],
+["Kann ich ohne RAM oder ohne CPU testen?", "Ohne RAM ja: Das Board sollte dann mit der Speicher-LED oder Pieptönen reagieren. Das zeigt, dass Board und CPU leben. Ohne CPU reagieren die meisten Boards gar nicht."],
+["Wie oft darf ich Teile ein- und ausbauen?", "So oft wie nötig. Die Steckplätze sind für viele Steckvorgänge ausgelegt. Nur beim CPU-Sockel gilt: so selten wie möglich."]
+]} />

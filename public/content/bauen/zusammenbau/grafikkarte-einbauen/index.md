@@ -1,7 +1,7 @@
 ---
 title: "Grafikkarte einbauen"
 description: "Slotblenden, Einrasten und der sichere Sitz des Stromsteckers."
-updated: 2026-12-19
+updated: 2026-12-20
 related:
   - /grundlagen/komponenten/grafikkarte/
   - /fehler/startprobleme/kein-bild/
@@ -9,6 +9,13 @@ related:
 ---
 
 Die Grafikkarte kommt fast zum Schluss, weil sie viele Anschlüsse verdeckt. Schalt vorher das Netzteil aus und zieh das Netzkabel.
+
+<Facts items={[
+["Dauer", "10 Minuten", "mit Stromkabeln"],
+["Werkzeug", "PH2-Schraubendreher", "für die Slotblenden"],
+["Schwierigkeit", "Leicht", "die Karte ist nur schwer"],
+["Wichtigster Punkt", "Stecker ganz einrasten", "kein Spalt"]
+]} />
 
 ## Blenden entfernen {#blenden-entfernen}
 
@@ -53,3 +60,22 @@ Bei klassischen 8-Pin-Steckern setzt du den 6er- und den 2er-Teil zusammen und s
 ## Monitor anschließen {#monitor-anschliessen}
 
 Das Bildkabel gehört ab jetzt an die Grafikkarte, nicht mehr ans Mainboard. Bleibt das Bild trotzdem schwarz, hilft [PC läuft, aber kein Bild](/fehler/startprobleme/kein-bild/).
+
+<Checklist id="gpu-fertig" title="Fertig, wenn" items={[
+"Die Karte steckt im obersten langen Slot",
+"Der Riegel am Slotende ist hörbar eingerastet",
+"Das Slotblech ist mit allen Schrauben befestigt",
+"Jeder Stromanschluss der Karte hat sein eigenes Kabel",
+"Alle Stromstecker sitzen bündig, ohne sichtbaren Spalt",
+"Eine Stütze trägt die Karte, falls sie durchhängt",
+"Das Monitorkabel steckt an der Karte"
+]} />
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Soll ich die Karte senkrecht einbauen?", "Nur, wenn das Gehäuse dafür gebaut ist und genug Abstand zur Scheibe bleibt. Sitzen die Lüfter dicht am Glas, wird die Karte heißer."],
+["Die Karte hängt sichtbar durch.", "Nutz die beiliegende Stütze oder eine einfache Stange aus dem Zubehörhandel. Sie nimmt die Last vom Slot."],
+["Der Stecker rastet nicht ein.", "Prüf, ob es der richtige ist. CPU- und Grafikkartenstecker sehen ähnlich aus und passen mit Gewalt halb. Die Beschriftung am Kabel entscheidet."],
+["Brauche ich den Adapter aus dem Karton der Karte?", "Nur, wenn dein Netzteil den neuen Stecker nicht als eigenes Kabel mitbringt. Dann jeden Arm des Adapters an ein eigenes Kabel vom Netzteil."]
+]} />

@@ -10,6 +10,13 @@ related:
 
 ## Ausgabegerät {#ausgabegeraet}
 
+<Facts items={[
+["In 9 von 10 Fällen", "Falsches Ausgabegerät", "Ton läuft woanders"],
+["Dauer", "2 Minuten", "für die erste Prüfung"],
+["Typisch nach", "Treiberupdate", "oder neuem Monitor"],
+["Defekt", "Sehr selten", "Soundchips fallen kaum aus"]
+]} />
+
 In neun von zehn Fällen spielt der PC den Ton ab, nur woanders. Jeder Monitor mit HDMI oder DisplayPort meldet sich als eigenes Ausgabegerät, auch wenn er keine Lautsprecher hat.
 
 <Flow steps={[
@@ -24,6 +31,16 @@ In neun von zehn Fällen spielt der PC den Ton ab, nur woanders. Jeder Monitor m
 ["Pegel bewegt sich nicht", "Programm ist stumm", "Im Lautstärkemixer nachsehen und ein anderes Programm ausprobieren."],
 ["Kein Ausgabegerät gefunden", "Treiber oder BIOS", "Geräte-Manager öffnen. Im BIOS muss 'HD Audio Controller' eingeschaltet sein."],
 ["Ton nur vorn nicht", "Kabel zum Frontanschluss", "Siehe weiter unten."]
+]} />
+
+<Path title="Ausgabegerät umstellen" steps={["Klick auf das Lautsprechersymbol", "Pfeil neben dem Lautstärkeregler", "Gerät aus der Liste wählen"]} note="Noch schneller: Windows-Taste, Strg und V gleichzeitig öffnet die Auswahl direkt." />
+
+<Causes items={[
+["Ton geht an den Monitor", "oft", "Seit dem Anschluss eines Monitors über HDMI oder DisplayPort ist es still. Der Monitor hat keine oder leise Lautsprecher.", "Ausgabegerät auf Lautsprecher oder Kopfhörer zurückstellen."],
+["Falsche Buchse", "oft", "Der Stecker sitzt in der blauen oder rosa Buchse statt in der grünen.", "Grüne Buchse hinten am Board nehmen."],
+["Programm nutzt ein anderes Gerät", "manchmal", "Systemtöne sind zu hören, ein einzelnes Spiel oder der Sprachchat nicht.", "In den Einstellungen des Programms das Gerät festlegen oder auf Standard stellen."],
+["Treiber fehlt oder ist beschädigt", "manchmal", "In der Liste steht kein Gerät oder nur ein unbekanntes.", "Audiotreiber von der Support-Seite des Boards installieren."],
+["Frontanschluss nicht verbunden", "manchmal", "Hinten ist Ton, vorn nicht.", "Kabel vom Gehäuse am Anschluss für HD Audio prüfen."]
 ]} />
 
 ## Treiber {#treiber}
@@ -57,3 +74,12 @@ Ein vierpoliger Klinkenstecker vom Handy-Headset braucht am PC einen Y-Adapter f
 
 </AlertContent>
 </Alert>
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Der Ton knackt oder setzt kurz aus.", "Das deutet auf eine überlastete Verarbeitung hin, oft durch einen Treiber. Aktualisier Chipsatz- und Grafiktreiber und teste einen anderen USB-Anschluss für das Headset."],
+["Mein Mikrofon ist sehr leise.", "In den Soundeinstellungen unter Eingabe den Pegel anheben. Bei kombinierten Headset-Steckern an getrennten Buchsen brauchst du ein Y-Kabel."],
+["Bluetooth-Kopfhörer klingen im Sprachchat dumpf.", "Sobald das Mikrofon der Kopfhörer aktiv ist, schaltet Bluetooth auf eine schmalbandige Übertragung. Ein eigenes Mikrofon oder ein Headset mit Funkempfänger umgeht das."],
+["Brauche ich eine Soundkarte?", "Für fast alle nicht. Ein externes Gerät am USB-Anschluss ist sinnvoll, wenn die Buchsen am Board hörbar rauschen oder der Kopfhörer zu leise bleibt."]
+]} />

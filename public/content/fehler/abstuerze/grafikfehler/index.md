@@ -10,6 +10,13 @@ related:
 
 <Figure scene="gpu" alt="Grafikkarte mit drei Lüftern" />
 
+<Facts items={[
+["Erste Probe", "Screenshot", "Fehler drauf oder nicht?"],
+["Billigster Verdacht", "Das Kabel", "zuerst tauschen"],
+["Häufig", "Treiber und Übertaktung", "beides rückgängig machen"],
+["Ernst", "Fehler bei Werkseinstellung", "dann ist es die Karte"]
+]} />
+
 ## Kabel und Monitor ausschließen {#kabel-und-monitor-ausschliessen}
 
 Erst die billigen Teile, dann die teuren. Mach einen **Screenshot** vom Fehler und sieh ihn dir auf dem Handy an:
@@ -28,6 +35,14 @@ Erst die billigen Teile, dann die teuren. Mach einen **Screenshot** vom Fehler u
 | Bunte Punkte, Schachbrett, Streifen | Grafikspeicher |
 | Gezackte Dreiecke, die durchs Bild schießen | Grafikchip, Übertaktung |
 | Waagerechter Riss in Bewegung | Kein Defekt, Synchronisation fehlt |
+
+<Causes items={[
+["Kabel oder Anschluss", "oft", "Kurze schwarze Bilder, Flackern, bunte Pixel. Im Screenshot ist nichts davon zu sehen.", "Anderes Kabel, anderer Anschluss an Karte und Monitor."],
+["Treiber", "oft", "Fehler in einzelnen Spielen oder seit einem Update.", "Treiber vollständig entfernen und eine bewährte Version installieren."],
+["Übertaktung oder Undervolting", "manchmal", "Glitzernde Punkte, flackernde Flächen, Absturz des Treibers unter Last.", "Alle Regler auf Werk."],
+["Überhitzter Grafikspeicher", "manchmal", "Fehler erst nach längerem Spielen, verschwinden nach einer Pause.", "Karte reinigen, Lüfterkurve anheben, Gehäuselüftung prüfen."],
+["Defekte Karte", "selten", "Muster oder Streifen schon im BIOS oder beim Start, auch im Screenshot.", "Reklamieren."]
+]} />
 
 ## Treiber sauber neu installieren {#treiber-sauber-neu-installieren}
 
@@ -53,3 +68,18 @@ Zeigen sich Fehler bei Werkseinstellung, ist die Karte defekt. Da hilft kein Tre
 <Checklist id="grafikfehler" title="Bevor du die Karte einschickst" items={["Anderes Kabel und anderer Anschluss getestet", "Anderer Monitor getestet", "Treiber mit DDU entfernt und neu installiert", "Ohne jede Übertaktung getestet", "Karte neu eingesetzt, Stromstecker geprüft", "In einem anderen PC ausprobiert", "Fehler als Foto oder Video festgehalten"]} />
 
 Damit bist du gut vorbereitet für [Defektes Teil reklamieren](/fehler/reparatur/rma/).
+
+<Example title="Flackern nur bei 144 Hertz">
+
+Ein Monitor zeigt bei voller Bildrate alle paar Minuten ein kurzes schwarzes Bild. Bei 60 Hz läuft er fehlerfrei. Die Grafikkarte wird verdächtigt.
+
+Schuld war ein drei Meter langes, altes DisplayPort-Kabel. Hohe Bildraten bringen die Verbindung an ihre Grenze, und ein schwaches Kabel fällt genau dort aus. Mit einem kurzen, zertifizierten Kabel war das Problem behoben.
+
+</Example>
+
+<Myths items={[
+["Eine defekte Karte lässt sich im Backofen reparieren", "falsch", "Der Trick hat früher manchmal für Tage geholfen und die Karte danach endgültig zerstört. Er macht jede Reklamation unmöglich."],
+["Bildfehler sind immer ein Zeichen für einen Defekt", "falsch", "Die Mehrzahl der Fälle sind Kabel, Treiber oder zu scharfe Einstellungen."],
+["Ein neuer Treiber ist immer besser", "falsch", "Gelegentlich bringt gerade der neueste den Fehler mit. Eine ältere, bewährte Version ist dann die Lösung."],
+["Die Karte hat drei Jahre funktioniert, also kann es nicht an ihr liegen", "falsch", "Lötstellen und Speicherchips altern durch Wärmezyklen. Defekte nach Jahren kommen vor."]
+]} />

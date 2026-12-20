@@ -38,6 +38,18 @@ Der Chipsatz gibt die Obergrenze vor. Was davon wirklich als Buchse auf dem Boar
 | USB-C für die Gehäusefront? | Anschluss "Type-C Front Panel" |
 | Wie viele Lüfteranschlüsse? | Handbuch, meist CPU_FAN und SYS_FAN |
 
+## Was ein teureres Board mehr kann {#was-ein-teureres-board-mehr-kann}
+
+Ein Mainboard macht den PC nicht schneller. Ein Prozessor rechnet auf einem günstigen Board genauso schnell wie auf dem Spitzenmodell, solange die Spannungsversorgung ausreicht. Der Aufpreis kauft Anschlüsse, Komfort und Reserve.
+
+<Tiers pick="Mittelklasse" items={[
+["Einstieg", "Büro-PC und sparsame Prozessoren", ["Ein bis zwei M.2-Slots", "Zwei bis vier RAM-Slots", "Wenige Lüfteranschlüsse", "Meist ohne WLAN und ohne Kühlkörper auf den Wandlern"]],
+["Mittelklasse", "Fast jeder Spiele- und Arbeits-PC", ["Zwei bis drei M.2-Slots mit Kühlern", "Wandler mit Kühlkörpern, genug für Achtkerner und mehr", "USB-C für die Gehäusefront", "Debug-LEDs und BIOS-Update ohne CPU"]],
+["Oberklasse", "Spitzen-CPU, viele Laufwerke, Übertakten", ["Vier und mehr M.2-Slots", "Sehr viele und schnelle USB-Buchsen", "Schnelleres LAN und neuestes WLAN", "Zweistellige Fehleranzeige, Taster direkt auf dem Board"]]
+]} />
+
+Zwei unscheinbare Funktionen sind ihr Geld oft wert. **Debug-LEDs** zeigen bei einem Startproblem, ob CPU, RAM, Grafik oder Laufwerk hakt. Und ein **BIOS-Update ohne CPU**, je nach Hersteller Flashback oder Q-Flash Plus genannt, rettet dich, wenn das Board einen neueren Prozessor ab Werk noch nicht kennt.
+
 ## Spannungsversorgung verstehen {#spannungsversorgung-verstehen}
 
 Das Netzteil liefert 12 Volt. Die CPU braucht etwas über 1 Volt, dafür bei 140 Watt weit über 100 Ampere. Diese Umwandlung übernehmen die <GlossaryTooltip termKey="vrm">Spannungswandler</GlossaryTooltip>, kurz VRM. Dabei entsteht Wärme, deshalb sitzen Kühlkörper darauf.
@@ -54,3 +66,14 @@ Der Funktionsumfang steckt auch in der Software. Regelmäßige Updates bringen U
 
 </AlertContent>
 </Alert>
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Brauche ich WLAN auf dem Board?", "Nur, wenn kein Netzwerkkabel bis zum PC reicht. Ein Board mit WLAN bringt immer auch Bluetooth mit, das ist für Controller und Kopfhörer praktisch. Nachrüsten geht per Steckkarte oder USB-Stick."],
+["Wie viele Lüfter kann ich anschließen?", "Zähl die vierpoligen Anschlüsse im Datenblatt. Reichen sie nicht, versorgt ein Y-Kabel oder ein kleiner Verteiler mehrere Lüfter an einem Anschluss."],
+["Was bedeutet die Zahl hinter dem Chipsatz-Buchstaben?", "Die Generation. Der Buchstabe steht für die Klasse, die Zahl dafür, zu welcher Prozessorfamilie der Chipsatz gehört."],
+["Kann ein Mainboard die Spieleleistung bremsen?", "Nur indirekt: wenn die Wandler unter einer sehr starken CPU überhitzen und drosseln oder wenn das BIOS veraltet ist. Bei passender Kombination nicht."]
+]} />
+
+Welche Kombinationen aus Sockel und Chipsatz es gibt, steht unter [Sockel und Chipsatz](/grundlagen/kompatibilitaet/sockel-und-chipsatz/). Worauf du beim Kauf achtest, unter [Mainboard kaufen](/kaufen/kaufberatung/mainboard-kaufen/).

@@ -28,6 +28,14 @@ Fang mit den harten Grenzen an, nicht mit dem Preis. Ein Beispiel für RAM:
 
 So funktioniert es bei jedem Teil. Beim Gehäuse beginnst du mit Boardformat und Kartenlänge, beim Netzteil mit Leistung und Steckern. Die nötigen Maße liefert [Teileliste erstellen und prüfen](/kaufen/planung/teileliste-erstellen/).
 
+<Tabs title="Die zwei, drei Filter, mit denen du anfängst" tabs={[
+["Grafikkarte", ["Chip, also die genaue Modellreihe", "Länge höchstens so viel, wie dein Gehäuse erlaubt", "Danach nach Preis sortieren und Tests der ersten fünf suchen"]],
+["Netzteil", ["Leistung als Bereich, etwa 650 bis 850 Watt", "Standard ATX 3.0 oder neuer", "Garantie ab sieben Jahren", "Vollmodular, wenn dir der Kabelraum wichtig ist"]],
+["SSD", ["Bauform M.2 2280 und Schnittstelle PCIe 4.0", "Kapazität", "Zelltyp TLC", "Danach nach Preis pro Terabyte sortieren"]],
+["Monitor", ["Diagonale und Auflösung", "Bildrate ab deinem Mindestwert", "Paneltyp", "Höhenverstellbar, wenn du keinen Monitorarm hast"]],
+["RAM", ["Typ DDR5 und Kit aus zwei Riegeln", "Kapazität", "Datenrate und Latenz als Obergrenze", "Bauhöhe, wenn ein Turmkühler darüber sitzt"]]
+]} />
+
 ## Preisverlauf lesen {#preisverlauf-lesen}
 
 Die Kurve auf der Produktseite beantwortet die wichtigste Frage: Ist das heute günstig oder nur rot markiert?
@@ -51,3 +59,20 @@ Stell den **Preisalarm** auf einen Wert, den es in den letzten drei Monaten scho
 <Checklist id="haendler" title="Unbekannter Händler? Kurz prüfen" items={["Vollständiges Impressum mit Adresse in der EU", "Bezahlung per Rechnung, Kreditkarte oder PayPal möglich, nicht nur Vorkasse", "Bewertungen älter als ein paar Wochen", "Preis nicht völlig aus der Reihe", "Widerrufsrecht und Rücksendeadresse klar genannt"]} />
 
 Beim Fakeshop stimmt meist schon der zweite Punkt nicht. Die Verbraucherzentralen bieten einen kostenlosen Fakeshop-Finder an, in den du die Adresse eingibst. Deine Rechte bei echten Händlern stehen unter [Garantie, Gewährleistung und Widerruf](/kaufen/preise-und-deals/garantie-und-widerruf/).
+
+<Example title="Der günstigste Preis war keiner">
+
+Ganz oben in der Liste steht ein Angebot, das dreißig Euro unter allen anderen liegt. Erst im Warenkorb zeigt sich: Versand aus dem Ausland, drei Wochen Lieferzeit, und in der Beschreibung steht klein „Rückläufer“.
+
+Preisvergleiche listen auch Marktplatzhändler und B-Ware. Filtere nach Neuware und nach lagernd, und lies beim günstigsten Treffer die ganze Zeile. Der zweite oder dritte Preis ist oft der eigentliche Marktpreis.
+
+</Example>
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Welcher Preisvergleich ist der beste?", "Für Hardware sind im deutschsprachigen Raum Geizhals und Idealo die gründlichsten. Geizhals hat die feineren technischen Filter, Idealo oft mehr Händler. Schau im Zweifel in beide."],
+["Sind die Preise dort immer aktuell?", "Sie werden mehrmals täglich abgeglichen, können aber hinterherhinken. Verbindlich ist der Preis im Warenkorb des Händlers."],
+["Was bedeutet der Hinweis auf Marktplatzangebote?", "Der Verkäufer ist dann nicht die bekannte Plattform selbst, sondern ein Dritter, der sie nur als Schaufenster nutzt. Rückgabe und Service laufen über diesen Dritten."],
+["Kann ich Wunschlisten nutzen?", "Ja, und es lohnt sich. Leg deine ganze Teileliste als Wunschliste an. Der Vergleich rechnet dann aus, bei welcher Kombination von Händlern die Summe samt Versand am niedrigsten ist."]
+]} />

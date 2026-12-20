@@ -6,6 +6,20 @@ import Checklist from "@/components/Article/Checklist"
 import Decide from "@/components/Article/Decide"
 import Diagram from "@/components/Article/Diagram"
 import Model3d from "@/components/Article/Model3d"
+import {
+  Causes,
+  Example,
+  Facts,
+  Faq,
+  Matrix,
+  Myths,
+  Path,
+  Rule,
+  Scale,
+  Tabs,
+  Tiers,
+  Timeline,
+} from "@/components/Article/more"
 import Codeblock from "@/components/Codeblock"
 import ExpandableCard from "@/components/ExpandableCard"
 import GlossaryTooltip from "@/components/Glossary/GlossaryTooltip"
@@ -70,21 +84,33 @@ const MdComponents = {
   BuildStep: BuildStepCard,
   ButtonLink,
   Calc,
+  Causes,
   Checklist,
   Compare,
   Decide,
   Diagram,
   Divider,
+  Example,
   ExpandableCard,
+  Facts,
+  Faq,
   Figure,
   Flow,
   GlossaryTooltip,
   GpuPriceChart,
   Grid,
+  Matrix,
   Model3d,
+  Myths,
   PartsList,
+  Path,
   Quiz: QuizWidget,
+  Rule,
+  Scale,
+  Tabs,
   Tag,
+  Tiers,
+  Timeline,
 }
 
 export default MdComponents

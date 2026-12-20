@@ -18,6 +18,13 @@ Wie viel Watt auf dem Etikett steht, sagt, was es dauerhaft **liefern kann**. Ve
 
 <Calc kind="netzteil" />
 
+<Scale title="Auslastung: wo sich ein Netzteil wohlfühlt" unit=" %" max={100} note="Die Auslastung ist die aktuelle Leistung geteilt durch die Nennleistung." zones={[
+[20, "Leerlauf: Wirkungsgrad etwas niedriger, unkritisch", "ok"],
+[60, "bester Wirkungsgrad, Lüfter leise oder aus", "good"],
+[85, "in Ordnung für Lastspitzen", "ok"],
+[100, "Dauerbetrieb hier ist laut und lässt keine Reserve", "warn"]
+]} marks={[[10, "Typischer PC im Leerlauf"], [55, "Spiele-PC unter Last an passendem Netzteil"]]} />
+
 ## Effizienz und 80 PLUS {#effizienz-und-80-plus}
 
 Beim Umwandeln geht etwas als Wärme verloren. Das Siegel <GlossaryTooltip termKey="80-plus">80 PLUS</GlossaryTooltip> sagt, wie wenig.
@@ -25,6 +32,19 @@ Beim Umwandeln geht etwas als Wärme verloren. Das Siegel <GlossaryTooltip termK
 <Bars title="Wirkungsgrad bei halber Last, 230 Volt" unit=" %" max={100} rows={[["Bronze", 88], ["Silver", 90], ["Gold", 92], ["Platinum", 94], ["Titanium", 96]]} note="Mindestwerte der Prüfung für interne Netzteile an 230 Volt." />
 
 Zwischen Bronze und Gold liegen bei 400 Watt Last rund 20 Watt. Bei zwei Stunden am Tag sind das etwa 14 kWh im Jahr, also gut 5 Euro. Gold lohnt sich trotzdem oft, weil diese Geräte meist auch leiser und besser gebaut sind. Das Siegel selbst prüft weder Verarbeitung noch Schutzschaltungen.
+
+## ATX 3 und der neue Grafikkartenstecker {#atx-3-und-der-neue-grafikkartenstecker}
+
+Grafikkarten ziehen für Bruchteile einer Sekunde deutlich mehr Strom als im Schnitt. Netzteile nach dem Standard ATX 3.0 oder neuer müssen solche Spitzen bis zum Doppelten ihrer Nennleistung kurz aushalten. Ältere Modelle schalten in solchen Momenten manchmal ab, obwohl die Wattzahl rechnerisch reicht. Den Hintergrund zeigt [TDP und Verbrauch](/grundlagen/leistung/tdp-und-verbrauch/).
+
+Mit dem Standard kam ein neuer Stecker. Der 12V-2x6, anfangs 12VHPWR genannt, überträgt bis zu 600 Watt über ein einziges schmales Kabel. Er muss vollständig eingerastet sein, und das Kabel darf direkt am Stecker nicht scharf abknicken. Hat dein Netzteil den Anschluss, nimm das beiliegende Kabel statt eines Adapters.
+
+<Myths items={[
+["Ein 850-Watt-Netzteil verbraucht mehr Strom als eines mit 550 Watt", "falsch", "Ein Netzteil zieht nur, was der PC gerade braucht. Die Zahl nennt die Obergrenze, nicht den Verbrauch."],
+["80 PLUS Gold heißt hohe Qualität", "teils", "Das Siegel misst nur den Wirkungsgrad. Über Schutzschaltungen, Lautstärke und Haltbarkeit sagt es nichts."],
+["Ein altes Netzteil kann ich immer weiterverwenden", "teils", "Bis etwa acht Jahre und bei passender Leistung oft ja. Prüf die Stecker für die Grafikkarte und denk daran, dass Kondensatoren altern."],
+["Das Netzteil kann andere Teile mit in den Tod reißen", "stimmt", "Bei Billiggeräten ohne Schutzschaltungen kommt das vor. Deshalb spart man hier zuletzt."]
+]} />
 
 ## Schutzschaltungen {#schutzschaltungen}
 
@@ -54,3 +74,5 @@ Im Netzteil stecken Kondensatoren, die auch ohne Stecker noch gefährliche Spann
 Bei einem <GlossaryTooltip termKey="modular">modularen</GlossaryTooltip> Netzteil steckst du nur die Kabel an, die du brauchst. Das hilft in kleinen Gehäusen und beim [Kabelmanagement](/bauen/zusammenbau/kabelmanagement/). Technisch ist es nicht besser. Halbmodular ist ein guter Mittelweg: Die immer nötigen Kabel sind fest, der Rest steckbar.
 
 Wichtig: Die Kabel sind zwischen Herstellern und oft sogar zwischen Baureihen **nicht austauschbar**, obwohl die Stecker passen.
+
+Wie viel Watt du brauchst und woran du ein gutes Modell erkennst, steht unter [Netzteil kaufen](/kaufen/kaufberatung/netzteil-kaufen/).

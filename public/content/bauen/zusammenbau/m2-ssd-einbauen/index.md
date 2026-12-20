@@ -1,7 +1,7 @@
 ---
 title: "M.2-SSD einbauen"
 description: "Kühlkörper, Schutzfolie und die winzige Schraube."
-updated: 2026-12-19
+updated: 2026-12-20
 related:
   - /grundlagen/komponenten/ssd-und-hdd/
   - /grundlagen/kompatibilitaet/pcie-lanes/
@@ -9,6 +9,13 @@ related:
 ---
 
 Eine <GlossaryTooltip termKey="m2">M.2</GlossaryTooltip>-SSD braucht weder Strom- noch Datenkabel, sie steckt direkt auf dem Mainboard. Setz sie vor der Grafikkarte und am besten auch vor dem Kühler ein, danach kommst du kaum noch an den Slot.
+
+<Facts items={[
+["Dauer", "5 Minuten", "am besten vor dem Einbau des Boards"],
+["Werkzeug", "Kleiner Kreuzschlitz", "oder gar keines bei Drehriegeln"],
+["Schwierigkeit", "Leicht", "nur die Schraube ist winzig"],
+["Nicht vergessen", "Folie am Wärmepad", "abziehen"]
+]} />
 
 ## Den richtigen Slot wählen {#den-richtigen-slot-waehlen}
 
@@ -43,6 +50,23 @@ Das weiche Pad unter dem Kühlkörper überbrückt den Spalt zur SSD und leitet 
 
 Bringt deine SSD einen eigenen Kühlkörper mit, nimm entweder diesen oder den des Boards, nie beide übereinander. Den Aufkleber auf der SSD lässt du dran: Er ist meist dünn genug, und wer ihn abzieht, riskiert die Garantie.
 
+<Example title="Heiß trotz Kühlkörper">
+
+Eine schnelle SSD erreicht beim Kopieren großer Dateien über 80 Grad und wird plötzlich sehr langsam. Der Kühlkörper des Boards ist montiert.
+
+Unter dem Kühlkörper klebte noch die dünne, durchsichtige Schutzfolie auf dem Wärmepad. Sie isolierte die SSD vom Kühler. Nach dem Abziehen blieb das Laufwerk unter 60 Grad. Die Folie ist leicht zu übersehen, weil sie exakt die Form des Pads hat.
+
+</Example>
+
 ## Wenn die SSD später fehlt {#wenn-die-ssd-fehlt}
 
 Taucht sie im BIOS nicht auf, sitzt sie meistens nur nicht ganz im Slot. Weitere Ursachen stehen unter [Laufwerk wird nicht erkannt](/fehler/startprobleme/laufwerk-nicht-erkannt/).
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Welche Seite der SSD zeigt nach oben?", "Die mit dem Aufkleber. Die Kerbe im Stecker lässt ohnehin nur eine Lage zu."],
+["Soll ich den Aufkleber auf der SSD entfernen?", "Nein. Er gehört oft zur Garantie und stört die Kühlung kaum. Bei manchen Modellen ist er sogar ein dünner Wärmeverteiler."],
+["Die kleine Schraube ist weg.", "Sie hat ein besonderes Gewinde. Ersatz liegt oft dem Board bei, sonst gibt es sie für wenig Geld als Set. Eine Gehäuseschraube passt nicht."],
+["Muss die SSD vor der Windows-Installation eingerichtet werden?", "Nein. Das Setup erkennt das leere Laufwerk und richtet es selbst ein."]
+]} />

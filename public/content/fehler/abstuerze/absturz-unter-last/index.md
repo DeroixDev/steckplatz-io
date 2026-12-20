@@ -10,6 +10,13 @@ related:
 
 Am Desktop läuft alles, beim Spielen geht der PC aus. Unter Last steigen genau zwei Dinge: Temperatur und Stromverbrauch. Eins von beiden ist fast immer schuld.
 
+<Facts items={[
+["Zwei Verdächtige", "Hitze oder Strom", "selten etwas anderes"],
+["Hitze", "Wird vorher laut", "und langsamer"],
+["Strom", "Schlagartig aus", "ohne Vorwarnung"],
+["Beweis", "Leihnetzteil", "oder gezielter Lasttest"]
+]} />
+
 ## Temperatur oder Strom? {#temperatur-oder-strom}
 
 <Decide question="Wie geht er aus?" options={[
@@ -19,6 +26,15 @@ Am Desktop läuft alles, beim Spielen geht der PC aus. Unter Last steigen genau 
 ["Bluescreen", "Meist RAM, CPU oder Treiber", "Der Stoppcode führt weiter.", "/fehler/abstuerze/bluescreen/", "Bluescreen verstehen"],
 ["Nur das Spiel schließt sich", "Software", "Windows läuft weiter, also ist die Hardware eher unschuldig.", "/fehler/abstuerze/spiele-stuerzen-ab/", "Spiele stürzen ab"]
 ]} />
+
+<Matrix title="So unterscheiden sie sich" corner="Beobachtung" cols={["Hitze", "Strom"]} rows={[
+["Lüfter drehen vorher voll auf", "ja", "nein"],
+["FPS sinken, bevor es passiert", "ja", "nein"],
+["Zeit bis zum Absturz", "nach Minuten", "oft sofort bei Lastwechsel"],
+["PC lässt sich sofort wieder einschalten", "teils", "teils"],
+["Passiert auch mit FPS-Limit", "teils", "nein"],
+["Passiert mit offenem Seitenteil", "nein", "ja"]
+]} note="Kein einzelnes Zeichen ist ein Beweis. Zwei oder drei zusammen zeigen die Richtung." />
 
 ## Netzteil und Lastspitzen {#netzteil-und-lastspitzen}
 
@@ -42,6 +58,14 @@ Riecht es verbrannt oder ist der Stecker braun, schalte den PC aus und benutze w
 </AlertContent>
 </Alert>
 
+<Example title="Das Kabel mit den zwei Köpfen">
+
+Eine neue Grafikkarte braucht zwei Stromstecker. Angeschlossen wird sie mit einem einzigen Kabel vom Netzteil, an dessen Ende zwei Stecker hängen. Beim Laden neuer Spielszenen geht der PC aus.
+
+Beide Anschlüsse der Karte hingen an einer einzigen Leitung, die damit überlastet war. Mit zwei getrennten Kabeln vom Netzteil lief der Rechner stabil. Als Regel gilt: ein eigenes Kabel je Anschluss an der Karte.
+
+</Example>
+
 ## Gezielt Last erzeugen {#gezielt-last-erzeugen}
 
 <Flow title="So trennst du die Verdächtigen" steps={[
@@ -52,3 +76,12 @@ Riecht es verbrannt oder ist der Stecker braun, schalte den PC aus und benutze w
 ]} />
 
 Der sicherste Beweis ist ein geliehenes Netzteil. Läuft der PC damit, hast du es. Wie viel Leistung du brauchst, rechnet [Netzteil](/grundlagen/komponenten/netzteil/) aus. Ist das alte noch jünger als zwei Jahre oder in Garantie, hilft [Defektes Teil reklamieren](/fehler/reparatur/rma/).
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Der PC geht aus und startet von selbst neu. Was sagt mir das?", "Meist eine Schutzabschaltung des Netzteils oder ein schwerer Fehler von Prozessor oder Speicher. In der Ereignisanzeige nach WHEA-Einträgen suchen."],
+["Kann eine Mehrfachsteckdose schuld sein?", "Ja. Billige oder überlastete Leisten und lange Verlängerungen führen zu Spannungseinbrüchen. Teste direkt an der Wandsteckdose."],
+["Hilft ein FPS-Limit als Dauerlösung?", "Es senkt Last und Spitzen und kann ein knappes Netzteil entlasten. Geht der PC ohne Limit aus, ist die Versorgung aber zu knapp bemessen."],
+["Wie alt darf ein Netzteil für eine neue Grafikkarte sein?", "Entscheidend sind Leistung, Stecker und Zustand. Bei Modellen über acht Jahren und starken Karten lohnt ein neues nach aktuellem Standard."]
+]} />

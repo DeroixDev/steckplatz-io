@@ -10,6 +10,13 @@ related:
 
 Ein neuer Monitor mit 165 Hz läuft nach dem Anschließen fast immer mit 60. Windows nimmt den sicheren Wert. Dreißig Sekunden, dann ist es erledigt.
 
+<Facts items={[
+["Häufigste Ursache", "Windows steht auf 60 Hz", "ab Werk"],
+["Zweithäufigste", "Kabel oder Eingang", "schafft die Datenrate nicht"],
+["Sicherste Verbindung", "DisplayPort", "mit dem beiliegenden Kabel"],
+["Dauer", "2 Minuten", "wenn es nur die Einstellung ist"]
+]} />
+
 ## Einstellung in Windows {#einstellung-in-windows}
 
 <Flow steps={[
@@ -26,6 +33,14 @@ Prüf das Ergebnis auf testufo.com. Dort siehst du nebeneinander, wie 60 und 165
 ["Mit anderem Kabel da", "Altes Kabel war schuld", "Nimm das Kabel, das dem Monitor beilag, oder ein zertifiziertes."],
 ["Nur bis 120 oder 144 Hz", "Bandbreite reicht nicht", "Rechne unten nach, was dein Anschluss schafft."],
 ["Überhaupt nur 60 Hz", "Falscher Anschluss oder Treiber", "Steckt das Kabel an der Grafikkarte? Ist der richtige Grafiktreiber installiert?", "/bauen/erster-start/treiber-und-updates/", "Treiber und Updates"]
+]} />
+
+<Causes items={[
+["In Windows ist die niedrige Bildrate gewählt", "oft", "Der hohe Wert steht in der Liste, ist aber nicht ausgewählt.", "Höchsten Wert einstellen."],
+["Kabel schafft die Datenrate nicht", "oft", "Der hohe Wert fehlt in der Liste oder das Bild fällt kurz aus.", "Beiliegendes DisplayPort-Kabel oder ein zertifiziertes HDMI-Kabel nehmen."],
+["Falscher Eingang am Monitor", "manchmal", "Einer der HDMI-Eingänge ist langsamer als der andere.", "Im Handbuch des Monitors nachsehen, welcher Eingang die volle Bildrate kann."],
+["Einstellung im Menü des Monitors", "manchmal", "Die hohe Bildrate oder die neuere Anschlussversion muss am Monitor erst freigeschaltet werden.", "Im Bildschirmmenü nach Übertaktung, Bildrate oder Version des Anschlusses suchen."],
+["Monitor hängt am Mainboard oder an einer Dockingstation", "selten", "Die Liste endet bei 60 oder 120 Hz.", "Direkt an die Grafikkarte anschließen."]
 ]} />
 
 ## Kabel und Standard {#kabel-und-standard}
@@ -56,3 +71,18 @@ Auch Dockingstationen, KVM-Umschalter und der Anschluss am Mainboard begrenzen d
 
 </AlertContent>
 </Alert>
+
+<Myths items={[
+["Das Spiel zeigt 165 FPS, also laufen 165 Hertz", "falsch", "Die FPS-Anzeige sagt, was die Grafikkarte rechnet. Was der Monitor anzeigt, bestimmt die Einstellung in Windows."],
+["Ein teures Kabel bringt ein besseres Bild", "falsch", "Es bringt entweder die nötige Datenrate oder nicht. Entscheidend ist die Zertifizierung, nicht der Preis."],
+["HDMI kann grundsätzlich weniger als DisplayPort", "teils", "Aktuelle Versionen beider Anschlüsse schaffen hohe Bildraten. An Monitoren ist der DisplayPort-Eingang aber oft der besser ausgestattete."],
+["Zwei Monitore mit verschiedenen Bildraten vertragen sich nicht", "falsch", "Windows und aktuelle Treiber kommen damit zurecht. Jeder Monitor wird einzeln eingestellt."]
+]} />
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Wo stelle ich es im Spiel ein?", "In den Grafikeinstellungen unter Bildwiederholrate oder Anzeigemodus. Manche Spiele übernehmen im Vollbildmodus eine eigene, niedrigere Einstellung."],
+["Der Bildschirm flackert mit variabler Bildrate.", "Das tritt vor allem bei stark schwankender Bildrate und in Ladebildschirmen auf. Ein FPS-Limit knapp unter der Bildrate des Monitors hilft meist."],
+["Gilt das auch für Fernseher?", "Ja, und dort muss oft zusätzlich am Fernseher der Eingang für hohe Datenraten und der Spielemodus eingeschaltet werden."]
+]} />

@@ -23,6 +23,14 @@ Ein CPU-Tausch ohne neues Board und neuen RAM spart gerade bei den aktuellen Spe
 
 Das spricht für AM5, wenn du vorhast, die CPU irgendwann zu tauschen. Viele tun es nie. Wer alle fünf bis sechs Jahre komplett neu baut, muss darauf keine Rücksicht nehmen.
 
+<Timeline title="So kann ein Leben mit demselben PC aussehen" note="Ein Beispiel. Die Abstände hängen von deinen Ansprüchen ab." items={[
+["Heute", "Der Bau", "Solides Board, Netzteil mit Reserve, 32 GB RAM, Grafikkarte passend zum Monitor."],
+["Nach 1 bis 2 Jahren", "Zweite SSD", "Die Spielesammlung wächst. Ein freier M.2-Slot und fünf Minuten Arbeit."],
+["Nach 3 bis 4 Jahren", "Neue Grafikkarte", "Der größte Sprung. Gehäuse und Netzteil wurden dafür von Anfang an passend gewählt."],
+["Nach 4 bis 6 Jahren", "Neuer Prozessor", "Nur ein BIOS-Update und ein Tausch, wenn der Sockel noch bedient wird."],
+["Nach 7 Jahren und mehr", "Neue Plattform", "Board, CPU und RAM gehen gemeinsam. Gehäuse, Netzteil, Laufwerke und Lüfter ziehen in den nächsten Rechner um."]
+]} />
+
 ## Netzteilreserve {#netzteilreserve}
 
 Nimm das Netzteil eine Stufe größer, als du heute brauchst: 750 statt 650 Watt. Der Aufpreis liegt oft unter 20 Euro, und das Gerät überlebt zwei bis drei Grafikkarten. Zwei Stufen größer bringt nichts mehr. Achte auf einen eigenen <GlossaryTooltip termKey="12v-2x6">12V-2x6</GlossaryTooltip>-Anschluss, den brauchen immer mehr Karten.
@@ -39,3 +47,21 @@ Nimm das Netzteil eine Stufe größer, als du heute brauchst: 750 statt 650 Watt
 ]} />
 
 Den größten Sprung bringt später fast immer die Grafikkarte. Sie braucht nur Platz, Strom und eine ausreichend schnelle CPU. Welches Teil wann dran ist, steht unter [Aufrüsten statt neu kaufen](/bauen/optimieren/aufruesten/).
+
+<Matrix title="Wie aufwendig ein Tausch ist" corner="Teil" cols={["Aufwand", "Zieht nach sich"]} rows={[
+["SSD dazu", "5 Minuten", "nichts"],
+["RAM", "5 Minuten", "nichts, wenn derselbe Typ"],
+["Grafikkarte", "15 Minuten", "eventuell Netzteil"],
+["CPU, gleicher Sockel", "30 Minuten", "BIOS-Update, eventuell Kühler"],
+["Netzteil", "45 Minuten", "alle Kabel neu verlegen"],
+["CPU, neuer Sockel", "halber Tag", "Board, oft RAM, Windows prüfen"]
+]} />
+
+<Myths items={[
+["Mit dem teuersten Prozessor bin ich zukunftssicher", "falsch", "Die Spitze von heute ist in vier Jahren Mittelklasse. Das Geld ist in einer Plattform besser angelegt, auf der du später günstig tauschen kannst."],
+["Lieber jetzt 64 GB, falls ich sie mal brauche", "teils", "RAM lässt sich nachrüsten. Sinnvoller sind zwei Riegel mit je 16 oder 32 GB und zwei freie Slots."],
+["PCIe 5.0 überall macht das Board langlebig", "falsch", "Bis Grafikkarten und SSDs das im Alltag ausnutzen, ist das Board aus anderen Gründen veraltet."],
+["Ein gutes Netzteil überlebt zwei Rechner", "stimmt", "Modelle mit zehn Jahren Garantie sind genau dafür gebaut. Hier lohnt sich die Reserve wirklich."]
+]} />
+
+Wie du den Tausch dann durchführst, zeigt [PC aufrüsten](/bauen/optimieren/aufruesten/).

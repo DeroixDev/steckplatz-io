@@ -1,7 +1,7 @@
 ---
 title: "PC wird zu heiß"
 description: "Welche Temperaturen normal sind und was hilft."
-updated: 2026-12-19
+updated: 2026-12-20
 related:
   - /grundlagen/komponenten/kuehlung/
   - /bauen/optimieren/undervolting/
@@ -9,6 +9,13 @@ related:
 ---
 
 Heiß ist nicht gleich zu heiß. Moderne Chips takten bewusst so hoch, wie Temperatur und Leistung es erlauben. Ein Problem hast du erst, wenn sie dauerhaft an ihrer Grenze hängen und langsamer werden. Das heißt <GlossaryTooltip termKey="thermal-throttling">Thermal Throttling</GlossaryTooltip>.
+
+<Facts items={[
+["Erst messen", "15 Minuten Last", "mit einem Sensorprogramm"],
+["Schneller Anstieg", "Kontakt zum Kühler", "fehlt oder ist schlecht"],
+["Langsamer Anstieg", "Luft kommt nicht weg", "Gehäuse, Staub, Lüfter"],
+["Schnelltest", "Seitenteil ab", "und noch einmal messen"]
+]} />
 
 ## Normale Werte {#normale-werte}
 
@@ -20,6 +27,14 @@ Miss mit einem Programm wie HWiNFO nach etwa 15 Minuten Last. Diese Bereiche sin
 | Grafikkarte | 30 bis 55 °C | 60 bis 80 °C | dauerhaft über 85 °C |
 
 Die zulässige Grenze hängt vom Modell ab und steht im Datenblatt. Ryzen-Prozessoren auf AM5 erreichen unter voller Last auf allen Kernen planmäßig bis zu 95 °C. In einem Stresstest ist das also kein Alarm, in Spielen schon eher ungewöhnlich.
+
+<Causes items={[
+["Staub in Kühler und Filtern", "oft", "Der PC war früher kühler und leiser. Die Temperaturen sind über Monate gestiegen.", "Filter und Kühlrippen reinigen."],
+["Zu wenig Frischluft im Gehäuse", "oft", "Mit offenem Seitenteil fallen die Temperaturen deutlich.", "Front freiräumen, Lüfter vorn ergänzen, Lüfterrichtung prüfen."],
+["Kühler sitzt nicht richtig", "manchmal", "Die CPU springt in Sekunden auf sehr hohe Werte, schon im BIOS.", "Kühler abnehmen, Folie prüfen, Paste neu auftragen, gleichmäßig anziehen."],
+["Lüfterkurve zu zahm", "manchmal", "Die Lüfter bleiben auch bei 85 Grad leise.", "Kurve im BIOS anheben."],
+["Pumpe der Wasserkühlung läuft nicht", "selten", "Schläuche sind unterschiedlich warm, die CPU überhitzt trotz kühlem Radiator.", "Anschluss der Pumpe prüfen, Drehzahl auslesen. Bei Stillstand reklamieren."]
+]} />
 
 ## CPU zu heiß {#cpu-zu-heiss}
 
@@ -54,3 +69,18 @@ Ein Test ohne Werkzeug: Nimm das Seitenteil ab und wiederhol die Messung.
 Wie die Luft strömen sollte, steht unter [Gehäuse vorbereiten](/bauen/zusammenbau/gehaeuse-vorbereiten/).
 
 <ButtonLink href="/fehlerfinder/">Fehlerfinder starten</ButtonLink>
+
+<Example title="Der Schreibtisch war schuld">
+
+Ein Rechner steht in einem Fach unter dem Schreibtisch, hinten und oben nur wenige Zentimeter Luft. Im Spiel erreicht die Grafikkarte 88 Grad, obwohl das Gehäuse eine offene Front hat.
+
+Die warme Abluft staute sich im Fach und wurde vorn wieder angesaugt. Der PC heizte sich selbst. Aus dem Fach herausgezogen, lagen die Werte fünfzehn Grad niedriger. Auch das beste Gehäuse braucht rundherum Platz.
+
+</Example>
+
+<Myths items={[
+["Über 80 Grad geht die Hardware kaputt", "falsch", "Aktuelle Prozessoren und Grafikkarten sind für Werte bis 95 Grad und teils darüber freigegeben und drosseln rechtzeitig."],
+["Ein offenes Gehäuse ist immer kühler", "teils", "Kurzfristig oft. Auf Dauer fehlt der gerichtete Luftstrom, und der Staub hat freie Bahn."],
+["Neue Paste löst jedes Temperaturproblem", "falsch", "Sie hilft nur, wenn der Kontakt das Problem war. Meist ist es der Luftweg."],
+["Im Sommer sind höhere Werte ein Defekt", "falsch", "Jedes Grad Raumtemperatur kommt eins zu eins im PC an. Zehn Grad mehr im Zimmer sind zehn Grad mehr am Chip."]
+]} />

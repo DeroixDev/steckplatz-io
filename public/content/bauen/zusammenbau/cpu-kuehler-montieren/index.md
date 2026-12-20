@@ -1,7 +1,7 @@
 ---
 title: "CPU-Kühler und Wärmeleitpaste"
 description: "Halterung, Paste und gleichmäßiger Anpressdruck."
-updated: 2026-12-19
+updated: 2026-12-20
 related:
   - /kaufen/kaufberatung/kuehler-kaufen/
   - /bauen/optimieren/luefterkurven/
@@ -9,6 +9,13 @@ related:
 ---
 
 Der Kühler soll die Wärme der CPU möglichst ohne Umweg aufnehmen. Dafür braucht es drei Dinge: eine feste Halterung, eine dünne Schicht Paste und gleichmäßigen Druck. Die Bilder zeigen einen Turmkühler. Für eine Wasserkühlung gelten Halterung, Paste und Reihenfolge genauso.
+
+<Facts items={[
+["Dauer", "10 bis 20 Minuten", "AiO etwas länger"],
+["Werkzeug", "PH2-Schraubendreher", "lang und magnetisch"],
+["Schwierigkeit", "Mittel", "Anleitung des Kühlers lesen"],
+["Häufigster Fehler", "Schutzfolie vergessen", "am Kühlerboden"]
+]} />
 
 ## Halterung montieren {#halterung-montieren}
 
@@ -53,6 +60,12 @@ Ziehst du eine Seite sofort ganz fest, kippt der Kühler und schiebt die Paste a
 
 Wackel am Ende vorsichtig am Kühler. Er darf sich nicht auf der CPU verdrehen lassen.
 
+<Tabs title="Je nach Kühlerart" tabs={[
+["Turmkühler", ["Lüfter für die Montage abnehmen, dann kommst du an die Schrauben", "Der Lüfter bläst Richtung Rückseite des Gehäuses", "Abstand zum RAM prüfen, bevor du festziehst", "Schrauben abwechselnd anziehen, bis sie von selbst stoppen"]],
+["Wasserkühlung", ["Erst den Radiator im Gehäuse befestigen, dann die Pumpe aufsetzen", "Schläuche ohne Knick und ohne Zug verlegen", "Pumpe nicht am höchsten Punkt des Kreislaufs: Radiator oben oder Schläuche unten am Frontradiator", "Pumpenkabel an den dafür vorgesehenen Anschluss, auf volle Drehzahl gestellt"]],
+["Beipackkühler", ["Paste ist bereits aufgetragen, nichts zusätzlich auftragen", "Bei AMD vier Schrauben über Kreuz, bei Intel vier Stifte diagonal eindrücken, bis sie klicken", "Bei Intel von der Rückseite prüfen, ob alle vier Stifte ganz durch das Board ragen"]]
+]} />
+
 ## Lüfter anschließen {#luefter-anschliessen}
 
 <BuildStep id="kuehler-luefter" />
@@ -64,3 +77,12 @@ Bei einer Wasserkühlung kommt die Pumpe an den Anschluss, den ihr Handbuch nenn
 ## Wenn die Temperatur nicht stimmt {#wenn-die-temperatur-nicht-stimmt}
 
 Steigt die CPU im BIOS ohne Last schnell auf 80 Grad oder mehr, schalt aus und prüf Folie, Sitz und Lüfter. Alles Weitere steht unter [PC wird zu heiß](/fehler/leistung-und-temperatur/pc-zu-heiss/).
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Paste ist danebengegangen. Was jetzt?", "Normale Paste leitet keinen Strom. Wisch sie mit einem trockenen Tuch oder etwas Isopropanol ab. Nur Flüssigmetall ist gefährlich für die Elektronik."],
+["Ich musste den Kühler noch einmal abnehmen.", "Dann Paste auf beiden Flächen abwischen und neu auftragen. Einmal verteilte Paste schließt beim zweiten Aufsetzen Luft ein."],
+["Der Kühler lässt sich minimal drehen.", "Ein wenig Spiel um die eigene Achse ist bei vielen Halterungen normal. Abheben oder kippen darf er nicht."],
+["An welchen Anschluss kommt der Lüfter?", "An CPU_FAN. Ohne Lüfter an diesem Anschluss melden viele Boards beim Start einen Fehler."]
+]} />

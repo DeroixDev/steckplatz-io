@@ -29,6 +29,29 @@ Drei Regeln decken fast alles ab:
 
 SATA-Kabel brauchst du nur noch für Festplatten und 2,5-Zoll-SSDs. M.2-SSDs kommen ohne Kabel aus. Vorsicht bei gewinkelten SATA-Steckern: Sie können den Anschluss darunter verdecken.
 
+## Lüfter und Beleuchtung {#luefter-und-beleuchtung}
+
+Hier sitzen die einzigen Stecker im PC, bei denen eine Verwechslung wirklich etwas zerstören kann.
+
+Lüfter haben drei oder vier Pins. Beide passen auf dieselben Anschlüsse am Board, eine Führungsnase verhindert das Verdrehen. Vier Pins bedeuten, dass sich der Lüfter per <GlossaryTooltip termKey="pwm">PWM</GlossaryTooltip> fein regeln lässt.
+
+Bei der Beleuchtung gibt es zwei Systeme, die sich nicht vertragen:
+
+| | Adressierbar, ARGB | Klassisch, RGB |
+| --- | --- | --- |
+| Spannung | 5 Volt | 12 Volt |
+| Stecker | 3 Pins, einer fehlt in der Reihe | 4 Pins in einer Reihe |
+| Kann | jede LED einzeln ansteuern | nur eine Farbe für alle |
+
+<Alert variant="error">
+<AlertContent>
+<AlertTitle>Niemals 5 Volt an 12 Volt stecken</AlertTitle>
+
+Ein adressierbarer Streifen am 12-Volt-Anschluss ist sofort zerstört. Der fehlende Pin soll das verhindern, mit etwas Gewalt geht es trotzdem. Lies die Beschriftung auf dem Board: 5V oder ADD_GEN2 ist richtig für ARGB, 12V nicht.
+
+</AlertContent>
+</Alert>
+
 ## Frontpanel {#frontpanel}
 
 Taster und LEDs des Gehäuses hängen an winzigen Einzelsteckern. Bei Tastern ist die Richtung egal, bei LEDs nicht. Manche Gehäuse fassen alles in einem Block zusammen. Die genaue Belegung zeigt [Frontpanel anschließen](/bauen/zusammenbau/frontpanel-anschliessen/).
@@ -55,3 +78,22 @@ Hast du eine Grafikkarte, gehört das Monitorkabel an die Karte, nicht an das Ma
 </Alert>
 
 Welches Kabel welche Bildrate schafft, rechnet dir [Kabel und Standard](/fehler/anschluesse-und-netzwerk/monitor-hertz/#kabel-und-standard) aus.
+
+## USB: viele Namen, fünf Geschwindigkeiten {#usb-viele-namen-fuenf-geschwindigkeiten}
+
+Die Namen für USB wurden mehrfach geändert. Verlässlich ist nur die Angabe der Datenrate. Die Form des Steckers sagt darüber nichts aus.
+
+<Bars title="USB nach Datenrate" unit=" Gbit/s" rows={[
+["USB 2.0", 0.48, "Maus, Tastatur, Drucker. Meist schwarze Buchsen."],
+["USB 5 Gbit/s", 5, "Früher USB 3.0. Meist blaue Buchsen."],
+["USB 10 Gbit/s", 10, "Externe SSDs. Oft rot oder türkis."],
+["USB 20 Gbit/s", 20, "Nur als USB-C."],
+["USB4 und Thunderbolt", 40, "Nur als USB-C. Überträgt auch Bild."]
+]} />
+
+<Myths items={[
+["Jedes USB-C-Kabel kann alles", "falsch", "Viele günstige Kabel übertragen Daten nur mit USB-2.0-Tempo und laden langsam. Für Bildschirme und schnelle SSDs brauchst du ein Kabel, das die Datenrate ausdrücklich nennt."],
+["Vergoldete Stecker liefern ein besseres Bild", "falsch", "Digitale Signale kommen an oder nicht. Wichtig sind Länge und die zertifizierte Datenrate des Kabels."],
+["Kabel modularer Netzteile sind genormt", "falsch", "Nur die Seite zum Bauteil ist genormt. Die Seite am Netzteil belegt jeder Hersteller anders. Ein fremdes Kabel kann Laufwerke und Board zerstören."],
+["Ein USB-C-Anschluss an der Gehäusefront funktioniert an jedem Board", "falsch", "Das Board braucht dafür einen eigenen internen Anschluss, im Datenblatt als Typ-E oder Key-A bezeichnet."]
+]} />

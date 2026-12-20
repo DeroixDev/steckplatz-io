@@ -31,11 +31,28 @@ Acht kostenlose Programme decken praktisch alles ab. Lade sie direkt beim Herste
 ["Aufzeichnen", "Das Symbol mit dem Plus schreibt alles in eine Tabelle, ideal bei Abstürzen."]
 ]} />
 
+<Matrix title="Welches Programm bei welchem Problem" corner="Problem" cols={["HWiNFO", "MemTest", "DiskInfo", "OCCT"]} rows={[
+["PC wird heiß oder laut", "ja", "", "", "ja"],
+["Abstürze mit wechselnden Meldungen", "ja", "ja", "", "ja"],
+["Einfrieren, Hänger beim Laden", "", "", "ja", ""],
+["Absturz nur unter Last", "ja", "", "", "ja"],
+["Bildfehler", "ja", "", "", "ja"],
+["Dateien beschädigt, Windows startet nicht", "", "ja", "ja", ""]
+]} note="Ein Haken heißt: Damit fängst du an." />
+
 ## RAM testen {#ram-testen}
 
 Der Windows-eigene Test übersieht viel. Nimm **MemTest86** oder **Memtest86+**. Beide starten vom USB-Stick, noch vor Windows. Ein kompletter Durchlauf dauert je nach Menge ein bis drei Stunden.
 
 Die Auswertung ist einfach: **Null Fehler** ist das einzige gute Ergebnis. Taucht einer auf, teste ohne Speicherprofil und danach jeden Riegel einzeln, wie unter [RAM wird nicht vollständig erkannt](/fehler/startprobleme/ram-nicht-vollstaendig/) beschrieben.
+
+<Example title="Der Test, der zu kurz war">
+
+Ein Rechner mit gelegentlichen Bluescreens besteht den Speichertest von Windows ohne Befund. Der RAM gilt als unschuldig, zwei Wochen lang werden Treiber gewechselt.
+
+Ein Durchlauf mit einem gründlicheren Programm vom USB-Stick zeigt nach fünfzig Minuten drei Fehler. Kurze Tests finden nur grobe Defekte. Für eine verlässliche Aussage braucht der Speichertest mindestens einen vollen Durchgang, bei 32 GB also eine bis zwei Stunden.
+
+</Example>
 
 ## SSD prüfen {#ssd-pruefen}
 
@@ -69,3 +86,24 @@ Keine weiteren Tests, keine Reparaturprogramme. Jeder Zugriff kann der letzte se
 <Checklist id="toolstick" title="USB-Stick für den Notfall" items={["MemTest86, startfähig", "Windows-Installationsstick", "LAN- und WLAN-Treiber deines Boards", "Aktuelles BIOS", "HWiNFO und CrystalDiskInfo als portable Version"]} />
 
 Wie du die Ergebnisse einordnest, steht unter [Stabilität und Temperaturen testen](/bauen/erster-start/stabilitaetstest/).
+
+## Sicher herunterladen {#sicher-herunterladen}
+
+Diagnoseprogramme sind ein beliebtes Ziel für Fälschungen. In Suchergebnissen stehen oben oft bezahlte Anzeigen, die auf nachgebaute Seiten mit Schadsoftware führen.
+
+<Checklist id="tools-sicher" title="So landest du beim Original" items={[
+"Adresse von Hand eingeben oder aus einem Fachartikel übernehmen, nicht aus einer Anzeige",
+"Auf der Seite des Entwicklers laden, nicht bei Sammelportalen",
+"Tragbare Version wählen, wenn es eine gibt: nichts wird installiert",
+"Bei der Installation jedes Häkchen für Zusatzsoftware entfernen",
+"Datei vor dem Start mit dem Virenscanner prüfen"
+]} />
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Brauche ich diese Programme dauerhaft?", "Nein. Sie laufen nur bei Bedarf. Ein Überwachungsprogramm im Hintergrund kann selbst Ruckler verursachen."],
+["Die Sensoren zeigen einen absurden Wert, etwa 120 Grad oder minus 50.", "Das ist ein nicht angeschlossener oder falsch gedeuteter Sensor. Ignorier Werte, die sich nie ändern oder unmöglich sind."],
+["Welche Temperatur ist die richtige für die CPU?", "Bei AMD der Wert Tctl/Tdie, bei Intel CPU Package. Die einzelnen Kernwerte liegen etwas darunter."],
+["Kostet die Vollversion etwas?", "Für den privaten Gebrauch reichen die freien Ausgaben aller hier genannten Programme."]
+]} />

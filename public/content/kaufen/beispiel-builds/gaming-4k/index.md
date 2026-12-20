@@ -13,9 +13,29 @@ sources:
 
 <Model3d poster="build-4k" build={{ case: "eatx-mesh", cooler: "turm", card: "premium-3", fans: "premium" }} air caption="Große Karte, viel Luft. Zum Vergleich kannst du den ganzen PC auf der 3D-Seite umbauen." />
 
+<Facts items={[
+["Ziel", "3840 × 2160", "mit Raytracing"],
+["Bildrate", "60 FPS und mehr", "mit Upscaling auf Qualität"],
+["Leistungsaufnahme", "500 bis 600 W", "unter Last, geschätzt"],
+["Schwierigkeit", "Mittel", "schwere Karte, viel Abwärme"]
+]} />
+
 ## Anforderungen {#anforderungen}
 
 3840 x 2160 mit 60 FPS und mehr, Raytracing eingeschaltet, Upscaling auf Quality. In 4K bremst fast immer die Grafikkarte. Deshalb gilt: so viel Karte wie möglich, beim Rest vernünftig bleiben.
+
+## Die Abwärme ist das eigentliche Thema {#die-abwaerme-ist-das-eigentliche-thema}
+
+Ein Rechner dieser Klasse gibt unter Last so viel Wärme ab wie ein kleiner Heizlüfter auf niedriger Stufe. Die Teile verkraften das. Die Frage ist, wie laut es wird und wie warm das Zimmer.
+
+<Scale title="Abwärme im Vergleich" unit=" W" max={700} note="Schätzwerte unter Spielelast an der Steckdose." zones={[
+[150, "Büro-PC und Konsole im Menü", "good"],
+[320, "Full-HD-Build", "ok"],
+[450, "WQHD-Build", "warn"],
+[700, "dieser Build", "bad"]
+]} />
+
+Daraus folgen drei Dinge: ein Gehäuse mit offener Front, ein Netzteil mit echter Reserve und ein Kartenmodell, das in Tests bei Volllast leise bleibt. Ein FPS-Limit knapp unter der Bildrate des Monitors spart zusätzlich spürbar Strom und Lärm.
 
 ## Teileliste und Begründung {#teileliste-und-begruendung}
 
@@ -39,3 +59,18 @@ sources:
 - **Zweite SSD**, wenn die Sammlung wächst.
 
 Was Upscaling in 4K ausmacht und warum Quality meist reicht, zeigt [Auflösung, Upscaling und Frame Generation](/grundlagen/leistung/aufloesung-und-upscaling/). Beim Stromstecker der Karte lohnt sich Sorgfalt: [vollständig einstecken](/bauen/zusammenbau/grafikkarte-einbauen/#stromstecker-vollstaendig-einstecken).
+
+<Checklist id="build-4k" title="Vor dem Bestellen" items={[
+"Der Monitor hat 4K und mindestens 120 Hz, sonst ist die Karte zu groß gewählt",
+"Kartenlänge und Dicke gegen das Gehäuse geprüft, mit 10 mm Luft",
+"Netzteil hat den passenden Stecker für die Karte als eigenes Kabel",
+"Stütze für die Grafikkarte liegt bei oder ist bestellt",
+"Platz für den Radiator oder den Doppelturm nachgemessen",
+"Steckdose und Mehrfachleiste sind nicht schon mit anderen Großverbrauchern belegt"
+]} />
+
+<Faq items={[
+["Lohnt sich die schnellste Karte am Markt?", "Die letzten Prozent kosten überproportional viel. Die zweitschnellste Klasse ist fast immer das bessere Geschäft, solange sie dein Ziel erreicht."],
+["Brauche ich dafür den stärksten Prozessor?", "Nein. In 4K hängt die Bildrate fast nur an der Grafikkarte. Ein guter Achtkerner reicht."],
+["Warum nicht gleich auf natives 4K ohne Upscaling planen?", "Weil der Unterschied zur Stufe Qualität kaum sichtbar ist, die Karte dafür aber rund ein Drittel mehr leisten müsste."]
+]} />

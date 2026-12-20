@@ -1,7 +1,7 @@
 ---
 title: "Testlauf außerhalb des Gehäuses"
 description: "Fehler finden, bevor alles verschraubt ist."
-updated: 2026-12-19
+updated: 2026-12-20
 related:
   - /fehler/diagnose/debug-leds-und-pieptoene/
   - /bauen/zusammenbau/gehaeuse-vorbereiten/
@@ -9,6 +9,13 @@ related:
 ---
 
 Bevor alles im Gehäuse verschwindet, kannst du Board, CPU, RAM und Netzteil auf dem Tisch starten. Das kostet eine Viertelstunde und ist freiwillig. Es erspart dir aber, bei einem Fehler alles wieder auszubauen.
+
+<Facts items={[
+["Dauer", "15 Minuten", "spart im Ernstfall Stunden"],
+["Du brauchst", "Karton, Monitor, Schraubendreher", "kein Gehäuse"],
+["Schwierigkeit", "Leicht", "sieht wilder aus, als es ist"],
+["Ziel", "Ein Bild", "mehr muss nicht passieren"]
+]} />
 
 ## Warum sich der Test lohnt {#warum-sich-der-test-lohnt}
 
@@ -58,3 +65,20 @@ Zum Ausschalten hältst du die Pins etwa fünf Sekunden verbunden. Danach Netzte
 Bleibt der Bildschirm nach zehn Minuten dunkel, geht es hier weiter:
 
 <ButtonLink href="/fehlerfinder/">Fehlerfinder starten</ButtonLink>
+
+<Causes title="Wenn der Aufbau nicht startet" items={[
+["Schalter am Netzteil steht auf 0", "oft", "Gar keine Reaktion, keine LED auf dem Board.", "Schalter auf I, Netzkabel an beiden Enden fest."],
+["CPU-Stromstecker fehlt", "oft", "Lüfter drehen, kein Bild, CPU-LED leuchtet.", "Den 4+4-poligen Stecker oben am Board einstecken."],
+["Falsche Pins überbrückt", "manchmal", "Nichts passiert beim Berühren mit dem Schraubendreher.", "Im Handbuch die Lage von PWR_SW nachsehen."],
+["Speicher wird noch ausgemessen", "manchmal", "Alles läuft, das Bild bleibt minutenlang schwarz.", "Fünf Minuten warten."],
+["Monitor am falschen Eingang", "manchmal", "Der Monitor meldet kein Signal.", "Am Monitor den richtigen Eingang wählen, Kabel an Board oder Karte prüfen."]
+]} />
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Ist das für das Board riskant?", "Nein, solange es auf einer nicht leitenden Unterlage liegt. Der Karton des Boards ist ideal. Nicht geeignet sind der Antistatikbeutel und Metallflächen."],
+["Muss die SSD schon eingebaut sein?", "Nicht nötig. Für den Test genügt es, das BIOS zu erreichen. Sie darf aber eingebaut sein, dann siehst du gleich, ob sie erkannt wird."],
+["Lohnt sich das auch für Geübte?", "Gerade dann, weil es schnell geht. Ein Fehler, der hier auffällt, ist in einer Minute behoben. Im fertig verkabelten Gehäuse dauert dieselbe Suche eine Stunde."],
+["Darf der PC dabei länger laufen?", "Ja. Du kannst in diesem Aufbau sogar das BIOS aktualisieren und den Speicher testen."]
+]} />

@@ -10,6 +10,13 @@ related:
 
 <Figure scene="werkzeug" alt="Schraubendreher und Kleinteile für den PC-Bau" />
 
+<Facts items={[
+["Pflicht", "1 Schraubendreher", "Kreuzschlitz PH2"],
+["Kosten", "Unter 15 Euro", "für alles Nötige"],
+["Nicht nötig", "Akkuschrauber", "zu viel Kraft"],
+["Oft vergessen", "USB-Stick", "8 GB für Windows"]
+]} />
+
 ## Das Minimum {#das-minimum}
 
 Ein Kreuzschlitz-Schraubendreher der Größe **PH2**, am besten magnetisch und mit einem Schaft von mindestens 15 cm. Damit baust du den ganzen PC. Der Magnet ist für moderne Bauteile ungefährlich, SSDs stört er nicht.
@@ -41,6 +48,12 @@ Die ersten beiden sehen sich ähnlich. Merkregel: Geht eine Schraube nach der er
 
 Wärmeleitpaste liegt fast jedem Kühler bei, oft schon aufgetragen. Eine eigene Tube lohnt sich, wenn du den Kühler später noch einmal abnimmst.
 
+<Tiers pick="Bequem" items={[
+["Minimum", "Damit geht jeder Bau", ["PH2-Schraubendreher", "Kleiner PH0 oder PH1 für die M.2-Schraube", "Schere für die Verpackung"]],
+["Bequem", "Macht den ersten Bau entspannter", ["Magnetischer Schraubendreher mit langem Schaft", "Schälchen für Schrauben", "Kabelbinder oder Klettband", "Taschenlampe oder Stirnlampe", "Seitenschneider für die Kabelbinder"]],
+["Für Vielschrauber", "Lohnt sich ab dem dritten PC", ["Bitsatz mit Feinmechanik-Einsätzen", "Pinzette für heruntergefallene Schrauben", "Elektro-Gebläse zur Reinigung", "Eigene Tube Wärmeleitpaste"]]
+]} />
+
 ## Was du nicht brauchst {#was-du-nicht-brauchst}
 
 - **Akkuschrauber.** Er hat zu viel Kraft und überdreht Gewinde. Elektrische Feinschrauber mit kleiner Kraft sind in Ordnung.
@@ -58,3 +71,18 @@ Lass die Schrauben in ihren Tütchen und öffne immer nur eins. Welche wohin geh
 </Alert>
 
 Alles da? Dann schau dir den [Bauplan](/bauen/vorbereitung/bauplan/) an, bevor du loslegst.
+
+<Myths items={[
+["Ein magnetischer Schraubendreher beschädigt Bauteile", "falsch", "Der schwache Magnet an der Spitze stört weder SSDs noch Chips. Er verhindert, dass Schrauben ins Gehäuse fallen."],
+["Ohne Antistatikarmband geht es nicht", "falsch", "Es schadet nicht, nötig ist es nicht. Wer regelmäßig blankes Metall am Gehäuse berührt, ist ausreichend entladen."],
+["Schrauben müssen richtig fest sitzen", "falsch", "Handfest genügt überall. Zu fest angezogene Schrauben verziehen Platinen und zerstören Gewinde im dünnen Blech."],
+["Für die M.2-SSD brauche ich Spezialwerkzeug", "teils", "Die Schraube ist winzig, ein kleiner Kreuzschlitz reicht. Viele neue Boards haben stattdessen einen Drehriegel ganz ohne Werkzeug."]
+]} />
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Welche Schrauben liegen bei?", "Das Gehäuse bringt alle Schrauben für Board, Netzteil und Laufwerke mit, meist in einem kleinen Beutel oder Kästchen. Lüfter und Radiatoren haben ihre eigenen."],
+["Mir ist eine Schraube ins Gehäuse gefallen. Schlimm?", "Nur, wenn sie drinbleibt. Eine lose Schraube kann einen Kurzschluss auslösen. Gehäuse kippen und schütteln, bis sie herausfällt, bevor du Strom anschließt."],
+["Brauche ich Handschuhe?", "Nein. Saubere, trockene Hände sind besser, weil du mehr Gefühl hast. Fass Platinen an den Rändern an."]
+]} />

@@ -15,6 +15,13 @@ sources:
 
 <Model3d poster="build-wqhd" build={{ case: "atx-mesh", cooler: "turm", card: "premium-2", fans: "premium" }} air caption="Midi-Tower mit offener Front und Doppelturm, der Standardaufbau für WQHD." />
 
+<Facts items={[
+["Ziel", "2560 × 1440", "hohe Details"],
+["Bildrate", "100 bis 144 FPS", "mit Upscaling auch mehr"],
+["Leistungsaufnahme", "350 bis 420 W", "unter Last, geschätzt"],
+["Passt zu", "27 Zoll, 144 bis 180 Hz", "IPS oder OLED"]
+]} />
+
 ## Anforderungen {#anforderungen}
 
 2560 x 1440 bei hohen Details und 100 bis 144 FPS, in sehr aufwendigen Spielen mit Upscaling. Dazu Browser, Chat und Musik nebenher. Der PC soll aufrüstbar sein, deshalb geht es hier auf <GlossaryTooltip termKey="am5">AM5</GlossaryTooltip>.
@@ -43,3 +50,20 @@ sources:
 - **Monitor:** Mit 60 Hz verschenkst du diesen PC. Passende Modelle beschreibt [Monitor kaufen](/kaufen/kaufberatung/monitor-kaufen/).
 
 Prüf deine eigene Variante im [PC-Planer](/planer/), bevor du bestellst.
+
+<Timeline title="Ein möglicher Weg für die nächsten Jahre" items={[
+["Heute", "Bau wie in der Liste", "Alle Slots und das Netzteil haben Reserve."],
+["Nach 1 bis 2 Jahren", "Zweite SSD", "Sobald die erste zu drei Vierteln voll ist."],
+["Nach 3 bis 4 Jahren", "Grafikkarte", "Der Sprung, den du am stärksten spürst. Länge und Stecker vorher prüfen."],
+["Nach 5 Jahren", "Prozessor auf demselben Sockel", "BIOS aktualisieren, CPU tauschen, weiterspielen."]
+]} />
+
+## Stellschrauben {#stellschrauben}
+
+<Tabs tabs={[
+["Günstiger", ["Grafikkarte eine Stufe kleiner und Upscaling nutzen", "Board ohne WLAN", "SSD mit 1 statt 2 TB, später ergänzen", "Nicht sparen an Netzteil und RAM-Menge"]],
+["Stärker", ["Zuerst die Grafikkarte, sie bringt am meisten", "Dann ein Prozessor mit Zusatzcache für höhere niedrigste Bildraten", "Netzteil dabei eine Stufe größer wählen"]],
+["Leiser", ["Kartenmodell nach Lautstärketests auswählen", "Doppelturmkühler statt Einzelturm", "Lüfterkurven nach dem Bau einstellen", "Grafikkarte leicht untervolten"]]
+]} />
+
+<Rule text="WQHD mit 144 Hertz ist die Klasse mit dem besten Verhältnis aus Bildqualität, Bildrate und Preis." by="Einordnung" />

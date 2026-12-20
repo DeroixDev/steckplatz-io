@@ -40,6 +40,14 @@ Trag die Daten aus den Datenblättern in den [PC-Planer](/planer/) ein. Er prüf
 
 Was hinter den einzelnen Punkten steckt, steht unter [Sockel und Chipsatz](/grundlagen/kompatibilitaet/sockel-und-chipsatz/) und [Formfaktoren und Einbaumaße](/grundlagen/kompatibilitaet/formfaktoren-und-masse/).
 
+<Causes title="Schnitzer, die in fast jeder ersten Liste stehen" items={[
+["Board kennt die CPU erst nach einem Update", "oft", "Der Prozessor ist neuer als das Board. In der Supportliste steht eine BIOS-Version, die höher ist als die ab Werk.", "Board mit Update-Funktion ohne CPU wählen oder beim Händler nach dem BIOS-Stand fragen."],
+["Kühler stößt an RAM oder Seitenteil", "oft", "Hoher RAM mit Kühlblech unter einem breiten Turmkühler, oder Kühlerhöhe gleich Gehäusemaß.", "Flachen RAM nehmen und bei der Höhe einige Millimeter Luft lassen."],
+["Zu wenig Stecker am Netzteil", "manchmal", "Die Grafikkarte braucht drei Stecker oder den neuen 16-poligen, das Netzteil hat weniger.", "Datenblatt des Netzteils nach der Anzahl der PCIe-Stecker durchsuchen."],
+["Kein Bild ohne Grafikkarte möglich", "manchmal", "CPU mit F im Namen, die Grafikkarte kommt später.", "CPU ohne F nehmen oder die Karte gleich mitbestellen."],
+["Lüfter vergessen", "manchmal", "Das Gehäuse wird ohne oder nur mit einem Lüfter geliefert.", "Lieferumfang lesen und fehlende Lüfter in die Liste aufnehmen."]
+]} />
+
 ## Liste gegenlesen lassen {#liste-gegenlesen-lassen}
 
 Ein zweites Paar Augen findet fast immer etwas. In Foren wie ComputerBase, PC Games Hardware oder auf Reddit schauen erfahrene Leute gern drüber, wenn du ihnen die richtigen Angaben gibst:
@@ -62,3 +70,18 @@ Wenn du zu jedem Teil in einem Satz sagen kannst, warum es drin ist. Danach ist 
 </Alert>
 
 Mit der fertigen Liste gehst du auf die Suche nach Preisen: [Preisvergleiche richtig nutzen](/kaufen/preise-und-deals/preisvergleich-nutzen/).
+
+## Ein Händler oder mehrere? {#ein-haendler-oder-mehrere}
+
+Alles bei einem Händler zu bestellen ist bequem: ein Paket, eine Rechnung, ein Ansprechpartner für Rücksendungen. Über mehrere Händler verteilt sparst du oft einen zweistelligen Betrag, zahlst aber mehrfach Versand und hast unterschiedliche Fristen.
+
+Ein brauchbarer Mittelweg: Die drei teuersten Teile dort kaufen, wo sie am günstigsten sind, den Rest gesammelt bei einem Händler. Bestell alles innerhalb weniger Tage. Sonst läuft das Widerrufsrecht für das erste Teil ab, bevor du es überhaupt testen konntest. Die Fristen erklärt [Garantie, Gewährleistung, Widerruf](/kaufen/preise-und-deals/garantie-und-widerruf/).
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Muss ich die Liste auf einmal bestellen?", "Am besten ja. Erst wenn alles da ist, kannst du testen, und nur innerhalb der Frist kannst du ein fehlerhaftes Teil unkompliziert zurückgeben."],
+["Was, wenn ein Teil nicht lieferbar ist?", "Such ein gleichwertiges Modell und prüf die drei Dinge neu, die sich ändern können: Maße, Stecker und Kompatibilität."],
+["Taugen fertige Listen aus dem Netz?", "Als Ausgangspunkt ja. Prüf das Datum. Eine Liste, die älter als drei Monate ist, stimmt bei Preisen und oft auch bei Modellen nicht mehr."],
+["Brauche ich Wärmeleitpaste, Kabel oder Schrauben extra?", "In der Regel nicht. Paste liegt dem Kühler bei, SATA-Kabel dem Board, Schrauben dem Gehäuse. Nur Kabelbinder und ein USB-Stick für Windows fehlen oft."]
+]} />

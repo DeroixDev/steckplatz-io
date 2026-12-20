@@ -26,6 +26,13 @@ RAM ist Ende 2026 das Teil mit dem schlechtesten Gegenwert. Die Preise liegen im
 
 Unsicher? Öffne bei typischer Arbeit den Task-Manager. Steht der Speicher dauerhaft über 85 Prozent, brauchst du mehr.
 
+<Scale title="Kapazität einordnen" unit=" GB" max={128} zones={[
+[16, "Büro und leichte Spiele, bei neuen Titeln knapp", "warn"],
+[32, "der Normalfall für Spielen und Arbeiten", "good"],
+[64, "Videoschnitt, große Projekte, viele virtuelle Maschinen", "ok"],
+[128, "nur für Spezialfälle wie lokale KI-Modelle", "ok"]
+]} />
+
 ## Der sinnvolle Taktbereich {#der-sinnvolle-taktbereich}
 
 | Plattform | Nimm | Mehr bringt |
@@ -50,3 +57,20 @@ Achte beim Kauf auf diese Angaben im Namen:
 ]} />
 
 Denk an die Höhe. Riegel mit hohen Kühlblechen passen nicht unter jeden Turmkühler. Flache Modelle bis etwa 35 mm sind immer sicher. Wo die Riegel hingehören, zeigt [RAM einbauen](/bauen/zusammenbau/ram-einbauen/), und das Profil schaltest du in den [BIOS-Grundeinstellungen](/bauen/erster-start/bios-grundeinstellungen/#speicherprofil-aktivieren) ein.
+
+<Example title="Später zwei Riegel dazugesteckt">
+
+Ein PC läuft mit 2 × 16 GB DDR5-6000 einwandfrei. Für den Videoschnitt kommen zwei gleiche Riegel desselben Modells dazu. Seitdem stürzt der Rechner unter Last ab.
+
+Vier Riegel belasten die Speicherleitungen doppelt so stark. Das Profil, das mit zwei Riegeln stabil war, ist es mit vier nicht mehr. Die Lösung war, den Takt auf 5200 zu senken. Wer weiß, dass er 64 GB braucht, kauft gleich 2 × 32 GB.
+
+</Example>
+
+<Myths items={[
+["Schnellerer RAM bringt in Spielen viel", "teils", "Vom Schongang auf ein ordentliches Profil ja. Zwischen zwei guten Kits liegen meist nur ein bis drei Prozent."],
+["RGB-Riegel sind langsamer", "falsch", "Die Beleuchtung hat keinen Einfluss. Sie macht die Riegel nur höher und teurer."],
+["Der teuerste Speicher ist der beste", "falsch", "Sehr hohe Datenraten laufen nur auf ausgewählten Boards stabil. Im Zweifel ist das Kit im Mittelfeld die bessere Wahl."],
+["Lebenslange Garantie heißt, der RAM hält ewig", "teils", "Speicher fällt tatsächlich selten aus. Die Garantie gilt aber nur für den Erstkäufer und nur mit Rechnung."]
+]} />
+
+Was du nach dem Einbau einstellen musst, steht unter [RAM einbauen](/bauen/zusammenbau/ram-einbauen/) und [BIOS: die wichtigsten Einstellungen](/bauen/erster-start/bios-grundeinstellungen/).

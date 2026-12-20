@@ -35,6 +35,15 @@ Full HD auf 27 Zoll wirkt grob, 4K auf 27 Zoll braucht Skalierung. Und die Aufl�
 
 **IPS** ist der Allrounder. **VA** eignet sich für dunkle Räume und Filme. **OLED** hat das beste Bild, ist aber keine gute Wahl, wenn täglich viele Stunden dieselbe Taskleiste und Tabelle stehen. Bei OLED lohnt ein Blick in die Garantie: Ist Einbrennen abgedeckt?
 
+## Nach Einsatz wählen {#nach-einsatz-waehlen}
+
+<Tabs tabs={[
+["Schnelle Shooter", ["Bildrate vor Auflösung: 240 Hz und mehr", "24 bis 27 Zoll, damit das ganze Bild im Blick bleibt", "Schnelles IPS oder OLED", "Full HD oder WQHD, damit die Grafikkarte die Bildrate schafft"]],
+["Rollenspiele und Filme", ["Kontrast und Farben vor Bildrate", "27 bis 34 Zoll, gern im Breitformat", "OLED oder gutes VA", "120 bis 165 Hz reichen völlig"]],
+["Text und Tabellen", ["Schärfe vor allem anderen", "27 Zoll mit WQHD oder 4K", "IPS wegen der sauberen Schrift", "Höhenverstellbarer Fuß ist wichtiger als jede Zahl"]],
+["Foto und Video", ["Farbraum und gleichmäßige Ausleuchtung", "IPS mit Werkskalibrierung oder OLED", "4K ab 27 Zoll", "Angaben zur Abdeckung von sRGB und DCI-P3 prüfen"]]
+]} />
+
 ## Bildrate und Sync {#bildrate-und-sync}
 
 Von 60 auf 144 Hz ist der Unterschied sofort zu sehen, schon beim Bewegen der Maus. Danach wird er kleiner. 144 bis 180 Hz sind für die meisten der richtige Punkt.
@@ -53,3 +62,18 @@ Von 60 auf 144 Hz ist der Unterschied sofort zu sehen, schon beim Bewegen der Ma
 <Checklist id="monitor" title="Vor dem Kauf" items={["Pixeldichte zwischen 90 und 140 ppi", "Höhenverstellbarer Fuß oder VESA-Halterung", "DisplayPort vorhanden und Kabel liegt bei", "Adaptive Sync in einem breiten Bereich, zum Beispiel 48 bis 165 Hz", "Test mit gemessener Reaktionszeit gelesen", "Rückgabe bei Pixelfehlern geklärt"]} />
 
 Vergiss nach dem Anschließen nicht, die Bildrate in Windows einzustellen. Sonst läuft auch der beste Monitor mit 60 Hz: [Monitor läuft nur mit 60 Hz](/fehler/anschluesse-und-netzwerk/monitor-hertz/).
+
+<Example title="165 Hertz gekauft, 60 bekommen">
+
+Ein neuer Monitor mit 165 Hz hängt am alten HDMI-Kabel aus der Schublade. In Windows lässt sich nur 60 Hz auswählen.
+
+Das Kabel und der HDMI-Eingang des Monitors schafften bei WQHD nicht mehr. Mit dem beiliegenden DisplayPort-Kabel stand sofort die volle Bildrate zur Auswahl. Welche Verbindung was überträgt, rechnet der Rechner unter [Monitor zeigt nicht die volle Hertz-Zahl](/fehler/anschluesse-und-netzwerk/monitor-hertz/) aus.
+
+</Example>
+
+<Myths items={[
+["1 ms Reaktionszeit auf dem Karton heißt schnell", "falsch", "Der Wert stammt aus der schärfsten Einstellung, die sichtbare Bildfehler erzeugt. Verlässlich sind nur gemessene Werte aus Tests."],
+["HDR400 ist echtes HDR", "falsch", "Es bedeutet nur etwas mehr Helligkeit. Sichtbares HDR braucht OLED oder viele einzeln dimmbare Zonen."],
+["Ein gebogener Bildschirm ist nur Mode", "teils", "Bei breiten Formaten ab 34 Zoll hilft die Krümmung wirklich, weil die Ränder sonst schräg zum Auge stehen. Bei 27 Zoll ist sie Geschmackssache."],
+["OLED brennt nach kurzer Zeit ein", "teils", "Aktuelle Geräte schützen sich gut und haben mehrere Jahre Garantie. Wer täglich viele Stunden dieselbe starre Oberfläche zeigt, ist mit IPS trotzdem besser bedient."]
+]} />

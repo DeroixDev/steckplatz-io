@@ -15,6 +15,13 @@ sources:
 
 Aktuell ist Windows 11 in der Version 26H2. Für einen neuen PC sind die Anforderungen kein Thema: TPM 2.0 und Secure Boot bringt jede aktuelle Plattform mit, beides ist meist ab Werk eingeschaltet.
 
+<Facts items={[
+["Dauer", "30 bis 45 Minuten", "mit Updates länger"],
+["Du brauchst", "USB-Stick ab 8 GB", "und einen zweiten PC"],
+["Internet", "Am besten per Kabel", "WLAN-Treiber fehlt manchmal"],
+["Lizenz", "Kann später folgen", "Installation geht ohne Schlüssel"]
+]} />
+
 ## Stick erstellen {#stick-erstellen}
 
 Du brauchst einen USB-Stick mit mindestens 8 GB, dessen Inhalt gelöscht wird, und einen zweiten PC.
@@ -27,6 +34,13 @@ Du brauchst einen USB-Stick mit mindestens 8 GB, dessen Inhalt gelöscht wird, u
 ]} />
 
 Der letzte Schritt wird oft vergessen. Windows kennt manche neuen Netzwerkchips nicht, und die Einrichtung verlangt Internet. Mit dem Treiber auf dem Stick kommst du an dieser Stelle weiter.
+
+<Tabs title="Taste für das Bootmenü" note="Direkt nach dem Einschalten mehrmals drücken. Ins BIOS selbst kommst du bei allen mit Entf." tabs={[
+["ASUS", ["F8"]],
+["MSI", ["F11"]],
+["Gigabyte", ["F12"]],
+["ASRock", ["F11"]]
+]} />
 
 ## Installation {#installation}
 
@@ -54,6 +68,23 @@ Für die Einrichtung sind Internetzugang und ein Microsoft-Konto vorgesehen. Wil
 ["PC erfüllt die Anforderungen nicht", "TPM und Secure Boot", "Im BIOS heißen die Punkte fTPM oder PTT und Secure Boot.", "/bauen/erster-start/bios-grundeinstellungen/#secure-boot-und-tpm", "BIOS-Grundeinstellungen"]
 ]} />
 
+<Timeline title="So läuft die Installation zeitlich ab" items={[
+["Minute 0", "Vom Stick starten", "Sprache und Tastatur wählen, dann Jetzt installieren."],
+["Minute 2", "Schlüssel und Edition", "Ohne Schlüssel fortfahren ist möglich. Wähle die Edition, zu der deine Lizenz passt."],
+["Minute 4", "Laufwerk auswählen", "Die leere SSD markieren und weiter. Windows legt die nötigen Bereiche selbst an."],
+["Minute 5 bis 15", "Dateien kopieren", "Der PC startet mehrmals neu. Den Stick beim ersten Neustart abziehen oder das Bootmenü nicht mehr aufrufen."],
+["Minute 15 bis 30", "Einrichtung", "Region, Netzwerk, Konto, Datenschutzfragen."],
+["Danach", "Updates", "Windows lädt Updates und Treiber nach. Währenddessen kannst du schon arbeiten."]
+]} />
+
+<Example title="Windows auf der falschen Platte">
+
+In einem PC mit neuer SSD steckt noch die alte Festplatte mit Daten. Bei der Auswahl des Laufwerks sehen beide ähnlich aus, Windows landet auf der Festplatte, und der Startbereich verteilt sich auf beide Laufwerke.
+
+Der Rechner lief quälend langsam und startete ohne die alte Platte gar nicht mehr. Zieh vor der Installation alle Laufwerke ab, die nicht das Ziel sind. Bei SATA genügt das Datenkabel.
+
+</Example>
+
 ## Erste Einstellungen {#erste-einstellungen}
 
 <Checklist id="windows" title="Nach dem ersten Desktop" items={[
@@ -67,3 +98,12 @@ Für die Einrichtung sind Internetzugang und ein Microsoft-Konto vorgesehen. Wil
 ]} />
 
 Weiter geht es mit [Treiber und Updates](/bauen/erster-start/treiber-und-updates/). Die Bildrate stellst du unter [Einstellung in Windows](/fehler/anschluesse-und-netzwerk/monitor-hertz/#einstellung-in-windows) ein.
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Kann ich meine alte Lizenz übertragen?", "Eine im Handel gekaufte Lizenz ja. Ist sie mit deinem Microsoft-Konto verknüpft, hilft nach dem Hardwaretausch die Problembehandlung unter Aktivierung. Lizenzen, die mit einem Fertig-PC kamen, sind an dessen Board gebunden."],
+["Home oder Pro?", "Für fast alle reicht Home. Pro brauchst du für Laufwerksverschlüsselung mit eigener Verwaltung, Fernzugriff als Gastgeber und virtuelle Maschinen mit Hyper-V."],
+["Das Setup zeigt kein Laufwerk an. Was nun?", "Meist fehlt ein Treiber für den Speichercontroller. Er liegt auf der Support-Seite des Boards und wird im Setup über Treiber laden eingebunden. Mehr dazu unter Laufwerk wird nicht erkannt."],
+["Muss ich Secure Boot und TPM einschalten?", "Windows 11 setzt beides voraus. Bei aktuellen Boards ist es ab Werk aktiv."]
+]} />

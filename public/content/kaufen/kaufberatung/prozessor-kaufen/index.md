@@ -30,6 +30,12 @@ Als Orientierung, was die Klassen im November 2026 bei deutschen Händlern koste
 
 Teste dich mit einer Frage: Würdest du den Unterschied an deinem Monitor sehen? In WQHD und 4K bremst meist die Grafikkarte, dann bringt die teurere CPU fast nichts. Warum, zeigt [Flaschenhals: Mythos und Realität](/grundlagen/leistung/flaschenhals/).
 
+<Tiers pick="Sechs bis acht Kerne" items={[
+["Sechs bis acht Kerne", "Spielen, Büro, Alltag", ["Reicht für jedes aktuelle Spiel", "Bleibt mit einem einfachen Turmkühler leise", "Lässt Geld für die Grafikkarte"]],
+["Acht Kerne mit Zusatzcache", "Spielen mit hoher Bildrate", ["Spürbar bessere niedrigste Bildraten", "Stark in Simulationen und Aufbauspielen", "Lohnt sich ab einer Grafikkarte der oberen Mittelklasse"]],
+["Zwölf Kerne und mehr", "Rendern, Kompilieren, Videoexport", ["Zeit ist hier Geld, jeder Kern verkürzt die Wartezeit", "In Spielen nicht schneller als die kleineren Modelle", "Braucht einen großen Kühler und ein Board mit kräftigen Wandlern"]]
+]} />
+
 ## Boxed, Tray und WOF {#boxed-tray-und-wof}
 
 | Bezeichnung | Bedeutet | Achtung |
@@ -39,6 +45,20 @@ Teste dich mit einer Frage: Würdest du den Unterschied an deinem Monitor sehen?
 | Tray | Lose, für PC-Hersteller gedacht | Garantie läuft oft nur über den Händler |
 
 Tray ist oft 10 bis 30 Euro billiger und technisch identisch. Bei einem seriösen Händler ist das in Ordnung. Auf Marktplätzen mit unbekannten Verkäufern solltest du die Finger davon lassen.
+
+## Board und Kühler mitrechnen {#board-und-kuehler-mitrechnen}
+
+Ein Prozessor kommt nie allein. Der günstigere von zwei Kandidaten kann am Ende der teurere sein, wenn er ein Board der Oberklasse und eine große Wasserkühlung verlangt. Vergleich deshalb immer das Paket aus Prozessor, passendem Board, RAM und Kühler.
+
+Das gilt besonders beim Wechsel der Plattform. Wer von DDR4 kommt, braucht neuen Speicher, und der ist Ende 2026 ein großer Posten. Manchmal ist dann ein Prozessor für den vorhandenen Sockel die bessere Wahl, auch wenn er auf dem Papier älter ist.
+
+<Example title="Der kleine Unterschied im Namen">
+
+Zwei Prozessoren unterscheiden sich im Namen nur um einen Buchstaben und im Preis um einen kleinen Betrag. Der günstigere trägt ein F. Die Grafikkarte ist bestellt, kommt aber erst in drei Wochen.
+
+Ohne Grafikeinheit bleibt der Bildschirm so lange schwarz. Auch später, wenn die Karte einmal defekt ist, lässt sich ohne Ersatzkarte kein Fehler suchen. Der Aufpreis für das Modell mit Grafikeinheit ist eine günstige Versicherung.
+
+</Example>
 
 ## Worauf du verzichten kannst {#worauf-du-verzichten-kannst}
 
@@ -57,3 +77,12 @@ Modelle mit F haben keine Grafikeinheit. Für einen Gaming-PC ist das in Ordnung
 </Alert>
 
 Passend dazu brauchst du ein [Mainboard](/kaufen/kaufberatung/mainboard-kaufen/) mit gleichem Sockel und einen [Kühler](/kaufen/kaufberatung/kuehler-kaufen/), der die Leistungsaufnahme schafft.
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["AMD oder Intel?", "Beide bauen gute Prozessoren. Vergleich aktuelle Tests in deiner Preisklasse und rechne Board und RAM mit. Markentreue bringt dir nichts."],
+["Lohnt sich die Vorgängergeneration?", "Oft ja. Sinkt ihr Preis deutlich, ist sie pro Euro häufig das bessere Angebot, vor allem wenn dein Board sie schon aufnimmt."],
+["Reicht der beiliegende Kühler?", "Für sparsame Modelle im Büro ja. Unter Last wird er laut. Ein einfacher Turmkühler ist eine der günstigsten Verbesserungen überhaupt."],
+["Wie wichtig sind die kleinen Effizienzkerne?", "Für Spiele wenig. Sie helfen bei vielen gleichzeitigen Aufgaben und beim Rendern. Vergleich lieber Messwerte als Kernzahlen."]
+]} />

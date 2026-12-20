@@ -32,6 +32,22 @@ Probier DDR4-3200 mit CL16 und DDR5-6000 mit CL30: Beide warten 10 Nanosekunden,
 
 Verkauft wird RAM mit MHz auf der Packung, gemeint sind MT/s. DDR5-6000 taktet mit 3.000 MHz und überträgt zweimal pro Takt. Zeigt ein Programm 3.000 an, ist alles in Ordnung.
 
+## Profile: XMP und EXPO {#profile-xmp-und-expo}
+
+Jeder Riegel startet zunächst mit einer sicheren Grundeinstellung, bei DDR5 meist mit 4800 MT/s. Die Werte von der Packung stehen als Profil in einem kleinen Chip auf dem Riegel und müssen im BIOS einmal eingeschaltet werden. Bei Intel heißt das Profil <GlossaryTooltip termKey="expo-xmp">XMP</GlossaryTooltip>, bei AMD EXPO. Viele Kits bringen beide mit.
+
+<Path title="Speicherprofil einschalten" steps={["Entf beim Start", "BIOS", "Erweiterter Modus", "Speicher oder Tweaker", "XMP / EXPO"]} value="Profil 1" note="Die Menünamen unterscheiden sich je nach Hersteller. Oft gibt es schon auf der Startseite des BIOS einen Schalter dafür." />
+
+Danach startet der PC neu und misst den Speicher einmal neu aus. Das kann eine Minute dauern. Kommt kein Bild, stellt sich das Board nach einigen Versuchen von selbst auf die Grundeinstellung zurück.
+
+<Example title="Der teure RAM, der langsam lief">
+
+Ein Rechner mit DDR5-6000 fühlt sich in Spielen zäher an als erwartet. Der Taskmanager zeigt unter Leistung und Arbeitsspeicher die Geschwindigkeit: 4800.
+
+Das Profil war nie aktiviert worden. Nach einem Klick im BIOS stieg die niedrigste Bildrate in CPU-lastigen Spielen deutlich. Ob dein Speicher richtig läuft, siehst du also ohne Zusatzprogramm in zehn Sekunden.
+
+</Example>
+
 ## Warum zwei Riegel besser sind als einer {#warum-zwei-riegel-besser-sind-als-einer}
 
 Übliche Desktop-Prozessoren haben zwei Speicherkanäle. Mit einem Riegel bleibt einer leer.
@@ -50,3 +66,12 @@ Arbeitsspeicher kostet derzeit ein Vielfaches des Preises von 2025. Den Verlauf 
 
 </AlertContent>
 </Alert>
+
+<Myths items={[
+["Vier Riegel sind besser als zwei", "falsch", "Bei DDR5 ist es umgekehrt. Vier Riegel belasten die Leitungen stärker, das Board muss den Takt oft senken. Zwei größere Riegel sind schneller und stabiler."],
+["Freier Arbeitsspeicher ist guter Arbeitsspeicher", "falsch", "Windows nutzt ungenutzten RAM als Zwischenspeicher für Dateien und gibt ihn sofort frei, wenn ein Programm ihn braucht. Eine hohe Belegung ist normal."],
+["RAM braucht große Kühlkörper", "falsch", "Bei normalen Spannungen wird Speicher kaum warm. Hohe Kühlkörper stoßen eher an den CPU-Kühler, als dass sie etwas nützen."],
+["Man kann zwei verschiedene Kits mischen", "teils", "Es läuft oft, aber ohne Garantie. Das Board richtet sich nach dem langsamsten Riegel, und Profile funktionieren dann häufig nicht mehr."]
+]} />
+
+Was beim Mischen und bei vier Riegeln genau passiert, steht unter [RAM-Kompatibilität](/grundlagen/kompatibilitaet/ram-kompatibilitaet/).

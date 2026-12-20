@@ -13,6 +13,13 @@ sources:
 
 Windows schreibt ständig mit. Das meiste davon ist belanglos, aber rund um einen Absturz stehen oft genau die zwei Zeilen, die du brauchst.
 
+<Facts items={[
+["Bester Einstieg", "Zuverlässigkeitsverlauf", "ein Kalender der Fehler"],
+["Für Details", "Ereignisanzeige", "gefiltert nach Kritisch und Fehler"],
+["Für Bluescreens", "Minidump", "nennt oft den Treiber"],
+["Dauer", "10 Minuten", "wenn du weißt, wo"]
+]} />
+
 ## Ereignisanzeige {#ereignisanzeige}
 
 <Flow steps={[
@@ -43,6 +50,10 @@ Jeder gesunde PC hat dutzende Fehler im Protokoll. Interessant ist nur, was imme
 
 Übersichtlicher ist der **Zuverlässigkeitsverlauf**. Such ihn über das Startmenü. Er zeigt Abstürze, Updates und Installationen auf einer Zeitachse, und oft springt der Zusammenhang sofort ins Auge.
 
+<Path title="Ereignisanzeige auf das Wichtige filtern" steps={["Rechtsklick auf Start", "Ereignisanzeige", "Windows-Protokolle", "System", "Aktuelles Protokoll filtern"]} value="Kritisch und Fehler ankreuzen" note="Sortier nach Datum und sieh dir nur die Minuten rund um den Absturz an." />
+
+<Path title="Zuverlässigkeitsverlauf öffnen" steps={["Start", "„Zuverlässigkeit“ tippen", "Zuverlässigkeitsverlauf anzeigen"]} note="Jede Spalte ist ein Tag. Rote Kreise sind Abstürze, ein Klick zeigt Programm und Uhrzeit." />
+
 ## WHEA-Meldungen {#whea-meldungen}
 
 <GlossaryTooltip termKey="whea">WHEA</GlossaryTooltip> ist der Meldeweg der Hardware. Kommen hier Einträge, ist es fast nie ein Programm:
@@ -55,6 +66,14 @@ Jeder gesunde PC hat dutzende Fehler im Protokoll. Interessant ist nur, was imme
 | Memory Controller | RAM, Speicherprofil |
 
 Setz bei WHEA-Fehlern zuerst alles auf Werkseinstellung zurück. Verschwinden sie, war es deine Einstellung.
+
+<Example title="Jeden Dienstag um halb elf">
+
+Ein PC friert etwa einmal pro Woche kurz ein. Im Zuverlässigkeitsverlauf stehen die roten Kreise auffällig regelmäßig: immer dienstags, immer am späten Vormittag.
+
+Zu dieser Zeit lief eine automatische Sicherung auf eine alte Festplatte mit beginnenden Lesefehlern. Die Ereignisanzeige zeigte zur selben Minute Warnungen des Laufwerks. Ohne den Kalender wäre das Muster nie aufgefallen.
+
+</Example>
 
 ## Minidumps lesen {#minidumps-lesen}
 
@@ -71,3 +90,10 @@ Steht dort `nvlddmkm.sys` oder `amdkmdag.sys`, war der Grafiktreiber beteiligt. 
 <Checklist id="protokolle" title="Auswertung" items={["Uhrzeit des Absturzes notiert", "Fehler kurz davor gefunden", "WHEA-Einträge geprüft", "Mindestens drei Dumps verglichen", "Ordner Minidump gesichert, bevor aufgeräumt wird"]} />
 
 Was die Stoppcodes bedeuten, steht unter [Bluescreen verstehen](/fehler/abstuerze/bluescreen/). Programme zum gezielten Testen findest du bei den [Diagnose-Tools](/fehler/diagnose/diagnose-tools/).
+
+<Myths items={[
+["Viele rote Einträge bedeuten einen kranken PC", "falsch", "Auch ein gesunder Rechner sammelt täglich Fehler und Warnungen. Wichtig sind nur Einträge im zeitlichen Umfeld deines Problems."],
+["Kernel-Power 41 heißt, das Netzteil ist defekt", "falsch", "Der Eintrag sagt nur, dass Windows nicht sauber beendet wurde. Das trifft auf jeden Absturz und jeden Stromausfall zu."],
+["Der Minidump nennt immer den Schuldigen", "teils", "Er nennt den Treiber, der beim Absturz gerade aktiv war. Bei defektem RAM steht dort jedes Mal etwas anderes."],
+["Ohne Bluescreen gibt es keine Spuren", "falsch", "WHEA-Einträge und Warnungen von Laufwerken entstehen auch bei Abstürzen ohne blauen Bildschirm."]
+]} />

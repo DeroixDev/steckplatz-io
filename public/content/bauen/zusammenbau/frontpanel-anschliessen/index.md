@@ -1,7 +1,7 @@
 ---
 title: "Frontpanel anschließen"
 description: "Power, Reset, LEDs, USB und Audio ohne Handbuchfrust."
-updated: 2026-12-19
+updated: 2026-12-20
 related:
   - /grundlagen/kompatibilitaet/stecker-und-anschluesse/
   - /fehler/startprobleme/pc-geht-nicht-an/
@@ -9,6 +9,13 @@ related:
 ---
 
 Hier scheitern selbst geübte Hände kurz an der Geduld: winzige Stecker, winzige Beschriftung. Zum Glück kannst du wenig kaputt machen, denn auf diesen Pins liegen nur wenige Volt an.
+
+<Facts items={[
+["Dauer", "10 Minuten", "mit Handbuch daneben"],
+["Werkzeug", "Lampe, eventuell Pinzette", "die Stecker sind winzig"],
+["Schwierigkeit", "Fummelig", "aber ungefährlich"],
+["Zwingend nötig", "Nur der Einschalter", "der Rest ist Komfort"]
+]} />
 
 ## Pinbelegung lesen {#pinbelegung-lesen}
 
@@ -40,6 +47,14 @@ Einschalter und Reset sind einfache Taster, bei ihnen ist die Richtung egal. Ein
 
 Leuchtet später eine LED nicht, dreh ihren Stecker einfach um.
 
+<Example title="Der Taster, der neu startete">
+
+Nach dem Zusammenbau reagiert der PC nicht auf den Einschalter. Drückt man dagegen den kleinen Reset-Knopf, springt er an.
+
+Die beiden zweipoligen Stecker waren vertauscht: Der Einschalter saß auf den Pins für Reset und umgekehrt. Da beide nur einen Kontakt schließen, geht dabei nichts kaputt. Zwei Stecker umgesetzt, und alles tat, was es sollte.
+
+</Example>
+
 ## USB und Audio {#usb-und-audio}
 
 Diese Stecker sind größer und passen nur in einer Richtung:
@@ -65,3 +80,12 @@ Hat dein Board keinen Anschluss für die USB-C-Buchse des Gehäuses, bleibt sie 
 ## Kontrolle {#kontrolle}
 
 Reagiert der PC später nicht auf den Einschalter, ist dieser Stecker der erste Verdächtige. Wie du das in einer Minute prüfst, steht unter [PC geht nicht an](/fehler/startprobleme/pc-geht-nicht-an/).
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Die Stecker sind nicht beschriftet.", "Verfolg das Kabel bis zur Front oder sieh auf die Unterseite der Stecker. Ein kleines Dreieck markiert oft den Pluspol."],
+["Mein Gehäuse hat keinen Reset-Knopf oder keine Laufwerks-LED.", "Dann bleiben diese Pins einfach frei. Das hat keine Auswirkungen."],
+["Ich komme mit den Fingern nicht hin.", "Steck die Frontpanel-Stecker, bevor die Grafikkarte eingebaut ist. Eine Pinzette oder Spitzzange hilft bei den einzelnen Steckern."],
+["Die Betriebs-LED hat drei Löcher, aber nur zwei Kontakte.", "Das mittlere ist leer. Manche Boards haben die Pins direkt nebeneinander, andere mit einer Lücke. Manchmal liegt ein Adapter bei."]
+]} />

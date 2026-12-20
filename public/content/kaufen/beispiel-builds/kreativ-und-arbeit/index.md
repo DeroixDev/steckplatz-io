@@ -19,6 +19,13 @@ sources:
 
 <Model3d poster="build-kreativ" build={{ case: "atx-silent", cooler: "turm", card: "budget-3", fans: "premium" }} air caption="Gedämmtes Gehäuse für konzentriertes Arbeiten. Wechsle auf der 3D-Seite zu Mesh und sieh, was das bei Dauerlast ausmacht." />
 
+<Facts items={[
+["Einsatz", "Schnitt, 3D, Code", "Zeit ist hier Geld"],
+["Schwerpunkt", "Kerne, RAM, Speicher", "Grafikkarte je nach Programm"],
+["Leistungsaufnahme", "400 bis 500 W", "beim Rendern, geschätzt"],
+["Pflicht", "Sicherung", "gehört zur Liste"]
+]} />
+
 ## Anforderungen {#anforderungen}
 
 Videoschnitt in 4K, 3D, große Fotobestände, Softwareentwicklung mit virtuellen Maschinen. Zeit ist hier Geld: Wartet man täglich zehn Minuten weniger, lohnt sich ein teureres Teil schnell. Was wie stark hilft, hängt vom Programm ab:
@@ -30,6 +37,14 @@ Videoschnitt in 4K, 3D, große Fotobestände, Softwareentwicklung mit virtuellen
 | 3D-Rendering auf der CPU | viele Kerne | Kühlung |
 | Fotobearbeitung | schnelle Einzelkerne, RAM | SSD |
 | Kompilieren, virtuelle Maschinen | viele Kerne, RAM | SSD |
+
+<Matrix title="Was welche Arbeit beschleunigt" corner="Arbeit" cols={["Mehr Kerne", "Stärkere Grafikkarte", "Mehr RAM", "Schnelle zweite SSD"]} rows={[
+["Videoexport", "ja", "ja", "teils", "teils"],
+["Flüssige Vorschau im Schnitt", "teils", "ja", "ja", "ja"],
+["Rendern in 3D auf der Grafikkarte", "nein", "ja", "teils", "nein"],
+["Fotos im Stapel entwickeln", "ja", "teils", "ja", "teils"],
+["Kompilieren, virtuelle Maschinen", "ja", "nein", "ja", "teils"]
+]} note="Welche Hardware dein Programm tatsächlich nutzt, steht in dessen Systemempfehlungen." />
 
 ## Teileliste und Begründung {#teileliste-und-begruendung}
 
@@ -53,6 +68,14 @@ Plan eine externe Festplatte und einen zweiten Ort für Kopien ein. Ein verloren
 </AlertContent>
 </Alert>
 
+<Example title="Der Export, der nicht schneller wurde">
+
+Ein Schnittrechner bekommt einen Prozessor mit doppelt so vielen Kernen. Der Export dauert fast genauso lange wie vorher.
+
+Quellmaterial, Zwischendateien und Zieldatei lagen auf derselben, fast vollen SSD. Das Laufwerk war das Limit. Eine zweite SSD nur für Zwischendateien verkürzte den Export um ein Drittel. Miss nach, was bei deiner Arbeit wirklich ausgelastet ist, bevor du aufrüstest.
+
+</Example>
+
 ## Sinnvolle Erweiterungen {#sinnvolle-erweiterungen}
 
 - **Zweite SSD** für Zwischendateien. Getrennte Laufwerke für Quelle und Cache beschleunigen den Schnitt.
@@ -62,3 +85,9 @@ Plan eine externe Festplatte und einen zweiten Ort für Kopien ein. Ein verloren
 <Checklist id="kreativ" title="Vor dem Kauf im eigenen Programm messen" items={["Task-Manager beim Export offen: Was ist ausgelastet?", "RAM-Verbrauch beim größten Projekt notiert", "Nachgesehen, welche Grafikkarten das Programm unterstützt", "Größe der laufenden Projekte addiert"]} />
 
 Wie Kerne und Cache zusammenspielen, erklärt [Prozessor (CPU)](/grundlagen/komponenten/prozessor/).
+
+<Faq items={[
+["Brauche ich eine Workstation-Grafikkarte?", "Für die allermeisten Programme nicht. Normale Karten rechnen genauso schnell. Workstation-Modelle lohnen sich nur, wenn eine Software sie ausdrücklich verlangt."],
+["64 oder 128 GB RAM?", "Schau im Taskmanager nach, wie viel deine größten Projekte heute belegen, und plan das Anderthalbfache ein. Mehr bleibt ungenutzt."],
+["Wie sichere ich sinnvoll?", "Drei Kopien, zwei verschiedene Medien, eine davon außer Haus. Automatisch, sonst passiert es nicht."]
+]} />

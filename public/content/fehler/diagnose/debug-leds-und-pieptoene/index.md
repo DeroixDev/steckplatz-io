@@ -10,6 +10,13 @@ related:
 
 Bevor ein Bild erscheint, prüft das Mainboard nacheinander CPU, Speicher, Grafik und Laufwerk. Das heißt <GlossaryTooltip termKey="post">POST</GlossaryTooltip>. Bleibt es an einer Stelle hängen, zeigt es dir, wo.
 
+<Facts items={[
+["Wo", "Rechter Rand des Boards", "beim breiten Stromstecker"],
+["Reihenfolge", "CPU, RAM, Grafik, Laufwerk", "von oben nach unten"],
+["Normal", "Alle gehen aus", "nach wenigen Sekunden"],
+["Fehler", "Eine bleibt an", "sie nennt die Station"]
+]} />
+
 ## Die vier Status-LEDs {#die-vier-status-leds}
 
 Sie sitzen meist am rechten Rand, in der Nähe des 24-poligen Steckers. Beim Start leuchten sie kurz nacheinander auf. Entscheidend ist die, die **dauerhaft** anbleibt.
@@ -25,6 +32,13 @@ Nach einem Umbau oder BIOS-Reset trainiert das Board den Speicher. Bei DDR5 blei
 </AlertContent>
 </Alert>
 
+<Tabs title="Was du bei welcher LED prüfst" tabs={[
+["CPU", ["Beide Stromstecker oben am Board eingerastet?", "Kennt das BIOS den Prozessor? Supportliste prüfen", "Prozessor herausnehmen, Sockel im Licht auf verbogene Kontakte ansehen", "Kühler zu fest oder schief angezogen?"]],
+["DRAM", ["Beim ersten Start bis zu fünf Minuten warten", "Riegel herausnehmen und kräftig neu einsetzen", "Nur einen Riegel im zweiten Slot von der CPU aus testen", "BIOS zurücksetzen, wenn zuvor ein Profil aktiviert wurde"]],
+["VGA", ["Monitorkabel an der Grafikkarte, nicht am Board?", "Stromstecker der Karte vollständig eingerastet?", "Karte herausnehmen und neu einsetzen, bis der Riegel am Slot klickt", "Anderes Kabel und anderen Eingang am Monitor probieren"]],
+["BOOT", ["Wird die SSD im BIOS angezeigt?", "Ist überhaupt schon ein Betriebssystem installiert? Ohne leuchtet diese LED zu Recht", "Startreihenfolge im BIOS prüfen", "SSD neu einsetzen, anderen M.2-Slot probieren"]]
+]} />
+
 ## Zweistellige Codes {#zweistellige-codes}
 
 Teurere Boards haben eine kleine Anzeige mit zwei Zeichen. Die Liste steht hinten im Handbuch. Bei vielen Boards mit AMI-BIOS bedeuten diese Bereiche:
@@ -38,6 +52,14 @@ Teurere Boards haben eine kleine Anzeige mit zwei Zeichen. Die Liste steht hinte
 | AA | Windows übernimmt | Alles in Ordnung |
 
 Nach dem Start zeigen viele Boards an derselben Stelle die CPU-Temperatur. Eine 45 ist dann kein Fehlercode.
+
+<Example title="Drei Minuten Geduld">
+
+Ein frisch gebauter PC zeigt kein Bild, die gelbe LED für den Speicher leuchtet. Nach dreißig Sekunden wird ausgeschaltet, der RAM umgesteckt, wieder eingeschaltet. Dasselbe. Nach dem fünften Versuch landet der Speicher in der Reklamation.
+
+Der Ersatz verhält sich genauso. Diesmal bleibt der PC einfach an. Nach knapp drei Minuten erlischt die LED, das Bild erscheint. Das Board hatte den Speicher ausgemessen, und jedes Ausschalten hatte den Vorgang von vorn beginnen lassen.
+
+</Example>
 
 ## Pieptöne {#pieptoene}
 
@@ -57,3 +79,12 @@ Dafür braucht es einen kleinen Lautsprecher am Frontpanel-Anschluss. Den liefer
 ]} />
 
 Die nächsten Schritte stehen unter [PC geht nicht an](/fehler/startprobleme/pc-geht-nicht-an/) und [PC läuft, aber kein Bild](/fehler/startprobleme/kein-bild/).
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Mein Board hat keine LEDs. Was dann?", "Dann hilft ein kleiner Lautsprecher für den Frontpanel-Anschluss, er kostet wenige Euro. Ohne beides bleibt das Ausschlussverfahren mit dem Minimalsystem."],
+["Die LEDs wechseln ständig durch. Ist das ein Fehler?", "Kurzes Durchlaufen ist der normale Selbsttest. Wiederholt sich die Folge endlos, startet das Board immer wieder neu, siehe Bootschleife."],
+["Eine weiße LED leuchtet dauerhaft, aber der PC läuft.", "Bei manchen Boards bleibt die letzte LED an, solange kein Betriebssystem gefunden wurde, oder sie zeigt nur an, dass Strom anliegt. Das Handbuch nennt die Bedeutung."],
+["Kann ich mich auf die LED verlassen?", "Sie nennt die Station, an der es hakt, nicht immer das schuldige Teil. Eine CPU-LED kann auch ein fehlender Stromstecker sein."]
+]} />

@@ -32,6 +32,18 @@ Schalte den PC aus oder zieh das Laufwerk ab. Jede Minute, die Windows weiterlä
 - Nicht formatieren, auch wenn Windows es vorschlägt.
 - Gerettetes immer auf ein **anderes** Laufwerk speichern.
 
+<Matrix title="Wie die Aussichten stehen" corner="Was passiert ist" cols={["Selbst machbar", "Aussicht"]} rows={[
+["Windows startet nicht, Laufwerk ist gesund", "ja", "sehr gut"],
+["Versehentlich gelöscht, Festplatte", "ja", "gut, wenn sofort gestoppt"],
+["Versehentlich gelöscht, SSD", "teils", "schlecht, oft nach Minuten weg"],
+["Schnell formatiert, Festplatte", "ja", "gut"],
+["Laufwerk meldet Fehler, wird aber erkannt", "teils", "mittel, zuerst ein Abbild ziehen"],
+["Festplatte klackert oder läuft nicht an", "nein", "nur im Labor"],
+["SSD wird gar nicht mehr erkannt", "nein", "schwierig, auch im Labor"]
+]} />
+
+SSDs sind hier der Sonderfall. Sie räumen gelöschte Bereiche von selbst auf, damit sie schnell bleiben. Was auf einer Festplatte noch tagelang wiederherstellbar wäre, ist auf einer SSD oft nach Minuten endgültig überschrieben.
+
 ## Abbild erstellen {#abbild-erstellen}
 
 Profis arbeiten nie am Original. Sie kopieren das ganze Laufwerk Bit für Bit und suchen danach in der Kopie. Das kannst du auch.
@@ -68,3 +80,26 @@ Bei mechanischen Geräuschen, nach Wasser oder Sturz und wenn das Laufwerk gar n
 <Checklist id="backup" title="Die 3-2-1-Regel" items={["Drei Kopien: das Original und zwei Sicherungen", "Zwei verschiedene Geräte, zum Beispiel SSD und externe Festplatte", "Eine davon außer Haus oder in der Cloud", "Externe Platte nach der Sicherung abgezogen, schützt vor Verschlüsselungstrojanern", "Einmal ausprobiert, ob sich die Sicherung wirklich zurückspielen lässt"]} />
 
 Wie du den Zustand eines Laufwerks rechtzeitig erkennst, steht unter [SSD prüfen](/fehler/diagnose/diagnose-tools/#ssd-pruefen). Ist nur der Anschluss schuld, hilft [SSD wird nicht erkannt](/fehler/startprobleme/laufwerk-nicht-erkannt/).
+
+<Example title="Der zweite Versuch war einer zu viel">
+
+Eine Festplatte mit Familienfotos wird plötzlich sehr langsam und klickt leise. Ein Rettungsprogramm läuft die ganze Nacht direkt auf der Platte, bricht ab und wird neu gestartet. Am nächsten Morgen wird die Platte nicht mehr erkannt.
+
+Jede Stunde Betrieb hatte den Schaden vergrößert. Ein Labor konnte noch einen Teil retten. Mit sofortigem Ausschalten wären es fast alle Daten gewesen. Bei Geräuschen gilt: Strom weg, und zwar gleich.
+
+</Example>
+
+<Myths items={[
+["Die Festplatte ins Gefrierfach legen hilft", "falsch", "Kondenswasser im Inneren richtet beim nächsten Start weiteren Schaden an. Der Trick stammt aus einer Zeit ganz anderer Technik."],
+["Die Datenträgerprüfung von Windows repariert das Laufwerk", "falsch", "Sie repariert das Dateisystem und überschreibt dabei, was noch zu retten wäre. Bei einem kranken Laufwerk ist sie das Falsche."],
+["Ein Spiegel aus zwei Laufwerken ist eine Sicherung", "falsch", "Er schützt vor dem Ausfall eines Laufwerks. Gelöschte Dateien, Schadsoftware und Überspannung treffen beide gleichzeitig."],
+["Daten in der Cloud sind automatisch gesichert", "teils", "Ein Abgleich überträgt auch das Löschen. Erst ein Dienst mit Versionen oder Papierkorb über Wochen ist eine Sicherung."]
+]} />
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Was kostet eine professionelle Rettung?", "Seriöse Labore nennen nach einer Diagnose einen Festpreis. Rechne mit einem dreistelligen Betrag, bei mechanischen Schäden mit deutlich mehr. Bezahlt wird üblicherweise nur bei Erfolg."],
+["Woran erkenne ich ein seriöses Labor?", "Eigener Reinraum, schriftliches Angebot nach der Diagnose, keine Vorkasse für die Rettung selbst, vollständige Liste der geretteten Dateien vor der Zahlung."],
+["Kann ich das Laufwerk danach weiter benutzen?", "Nein. Ein Laufwerk, das einmal Daten verloren hat, bekommt keine zweite Chance."]
+]} />

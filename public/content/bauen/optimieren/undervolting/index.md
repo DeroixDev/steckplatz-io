@@ -10,6 +10,13 @@ related:
 
 ## Warum es funktioniert {#warum-es-funktioniert}
 
+<Facts items={[
+["Dauer", "1 bis 2 Stunden", "mit Testen"],
+["Gewinn", "Kühler und leiser", "bei gleicher Leistung"],
+["Risiko", "Abstürze beim Testen", "keine Schäden"],
+["Rückweg", "Ein Klick", "Standardwerte laden"]
+]} />
+
 Kein Chip gleicht dem anderen. Damit auch der schwächste stabil läuft, bekommen alle etwas mehr Spannung als nötig. Diese Reserve kannst du deinem Exemplar wieder abnehmen. Weil die Leistungsaufnahme ungefähr mit dem **Quadrat** der Spannung steigt, bringt schon wenig viel:
 
 <Diagram name="spannung" />
@@ -17,6 +24,13 @@ Kein Chip gleicht dem anderen. Damit auch der schwächste stabil läuft, bekomme
 Das Ergebnis: weniger Wärme, langsamere Lüfter, geringere Stromrechnung. Oft wird die Karte sogar etwas schneller, weil sie seltener an ihre Leistungsgrenze stößt.
 
 <Bars title="Typische Größenordnung bei einer Grafikkarte" unit=" %" max={100} rows={[["Leistungsaufnahme", 80, "15 bis 25 Prozent weniger"], ["FPS", 98, "0 bis 3 Prozent weniger"]]} note="Werkseinstellung gleich 100 Prozent. Erfahrungswerte, jeder Chip verhält sich anders." />
+
+<Myths items={[
+["Weniger Spannung schadet dem Chip", "falsch", "Es ist umgekehrt: Weniger Spannung und weniger Wärme schonen ihn. Im schlimmsten Fall rechnet er falsch und der PC stürzt ab."],
+["Undervolting kostet Leistung", "teils", "Richtig gemacht nicht. Oft steigt sie sogar, weil der Chip nicht mehr an sein Temperaturlimit stößt. Ein reines Leistungslimit kostet dagegen ein paar Prozent."],
+["Jede Karte verträgt dieselben Werte", "falsch", "Jeder Chip ist ein Einzelstück. Werte aus Foren sind ein Startpunkt, deine Grenze findest du nur durch Testen."],
+["Die Garantie ist danach weg", "teils", "Einstellungen in den Programmen der Hersteller sind unkritisch und hinterlassen keine Spuren. Lies trotzdem die Bedingungen deines Herstellers."]
+]} />
 
 ## GPU undervolten {#gpu-undervolten}
 
@@ -47,3 +61,19 @@ Der Takt stimmt, aber die Spannung reicht nicht: Dann stürzt der PC ab. Das sch
 ]} />
 
 Das Werkzeug dafür steht unter [Stabilität und Temperaturen testen](/bauen/erster-start/stabilitaetstest/). Vergiss das Undervolting nicht, wenn Wochen später ein Spiel abstürzt: Setz es zuerst zurück, bevor du [anderswo suchst](/fehler/abstuerze/spiele-stuerzen-ab/).
+
+<Example title="Zwanzig Grad und ein Staubsauger weniger">
+
+Eine Grafikkarte der Oberklasse läuft im Spiel bei 83 Grad, die Lüfter drehen mit über 2.000 Umdrehungen. Mit einer von Hand gesetzten Spannungskurve und unveränderter Bildrate sinkt die Leistungsaufnahme um rund 70 Watt.
+
+Die Temperatur fiel auf unter 70 Grad, die Lüfter auf 1.300 Umdrehungen. Der Aufwand: ein Nachmittag. Das ist die mit Abstand günstigste Art, einen PC leiser zu machen.
+
+</Example>
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Woran merke ich, dass ich zu weit gegangen bin?", "Absturz des Spiels, Bildfehler, ein Treiber, der sich neu startet, oder ein Neustart des PCs. Dann eine Stufe zurück."],
+["Bleiben die Einstellungen nach einem Neustart erhalten?", "Im BIOS ja. In Programmen für die Grafikkarte musst du das Profil speichern und beim Start laden lassen."],
+["Lohnt sich das auch bei sparsamen Teilen?", "Weniger. Den größten Effekt hat es bei Grafikkarten und Prozessoren mit hoher Leistungsaufnahme und in kleinen Gehäusen."]
+]} />

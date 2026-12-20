@@ -29,6 +29,18 @@ Stand Dezember 2026 sind diese Chips die üblichen Kandidaten:
 
 Nvidia liegt bei aufwendigem Raytracing, in vielen Kreativprogrammen und knapp auch beim Upscaling vorn. AMD bietet in der Mittelklasse oft mehr <GlossaryTooltip termKey="vram">VRAM</GlossaryTooltip> fürs Geld. Intel ist mit Arc in den unteren Klassen eine ernsthafte Option, wenn deine Spiele gut darauf laufen.
 
+## Drei Hersteller, drei Schwerpunkte {#drei-hersteller-drei-schwerpunkte}
+
+Alle drei bauen Karten, mit denen sich gut spielen lässt. Sie setzen aber unterschiedliche Schwerpunkte, und je nach Preisklasse hat mal der eine, mal der andere das bessere Angebot.
+
+<Tabs note="Stand Dezember 2026. Die Abstände ändern sich mit jeder Generation und mit jedem Treiber." tabs={[
+["Nvidia", ["Vorn bei aufwendigem Raytracing", "Breiteste Unterstützung in Kreativprogrammen und bei KI-Anwendungen", "Upscaling in den meisten Spielen vorhanden", "In vielen Klassen teurer pro Bild und knapper beim VRAM"]],
+["AMD", ["Oft mehr VRAM und mehr Bildrate fürs Geld", "Stark in klassisch gerenderten Spielen", "Treiber unter Linux sehr gut eingebunden", "Bei sehr aufwendigem Raytracing meist dahinter"]],
+["Intel", ["Angebote vor allem in der Einstiegs- und unteren Mittelklasse", "Viel VRAM für den Preis", "Treiber deutlich gereift, bei älteren Spielen gelegentlich noch schwächer", "Braucht ein halbwegs aktuelles System, um die volle Leistung zu zeigen"]]
+]} />
+
+Entscheide nach Tests in deinen Spielen und in deiner Auflösung, nicht nach der Farbe auf dem Karton.
+
 ## FPS pro Euro {#fps-pro-euro}
 
 <Calc kind="fps-euro" />
@@ -59,3 +71,15 @@ Der Chip ist bei allen gleich. Bezahlt wird beim teuren Modell ein größerer K�
 ]} />
 
 Das Netzteil gehört in die Rechnung. Ob deins reicht, klärst du mit dem Rechner unter [Netzteil](/grundlagen/komponenten/netzteil/).
+
+<Rule text="Erst der Chip, dann der Preis, dann die Lautstärke im Test. Der Name des Kartenherstellers kommt zuletzt." />
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Lohnt sich eine Karte der vorherigen Generation?", "Wenn sie neu deutlich günstiger ist und genug VRAM hat, ja. Achte darauf, dass die aktuellen Upscaling-Techniken auf ihr laufen."],
+["Wie lange hält eine Grafikkarte?", "Technisch viele Jahre. Bei der Leistung reicht eine Mittelklassekarte meist vier bis fünf Jahre, wenn du die Details nach und nach senkst."],
+["Soll ich gebraucht kaufen?", "Bei Grafikkarten ist das Sparpotenzial am größten. Worauf du achten musst, steht unter Gebraucht kaufen."],
+["Was ist der Unterschied zwischen Ti, Super und XT?", "Zusätze für stärkere Varianten innerhalb einer Stufe. Wie groß der Abstand ist, sagt nur ein Test. Manchmal ist es eine halbe Klasse, manchmal nur wenige Prozent."],
+["Brauche ich für die neue Karte ein neues Netzteil?", "Prüf zwei Dinge: die Leistung auf der 12-Volt-Schiene und die passenden Stecker. Der Netzteilrechner im Artikel zum Netzteil hilft."]
+]} />

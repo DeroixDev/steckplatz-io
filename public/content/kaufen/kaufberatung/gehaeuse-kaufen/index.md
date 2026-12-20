@@ -33,6 +33,13 @@ Nichts beeinflusst die Temperaturen so stark wie die Front. Schalt die Lüfter e
 
 Rechne die Lüfter mit. Ein Gehäuse für 70 Euro mit drei guten Lüftern ist billiger als eines für 60 Euro mit einem einzigen.
 
+<Matrix title="Bauarten im Vergleich" corner="Bauart" cols={["Kühlung", "Leise unter Last", "Einfacher Bau", "Wenig Staub"]} rows={[
+["Tower mit Gitterfront", "ja", "ja", "ja", "teils"],
+["Panorama mit zwei Glasseiten", "teils", "teils", "ja", "teils"],
+["Gedämmter Tower", "teils", "teils", "ja", "ja"],
+["Kompaktgehäuse", "teils", "nein", "nein", "teils"]
+]} note="Tendenzen. Einzelne Modelle weichen in beide Richtungen ab, deshalb zählt am Ende ein Test." />
+
 ## Details, die beim Bauen helfen {#details-die-beim-bauen-helfen}
 
 <Checklist id="gehaeuse-kauf" title="Darüber freust du dich beim Einbau" items={[
@@ -47,3 +54,20 @@ Rechne die Lüfter mit. Ein Gehäuse für 70 Euro mit drei guten Lüftern ist bi
 ]} />
 
 Videos vom Einbau verraten mehr als Produktfotos. Achte darauf, ob die Person flucht, wenn sie die Kabel verlegt.
+
+<Example title="Der Karton ohne Lüfter">
+
+Ein günstiges Gehäuse sieht auf den Fotos gut aus und hat eine Gitterfront. Nach dem Zusammenbau werden CPU und Grafikkarte sehr heiß. Im Gehäuse sitzt ein einziger Lüfter hinten.
+
+Die Front war für drei Lüfter vorbereitet, geliefert wurde keiner. Mit zwei nachgekauften Lüftern lagen die Temperaturen im normalen Bereich. Lies den Lieferumfang und rechne fehlende Lüfter auf den Preis.
+
+</Example>
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Glas oder geschlossenes Seitenteil?", "Glas ändert an den Temperaturen fast nichts, solange die Front offen ist. Es ist schwerer und zeigt jeden Kabelsalat. Entscheide nach Geschmack."],
+["Wie viele Lüfter sollten dabei sein?", "Zwei vorn und einer hinten sind eine gute Grundausstattung. Alles darüber bringt wenig."],
+["Sind die mitgelieferten Lüfter gut genug?", "Bei Markengehäusen meist ja. Bei sehr günstigen Modellen sind sie oft laut und nur über drei Pins angeschlossen."],
+["Kann ich mein altes Gehäuse behalten?", "Wenn Board, Karte und Kühler hineinpassen und die Front Luft durchlässt, spricht nichts dagegen. Neue Staubfilter und Lüfter wirken oft Wunder."]
+]} />

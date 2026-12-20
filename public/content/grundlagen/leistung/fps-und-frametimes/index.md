@@ -28,6 +28,19 @@ Die letzte Spalte zeigt, warum der Sprung von 30 auf 60 so viel mehr bringt als 
 
 Damit einzelne Hänger nicht im Durchschnitt verschwinden, geben Tests **1%-Lows** an. Dafür schaut man nur auf das langsamste Prozent aller Bilder. Liegt der Durchschnitt bei 120 und das 1%-Low bei 90, läuft es rund. Bei 120 und 35 ruckelt es, obwohl derselbe Durchschnitt danebensteht.
 
+## Wie viele FPS du brauchst {#wie-viele-fps-du-brauchst}
+
+Das hängt vom Spiel ab und davon, wie du spielst. Ein Rundenstrategiespiel fühlt sich mit 40 FPS gut an, ein schneller Shooter mit 60 schon träge.
+
+<Scale title="Bildrate einordnen" unit=" FPS" max={240} zones={[
+[30, "zäh, nur für sehr ruhige Spiele", "bad"],
+[60, "spielbar, bei Einzelspielertiteln in Ordnung", "warn"],
+[120, "flüssig, für die meisten das Ziel", "good"],
+[240, "Vorteil vor allem in schnellen Mehrspielertiteln", "ok"]
+]} marks={[[60, "Einfacher Büromonitor"], [144, "Verbreiteter Gaming-Monitor"]]} />
+
+Mehr Bilder, als der Monitor zeigen kann, sind nicht ganz nutzlos. Die Eingabe wird trotzdem häufiger abgefragt, die Steuerung fühlt sich direkter an. Der Effekt ist aber klein. Das Geld ist in einem Monitor mit höherer Bildrate besser angelegt, siehe [Monitor kaufen](/kaufen/kaufberatung/monitor-kaufen/).
+
 ## Frametimes messen {#frametimes-messen}
 
 <Flow title="So misst du selbst" steps={[
@@ -51,3 +64,20 @@ Als Faustregel mit FreeSync oder G-Sync: **drei bis fünf FPS unter der Bildrate
 ]} />
 
 Was dein Monitor davon zeigen kann, steht unter [Monitor kaufen](/kaufen/kaufberatung/monitor-kaufen/).
+
+<Example title="140 FPS und trotzdem unruhig">
+
+Ein Spiel zeigt im Schnitt 140 FPS, fühlt sich aber schlechter an als ein anderes mit 90. Der Frametime-Graph zeigt alle paar Sekunden eine Nadel bis 40 Millisekunden.
+
+Der Durchschnitt hat die Hänger versteckt. Die 1%-Lows lagen bei 35 FPS. Ursache war ein voller VRAM. Nach einer Stufe weniger Texturqualität verschwanden die Nadeln, der Durchschnitt blieb gleich.
+
+</Example>
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Sieht das Auge überhaupt mehr als 60 Bilder?", "Ja. Das Auge arbeitet nicht in Einzelbildern. Bewegungen wirken bei 120 Hertz sichtbar schärfer und ruhiger als bei 60. Der Unterschied von 144 auf 240 ist deutlich kleiner."],
+["Was sind 0,1%-Lows?", "Der Durchschnitt des langsamsten Tausendstels aller Bilder. Sie zeigen seltene, harte Hänger und schwanken zwischen Messungen stark."],
+["Warum zeigt das Spiel 300 FPS, obwohl mein Monitor 144 Hertz hat?", "Die Grafikkarte rechnet so viele Bilder, wie sie kann. Der Monitor zeigt davon nur einen Teil. Ohne Synchronisation entstehen dabei Risse im Bild."],
+["Ist VSync noch sinnvoll?", "Zusammen mit variabler Bildrate und einem FPS-Limit knapp unter der Bildwiederholrate ja. Allein erhöht es die Verzögerung spürbar."]
+]} />

@@ -10,6 +10,13 @@ related:
 
 Ein PC, der am Desktop läuft, ist noch nicht stabil. Fehler zeigen sich unter Last, und zwar lieber heute in einem Test als in drei Wochen mitten im Spiel. Plan dafür einen Abend ein, das meiste läuft von allein.
 
+<Facts items={[
+["Dauer", "Ein Abend", "das meiste läuft von allein"],
+["Kosten", "Keine", "alle Programme sind frei"],
+["Wichtigster Test", "Arbeitsspeicher", "zuerst und am längsten"],
+["Bestanden, wenn", "Null Fehler", "ein einziger ist einer zu viel"]
+]} />
+
 ## Welche Tests sinnvoll sind {#welche-tests-sinnvoll-sind}
 
 | Teil | Programm | Dauer | Zeigt |
@@ -23,6 +30,15 @@ Ein PC, der am Desktop läuft, ist noch nicht stabil. Fehler zeigen sich unter L
 Fang mit dem RAM an. Fehler dort können Windows bei der Installation beschädigen und sehen später wie alles Mögliche aus.
 
 <Figure scene="chart" alt="Messwerte auf einem Monitor" />
+
+<Timeline title="Ein Testabend" note="Die Zeiten sind Mindestwerte. Wer übertaktet, testet länger." items={[
+["Start", "Sensoren öffnen", "HWiNFO im Sensormodus starten und laufen lassen. Raumtemperatur merken."],
+["1 bis 2 Stunden", "Arbeitsspeicher", "Speichertest über alle Riegel. Du kannst währenddessen etwas anderes tun, aber nicht am PC."],
+["20 Minuten", "Prozessor", "Volllast auf allen Kernen. Temperatur und Takt beobachten."],
+["20 Minuten", "Grafikkarte", "Fordernder Benchmark in Schleife. Auf Bildfehler und Temperatur achten."],
+["30 Minuten", "Alles zusammen", "Ein aufwendiges Spiel. Erst jetzt heizen CPU und Karte gemeinsam das Gehäuse auf."],
+["Zum Schluss", "Werte notieren", "Höchsttemperaturen und Benchmarkergebnis aufschreiben. Sie sind dein Vergleich für später."]
+]} />
 
 ## Werte beobachten {#werte-beobachten}
 
@@ -47,3 +63,20 @@ Lass nebenher HWiNFO laufen, nur mit den Sensoren. Diese Zeilen zählen:
 ]} />
 
 Vergleich dein Ergebnis in Cinebench oder 3DMark mit anderen PCs gleicher Ausstattung. Liegst du mehr als zehn Prozent darunter, stimmt etwas nicht: [Weniger Leistung als erwartet](/fehler/leistung-und-temperatur/weniger-leistung-als-erwartet/). Weitere Programme listet [Diagnose-Tools](/fehler/diagnose/diagnose-tools/).
+
+<Example title="Stabil in jedem Test, nur nicht in einem Spiel">
+
+Ein Rechner besteht jeden Benchmark. In einem bestimmten Spiel stürzt er nach einer halben Stunde ab, jedes Mal ohne Fehlermeldung.
+
+Ein langer Speichertest fand nach vierzig Minuten einen einzelnen Fehler. Das Speicherprofil war für das Board knapp zu scharf. Eine Stufe weniger Takt, und das Spiel lief. Kurze Tests finden grobe Fehler, seltene zeigen sich nur über die Zeit.
+
+</Example>
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Sind solche Tests schädlich?", "Nein. Sie erzeugen Last, für die die Teile gebaut sind. Die Schutzmechanismen greifen, bevor etwas zu heiß wird."],
+["Meine CPU erreicht im Test über 90 Grad. Ist das ein Fehler?", "Bei Volllast auf allen Kernen ist das bei vielen aktuellen Modellen normal. Wichtig ist, dass der Takt dabei nicht einbricht und die Werte im Spiel deutlich niedriger liegen."],
+["Wie oft sollte ich testen?", "Nach dem Bau, nach jedem BIOS-Update mit neuen Speichereinstellungen und nach jedem Hardwaretausch. Sonst nur bei Problemen."],
+["Der Test bricht mit einem Fehler ab. Was jetzt?", "Zuerst das Speicherprofil ausschalten und wiederholen. Ist der Fehler weg, lag es am Profil. Bleibt er, Riegel einzeln testen."]
+]} />

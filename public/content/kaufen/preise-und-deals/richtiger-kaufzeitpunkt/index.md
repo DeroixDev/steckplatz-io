@@ -36,6 +36,15 @@ Normalerweise fallen Hardwarepreise nach dem Start langsam ab. Seit Ende 2025 gi
 | Januar, Februar | Ruhig, dafür Vorstellungen auf der CES | Manchmal |
 | Sommer | Wenig Nachfrage | In normalen Jahren ja |
 
+<Timeline title="Das Hardwarejahr im Überblick" note="Übliches Muster der letzten Jahre. Engpässe können es jederzeit überlagern." items={[
+["Januar", "Messe und Ankündigungen", "Zur CES in Las Vegas zeigen die Hersteller, was im ersten Halbjahr kommt. Kaufen kann man davon meist noch nichts."],
+["Frühjahr", "Neue Modelle kommen an", "Angekündigte Teile erreichen den Handel, oft zunächst knapp und über der Preisempfehlung."],
+["Frühsommer", "Zweite Messe", "Zur Computex folgen Boards, Gehäuse und Kühler. Im Sommer ist die Nachfrage niedrig, die Preise sind oft ruhig."],
+["Herbst", "Große Neuvorstellungen", "Neue Prozessoren und Grafikkarten starten gern vor dem Weihnachtsgeschäft. Vorgänger werden abverkauft."],
+["Ende November", "Aktionswochen", "Viele echte Angebote, aber auch viele aufgeblasene Streichpreise. Ein Preisalarm trennt beides."],
+["Dezember", "Lager leeren sich", "Beliebte Modelle werden knapp, Lieferzeiten länger."]
+]} />
+
 ## Vor und nach Neuvorstellungen {#vor-und-nach-neuvorstellungen}
 
 <Flow title="So läuft es meist ab" steps={[
@@ -47,6 +56,14 @@ Normalerweise fallen Hardwarepreise nach dem Start langsam ab. Seit Ende 2025 gi
 
 Für 2027 werden neue Desktop-Prozessoren von AMD und Intel erwartet. Genaue Termine gibt es nicht. Auf ein Gerücht zu warten ist keine Strategie.
 
+<Example title="Drei Monate gewartet, mehr bezahlt">
+
+Jemand verschiebt den Kauf einer Grafikkarte, weil der Nachfolger angekündigt ist. Der Nachfolger kommt, ist in den ersten Wochen kaum lieferbar und kostet deutlich mehr als die Preisempfehlung. Das alte Modell ist inzwischen ausverkauft.
+
+Warten lohnt sich, wenn der Termin nah und sicher ist und du so lange gut mit dem alten Rechner auskommst. Als Strategie ohne Enddatum kostet es vor allem Zeit, in der du nicht spielst.
+
+</Example>
+
 ## Kaufen trotz hoher Preise {#kaufen-trotz-hoher-preise}
 
 - **Plattform wählen, die weiterlebt.** Auf <GlossaryTooltip termKey="am5">AM5</GlossaryTooltip> kannst du klein anfangen und später nur die CPU tauschen.
@@ -55,3 +72,12 @@ Für 2027 werden neue Desktop-Prozessoren von AMD und Intel erwartet. Genaue Ter
 - **Komplett-PC gegenrechnen.** Hersteller haben Speicher teils günstiger eingekauft.
 
 Aktuelle Meldungen und Prognosen sammelt die Seite [Preisentwicklung](/preise/). Marktforscher erwarten bei Speicher derzeit frühestens Ende 2027 Entspannung. Auf so lange Sicht lagen Prognosen allerdings oft daneben. Wie du ein Angebot prüfst, steht unter [Echte Deals und falsche Rabatte](/kaufen/preise-und-deals/deals-erkennen/).
+
+<Myths items={[
+["Hardware wird mit der Zeit immer billiger", "teils", "Über Jahre ja. Über Monate können Engpässe bei Speicherchips die Preise deutlich steigen lassen, so wie seit Ende 2025."],
+["In der Aktionswoche im November ist alles am günstigsten", "falsch", "Manche Teile sind es, andere waren im Sommer billiger. Der Preisverlauf zeigt es in zehn Sekunden."],
+["Kurz vor einer neuen Generation kauft man nie", "teils", "Ein stark reduzierter Vorgänger ist oft das beste Angebot des Jahres. Entscheidend ist der Preis, nicht das Alter."],
+["Wer wartet, bekommt immer mehr fürs Geld", "teils", "Stimmt, gilt aber endlos. Irgendwann musst du kaufen, um etwas davon zu haben."]
+]} />
+
+<Rule text="Kauf, wenn du den PC brauchst und der Preis im Verlauf nicht auffällig hoch ist. Beides zusammen ist der richtige Zeitpunkt." />

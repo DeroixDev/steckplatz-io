@@ -47,7 +47,7 @@ Ans Ende gehören `related` (drei Adressen, werden zu Karten) und, wo Fakten aus
 
 ### Bausteine für Artikel
 
-Sie liegen in `src/components/Article` und funktionieren in jedem Artikel ohne Import. Faustregel: mindestens zwei je Artikel.
+Sie liegen in `src/components/Article` und funktionieren in jedem Artikel ohne Import. Faustregel: mindestens vier je Artikel.
 
 | Baustein                                                                 | Wofür                                                                                                   |
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
@@ -58,6 +58,25 @@ Sie liegen in `src/components/Article` und funktionieren in jedem Artikel ohne I
 | `<Checklist id="…" items={[…]} />`                                       | zum Abhaken, der Stand bleibt im Browser                                                                |
 | `<Flow steps={[…]} />`, `<Bars rows={[…]} />`, `<Compare sides={[…]} />` | Ablauf, Balken, Gegenüberstellung                                                                       |
 | `<PartsList rows={[…]} note="…" />`                                      | Teileliste mit Preisen. Ohne belegten Preis `null` eintragen                                            |
+
+Seit Dezember 2026 gibt es zwölf weitere in `src/components/Article/more.tsx`. Sie sorgen dafür, dass nicht jeder Artikel gleich aufgebaut ist:
+
+| Baustein                                                                                        | Wofür                                                           |
+| ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `<Facts items={[["Dauer", "10 Minuten", "Zusatz"]]} />`                                         | Steckbrief am Anfang, vor allem in Bau- und Fehlerartikeln      |
+| `<Myths items={[["Behauptung", "falsch", "Erklärung"]]} />`                                     | Behauptungen zum Aufdecken. Urteil: `stimmt`, `teils`, `falsch` |
+| `<Faq items={[["Frage", "Antwort"]]} />`                                                        | aufklappbare Fragen am Ende                                     |
+| `<Scale unit=" °C" min={20} max={110} zones={[[60, "Name", "good"]]} marks={[[45, "Name"]]} />` | Skala mit Bereichen, Farben `good`, `ok`, `warn`, `bad`         |
+| `<Tabs tabs={[["Reiter", ["Zeile", "Zeile"]]]} />`                                              | derselbe Abschnitt je Hersteller oder Fall                      |
+| `<Timeline items={[["Wann", "Was", "Text"]]} />`                                                | Zeitleiste                                                      |
+| `<Path steps={["Menü", "Untermenü"]} value="Wert" />`                                           | Menüpfad in BIOS oder Windows                                   |
+| `<Matrix cols={["A", "B"]} rows={[["Zeile", "ja", "nein"]]} />`                                 | Raster mit `ja`, `nein`, `teils` oder freiem Text               |
+| `<Rule text="…" />`                                                                             | Merksatz in großer Schrift                                      |
+| `<Example title="…">…</Example>`                                                                | Fall aus der Praxis mit Auflösung                               |
+| `<Tiers pick="Mitte" items={[["Mitte", "für wen", ["Punkt"]]]} />`                              | Klassen nebeneinander, ohne Preise                              |
+| `<Causes items={[["Ursache", "oft", "Erkennungszeichen", "Abhilfe"]]} />`                       | Ursachen nach Häufigkeit: `oft`, `manchmal`, `selten`           |
+
+Als Richtwert hat jeder Artikel 500 bis 900 Wörter und vier bis sieben Bausteine, die sich von denen der Nachbarartikel unterscheiden.
 
 ### Illustrationen und Banner
 

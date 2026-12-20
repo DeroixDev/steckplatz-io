@@ -34,6 +34,19 @@ Deinen eigenen Sockel findest du ohne Aufschrauben heraus. Öffne den Task-Manag
 
 <Figure scene="cpu-unterseite" alt="Unterseite eines Prozessors mit Kontaktflächen" caption="Bei AM5 und Intel sitzen die Federn im Mainboard. Die CPU hat nur flache Kontakte." />
 
+### Wie lange ein Sockel lebt {#wie-lange-ein-sockel-lebt}
+
+Ein Sockel bestimmt nicht nur, was heute passt, sondern auch, was du in drei Jahren noch einsetzen kannst. Die beiden Hersteller gehen damit sehr unterschiedlich um.
+
+<Timeline title="Desktop-Sockel der letzten Jahre" note="Jahr der ersten Prozessoren für den Sockel." items={[
+["2017", "AMD AM4", "Lief über fünf Prozessorgenerationen. Viele Boards von damals nehmen nach einem BIOS-Update noch Prozessoren von 2022 auf."],
+["2021", "Intel LGA 1700", "Drei Generationen, DDR4 oder DDR5 je nach Board. Seit 2024 ohne Nachfolger auf diesem Sockel."],
+["2022", "AMD AM5", "Nur DDR5. AMD hat neue Prozessoren für diesen Sockel über mehrere Jahre zugesagt."],
+["2024", "Intel LGA 1851", "Sockel der Core-Ultra-Prozessoren, nur DDR5. Kühler für LGA 1700 passen weiter."]
+]} />
+
+Für die Planung heißt das: Bei AMD ist ein späterer Prozessortausch auf demselben Board realistisch. Bei Intel solltest du davon ausgehen, dass mit dem nächsten Prozessor auch ein neues Board fällig wird. Wie du das in die Kaufentscheidung einbeziehst, steht unter [Aufrüstbar planen](/kaufen/planung/aufruestbar-planen/).
+
 ## Was der Chipsatz festlegt {#was-der-chipsatz-festlegt}
 
 Der <GlossaryTooltip termKey="chipsatz">Chipsatz</GlossaryTooltip> bestimmt Zahl und Tempo der Anschlüsse und was du verstellen darfst.
@@ -46,6 +59,17 @@ Der <GlossaryTooltip termKey="chipsatz">Chipsatz</GlossaryTooltip> bestimmt Zahl
 | RAM-Profil nutzen | teilweise | ja | ja |
 
 Für die meisten PCs ist die Mittelklasse richtig. Die Oberklasse lohnt sich, wenn du viele schnelle SSDs, USB4 oder bei Intel das Übertakten brauchst. Welche Extras ihr Geld wert sind, steht unter [Mainboard kaufen](/kaufen/kaufberatung/mainboard-kaufen/).
+
+<Matrix title="Was welche Klasse erlaubt" corner="Chipsatz" cols={["CPU übertakten", "RAM-Profile", "Viele schnelle Anschlüsse"]} rows={[
+["AMD A-Reihe", "nein", "ja", "nein"],
+["AMD B-Reihe", "ja", "ja", "teils"],
+["AMD X-Reihe", "ja", "ja", "ja"],
+["Intel H-Reihe", "nein", "teils", "nein"],
+["Intel B-Reihe", "nein", "ja", "teils"],
+["Intel Z-Reihe", "ja", "ja", "ja"]
+]} note="Grobe Einordnung über mehrere Generationen. Bei Intel braucht das Übertakten zusätzlich eine CPU mit K im Namen." />
+
+Der Buchstabe sagt also mehr als die Zahl dahinter. Zwei Boards mit demselben Chipsatz können sich trotzdem stark unterscheiden, denn der Hersteller entscheidet, wie viele der möglichen Anschlüsse er tatsächlich verbaut.
 
 ## CPU-Supportliste prüfen {#cpu-supportliste-pruefen}
 
@@ -63,3 +87,14 @@ Jeder Hersteller führt für jedes Board eine Liste. So liest du sie:
 ]} />
 
 Der [PC-Planer](/planer/) prüft Sockel und RAM-Typ für dich. Die BIOS-Version musst du selbst nachsehen, weil sie sich laufend ändert.
+
+<Rule text="Erst der Sockel, dann das BIOS, dann der Chipsatz. In dieser Reihenfolge scheitert es auch." />
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Passt ein Kühler für den alten Sockel auf den neuen?", "Oft ja. AM5 nutzt dieselben Halterungen wie AM4, LGA 1851 dieselben wie LGA 1700. Für ältere Sockel bieten viele Kühlerhersteller Umrüstsätze an."],
+["Woran erkenne ich, ob die Kontakte im Sockel oder an der CPU sitzen?", "Bei allen aktuellen Desktop-Sockeln sitzen die federnden Kontakte im Sockel, die CPU hat nur flache Kontaktflächen. Bei AM4 war es umgekehrt, dort hat die CPU die Stifte."],
+["Kann ich eine CPU in den falschen Sockel zwingen?", "Mechanisch passt sie nicht. Kerben und Markierung verhindern es. Wer drückt, verbiegt Kontakte."],
+["Ist ein Board mit älterem Chipsatz ein schlechter Kauf?", "Nicht unbedingt. Sitzt derselbe Sockel darauf und ist das BIOS aktuell, läuft die neue CPU genauso schnell. Du verzichtest höchstens auf neuere Anschlüsse."]
+]} />

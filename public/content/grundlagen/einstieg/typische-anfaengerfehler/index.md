@@ -56,3 +56,27 @@ Der zweite Punkt ist der Klassiker. Ohne Strom für die CPU drehen die Lüfter, 
 **Zu viel Kraft.** Beim Sockelhebel und beim 24-poligen Stecker ist etwas Druck normal. Überall sonst gilt: Klemmt es, ist etwas falsch herum.
 
 **Zu viel Angst.** Eine winzige Menge Paste daneben, ein Fingerabdruck auf dem Metalldeckel, ein Kratzer am Gehäuse: alles egal. Wie du dich gegen Entladung schützt, steht unter [Arbeitsplatz und Schutz vor Entladung](/bauen/vorbereitung/arbeitsplatz-und-esd/).
+
+<Causes title="Der neue PC bleibt schwarz: die üblichen Verdächtigen" items={[
+["Stromstecker für die CPU fehlt", "oft", "Lüfter drehen, Beleuchtung an, aber kein Bild. Der Stecker sitzt oben links am Board und wird leicht übersehen.", "4+4-poliges Kabel mit der Aufschrift CPU einstecken, bis die Nase einrastet."],
+["RAM nicht ganz eingerastet", "oft", "Die RAM-LED auf dem Board leuchtet dauerhaft. Eine Seite des Riegels steht minimal höher.", "Riegel herausnehmen und mit beiden Daumen drücken, bis es deutlich klickt."],
+["Monitor am Mainboard statt an der Grafikkarte", "oft", "Alles läuft, das Bild bleibt schwarz oder zeigt nur das BIOS.", "Kabel in eine der waagerechten Buchsen weiter unten stecken."],
+["Schalter am Netzteil steht auf 0", "manchmal", "Es passiert überhaupt nichts, keine LED, kein Lüfter.", "Wippschalter auf der Rückseite auf I stellen."],
+["Frontpanel-Stecker falsch gesetzt", "manchmal", "Der Taster am Gehäuse tut nichts, das Board selbst hat Strom.", "Im Handbuch die beiden Stifte für den Power-Taster suchen. Die Polung ist beim Taster egal."]
+]} />
+
+## Fehler nach dem ersten Start {#fehler-nach-dem-ersten-start}
+
+Der PC läuft, Windows ist drauf, alles scheint fertig. Genau hier bleiben die meisten Rechner unter ihren Möglichkeiten, weil drei Einstellungen ab Werk falsch stehen.
+
+**Der RAM läuft im Schongang.** Ohne aktiviertes Profil taktet ein DDR5-6000-Kit mit 4800. Das kostet in Spielen spürbar Leistung. Ein Klick im BIOS behebt es, siehe [BIOS: die wichtigsten Einstellungen](/bauen/erster-start/bios-grundeinstellungen/).
+
+**Der Monitor läuft mit 60 Hertz.** Windows wählt beim ersten Anschließen oft die niedrigste Bildrate. Dein 144-Hertz-Monitor zeigt dann weniger als die Hälfte von dem, was er kann.
+
+<Path title="Bildwiederholrate in Windows 11 prüfen" steps={["Einstellungen", "System", "Bildschirm", "Erweiterte Anzeige", "Aktualisierungsrate auswählen"]} value="höchster angebotener Wert" note="Steht der Wert nicht zur Auswahl, liegt es meist am Kabel oder am Anschluss." />
+
+**Der Grafiktreiber fehlt.** Windows installiert einen Basistreiber, der ein Bild liefert, aber kaum Leistung. Den richtigen holst du direkt beim Hersteller des Chips. Die Reihenfolge steht unter [Treiber und Updates](/bauen/erster-start/treiber-und-updates/).
+
+<Rule text="Wenn etwas nicht passt, drück nicht fester. Schau nach, warum es nicht passt." />
+
+Die allermeisten Anfängerfehler kosten Zeit und kein Geld. Teuer wird es fast nur an zwei Stellen: bei verbogenen Kontakten im Sockel und bei vertauschten Netzteilkabeln. Beides vermeidest du, indem du dir für diese zwei Handgriffe bewusst Zeit nimmst.

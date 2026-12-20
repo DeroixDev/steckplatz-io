@@ -21,6 +21,19 @@ Das entscheidet das Mainboard, nicht du. Die Kerbe sitzt an unterschiedlichen St
 | Zwei Riegel | unproblematisch | unproblematisch |
 | Vier Riegel | meist unproblematisch | oft deutlich langsamer |
 
+## Wie hoch der Takt sein darf {#wie-hoch-der-takt-sein-darf}
+
+Auf der Packung steht, was der Speicher kann. Ob dein System das mitmacht, entscheiden Prozessor und Board. Jede Plattform hat einen Bereich, in dem praktisch jedes Kit läuft, und einen, in dem es zur Lotterie wird.
+
+<Scale title="DDR5-Datenrate einordnen" unit=" MT/s" min={4400} max={8400} note="Richtwerte für zwei Riegel. Mit vier Riegeln rutscht jede Grenze nach links." zones={[
+[5200, "Grundeinstellung, läuft immer", "ok"],
+[6400, "bester Gegenwert, läuft auf fast jedem Board", "good"],
+[7200, "braucht ein gutes Board und eine aktuelle CPU", "warn"],
+[8400, "nur mit ausgesuchter Hardware und Geduld", "bad"]
+]} />
+
+Der Zugewinn oberhalb des grünen Bereichs ist in Spielen klein, das Risiko für Abstürze steigt dagegen deutlich. Für die allermeisten PCs ist ein Kit mit 6000 MT/s und niedriger Latenz die vernünftige Wahl. Was die Zahlen im Detail bedeuten, erklärt [Arbeitsspeicher](/grundlagen/komponenten/arbeitsspeicher/).
+
 ## QVL richtig nutzen {#qvl-richtig-nutzen}
 
 Die <GlossaryTooltip termKey="qvl">QVL</GlossaryTooltip> ist eine Liste von Speicherkits, die der Boardhersteller getestet hat. Steht dein Kit drauf, ist das ein gutes Zeichen. Steht es nicht drauf, heißt das nur: nicht getestet.
@@ -55,3 +68,24 @@ Zwei Kanäle bleiben zwei Kanäle, auch mit vier Riegeln. Du bekommst mehr Kapaz
 ]} />
 
 Welcher Slot für welchen Riegel gedacht ist, zeigt [RAM einbauen](/bauen/zusammenbau/ram-einbauen/).
+
+## Wenn der Speicher zickt {#wenn-der-speicher-zickt}
+
+<Causes title="RAM macht Ärger: die üblichen Gründe" items={[
+["Profil ist für das System zu scharf", "oft", "Abstürze in Spielen, Bluescreens mit wechselnden Meldungen, Fehler im Speichertest.", "BIOS aktualisieren. Hilft das nicht, den Takt eine Stufe senken, etwa von 6400 auf 6000."],
+["Riegel in den falschen Slots", "oft", "Der PC startet, aber langsamer als erwartet, oder nur ein Riegel wird erkannt.", "Bei zwei Riegeln den zweiten und vierten Slot von der CPU aus nehmen."],
+["Speichertraining dauert lange", "manchmal", "Nach Änderungen bleibt das Bild bis zu mehreren Minuten schwarz, die RAM-LED leuchtet.", "Warten. Erst nach fünf Minuten ohne Bild eingreifen."],
+["Zwei verschiedene Kits gemischt", "manchmal", "Läuft mit Grundeinstellung, stürzt mit Profil ab.", "Profil aus lassen oder Takt von Hand senken. Besser ein einzelnes Kit in passender Größe."],
+["Defekter Riegel", "selten", "Fehler im Speichertest, die mit dem Riegel in einen anderen Slot wandern.", "Riegel einzeln testen und das Kit reklamieren."]
+]} />
+
+Einen Speichertest und was sein Ergebnis bedeutet, findest du unter [Stabilitätstest](/bauen/erster-start/stabilitaetstest/).
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Was bedeuten Single Rank und Dual Rank?", "Es beschreibt, wie die Speicherchips auf dem Riegel organisiert sind. Dual Rank ist bei gleicher Datenrate minimal schneller, aber anspruchsvoller für das Board. Beim Kauf musst du nicht darauf achten."],
+["Laufen Notebook-Riegel im Desktop?", "Nein. Notebooks nutzen die kürzere Bauform SO-DIMM. Nur sehr kleine PCs haben solche Slots."],
+["Was ist CUDIMM?", "DDR5-Riegel mit einem eigenen Taktbaustein. Er säubert das Signal und erlaubt sehr hohe Datenraten. Auf Plattformen ohne Unterstützung laufen sie wie normale Riegel."],
+["Kann zu viel RAM schaden?", "Nein, solange das Board die Menge unterstützt. Er bleibt dann einfach ungenutzt."]
+]} />

@@ -10,6 +10,13 @@ related:
 
 Beim Mainboard wird am meisten Geld für Dinge ausgegeben, die man nie benutzt. Mach deshalb eine Liste mit dem, was du wirklich brauchst, und kauf das günstigste Board, das alles abhakt.
 
+<Facts items={[
+["Anteil am Budget", "8 bis 12 %", "mehr bringt selten etwas"],
+["Erste Frage", "Welche Anschlüsse?", "nicht: welche Marke"],
+["Wirkung auf FPS", "Keine", "bei passender CPU"],
+["Vor dem Kauf", "Handbuch lesen", "als PDF beim Hersteller"]
+]} />
+
 ## Anschlüsse zählen {#anschluesse-zaehlen}
 
 <Checklist id="board" title="Was muss dein Board haben?" items={[
@@ -38,6 +45,20 @@ Die letzten beiden Punkte kosten kaum etwas und sparen im Ernstfall einen halben
 
 B850 ist im Kern ein aufgefrischtes B650. Ist ein B650-Board deutlich billiger und hat alles auf deiner Liste, nimm es. Gute B850-Boards mit WLAN lagen im November 2026 bei rund 170 Euro.
 
+## BIOS-Pflege und Hersteller {#bios-pflege-und-hersteller}
+
+Die vier großen Hersteller bauen in jeder Preisklasse gute und weniger gute Boards. Ein Blick auf die Support-Seite verrät mehr als das Logo: Wie viele BIOS-Versionen sind seit dem Erscheinen herausgekommen, und wie alt ist die letzte? Ein Board, das regelmäßig gepflegt wird, bekommt Fehlerkorrekturen, bessere Speicherkompatibilität und Unterstützung für neue Prozessoren.
+
+Die Bedienoberflächen unterscheiden sich im Aussehen, die wichtigen Einstellungen heißen überall ähnlich. Wo du was findest, zeigt [BIOS: die wichtigsten Einstellungen](/bauen/erster-start/bios-grundeinstellungen/).
+
+<Example title="Neue CPU, altes BIOS">
+
+Ein Board wird zusammen mit einem gerade erschienenen Prozessor bestellt. Der PC startet nicht, die CPU-LED leuchtet. Das Board lag ein halbes Jahr im Lager und kennt den Prozessor noch nicht.
+
+Weil das Board ein Update ohne CPU beherrscht, war die Sache in zehn Minuten erledigt: BIOS-Datei auf einen Stick, Stick in die markierte Buchse, Taste drücken. Ohne diese Funktion hätte es einen älteren Prozessor zum Ausleihen gebraucht. Wie das Update geht, steht unter [BIOS-Update](/bauen/erster-start/bios-update/).
+
+</Example>
+
 ## Teure Extras ohne Nutzen {#teure-extras-ohne-nutzen}
 
 - **18 Spannungsphasen** für eine CPU mit 100 Watt
@@ -52,3 +73,12 @@ B850 ist im Kern ein aufgefrischtes B650. Ist ein B650-Board deutlich billiger u
 ]} />
 
 Wie viel du überhaupt fürs Board einplanen solltest, zeigt [Budget sinnvoll aufteilen](/kaufen/planung/budget-aufteilen/). Prüf zum Schluss die [CPU-Supportliste](/grundlagen/kompatibilitaet/sockel-und-chipsatz/#cpu-supportliste-pruefen).
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Reichen zwei RAM-Slots?", "Für zwei Riegel ja, und mit zwei Slots läuft Speicher oft sogar etwas stabiler bei hohem Takt. Du verlierst nur die Möglichkeit, später zwei weitere dazuzustecken."],
+["Ist der Soundchip auf dem Board gut genug?", "Für Lautsprecher und normale Kopfhörer ja. Für hochohmige Kopfhörer oder Aufnahmen ist ein externes Gerät am USB-Anschluss die bessere Lösung als ein teureres Board."],
+["Brauche ich 2,5-Gigabit-LAN?", "Nur mit passendem Router oder Netzwerkspeicher. Für den Internetanschluss reicht Gigabit fast immer."],
+["Was bedeutet eine Revision im Namen?", "Eine überarbeitete Auflage desselben Boards. Achte bei BIOS-Dateien und Supportlisten darauf, die richtige Revision zu wählen."]
+]} />

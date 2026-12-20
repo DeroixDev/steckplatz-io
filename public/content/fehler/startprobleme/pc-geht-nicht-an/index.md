@@ -1,7 +1,7 @@
 ---
 title: "PC geht nicht an"
 description: "Keine LED, kein Lüfter, kein Geräusch."
-updated: 2026-12-19
+updated: 2026-12-20
 related:
   - /fehler/startprobleme/kein-bild/
   - /bauen/zusammenbau/frontpanel-anschliessen/
@@ -9,6 +9,13 @@ related:
 ---
 
 Kein Lüfter, kein Licht, kein Geräusch. Das klingt nach Totalschaden, ist aber oft der einfachste Fall: Irgendwo auf dem Weg von der Steckdose zum Board fehlt der Strom. Geh diesen Weg der Reihe nach ab.
+
+<Facts items={[
+["Meistens", "Strom oder Taster", "kein Totalschaden"],
+["Erste Prüfung", "Schalter am Netzteil", "und die Steckdosenleiste"],
+["Hinweis", "Leuchtet am Board etwas?", "dann kommt Strom an"],
+["Dauer", "15 Minuten", "vom Einfachen zum Aufwendigen"]
+]} />
 
 ## Strom bis zum Netzteil {#strom-bis-zum-netzteil}
 
@@ -18,6 +25,14 @@ Kein Lüfter, kein Licht, kein Geräusch. Das klingt nach Totalschaden, ist aber
 4. Hast du ein zweites Kabel? Viele Monitore nutzen das gleiche.
 
 Leuchtet am Board irgendetwas, kommt der Standby-Strom an. Dann liegt es eher am Taster als am Netzteil.
+
+<Causes items={[
+["Schalter am Netzteil oder an der Leiste aus", "oft", "Nichts leuchtet, auch nicht auf dem Board.", "Beide Schalter prüfen, andere Steckdose testen."],
+["Stecker des Einschalters sitzt falsch", "oft", "Das Board leuchtet, der Taster am Gehäuse bewirkt nichts.", "Pins mit dem Schraubendreher überbrücken, Stecker neu setzen."],
+["Stromstecker am Board nicht eingerastet", "manchmal", "Lüfter zucken kurz oder gar nicht.", "Breiten Stecker und CPU-Stecker lösen und neu eindrücken."],
+["Kurzschluss im Gehäuse", "manchmal", "Lüfter zucken und stoppen sofort. Außerhalb des Gehäuses läuft das Board.", "Lose Schraube, überzähligen Abstandshalter oder eingeklemmtes Kabel suchen."],
+["Netzteil defekt", "selten", "Auch mit überbrückten Pins und als Minimalsystem keine Reaktion.", "Mit einem zweiten Netzteil testen, reklamieren."]
+]} />
 
 ## Taster und Frontpanel {#taster-und-frontpanel}
 
@@ -58,3 +73,22 @@ Die Kondensatoren halten auch ohne Netzkabel eine gefährliche Spannung. Ein def
 
 </AlertContent>
 </Alert>
+
+<Example title="Die Steckdosenleiste mit Schalter">
+
+Nach dem Umzug an einen neuen Schreibtisch bleibt ein PC tot. Das Netzteil wird verdächtigt und schon ein neues bestellt.
+
+Der Rechner hing an einer Leiste mit eigenem Schalter, die hinter dem Tisch lag und ausgeschaltet war. Monitor und Lampe steckten an einer anderen Dose und liefen. Bevor du schraubst, steck etwas anderes in genau die Dose, an der der PC hängt.
+
+</Example>
+
+<Rule text="Vom Stecker in der Wand nach innen arbeiten: Dose, Leiste, Kabel, Netzteilschalter, Taster, Board. In dieser Reihenfolge." />
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Kann ich das Netzteil allein testen?", "Viele Netzteile bringen dafür einen kleinen Prüfstecker oder eine Testtaste mit. Dreht der Lüfter dann an, liefert es zumindest Spannung. Ein vollständiger Test ist das nicht."],
+["Der PC ging mitten im Betrieb aus und nicht wieder an.", "Zieh das Netzkabel für eine Minute. Manche Schutzschaltungen bleiben ausgelöst, bis das Netzteil ganz stromlos war."],
+["Am Board leuchtet eine LED, sonst passiert nichts.", "Dann liegt Bereitschaftsstrom an. Der Verdacht verschiebt sich auf Taster, Frontpanel-Stecker und die Stromstecker am Board."],
+["Es hat geknallt oder gerochen.", "Netzkabel ziehen und nicht wieder einschalten. Das Netzteil reklamieren und die übrigen Teile danach einzeln prüfen."]
+]} />

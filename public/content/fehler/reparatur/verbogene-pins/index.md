@@ -10,6 +10,13 @@ related:
 
 Ein Moment Unachtsamkeit, und im gleichmäßigen Muster des Sockels ist eine Lücke. Atme durch. Ein einzelner schiefer Kontakt ist oft zu retten. Schlimm wird es meist erst durch hektisches Biegen.
 
+<Facts items={[
+["Werkzeug", "Lupe und feine Spitze", "Handy mit Zoom genügt oft"],
+["Dauer", "10 bis 30 Minuten", "ohne Eile"],
+["Risiko", "Hoch", "ein Kontakt kann abbrechen"],
+["Garantie", "Meist ausgeschlossen", "gilt als mechanischer Schaden"]
+]} />
+
 ## Schaden einschätzen {#schaden-einschaetzen}
 
 <Diagram name="pins" />
@@ -28,6 +35,14 @@ Leuchte schräg hinein und mach mit dem Handy ein Foto mit maximalem Zoom. Auf d
 ["An der CPU (AM4 und älter)", "Dicker und gutmütiger", "Hier sind die Chancen am besten. Ein Druckbleistift ohne Mine passt genau über einen Pin."],
 ["Am USB-Anschluss des Boards", "Meist unkritisch", "Mit einer Pinzette gerade biegen. Geht es schief, fällt nur die Frontbuchse aus."]
 ]} />
+
+<Example title="Ein ganzer Speicherkanal fehlte">
+
+Ein neu gebauter PC erkennt nur 16 von 32 GB. Beide Riegel funktionieren einzeln, aber nur in zwei der vier Slots. Der Verdacht fällt auf das Board.
+
+Ein Foto des Sockels mit starkem Zoom zeigte zwei Kontakte am Rand, die leicht zur Seite geneigt waren. Sie gehörten zu den Leitungen des zweiten Speicherkanals. Mit einer feinen Nadel aufgerichtet, wurden alle vier Slots erkannt. Fehlt genau ein Kanal, sieh dir zuerst den Sockel an.
+
+</Example>
 
 ## Pins richten {#pins-richten}
 
@@ -52,6 +67,12 @@ Ist das Board neu und der Schaden schon beim Auspacken da, biege nichts. Mach Fo
 
 Bei **Pins an der CPU** schiebst du eine Kreditkarte oder Klinge zwischen die Reihen und richtest sie gemeinsam auf. Die CPU muss danach ohne jeden Druck in den Sockel fallen. Tut sie das nicht, ist noch ein Pin schief.
 
+<Tabs title="Womit du arbeitest" tabs={[
+["Sehen", ["Handykamera mit höchstem Zoom und eingeschaltetem Licht", "Lupe oder Uhrmacherlupe, wenn vorhanden", "Licht flach von der Seite, dann wirft jeder abweichende Kontakt einen Schatten", "Aus allen vier Richtungen ansehen"]],
+["Richten", ["Feine Nähnadel oder die Spitze einer spitzen Pinzette", "Leerer Druckbleistift mit 0,5 mm: Die Hülse passt bei CPU-Stiften genau über einen Pin", "Kreditkarte, um bei CPU-Stiften eine ganze Reihe auszurichten", "Kein Schraubendreher, kein Messer, keine Kraft"]],
+["Vorgehen", ["Immer nur einen Kontakt anfassen", "In kleinen Schritten bewegen und nach jedem neu ansehen", "Nicht hin und her biegen, Metall ermüdet schnell", "Aufhören, wenn das Muster wieder gleichmäßig aussieht"]]
+]} />
+
 ## Wann Schluss ist {#wann-schluss-ist}
 
 - Ein Kontakt ist abgebrochen.
@@ -60,3 +81,12 @@ Bei **Pins an der CPU** schiebst du eine Kreditkarte oder Klinge zwischen die Re
 - Deine Hände zittern. Morgen ist auch noch ein Tag.
 
 Ein neues Board ist dann günstiger als eine beschädigte CPU. Damit es nicht wieder passiert, zeigt [CPU einsetzen](/bauen/zusammenbau/cpu-einsetzen/), wie der Prozessor ganz ohne Kraft an seinen Platz kommt.
+
+<Myths items={[
+["Ein verbogener Kontakt bedeutet ein kaputtes Board", "falsch", "Viele Kontakte führen Masse oder sind gar nicht belegt. Leicht verbogene lassen sich oft richten, und das Board läuft danach jahrelang."],
+["Das ist ein Fall für die Garantie", "falsch", "Hersteller werten verbogene Kontakte fast immer als Bedienfehler. Einige bieten eine kostenpflichtige Reparatur an."],
+["Ein fehlender Stift an einer älteren CPU ist ihr Ende", "teils", "Das hängt davon ab, welcher es ist. Manche sind doppelt vorhanden oder unbenutzt. Ein Belegungsplan des Sockels zeigt es."],
+["Wenn der PC startet, ist alles in Ordnung", "teils", "Prüf danach, ob aller Speicher erkannt wird, alle Slots funktionieren und ein Stabilitätstest durchläuft."]
+]} />
+
+<Rule text="Die CPU wird senkrecht eingelegt und fällt von selbst an ihren Platz. Wer schiebt oder drückt, macht etwas falsch." />

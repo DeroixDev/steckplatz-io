@@ -42,6 +42,14 @@ Alle drei Grafikhersteller haben eine Lösung. Stand Dezember 2026:
 
 **Quality** ist in 4K und WQHD fast immer eine gute Wahl. In Full HD bleibt intern nur noch 1280 x 720 übrig, dort siehst du den Verlust eher. Probier es an dünnen Linien wie Zäunen und Haaren aus, nicht am Standbild.
 
+<Matrix title="In welcher Auflösung intern gerechnet wird" corner="Stufe" cols={["Full HD", "WQHD", "4K"]} rows={[
+["Qualität, 67 %", "1280 × 720", "1707 × 960", "2560 × 1440"],
+["Ausgewogen, 58 %", "1114 × 626", "1485 × 835", "2227 × 1253"],
+["Leistung, 50 %", "960 × 540", "1280 × 720", "1920 × 1080"]
+]} note="Übliche Faktoren je Achse. Einzelne Spiele und Techniken weichen leicht ab." />
+
+Die Tabelle erklärt, warum Upscaling in 4K so gut aussieht und in Full HD oft enttäuscht. In 4K steht selbst in der Stufe Leistung noch ein volles Full-HD-Bild als Ausgangsmaterial bereit. In Full HD bleibt dafür nur etwa ein Viertel davon.
+
 ## Frame Generation und Latenz {#frame-generation-und-latenz}
 
 Frame Generation erfindet zwischen zwei gerechneten Bildern zusätzliche. Das Bild wirkt flüssiger, aber das Spiel reagiert nicht schneller auf deine Maus. Im Gegenteil: Das neueste Bild muss kurz warten, bis die Zwischenbilder gezeigt wurden.
@@ -60,3 +68,20 @@ Ein Balken mit 240 FPS und ein Balken mit 80 FPS können dieselbe Karte zeigen, 
 </Alert>
 
 Upscaling spart auch etwas <GlossaryTooltip termKey="vram">VRAM</GlossaryTooltip>, Frame Generation kostet welchen. Bei Karten mit 8 GB kann das den Ausschlag geben. Mehr dazu unter [Wie viel VRAM ist genug?](/grundlagen/leistung/vram/).
+
+## Welche Einstellung für wen {#welche-einstellung-fuer-wen}
+
+<Tabs tabs={[
+["Full HD", ["Wenn möglich nativ spielen", "Upscaling höchstens in der Stufe Qualität", "Die Kantenglättung des Upscalers bei voller Auflösung ist hier oft die schönste Lösung", "Zwischenbilder nur bei bereits flüssigem Bild"]],
+["WQHD", ["Qualität ist fast immer ein Gewinn", "Ausgewogen, wenn Raytracing dazukommt", "Schärfe im Spielmenü nachregeln, falls das Bild weich wirkt"]],
+["4K", ["Qualität oder Ausgewogen als Normalfall", "Leistung ist hier gut brauchbar", "Erst Upscaling einschalten, dann über Zwischenbilder nachdenken"]]
+]} />
+
+<Myths items={[
+["Upscaling ist nur etwas für schwache Karten", "falsch", "Auch die schnellsten Karten nutzen es, um Raytracing in 4K flüssig darzustellen. Viele Spiele sind inzwischen darauf ausgelegt."],
+["Natives Bild ist immer schärfer", "teils", "Gegen eine schlechte Kantenglättung gewinnt gutes Upscaling in der Stufe Qualität oft, vor allem bei feinen Linien wie Zäunen und Kabeln."],
+["Zwischenbilder verdoppeln die Leistung", "falsch", "Sie verdoppeln die angezeigte Bildrate. Das Spiel reagiert weiter im Takt der echten Bilder."],
+["Ein Monitor sollte immer in seiner eigenen Auflösung laufen", "stimmt", "Stell im Spiel die Auflösung des Monitors ein und regle die Last über das Upscaling. Eine niedrigere Ausgabeauflösung sieht deutlich schlechter aus."]
+]} />
+
+Wie Auflösung, Größe und Sitzabstand zusammenhängen, rechnet dir der Rechner unter [Monitor kaufen](/kaufen/kaufberatung/monitor-kaufen/) aus.
