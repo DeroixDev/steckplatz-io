@@ -578,6 +578,76 @@ export const createWorld = (m: Materials) => {
     const k = THREE.MathUtils.clamp(v, 0, 1)
     return k * k * (3 - 2 * k)
   }
+  /** Achse des Werkzeugs: aus dem Loch heraus */
+  const axisOf = (pose: Park) =>
+    new THREE.Vector3(0, 0, 1).applyQuaternion(pose.quaternion)
+
+  /**
+   * Weg von Loch zu Loch: erst gerade heraus, bis die Spitze frei ist, dann
+   * im Bogen hinüber und gerade hinein. Die Ecken sind gerundet, und über den
+   * ganzen Weg läuft das Tempo weich an und aus. So fährt die Klinge nie quer
+   * durch den Kühler.
+   */
+  const hop = (
+    from: Park,
+    to: Park,
+    clear: number,
+    c: number,
+    /** Aus einem Loch heraus oder in eines hinein; der Ablageplatz zählt nicht */
+    { out = true, into = true } = {}
+  ): Park => {
+    const corners = [from.position.clone()]
+    if (out)
+      corners.push(from.position.clone().addScaledVector(axisOf(from), clear))
+    if (into)
+      corners.push(to.position.clone().addScaledVector(axisOf(to), clear))
+    corners.push(to.position.clone())
+    const lens = corners
+      .slice(1)
+      .map((point, i) => point.distanceTo(corners[i]))
+    const dense: THREE.Vector3[] = [corners[0].clone()]
+    for (let i = 1; i < corners.length - 1; i++) {
+      // Rundung: knapp die Hälfte der angrenzenden Stücke, an den Löchern
+      // bleibt ein gerades Stück, damit die Klinge gerade heraus- und hineinfährt
+      const r = Math.min(clear * 0.45, lens[i - 1] * 0.45, lens[i] * 0.45)
+      const corner = corners[i]
+      const start = corner
+        .clone()
+        .add(corners[i - 1].clone().sub(corner).setLength(r))
+      const end = corner
+        .clone()
+        .add(corners[i + 1].clone().sub(corner).setLength(r))
+      dense.push(start)
+      for (let j = 1; j <= 12; j++) {
+        const k = j / 12
+        dense.push(
+          start
+            .clone()
+            .multiplyScalar((1 - k) * (1 - k))
+            .addScaledVector(corner, 2 * (1 - k) * k)
+            .addScaledVector(end, k * k)
+        )
+      }
+    }
+    dense.push(corners[corners.length - 1].clone())
+    const length = [0]
+    for (let i = 1; i < dense.length; i++)
+      length.push(length[i - 1] + dense[i].distanceTo(dense[i - 1]))
+    const want = ease(c) * length[length.length - 1]
+    let i = 1
+    while (i < dense.length - 1 && length[i] < want) i++
+    const span = length[i] - length[i - 1] || 1
+    const position = dense[i - 1]
+      .clone()
+      .lerp(dense[i], (want - length[i - 1]) / span)
+    // Gedreht wird nur im Bogen, solange die Spitze frei ist
+    const turn = ease((c - 0.2) / 0.6)
+    return {
+      position,
+      quaternion: from.quaternion.clone().slerp(to.quaternion, turn),
+    }
+  }
+
   /** Schraubendreher arbeitet eine Liste ab und geht danach zurück */
   const operate = (t: number, jobs: Job[], arc = 9) => {
     const rest = parks.get(tool)!
@@ -588,20 +658,12 @@ export const createWorld = (m: Materials) => {
       const before = i ? jobs[i - 1].at(1) : rest
       const begin = Math.max(job.from - travel, i ? jobs[i - 1].to : -9)
       if (t < begin) break
-      const come = ease((t - begin) / (job.from - begin))
-      const k = THREE.MathUtils.clamp(
-        (t - job.from) / (job.to - job.from),
-        0,
-        1
-      )
+      const raw = THREE.MathUtils.clamp((t - begin) / (job.from - begin), 0, 1)
+      const come = ease(raw)
+      // Drehen läuft weich an und weich aus, so wie die Schraube selbst
+      const k = ease((t - job.from) / (job.to - job.from))
       const goal = job.at(k)
-      pose = {
-        position: before.position
-          .clone()
-          .lerp(goal.position, come)
-          .add(new THREE.Vector3(0, Math.sin(come * Math.PI) * arc, 0)),
-        quaternion: before.quaternion.clone().slerp(goal.quaternion, come),
-      }
+      pose = raw >= 1 ? goal : hop(before, goal, arc, raw, { out: i > 0 })
       spin = k * Math.PI * 2 * (job.turns ?? 4)
       if (job.item) {
         // Die Schraube erscheint am Bit, weich statt schlagartig
@@ -623,15 +685,8 @@ export const createWorld = (m: Materials) => {
     }
     const last = jobs[jobs.length - 1]
     if (t > last.to) {
-      const go = ease((t - last.to) / 1.2)
-      const from = last.at(1)
-      pose = {
-        position: from.position
-          .clone()
-          .lerp(rest.position, go)
-          .add(new THREE.Vector3(0, Math.sin(go * Math.PI) * arc, 0)),
-        quaternion: from.quaternion.clone().slerp(rest.quaternion, go),
-      }
+      const go = THREE.MathUtils.clamp((t - last.to) / 1.2, 0, 1)
+      pose = hop(last.at(1), rest, arc, go, { into: false })
     }
     // Kurz aufleuchten, sobald eine Schraube sitzt
     for (const { item, to } of jobs) if (item) glow(flash(t, to), item)
