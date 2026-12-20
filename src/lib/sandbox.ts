@@ -304,6 +304,9 @@ export const rigFromPlan = (plan: {
   gpuLength: number | null
   gpuWatts: number | null
   ramSticks: string
+  /** Höhe und Dicke einer echten Karte in mm, sonst bleibt die Vorlage */
+  gpuHeight?: number
+  gpuThickness?: number
 }): Rig => {
   const base = rigOf({
     case: "atx-mesh",
@@ -325,6 +328,14 @@ export const rigFromPlan = (plan: {
           watt: clamp(Math.round(watt / 5) * 5, 75, 600),
           style: watt < 230 ? "budget" : "premium",
           fans: plan.gpuLength && plan.gpuLength < 250 ? 2 : 3,
+          ...(plan.gpuHeight && {
+            height:
+              Math.round(clamp(plan.gpuHeight / 10, ...LIMITS.height) * 10) /
+              10,
+          }),
+          ...(plan.gpuThickness && {
+            slots: clamp(Math.round((plan.gpuThickness / 20.32) * 2) / 2, 2, 4),
+          }),
         }
   return {
     ...base,

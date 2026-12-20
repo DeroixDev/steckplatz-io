@@ -18,6 +18,7 @@ const sitemap = (): MetadataRoute.Sitemap => [
     "/fehlerfinder/",
     "/fehlercodes/",
     "/suchbild/",
+    "/teile/",
     "/preise/",
     "/news/",
     "/glossar/",

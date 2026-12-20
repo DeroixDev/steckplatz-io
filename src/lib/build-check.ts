@@ -41,6 +41,10 @@ export type Build = {
   psuWatts: number | null
   psu8pin: number | null
   psu12v: "ja" | "nein" | ""
+  /** Gewählte Karte aus der Teiledatenbank, leer bei eigenen Werten */
+  gpuId?: string
+  /** Gewähltes Gehäuse aus der Teiledatenbank */
+  caseId?: string
 }
 
 export const EMPTY_BUILD: Build = {

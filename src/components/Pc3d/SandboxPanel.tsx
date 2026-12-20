@@ -14,6 +14,12 @@ import {
 import { cn } from "@/lib/utils/cn"
 
 import { BUILD_GROUPS, FIRST_BUILD } from "@/data/builds-3d"
+import {
+  cardLabel,
+  DATENSTAND_TEXT,
+  GPU_CHIPS,
+  GRAFIKKARTEN,
+} from "@/data/teile"
 
 import { ClimateBar } from "./ClimateBar"
 import type { SceneValues } from "./usePcScene"
@@ -298,6 +304,32 @@ const SandboxPanel = ({
 }: Props) => {
   const [tab, setTab] = useState<Tab>("gehaeuse")
   const [copied, setCopied] = useState<"ja" | "nein" | null>(null)
+  const [realCard, setRealCard] = useState("")
+  const picked = GRAFIKKARTEN.find(({ id }) => id === realCard)
+  /** Übernimmt die Herstellermaße einer echten Karte in mm */
+  const applyCard = (id: string) => {
+    setRealCard(id)
+    const card = GRAFIKKARTEN.find((entry) => entry.id === id)
+    if (!card) return
+    const watt =
+      card.watt ?? GPU_CHIPS.find(({ id: chip }) => chip === card.chip)?.watt
+    const fit = (value: number, [low, high]: readonly [number, number]) =>
+      Math.round(Math.min(high, Math.max(low, value)) * 10) / 10
+    setCard({
+      length: fit(card.length / 10, LIMITS.length),
+      height: fit(card.height / 10, LIMITS.height),
+      slots: Math.min(
+        4,
+        Math.max(
+          2,
+          Math.round(((card.thickness ?? card.slots * 20.32) / 20.32) * 2) / 2
+        )
+      ),
+      fans: card.length < 250 ? 2 : 3,
+      style: (watt ?? 0) >= 230 ? "premium" : "budget",
+      ...(watt && { watt }),
+    })
+  }
   const set = (patch: Partial<Rig>) => onRig({ ...rig, ...patch })
   const setCard = (patch: Partial<Rig["card"]>) =>
     set({ card: { ...rig.card, ...patch } })
@@ -390,6 +422,51 @@ const SandboxPanel = ({
     ),
     karte: (
       <>
+        <label className="flex flex-col gap-1.5">
+          <span className="text-sm font-bold">Echte Karte</span>
+          <select
+            value={realCard}
+            onChange={(e) => applyCard(e.target.value)}
+            className={cn(
+              "h-10 w-full rounded-lg border px-3 text-sm",
+              dark ? "border-white/25 bg-black/40 text-white" : "bg-background"
+            )}
+          >
+            <option value="">Keine, eigene Maße</option>
+            {GPU_CHIPS.map((chip) => {
+              const cards = GRAFIKKARTEN.filter(
+                ({ chip: id }) => id === chip.id
+              )
+              return cards.length ? (
+                <optgroup key={chip.id} label={chip.name}>
+                  {cards.map((card) => (
+                    <option key={card.id} value={card.id}>
+                      {cardLabel(card)}
+                    </option>
+                  ))}
+                </optgroup>
+              ) : null
+            })}
+          </select>
+          <span className={cn("text-xs", muted)}>
+            {picked ? (
+              <>
+                Maße laut{" "}
+                <a
+                  href={picked.src}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline"
+                >
+                  Herstellerseite
+                </a>
+                , Stand {DATENSTAND_TEXT}. Das Modell ist neutral gestaltet.
+              </>
+            ) : (
+              `Übernimmt Länge, Höhe, Dicke und Verbrauch, Stand ${DATENSTAND_TEXT}.`
+            )}
+          </span>
+        </label>
         <Choice
           dark={dark}
           label="Vorlage"

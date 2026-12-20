@@ -11,6 +11,7 @@ const PAGES: Record<string, string> = {
   fehlerfinder: "Fehlerfinder",
   fehlercodes: "LED- und Piepcodes",
   suchbild: "Finde den Fehler",
+  teile: "Teiledatenbank",
   bauanleitung: "Bauanleitung",
   "3d-pc": "PC in 3D",
   planer: "PC-Planer",

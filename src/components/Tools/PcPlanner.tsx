@@ -17,6 +17,15 @@ import { LinkWithArrow } from "@/components/ui/Link"
 
 import { cn } from "@/lib/utils/cn"
 
+import {
+  cardLabel,
+  caseLabel,
+  DATENSTAND_TEXT,
+  GEHAEUSE,
+  GPU_CHIPS,
+  GRAFIKKARTEN,
+} from "@/data/teile"
+
 import { useStored } from "@/hooks/useStored"
 import {
   type Build,
@@ -29,6 +38,16 @@ import {
   SOCKETS,
 } from "@/lib/build-check"
 import { encodeRig, rigFromPlan } from "@/lib/sandbox"
+
+/** Felder, die eine gewählte Karte oder ein Gehäuse aus der Datenbank füllt */
+const GPU_KEYS: (keyof Build)[] = ["gpu", "gpuLength", "gpuWatts", "gpuPlug"]
+const CASE_KEYS: (keyof Build)[] = ["caseFormat", "caseGpu", "caseCooler"]
+
+/** Karten nach Chip gruppiert, Chips in der Reihenfolge der Datenbank */
+const CARD_GROUPS = GPU_CHIPS.map((chip) => ({
+  chip,
+  cards: GRAFIKKARTEN.filter((card) => card.chip === chip.id),
+})).filter(({ cards }) => cards.length)
 
 type Option = [value: string, label: string]
 type Field = {
@@ -171,6 +190,59 @@ const STATES: Record<
   },
 }
 
+/** Auswahl aus der Teiledatenbank, füllt die Felder darunter */
+const Picker = ({
+  id,
+  label,
+  value,
+  onChange,
+  source,
+  note,
+  children,
+}: {
+  id: string
+  label: string
+  value: string
+  onChange: (id: string) => void
+  source?: string
+  note?: string | false
+  children: ReactNode
+}) => (
+  <div className="flex flex-col gap-1.5 rounded-xl bg-background-highlight p-3">
+    <label htmlFor={id} className="text-sm font-bold">
+      {label}
+    </label>
+    <select
+      id={id}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="h-11 w-full rounded-lg border bg-background px-3 text-base focus-visible:outline-3 focus-visible:outline-primary-hover"
+    >
+      <option value="">Eigene Werte eintragen</option>
+      {children}
+    </select>
+    {note && <span className="text-xs text-body-medium">{note}</span>}
+    <span className="text-xs text-body-medium">
+      {source ? (
+        <>
+          Werte laut{" "}
+          <a
+            href={source}
+            target="_blank"
+            rel="noreferrer"
+            className="underline"
+          >
+            Herstellerseite
+          </a>
+          , Stand {DATENSTAND_TEXT}. Ändern geht weiter von Hand.
+        </>
+      ) : (
+        `Füllt die Felder mit Herstellerangaben, Stand ${DATENSTAND_TEXT}.`
+      )}
+    </span>
+  </div>
+)
+
 const PcPlanner = () => {
   const [build, setBuild] = useStored<Build>("pc-planer", EMPTY_BUILD)
   const [copied, setCopied] = useState(false)
@@ -185,8 +257,47 @@ const PcPlanner = () => {
     count("offen"),
   ]
 
+  // Wer einen Wert von Hand ändert, hat keine Datenbankkarte mehr
   const set = (key: keyof Build, value: string | number | null) =>
-    setBuild({ ...EMPTY_BUILD, ...build, [key]: value })
+    setBuild({
+      ...EMPTY_BUILD,
+      ...build,
+      [key]: value,
+      ...(GPU_KEYS.includes(key) && { gpuId: "" }),
+      ...(CASE_KEYS.includes(key) && { caseId: "" }),
+    })
+
+  const card = GRAFIKKARTEN.find(({ id }) => id === build.gpuId)
+  const box = GEHAEUSE.find(({ id }) => id === build.caseId)
+
+  const pickCard = (id: string) => {
+    const next = GRAFIKKARTEN.find((entry) => entry.id === id)
+    if (!next) return setBuild({ ...EMPTY_BUILD, ...build, gpuId: "" })
+    const chip = GPU_CHIPS.find(({ id: chipId }) => chipId === next.chip)
+    setBuild({
+      ...EMPTY_BUILD,
+      ...build,
+      gpu: "ja",
+      gpuId: next.id,
+      gpuLength: next.length,
+      gpuWatts: next.watt ?? chip?.watt ?? null,
+      gpuPlug: next.plug ?? "",
+    })
+  }
+
+  const pickCase = (id: string) => {
+    const next = GEHAEUSE.find((entry) => entry.id === id)
+    if (!next) return setBuild({ ...EMPTY_BUILD, ...build, caseId: "" })
+    const largest = next.boards[0]
+    setBuild({
+      ...EMPTY_BUILD,
+      ...build,
+      caseId: next.id,
+      caseFormat: largest === "eatx" ? "atx" : largest,
+      caseGpu: next.gpuMax,
+      caseCooler: next.coolerMax,
+    })
+  }
 
   const verdict = errors
     ? `${errors} ${errors === 1 ? "Punkt passt" : "Punkte passen"} nicht`
@@ -243,6 +354,41 @@ const PcPlanner = () => {
               <legend className="float-start mb-4 w-full p-0 text-xl font-black">
                 {title}
               </legend>
+              {title === "Grafikkarte" && (
+                <Picker
+                  id={`${base}-karte`}
+                  label="Echte Karte wählen"
+                  value={build.gpuId ?? ""}
+                  onChange={pickCard}
+                  source={card?.src}
+                >
+                  {CARD_GROUPS.map(({ chip, cards }) => (
+                    <optgroup key={chip.id} label={chip.name}>
+                      {cards.map((entry) => (
+                        <option key={entry.id} value={entry.id}>
+                          {cardLabel(entry)}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </Picker>
+              )}
+              {title === "Gehäuse und Kühler" && (
+                <Picker
+                  id={`${base}-gehaeuse`}
+                  label="Echtes Gehäuse wählen"
+                  value={build.caseId ?? ""}
+                  onChange={pickCase}
+                  source={box?.src}
+                  note={box?.gpuHinweis && `Grafikkarte: ${box.gpuHinweis}`}
+                >
+                  {GEHAEUSE.map((entry) => (
+                    <option key={entry.id} value={entry.id}>
+                      {caseLabel(entry)}
+                    </option>
+                  ))}
+                </Picker>
+              )}
               {fields
                 .filter(
                   ({ onlyWithGpu }) => !onlyWithGpu || build.gpu !== "nein"
@@ -383,7 +529,13 @@ const PcPlanner = () => {
             </Button>
             {/* Nur Daten, die Seite lädt dafür kein 3D */}
             <ButtonLink
-              href={`/3d-pc/#sandkasten=${encodeRig(rigFromPlan(build))}`}
+              href={`/3d-pc/#sandkasten=${encodeRig(
+                rigFromPlan({
+                  ...build,
+                  gpuHeight: card?.height,
+                  gpuThickness: card?.thickness ?? (card && card.slots * 20.32),
+                })
+              )}`}
               variant="outline"
               className="w-full"
             >
