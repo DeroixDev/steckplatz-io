@@ -199,19 +199,23 @@ const StepStage = ({
     return () => window.clearInterval(timer)
   }, [practice, demo, state, id])
 
-  // Mausrad zoomt nach dem Ende: im Vollbild immer, sonst mit gedrückter Strg-Taste,
-  // damit das Scrollen der Seite nicht hängen bleibt
+  // Über dem 3D-Fenster scrollt das Mausrad nie die Seite. Nach dem Ende zoomt es.
+  const ended = state === "ende"
+  const active =
+    state === "bereit" ||
+    state === "spielt" ||
+    state === "pause" ||
+    state === "ende"
   useEffect(() => {
     const el = box.current
-    if (!el || state !== "ende") return
+    if (!el || !active) return
     const wheel = (e: WheelEvent) => {
-      if (!slot.current || (!solo && !e.ctrlKey)) return
       e.preventDefault()
-      zoom(slot.current, Math.exp(e.deltaY * 0.0015))
+      if (ended && slot.current) zoom(slot.current, Math.exp(e.deltaY * 0.0015))
     }
     el.addEventListener("wheel", wheel, { passive: false })
     return () => el.removeEventListener("wheel", wheel)
-  }, [state, solo])
+  }, [active, ended])
 
   const spot = (e: React.PointerEvent) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -252,9 +256,7 @@ const StepStage = ({
           ref={box}
           title={
             live && state === "ende"
-              ? solo
-                ? "Ziehen zum Umschauen, Mausrad oder zwei Finger zum Zoomen"
-                : "Ziehen zum Umschauen, Strg und Mausrad zum Zoomen"
+              ? "Ziehen zum Umschauen, Mausrad oder zwei Finger zum Zoomen"
               : undefined
           }
           className={cn(
@@ -264,14 +266,10 @@ const StepStage = ({
               live &&
               state !== "ende" &&
               "cursor-grab touch-none active:cursor-grabbing",
-            // Fertig gespielt: man darf sich umschauen. Senkrecht wischen
-            // scrollt am Handy weiter die Seite, im Vollbild geht alles.
-            live &&
-              state === "ende" &&
-              cn(
-                "cursor-grab active:cursor-grabbing",
-                solo ? "touch-none" : "touch-pan-y"
-              )
+            // Im 3D-Fenster scrollt die Seite nicht. Fertig gespielt dreht
+            // Wischen den Blick, zwei Finger zoomen.
+            live && "touch-none",
+            live && state === "ende" && "cursor-grab active:cursor-grabbing"
           )}
           onPointerDown={(e) => {
             if (!slot.current || e.button > 0) return
