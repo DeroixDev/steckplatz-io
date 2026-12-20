@@ -60,43 +60,84 @@ export const routesFor = (
   const { front } = PLANS.gpu
   const start = front[0].at
   const wideEnd = plug.cols === 8 ? 1.15 : 1
+  // Bei einer senkrechten Karte kommt das Kabel aus einer tieferen
+  // Durchführung neben der Karte, sonst müsste es erst weit nach oben
+  const plugTop = upright ? upright.y + plug.y + 0.9 : 0
+  const lower = upright
+    ? Math.min(0, Math.max(plugTop + 3 - start[1], -5.6))
+    : 0
   const from: Stop = {
     ...front[0],
-    at: [start[0] + wide, start[1], start[2]],
+    at: [start[0] + wide, start[1] + lower, start[2]],
   }
-  // Raus aus der Durchführung Richtung Scheibe, quer zur Buchse und
-  // zuletzt gerade hinein. Die Ecken rundet `bundle` mit festem Radius ab.
-  // Ein flaches Bündel biegt sauber nur über seine flache Seite. Deshalb
-  // dreht es sich auf jeder Geraden so, dass die nächste Ecke flach liegt,
-  // und an der Buchse liegen die Adern quer zur Steckrichtung.
+  // Aus der Buchse ein Stück gerade heraus, dann in einem weiten Bogen zur
+  // Durchführung, so wie ein Kabel von selbst fällt. Der Bogen ist eine
+  // kubische Kurve: an beiden Enden zeigt sie in die Richtung, in der das
+  // Kabel Buchse und Durchführung verlässt.
+  const sweep = (
+    end: P3,
+    entry: P3,
+    lead: number,
+    /** Wie weit der Bogen an der Durchführung ausholt, Anteil am Abstand */
+    reach: number,
+    /** Wie weit er an der Buchse noch in Steckrichtung weiterläuft, in cm */
+    rise: number
+  ): Stop[] => {
+    const h = from.at
+    const q: P3 = [
+      end[0] + entry[0] * lead,
+      end[1] + entry[1] * lead,
+      end[2] + entry[2] * lead,
+    ]
+    const gap = Math.hypot(q[0] - h[0], q[1] - h[1], q[2] - h[2])
+    const pull = gap * reach
+    const sag = Math.min(2.2, gap * 0.1)
+    const c1: P3 = [h[0], h[1], h[2] + pull]
+    const c2: P3 = [
+      q[0] + entry[0] * rise,
+      q[1] + entry[1] * rise,
+      q[2] + entry[2] * rise,
+    ]
+    const count = 14
+    const stops: Stop[] = []
+    for (let i = 0; i <= count; i++) {
+      const t = i / count
+      const [a, b, c, d] = [
+        (1 - t) ** 3,
+        3 * (1 - t) ** 2 * t,
+        3 * (1 - t) * t * t,
+        t ** 3,
+      ]
+      const at = [0, 1, 2].map(
+        (k) => a * h[k] + b * c1[k] + c * c2[k] + d * q[k]
+      ) as P3
+      // Ein freies Kabel hängt in der Mitte etwas durch
+      at[1] -= sag * Math.sin(Math.PI * t) * (1 - t)
+      // Die Adern drehen sich auf dem Weg langsam von der Lage in der
+      // Durchführung in die Lage an der Buchse
+      const k = t * t * (3 - 2 * t)
+      stops.push({
+        at,
+        side: [-k, 1 - k, 0],
+        wide: 0.85 + (wideEnd - 0.85) * k,
+      })
+    }
+    return [
+      { ...from, at: h },
+      ...stops.slice(1),
+      { at: end, side: [-1, 0, 0], wide: wideEnd },
+    ]
+  }
   const gpu: Stop[] = upright
-    ? (() => {
-        const end: P3 = [
-          upright.x + plug.x,
-          upright.y + plug.y + 0.9,
-          upright.z + plug.z,
-        ]
-        const above = end[1] + 4
-        const back = end[2] - 3.5
-        return [
-          from,
-          { at: [from.at[0], from.at[1], back], side: [1, 0, 0], wide: 0.9 },
-          { at: [from.at[0], above, back], side: [0, 0, 1], wide: 0.9 },
-          { at: [end[0], above, back], side: [0, 1, 0], wide: wideEnd },
-          { at: [end[0], above, end[2]], side: [-1, 0, 0], wide: wideEnd },
-          { at: end, side: [-1, 0, 0], wide: wideEnd },
-        ]
-      })()
-    : (() => {
-        const out = goal[2] + 2.8
-        return [
-          from,
-          { at: [from.at[0], from.at[1], out], side: [0, 1, 0], wide: 0.9 },
-          { at: [goal[0], from.at[1], out], side: [0, 0, 1], wide: 0.95 },
-          { at: [goal[0], goal[1], out], side: [-1, 0, 0], wide: wideEnd },
-          { at: goal, side: [-1, 0, 0], wide: wideEnd },
-        ]
-      })()
+    ? sweep(
+        [upright.x + plug.x, plugTop, upright.z + plug.z],
+        [0, 1, 0],
+        2.6,
+        0.4,
+        // Über einer senkrechten Karte hängt das Kabel gleich wieder durch
+        2.4
+      )
+    : sweep(goal, [0, 0, 1], 2.6, 0.42, 5)
   const pins = plug.cols
   return {
     atx: {
@@ -109,7 +150,12 @@ export const routesFor = (
     gpu: {
       ...PLANS.gpu,
       cols: pins,
-      rear: rear("gpu", wide),
+      // Das obere Ende hinter dem Träger rückt mit der Durchführung nach unten
+      rear: rear("gpu", wide).map((stop) =>
+        stop.at[1] > -16.5
+          ? { ...stop, at: [stop.at[0], stop.at[1] + lower, stop.at[2]] }
+          : stop
+      ),
       front: gpu,
       plug: [pins === 6 ? 2.3 : pins === 4 ? 1.95 : 3.85, 1.2, 1.2],
       entry: upright ? [0, 1, 0] : [0, 0, 1],

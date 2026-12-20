@@ -68,7 +68,11 @@ const smooth = (stops: Stop[], radius: number, count = 0) => {
     const turn = dirs[i - 1].angleTo(dirs[i])
     if (turn < 1e-3) return 0
     const want = radius * Math.tan(Math.min(turn, 2.9) / 2)
-    return Math.min(want, lens[i - 1] * 0.45, lens[i] * 0.45)
+    // Zwei Bögen dürfen sich in der Mitte eines Stücks treffen: so wird aus
+    // zwei Ecken ein durchgehender Halbkreis. Das erste und letzte Stück
+    // behalten etwas Gerade, damit Stecker und Durchführung gerade sitzen.
+    const share = (k: number) => (k === 0 || k === n - 1 ? 0.45 : 0.5)
+    return Math.min(want, lens[i - 1] * share(i - 1), lens[i] * share(i))
   })
   // Dichte Linie mit Gewicht: Länge plus Krümmung, so liegen in Bögen mehr Abschnitte
   const dense: { p: THREE.Vector3; u: number }[] = [{ p: corners[0], u: 0 }]

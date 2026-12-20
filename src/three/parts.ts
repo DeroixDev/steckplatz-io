@@ -1021,6 +1021,8 @@ export type Plan = {
   text?: string
   /** Richtung, in der das Kabel die Buchse verlässt, sonst +z vom Board weg */
   entry?: P3
+  /** Kleinster Biegeradius in cm */
+  bend?: number
 }
 
 /** Alle Maße im Koordinatensystem des Boards, wie `BOARD_AT` sie setzt */
@@ -1039,12 +1041,14 @@ export const PLANS: Record<"atx" | "eps" | "gpu", Plan> = {
       { at: [25.2, -9.3, -1.85], side: [0.15, -1, 0], wide: 0.85 },
       { at: [26.85, -9, -0.7], side: [0, -1, 0], wide: 0.85 },
     ],
+    // Ein Halbkreis von der Durchführung zur Buchse: zwei Bögen, die sich oben treffen
     front: [
       { at: [26.9, -9, 0.9], side: [0, -1, 0], wide: 0.85 },
-      { at: [26.9, -9, 5.6], side: [0, -1, 0], wide: 0.92 },
-      { at: [23, -9, 5.6], side: [0, -1, 0] },
+      { at: [26.9, -9, 6.4], side: [0, -1, 0], wide: 0.92 },
+      { at: [23, -9, 6.4], side: [0, -1, 0] },
       { at: [23, -9, 2.2], side: [0, -1, 0] },
     ],
+    bend: 2.4,
     arc: [1.2, 0, 2],
     plug: [5.36, 1.15, 1.1],
     combs: [0.8],
@@ -1142,6 +1146,7 @@ export const cables = (m: Materials, plans = PLANS, mount = MOUNT) => {
       hidden,
       text,
       entry = [0, 0, 1],
+      bend,
     } = plans[id]
     const group = new THREE.Group()
     const steps = Math.max(150, (rear.length + front.length) * 12)
@@ -1153,6 +1158,7 @@ export const cables = (m: Materials, plans = PLANS, mount = MOUNT) => {
       steps,
       accent: (c) => c % 4 === 1,
       materials: [m.cable, m.cableAccent],
+      bend,
     })
     group.add(wires.group)
     // Stecker am Netzteil
