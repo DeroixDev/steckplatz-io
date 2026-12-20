@@ -1,9 +1,9 @@
 "use client"
 
-import { useDeferredValue, useRef, useState } from "react"
+import { useDeferredValue, useMemo, useRef, useState } from "react"
 import { Box, Fan } from "lucide-react"
 
-import { ClimateBar } from "@/components/Pc3d/BuildPanel"
+import { ClimateBar } from "@/components/Pc3d/ClimateBar"
 import PartImage, { type PartImageName } from "@/components/Pc3d/PartImage"
 import { usePcScene } from "@/components/Pc3d/usePcScene"
 import { LinkWithArrow } from "@/components/ui/Link"
@@ -14,6 +14,7 @@ import { BUILD_GROUPS, FIRST_BUILD, optionOf } from "@/data/builds-3d"
 
 import { pill } from "./Panel"
 
+import { rigOf } from "@/lib/sandbox"
 import type { PartId, PcBuild } from "@/three/pc"
 
 type Model3dProps = {
@@ -45,6 +46,8 @@ const Live = ({
   const [build, setBuild] = useState<PcBuild>({ ...FIRST_BUILD, ...preset })
   const [spinning, setSpinning] = useState(!!air)
   const built = useDeferredValue(build)
+  // Artikel kennen nur die Kurzform, das Modell braucht alle Maße
+  const rig = useMemo(() => rigOf(built), [built])
   const { state, values } = usePcScene(
     canvas,
     {
@@ -55,7 +58,7 @@ const Live = ({
       spinning,
       studio: true,
       airy: !!air,
-      build: built,
+      build: rig,
     },
     () => {}
   )

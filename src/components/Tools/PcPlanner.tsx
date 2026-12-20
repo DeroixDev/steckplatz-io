@@ -3,6 +3,7 @@
 import { type ReactNode, useId, useState } from "react"
 import {
   ArrowDown,
+  Box,
   Check as CheckIcon,
   CircleDashed,
   Copy,
@@ -11,7 +12,7 @@ import {
   X,
 } from "lucide-react"
 
-import { Button } from "@/components/ui/buttons/Button"
+import { Button, ButtonLink } from "@/components/ui/buttons/Button"
 import { LinkWithArrow } from "@/components/ui/Link"
 
 import { cn } from "@/lib/utils/cn"
@@ -27,6 +28,7 @@ import {
   powerNeed,
   SOCKETS,
 } from "@/lib/build-check"
+import { encodeRig, rigFromPlan } from "@/lib/sandbox"
 
 type Option = [value: string, label: string]
 type Field = {
@@ -375,9 +377,23 @@ const PcPlanner = () => {
           ))}
         </ul>
         <div className="border-t p-5">
-          <Button variant="outline" className="w-full" onClick={copy}>
-            <Copy /> {copied ? "Kopiert" : "Als Text kopieren"}
-          </Button>
+          <div className="flex flex-col gap-3">
+            <Button variant="outline" className="w-full" onClick={copy}>
+              <Copy /> {copied ? "Kopiert" : "Als Text kopieren"}
+            </Button>
+            {/* Nur Daten, die Seite lädt dafür kein 3D */}
+            <ButtonLink
+              href={`/3d-pc/#sandkasten=${encodeRig(rigFromPlan(build))}`}
+              variant="outline"
+              className="w-full"
+            >
+              <Box /> Im 3D-Sandkasten ansehen
+            </ButtonLink>
+            <p className="m-0 text-sm text-body-medium">
+              Übernimmt Format, Kartenlänge, Verbrauch, Kühlerhöhe und Riegel.
+              Gehäuse und Teile dort sind Beispiele mit diesen Maßen.
+            </p>
+          </div>
         </div>
       </section>
     </div>

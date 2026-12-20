@@ -13,26 +13,18 @@ export type Build = {
   cooler: CoolerId
   fans: FanTier
   card: Card
-  cardId: string
+  /** Leistung der Karte unter Last, angenommen */
+  cardWatt: number
+  /** Kelvin je Watt vom Chip zur Luft an ihrem Kühler */
+  cardResistance: number
+  /** Senkrecht eingebaut: Unterkante, Ebene der Platine, Abstand zur Scheibe */
+  upright: { y: number; z: number; gap: number } | null
 }
 
 // ---------- Schätzung
 /** Annahmen des Modells, alle Werte bei Volllast */
 export const ROOM = 22
 export const CPU_WATT = 125
-const CARD_WATT: Record<string, number> = {
-  "budget-2": 160,
-  "premium-2": 220,
-  "budget-3": 285,
-  "premium-3": 320,
-}
-/** Kelvin je Watt vom Chip zur Luft am Kühler */
-const CARD_RESISTANCE: Record<string, number> = {
-  "budget-2": 0.29,
-  "premium-2": 0.175,
-  "budget-3": 0.165,
-  "premium-3": 0.12,
-}
 const COOLER_RESISTANCE = { turm: 0.27, flach: 0.42 }
 /** Luftmenge frei in m³/h bei üblicher Drehzahl */
 const FREE: Record<FanTier, [small: number, large: number]> = {
@@ -67,7 +59,14 @@ export type Climate = {
 }
 
 /** Einfache Wärmebilanz. Gut für den Vergleich, nicht als Messwert. */
-export const climateOf = ({ spec, cooler, fans, cardId }: Build): Climate => {
+export const climateOf = ({
+  spec,
+  cooler,
+  fans,
+  cardWatt,
+  cardResistance,
+  upright,
+}: Build): Climate => {
   const { place, length } = spec.radiator
   const liquid = cooler === "aio"
   const flow = (size: number) => FREE[fans][size > 13 ? 1 : 0]
@@ -89,7 +88,7 @@ export const climateOf = ({ spec, cooler, fans, cardId }: Build): Climate => {
   const [low, high] = [Math.min(intake, exhaust), Math.max(intake, exhaust)]
   const through = low + (high - low) * LEAK[spec.front]
 
-  const card = CARD_WATT[cardId]
+  const card = cardWatt
   // 1 m³ Luft je Stunde nimmt je Kelvin rund 0,335 Watt auf
   const heat = (watt: number, air: number) => watt / (0.335 * Math.max(air, 1))
   // Im Deckel verlässt die Wärme der CPU das Gehäuse sofort
@@ -107,8 +106,14 @@ export const climateOf = ({ spec, cooler, fans, cardId }: Build): Climate => {
       CPU_WATT * COOLER_RESISTANCE[cooler] +
       9
   const fromBelow = spec.fans.some(({ role }) => role === "bottom")
+  // Senkrecht saugen die Lüfter am Glas: je enger, desto wärmer
+  const starved = upright ? Math.max(0, 3.2 - upright.gap) * 3.4 + 2 : 0
   const gpu =
-    ROOM + rise * (fromBelow ? 0.3 : 0.5) + card * CARD_RESISTANCE[cardId] + 4
+    ROOM +
+    rise * (fromBelow && !upright ? 0.3 : 0.5) +
+    card * cardResistance +
+    4 +
+    starved
   return { intake, exhaust, through, rise, cpu, gpu, watt: card + CPU_WATT }
 }
 
@@ -138,7 +143,10 @@ const lanesOf = (build: Build, climate: Climate): Lane[] => {
   const [L, H, D] = card.size
   const n = card.rotors.length
   const gx = (i: number) => -hx + 0.4 + (L * (i + 0.5)) / n
-  const [gTop, gLow] = [my - 17.2, my - 18 - D]
+  const { upright } = build
+  const [gTop, gLow] = upright
+    ? [upright.y + H, upright.y]
+    : [my - 17.2, my - 18 - D]
   const gz = mz + 1.1 + H / 2
   const gEdge = Math.min(mz + 1.1 + H + 1.6, hz - 1)
 
@@ -258,6 +266,35 @@ const lanesOf = (build: Build, climate: Climate): Lane[] => {
             [cx + 7, cy + dy, mz + 10 + dz, Math.max(heat, 0.1) * warm],
             [cx - 4, cy + dy, mz + 9.5 + dz, Math.max(heat, 0.16) * warm],
             ...out(dy, dz, Math.max(heat, 0.2) * warm)
+          )
+      } else if (upright) {
+        // Senkrecht: aus dem Spalt vor der Scheibe durch die Lüfter, hinter der Karte hoch
+        const i = n - 1 - (toCard++ % n)
+        const x = gx(i) + u * 0.5
+        const mid = upright.y + H / 2
+        const face = upright.z + D
+        const hot = 0.95 * warm
+        path.push(
+          [
+            x + 3,
+            mid + v * 0.6,
+            Math.min(face + 1.4, hz - 0.5),
+            0.05 + heat * 0.6,
+          ],
+          [x + 0.6, mid + v * 0.4, face + 0.4, 0.12 + heat * 0.6],
+          [x, mid + v * 0.35, upright.z + D * 0.4, 0.7 * warm],
+          [x - 1, mid + H * 0.3, upright.z - 1.4, hot],
+          [x - 3, upright.y + H + 2, (upright.z + mz) / 2, hot]
+        )
+        if (tops.length && k % 2 === 0) {
+          const goal = [...tops].sort(
+            (p, q) => Math.abs(p[0] - x) - Math.abs(q[0] - x)
+          )[0]
+          path.push(...up(goal, u * 0.8, v * 0.6, hot * 0.92))
+        } else
+          path.push(
+            [-hx + 11, tail.at[1] - 5, (upright.z + mz) / 2, hot * 0.9],
+            ...out(u * 0.7, v * 0.7, hot * 0.88)
           )
       } else {
         // Unter die Karte, durch ihre Lüfter und an der Kante wieder heraus

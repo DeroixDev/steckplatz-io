@@ -20,19 +20,34 @@ import { cn } from "@/lib/utils/cn"
 import { describe, FIRST_BUILD } from "@/data/builds-3d"
 import { PARTS_3D } from "@/data/parts-3d"
 
-import BuildPanel from "./BuildPanel"
+import SandboxPanel, { GLOWS } from "./SandboxPanel"
 import { usePcScene } from "./usePcScene"
 
 import { useFullView } from "@/hooks/useFullView"
-import type { PartId, PcBuild } from "@/three/pc"
+import { decodeRig, encodeRig, type Rig, rigOf } from "@/lib/sandbox"
+import type { LightMode, PartId } from "@/three/pc"
 
-const GLOWS: [label: string, color: string | null][] = [
-  ["Türkis", "#35e0c8"],
-  ["Kupfer", "#ff8a4a"],
-  ["Violett", "#9b7bff"],
-  ["Weiß", "#e8f1ff"],
-  ["Aus", null],
-]
+const STORE = "sandkasten"
+type Saved = {
+  rig: Rig
+  glow: string | null
+  effect: LightMode
+  light: boolean
+}
+
+/** Aufbau aus der Adresse oder dem letzten Besuch */
+const restore = (): Partial<Saved> => {
+  try {
+    const shared = location.hash.match(/sandkasten=([0-9-]+)/)
+    const rig = shared && decodeRig(shared[1])
+    if (rig) return { rig }
+    const saved = JSON.parse(localStorage.getItem(STORE) ?? "null")
+    const again = saved?.code && decodeRig(saved.code)
+    return again ? { ...saved, rig: again } : {}
+  } catch {
+    return {}
+  }
+}
 
 const VIEWS: [label: string, yaw: number, pitch: number][] = [
   ["Schräg", 32, 12],
@@ -51,17 +66,49 @@ const PcViewer = () => {
   const [explode, setExplode] = useState(0)
   const [light, setLight] = useState(false)
   const [glow, setGlow] = useState<string | null>(GLOWS[0][1])
+  const [effect, setEffect] = useState<LightMode>("statisch")
   const [spinning, setSpinning] = useState(false)
   const [studio, setStudio] = useState(true)
   const [airy, setAiry] = useState(true)
-  const [build, setBuild] = useState<PcBuild>(FIRST_BUILD)
+  const [build, setBuild] = useState<Rig>(() => rigOf(FIRST_BUILD))
+  const [ready, setReady] = useState(false)
+  // Erst nach dem Laden lesen, die Seite selbst ist vorab gebaut
+  useEffect(() => {
+    const saved = restore()
+    if (saved.rig) setBuild(saved.rig)
+    if (saved.glow !== undefined) setGlow(saved.glow)
+    if (saved.effect) setEffect(saved.effect)
+    if (saved.light !== undefined) setLight(saved.light)
+    setReady(true)
+  }, [])
+  useEffect(() => {
+    if (!ready) return
+    try {
+      localStorage.setItem(
+        STORE,
+        JSON.stringify({ code: encodeRig(build), glow, effect, light })
+      )
+    } catch {
+      // Ohne Speicher geht es auch
+    }
+  }, [ready, build, glow, effect, light])
   /** Im Vollbild ist Platz für eins von beiden: umbauen oder Teile ansehen */
   const [mode, setMode] = useState<"umbauen" | "teile">("umbauen")
   // Erst die Auswahl zeigen, dann das Modell umbauen
   const built = useDeferredValue(build)
   const { state, api, values } = usePcScene(
     canvas,
-    { selected, explode, light, glow, spinning, studio, airy, build: built },
+    {
+      selected,
+      explode,
+      light,
+      glow,
+      spinning,
+      studio,
+      airy,
+      build: built,
+      effect,
+    },
     (id) => {
       setSelected(id)
       setMode("teile")
@@ -85,13 +132,22 @@ const PcViewer = () => {
 
   const flowing = airy && spinning
   const buildPanel = (
-    <BuildPanel
-      build={build}
-      onBuild={(next) => {
+    <SandboxPanel
+      rig={build}
+      onRig={(next) => {
         setSelected(null)
         setBuild(next)
       }}
       values={values}
+      light={light}
+      onLight={setLight}
+      glow={glow}
+      onGlow={(next) => {
+        setGlow(next)
+        if (!next) setEffect("statisch")
+      }}
+      effect={effect}
+      onEffect={setEffect}
       airy={flowing}
       onAir={() => {
         setAiry(!flowing)
@@ -216,12 +272,15 @@ const PcViewer = () => {
                       : "text-white/80 hover:text-white"
                   )}
                 >
-                  {id === "umbauen" ? "Umbauen" : "Teile ansehen"}
+                  {id === "umbauen" ? "Sandkasten" : "Teile ansehen"}
                 </button>
               ))}
             </div>
             {mode === "umbauen" ? (
-              buildPanel
+              // Im Vollbild bleibt mindestens die Hälfte für das Modell
+              <div className="-me-2 max-h-[44dvh] overflow-y-auto pe-2 [@media(max-height:500px)]:max-h-none">
+                {buildPanel}
+              </div>
             ) : (
               <div
                 role="group"
@@ -373,7 +432,7 @@ const PcViewer = () => {
 
       {!full && (
         <section
-          aria-label="Umbauen"
+          aria-label="Sandkasten"
           className="flex flex-col gap-3 border-b px-5 pt-3 pb-5 md:px-8"
         >
           {buildPanel}
@@ -383,12 +442,20 @@ const PcViewer = () => {
             </summary>
             <p className="m-0 max-w-3xl pb-2">
               Gerechnet wird eine einfache Wärmebilanz: 22 °C im Raum, 125 W für
-              die CPU, je nach Karte 160 bis 320 W für die Grafik. Dazu kommt,
-              wie viel Luft die Lüfter durch Front, Boden oder Radiator
+              die CPU und die Leistung, die du für die Karte einstellst. Dazu
+              kommt, wie viel Luft die Lüfter durch Front, Boden oder Radiator
               schaffen. Echte Werte hängen von deinen Teilen, den Lüfterkurven
               und dem Raum ab. Zum Vergleichen taugt es: Tausch ein Teil, und du
               siehst, in welche Richtung es geht. Die Farbe der Linien zeigt,
               wie warm die Luft dort ist, von Blau für kühl bis Rot für heiß.
+            </p>
+            <p className="m-0 max-w-3xl pb-2">
+              Die Passprüfung vergleicht Hüllkörper: Quader um jedes Teil, so
+              groß wie seine Maße. Die Teile sind eigene Entwürfe ohne echte
+              Marken. Gebaut wird aus den Maßen, die du einstellst, deshalb
+              trägt der Vergleich, solange du die Werte aus dem Datenblatt
+              nimmst. Ob ein bestimmtes Modell passt, sagt am Ende das
+              Datenblatt von Gehäuse und Karte.
             </p>
           </details>
         </section>
@@ -465,51 +532,6 @@ const PcViewer = () => {
                   <RotateCw className="size-3.5" aria-hidden />
                   {label}
                 </button>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset className="m-0 border-0 p-0">
-            <legend className="mb-2 text-sm font-bold">Gehäusefarbe</legend>
-            <div className="flex gap-2">
-              {[false, true].map((value) => (
-                <button
-                  key={String(value)}
-                  type="button"
-                  aria-pressed={light === value}
-                  onClick={() => setLight(value)}
-                  className={cn(
-                    chip,
-                    light === value
-                      ? "border-primary text-primary"
-                      : "hover:border-primary"
-                  )}
-                >
-                  {value ? "Weiß" : "Schwarz"}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset className="m-0 border-0 p-0">
-            <legend className="mb-2 text-sm font-bold">Beleuchtung</legend>
-            <div className="flex gap-3">
-              {GLOWS.map(([label, color]) => (
-                <button
-                  key={label}
-                  type="button"
-                  aria-label={label}
-                  title={label}
-                  aria-pressed={glow === color}
-                  onClick={() => setGlow(color)}
-                  className={cn(
-                    "size-11 cursor-pointer rounded-full border-4 border-background ring-2 transition-shadow focus-visible:outline-4 focus-visible:outline-primary-hover",
-                    glow === color ? "ring-primary" : "ring-body-light"
-                  )}
-                  style={{
-                    background:
-                      color ??
-                      "linear-gradient(135deg,#59666a 46%,#fff 47%,#fff 53%,#59666a 54%)",
-                  }}
-                />
               ))}
             </div>
           </fieldset>

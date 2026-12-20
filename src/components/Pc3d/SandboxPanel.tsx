@@ -1,0 +1,755 @@
+"use client"
+
+import { type ReactNode, useState } from "react"
+import {
+  Check as CheckIcon,
+  ChevronDown,
+  Link2,
+  RotateCcw,
+  TriangleAlert,
+  Wind,
+  X,
+} from "lucide-react"
+
+import { cn } from "@/lib/utils/cn"
+
+import { BUILD_GROUPS, FIRST_BUILD } from "@/data/builds-3d"
+
+import { ClimateBar } from "./ClimateBar"
+import type { SceneValues } from "./usePcScene"
+
+import {
+  CARD_PRESETS,
+  type CardId,
+  depthOf,
+  encodeRig,
+  LIMITS,
+  presetOf,
+  RADIATORS,
+  type Rig,
+  rigOf,
+  type SleeveId,
+  SLEEVES,
+  verdict,
+} from "@/lib/sandbox"
+import type { Check } from "@/three/fit"
+import type { LightMode } from "@/three/pc"
+
+export const GLOWS: [label: string, color: string | null][] = [
+  ["Türkis", "#35e0c8"],
+  ["Kupfer", "#ff8a4a"],
+  ["Violett", "#9b7bff"],
+  ["Rot", "#ff4d5e"],
+  ["Weiß", "#e8f1ff"],
+  ["Aus", null],
+]
+
+const TABS = [
+  ["gehaeuse", "Gehäuse"],
+  ["kuehlung", "Kühlung"],
+  ["karte", "Grafikkarte"],
+  ["speicher", "RAM und Netzteil"],
+  ["licht", "Licht und Kabel"],
+] as const
+type Tab = (typeof TABS)[number][0]
+
+const SLEEVE_NAMES: Record<SleeveId, string> = {
+  standard: "Schwarz mit Kupfer",
+  schwarz: "Ganz schwarz",
+  weiss: "Ganz weiß",
+  kontrast: "Schwarz und weiß",
+  kupfer: "Kupfer",
+  tuerkis: "Türkis",
+}
+const EFFECTS: [LightMode, string][] = [
+  ["statisch", "Gleichmäßig"],
+  ["atmen", "Atmen"],
+  ["regenbogen", "Regenbogen"],
+]
+const GEN_NOTE = {
+  3: "PCIe 3.0 halbiert die Bandbreite je Lane. In Spielen kostet das meist nur wenige Prozent.",
+  4: "PCIe 4.0 reicht für jede aktuelle Karte praktisch ohne Verlust.",
+  5: "PCIe 5.0 lohnt nur, wenn Board und Karte es können. Solche Riser sind teurer und empfindlicher.",
+} as const
+
+const mm = (cm: number) => `${Math.round(cm * 10)} mm`
+const slotsText = (slots: number) => `${String(slots).replace(".", ",")} Slots`
+
+const chipClass = (on: boolean, dark: boolean) =>
+  cn(
+    "min-h-11 shrink-0 cursor-pointer rounded-full border px-4 text-sm font-bold transition-colors focus-visible:outline-4 focus-visible:outline-primary-hover disabled:cursor-not-allowed disabled:opacity-40",
+    on
+      ? dark
+        ? "border-transparent bg-white text-[#12282b]"
+        : "border-transparent bg-primary-action text-white"
+      : dark
+        ? "border-white/25 hover:bg-white/15"
+        : "bg-background hover:border-primary hover:text-primary"
+  )
+
+/** Eine Zeile mit Knöpfen, die eins von mehreren wählt */
+const Choice = <T extends string | number | boolean>({
+  label,
+  value,
+  options,
+  onChange,
+  note,
+  dark,
+}: {
+  label: string
+  value: T
+  options: [T, string, boolean?][]
+  onChange: (value: T) => void
+  note?: ReactNode
+  dark: boolean
+}) => (
+  <div className="flex flex-col gap-2">
+    <p className="m-0 text-sm font-bold">{label}</p>
+    <div
+      role="group"
+      aria-label={label}
+      className="-mx-1 flex flex-wrap gap-2 px-1"
+    >
+      {options.map(([id, text, disabled]) => (
+        <button
+          key={String(id)}
+          type="button"
+          aria-pressed={value === id}
+          disabled={disabled}
+          onClick={() => value !== id && onChange(id)}
+          className={chipClass(value === id, dark)}
+        >
+          {text}
+        </button>
+      ))}
+    </div>
+    {note && (
+      <p
+        className={cn(
+          "m-0 text-sm leading-snug",
+          dark ? "text-white/75" : "text-body-medium"
+        )}
+      >
+        {note}
+      </p>
+    )}
+  </div>
+)
+
+/** Regler in cm mit Anzeige in mm */
+const Slider = ({
+  label,
+  value,
+  range: [min, max],
+  step,
+  onChange,
+}: {
+  label: string
+  value: number
+  range: readonly [number, number]
+  step: number
+  onChange: (value: number) => void
+}) => (
+  <label className="flex flex-col gap-1">
+    <span className="flex items-baseline justify-between gap-3 text-sm font-bold">
+      {label}
+      <span className="tabular-nums">{mm(value)}</span>
+    </span>
+    <input
+      type="range"
+      min={min}
+      max={max}
+      step={step}
+      value={value}
+      onChange={(e) => onChange(Number(e.target.value))}
+      className="h-11 w-full min-w-0 cursor-pointer accent-brand-400"
+    />
+  </label>
+)
+
+type Props = {
+  rig: Rig
+  onRig: (rig: Rig) => void
+  values: SceneValues | null
+  airy: boolean
+  onAir: () => void
+  light: boolean
+  onLight: (light: boolean) => void
+  glow: string | null
+  onGlow: (glow: string | null) => void
+  effect: LightMode
+  onEffect: (effect: LightMode) => void
+  /** Vollbild, immer auf dunklem Grund */
+  dark: boolean
+}
+
+/** Alles, was sich im 3D-PC umbauen lässt */
+const SandboxPanel = ({
+  rig,
+  onRig,
+  values,
+  airy,
+  onAir,
+  light,
+  onLight,
+  glow,
+  onGlow,
+  effect,
+  onEffect,
+  dark,
+}: Props) => {
+  const [tab, setTab] = useState<Tab>("gehaeuse")
+  const [copied, setCopied] = useState<"ja" | "nein" | null>(null)
+  const set = (patch: Partial<Rig>) => onRig({ ...rig, ...patch })
+  const setCard = (patch: Partial<Rig["card"]>) =>
+    set({ card: { ...rig.card, ...patch } })
+
+  const chip = (on: boolean) => chipClass(on, dark)
+  const muted = dark ? "text-white/75" : "text-body-medium"
+
+  const caseGroup = BUILD_GROUPS.find(({ key }) => key === "case")!
+  const coolerGroup = BUILD_GROUPS.find(({ key }) => key === "cooler")!
+  const preset = presetOf(rig.card)
+  const maxRadiator = RADIATORS[rig.case].length
+
+  const panes: Record<Tab, ReactNode> = {
+    gehaeuse: (
+      <>
+        <Choice
+          dark={dark}
+          label="Modell"
+          value={rig.case}
+          options={caseGroup.options.map(
+            ({ id, label }): [Rig["case"], string] => [id as Rig["case"], label]
+          )}
+          onChange={(id) =>
+            set({
+              case: id,
+              radiator: Math.min(rig.radiator, RADIATORS[id].length) as 24 | 36,
+            })
+          }
+          note={caseGroup.options.find(({ id }) => id === rig.case)?.note}
+        />
+        <Choice
+          dark={dark}
+          label="Farbe"
+          value={light}
+          options={[
+            [false, "Schwarz"],
+            [true, "Weiß"],
+          ]}
+          onChange={onLight}
+        />
+        <Choice
+          dark={dark}
+          label="Gehäuselüfter"
+          value={rig.fans}
+          options={[
+            ["budget", "Schlicht"],
+            ["premium", "Mit Leuchtring"],
+          ]}
+          onChange={(fans) => set({ fans })}
+          note={
+            rig.fans === "budget"
+              ? "Schlichte Lüfter ohne Licht. Sie bewegen bei gleicher Größe weniger Luft."
+              : "Entkoppelte Ecken, mehr Luft und ein Leuchtring im Rahmen."
+          }
+        />
+      </>
+    ),
+    kuehlung: (
+      <>
+        <Choice
+          dark={dark}
+          label="CPU-Kühler"
+          value={rig.cooler}
+          options={coolerGroup.options.map(
+            ({ id, label }): [Rig["cooler"], string] => [
+              id as Rig["cooler"],
+              label,
+            ]
+          )}
+          onChange={(cooler) => set({ cooler })}
+          note={coolerGroup.options.find(({ id }) => id === rig.cooler)?.note}
+        />
+        {rig.cooler === "aio" && (
+          <Choice
+            dark={dark}
+            label="Radiator"
+            value={Math.min(rig.radiator, maxRadiator)}
+            options={[
+              [24, "240 mm"],
+              [36, "360 mm", maxRadiator < 36],
+            ]}
+            onChange={(radiator) => set({ radiator: radiator as 24 | 36 })}
+            note={
+              maxRadiator < 36
+                ? "In dieses Gehäuse passen höchstens 240 mm."
+                : `Sitzt ${RADIATORS[rig.case].place === "top" ? "im Deckel und bläst nach oben hinaus" : "vorn und wärmt die Zuluft vor"}.`
+            }
+          />
+        )}
+      </>
+    ),
+    karte: (
+      <>
+        <Choice
+          dark={dark}
+          label="Vorlage"
+          value={preset ?? "eigene"}
+          options={[
+            ...(Object.keys(CARD_PRESETS) as CardId[]).map(
+              (id): [string, string] => [
+                id,
+                BUILD_GROUPS.find(({ key }) => key === "card")!.options.find(
+                  (option) => option.id === id
+                )!.label,
+              ]
+            ),
+            ...(preset ? [] : [["eigene", "Eigene Maße"] as [string, string]]),
+          ]}
+          onChange={(id) =>
+            id !== "eigene" && setCard({ ...CARD_PRESETS[id as CardId] })
+          }
+        />
+        <div className="grid gap-x-6 sm:grid-cols-2">
+          <Slider
+            label="Länge"
+            value={rig.card.length}
+            range={LIMITS.length}
+            step={0.5}
+            onChange={(length) => setCard({ length })}
+          />
+          <Slider
+            label="Höhe ab Slot"
+            value={rig.card.height}
+            range={LIMITS.height}
+            step={0.5}
+            onChange={(height) => setCard({ height })}
+          />
+        </div>
+        <Choice
+          dark={dark}
+          label="Dicke"
+          value={rig.card.slots}
+          options={[2, 2.5, 3, 3.5, 4].map((n): [number, string] => [
+            n,
+            slotsText(n),
+          ])}
+          onChange={(slots) => setCard({ slots })}
+          note={`Etwa ${mm(depthOf(rig.card.slots) + 0.4)} dick samt Rückseite.`}
+        />
+        <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+          <Choice
+            dark={dark}
+            label="Lüfter"
+            value={rig.card.fans}
+            options={[
+              [2, "Zwei"],
+              [3, "Drei"],
+            ]}
+            onChange={(fans) => setCard({ fans })}
+          />
+          <Choice
+            dark={dark}
+            label="Bauart"
+            value={rig.card.style}
+            options={[
+              ["budget", "Schlicht"],
+              ["premium", "Metall mit Licht"],
+            ]}
+            onChange={(style) => setCard({ style })}
+          />
+        </div>
+        <Choice
+          dark={dark}
+          label="Leistung unter Last"
+          value={rig.card.watt}
+          options={[150, 200, 250, 300, 350, 450].map((w): [number, string] => [
+            w,
+            `${w} W`,
+          ])}
+          onChange={(watt) => setCard({ watt })}
+          note="Angenommener Wert, er bestimmt die Wärme in der Schätzung."
+        />
+        <Choice
+          dark={dark}
+          label="Einbau"
+          value={rig.mount}
+          options={[
+            ["waagrecht", "Im Slot"],
+            ["senkrecht", "Senkrecht mit Riser"],
+          ]}
+          onChange={(mount) => set({ mount })}
+          note={
+            rig.mount === "senkrecht"
+              ? "Die Karte steht auf einer Halterung vor dem Board und zeigt ihre Lüfter zur Scheibe. Ein Flachbandkabel verbindet sie mit dem Slot."
+              : "Die Karte steckt direkt im obersten langen Slot."
+          }
+        />
+        {rig.mount === "senkrecht" && (
+          <>
+            <Choice
+              dark={dark}
+              label="Länge des Risers"
+              value={rig.riser.length}
+              options={[15, 20, 25, 30].map((n): [number, string] => [
+                n,
+                `${n} cm`,
+              ])}
+              onChange={(length) => set({ riser: { ...rig.riser, length } })}
+            />
+            <Choice
+              dark={dark}
+              label="PCIe-Version des Risers"
+              value={rig.riser.gen}
+              options={[
+                [3, "3.0"],
+                [4, "4.0"],
+                [5, "5.0"],
+              ]}
+              onChange={(gen) => set({ riser: { ...rig.riser, gen } })}
+              note={GEN_NOTE[rig.riser.gen]}
+            />
+          </>
+        )}
+      </>
+    ),
+    speicher: (
+      <>
+        <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+          <Choice
+            dark={dark}
+            label="Riegel"
+            value={rig.ram.count}
+            options={[
+              [2, "Zwei"],
+              [4, "Vier"],
+            ]}
+            onChange={(count) => set({ ram: { ...rig.ram, count } })}
+          />
+          <Choice
+            dark={dark}
+            label="Lichtleiste"
+            value={rig.ram.rgb}
+            options={[
+              [false, "Ohne"],
+              [true, "Mit"],
+            ]}
+            onChange={(rgb) => set({ ram: { ...rig.ram, rgb } })}
+          />
+        </div>
+        <p className={cn("m-0 text-sm leading-snug", muted)}>
+          {rig.ram.count === 4
+            ? "Vier Riegel belasten die Leitungen stärker. Das Board senkt dann oft den Takt."
+            : "Zwei Riegel im zweiten und vierten Slot, so laufen sie am schnellsten."}
+          {rig.ram.rgb &&
+            " Die Lichtleiste macht die Riegel gut 1 cm höher, unter einem Radiator im Deckel kann das knapp werden."}
+        </p>
+        <Choice
+          dark={dark}
+          label="Länge des Netzteils"
+          value={rig.psu}
+          options={[14, 15, 16, 18, 20].map((n): [number, string] => [
+            n,
+            `${n * 10} mm`,
+          ])}
+          onChange={(psu) => set({ psu })}
+          note="Hinter den Steckern braucht es etwa 25 mm für die Kabel."
+        />
+      </>
+    ),
+    licht: (
+      <>
+        <div className="flex flex-col gap-2">
+          <p className="m-0 text-sm font-bold">Farbe</p>
+          <div className="flex flex-wrap items-center gap-3">
+            {GLOWS.map(([label, color]) => (
+              <button
+                key={label}
+                type="button"
+                aria-label={label}
+                title={label}
+                aria-pressed={glow === color}
+                onClick={() => onGlow(color)}
+                className={cn(
+                  "size-11 cursor-pointer rounded-full border-4 ring-2 transition-shadow focus-visible:outline-4 focus-visible:outline-primary-hover",
+                  dark ? "border-[#0a1618]" : "border-background",
+                  glow === color
+                    ? "ring-primary"
+                    : dark
+                      ? "ring-white/30"
+                      : "ring-body-light"
+                )}
+                style={{
+                  background:
+                    color ??
+                    "linear-gradient(135deg,#59666a 46%,#fff 47%,#fff 53%,#59666a 54%)",
+                }}
+              />
+            ))}
+            <label
+              title="Eigene Farbe"
+              className={cn(
+                "relative size-11 cursor-pointer overflow-hidden rounded-full border-4 ring-2",
+                dark ? "border-[#0a1618]" : "border-background",
+                glow && !GLOWS.some(([, c]) => c === glow)
+                  ? "ring-primary"
+                  : dark
+                    ? "ring-white/30"
+                    : "ring-body-light"
+              )}
+              style={{
+                background:
+                  "conic-gradient(#ff4d5e,#ffb02e,#e8f560,#35e0c8,#4d8bff,#9b7bff,#ff4d5e)",
+              }}
+            >
+              <span className="sr-only">Eigene Farbe</span>
+              <input
+                type="color"
+                value={glow ?? "#35e0c8"}
+                onChange={(e) => onGlow(e.target.value)}
+                className="absolute inset-0 cursor-pointer opacity-0"
+              />
+            </label>
+          </div>
+        </div>
+        <Choice
+          dark={dark}
+          label="Effekt"
+          value={effect}
+          options={EFFECTS.map(([id, text]) => [id, text, !glow])}
+          onChange={onEffect}
+          note={
+            rig.fans === "budget" && rig.card.style === "budget" && !rig.ram.rgb
+              ? "Gerade leuchtet kaum etwas. Licht haben die Lüfter mit Leuchtring, Karten aus Metall und RAM mit Lichtleiste."
+              : undefined
+          }
+        />
+        <div className="flex flex-col gap-2">
+          <p className="m-0 text-sm font-bold">Kabel</p>
+          <div role="group" aria-label="Kabel" className="flex flex-wrap gap-2">
+            {(Object.keys(SLEEVES) as SleeveId[]).map((id) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={rig.sleeve === id}
+                onClick={() => set({ sleeve: id })}
+                className={cn(
+                  chip(rig.sleeve === id),
+                  "inline-flex items-center gap-2"
+                )}
+              >
+                <span
+                  aria-hidden
+                  className="size-4 shrink-0 rounded-full border border-black/20"
+                  style={{
+                    background: `linear-gradient(90deg,${SLEEVES[id][0]} 50%,${SLEEVES[id][1]} 50%)`,
+                  }}
+                />
+                {SLEEVE_NAMES[id]}
+              </button>
+            ))}
+          </div>
+        </div>
+      </>
+    ),
+  }
+
+  const share = async () => {
+    const url = `${location.origin}${location.pathname}#sandkasten=${encodeRig(rig)}`
+    try {
+      await navigator.clipboard.writeText(url)
+      setCopied("ja")
+    } catch {
+      setCopied("nein")
+    }
+    window.history.replaceState(null, "", url)
+    setTimeout(() => setCopied(null), 2500)
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center gap-3">
+        <div
+          role="tablist"
+          aria-label="Was möchtest du umbauen?"
+          className="flex min-w-0 [scrollbar-width:none] gap-5 overflow-x-auto"
+        >
+          {TABS.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={tab === id}
+              onClick={(e) => {
+                setTab(id)
+                e.currentTarget.scrollIntoView({
+                  behavior: "smooth",
+                  inline: "center",
+                  block: "nearest",
+                })
+              }}
+              className={cn(
+                "min-h-11 shrink-0 cursor-pointer border-b-2 text-sm font-bold whitespace-nowrap transition-colors focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-primary-hover",
+                tab === id
+                  ? dark
+                    ? "border-white"
+                    : "border-primary text-primary"
+                  : dark
+                    ? "border-transparent text-white/70 hover:text-white"
+                    : "border-transparent text-body-medium hover:text-primary"
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          aria-pressed={airy}
+          aria-label="Luftstrom zeigen"
+          title="Luftstrom zeigen"
+          onClick={onAir}
+          className={cn(
+            "ms-auto inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3 text-sm font-bold transition-colors focus-visible:outline-4 focus-visible:outline-primary-hover sm:px-4",
+            airy
+              ? "border-transparent bg-primary-action text-white"
+              : dark
+                ? "border-white/25 hover:bg-white/15"
+                : "hover:border-primary hover:text-primary"
+          )}
+        >
+          <Wind className="size-5" aria-hidden />
+          <span className="max-sm:hidden">Luftstrom</span>
+        </button>
+      </div>
+
+      <div role="tabpanel" className="flex flex-col gap-5">
+        {panes[tab]}
+      </div>
+
+      <FitList checks={values?.checks ?? []} dark={dark} />
+      <ClimateBar values={values} dark={dark} />
+
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={share}
+          className={cn(chip(false), "inline-flex items-center gap-2")}
+        >
+          <Link2 className="size-4" aria-hidden />
+          {copied === "ja"
+            ? "Link kopiert"
+            : copied === "nein"
+              ? "Link steht in der Adresszeile"
+              : "Link zu diesem PC"}
+        </button>
+        <button
+          type="button"
+          onClick={() => onRig(rigOf(FIRST_BUILD))}
+          className={cn(chip(false), "inline-flex items-center gap-2")}
+        >
+          <RotateCcw className="size-4" aria-hidden />
+          Zurücksetzen
+        </button>
+      </div>
+    </div>
+  )
+}
+
+const ICON = {
+  ok: [CheckIcon, "bg-success text-white"],
+  eng: [TriangleAlert, "bg-warning text-black"],
+  nein: [X, "bg-error text-white"],
+} as const
+const VERDICT = {
+  ok: "Alles passt",
+  eng: "Passt, aber eng",
+  nein: "Passt nicht",
+} as const
+
+/** Ergebnis der Passprüfung: Probleme oben, alle Abstände zum Aufklappen */
+export const FitList = ({
+  checks,
+  dark,
+}: {
+  checks: Check[]
+  dark: boolean
+}) => {
+  if (!checks.length) return null
+  const state = verdict(checks)
+  const problems = checks.filter(({ state: s }) => s !== "ok")
+  const row = ({ id, label, text, state: s }: Check) => {
+    const [Icon, tone] = ICON[s]
+    return (
+      <li key={id} className="m-0 flex items-start gap-2.5 text-sm">
+        <span
+          className={cn(
+            "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full",
+            tone
+          )}
+        >
+          <Icon className="size-3.5" aria-hidden />
+        </span>
+        <span className="min-w-0">
+          <span className="font-bold">{label}:</span> {text}
+        </span>
+      </li>
+    )
+  }
+  const [Icon, tone] = ICON[state]
+  return (
+    <section
+      aria-live="polite"
+      aria-label="Passt alles?"
+      className={cn(
+        "rounded-2xl border p-4",
+        dark ? "border-white/15 bg-white/5" : "bg-background"
+      )}
+    >
+      <p className="m-0 flex items-center gap-2.5 font-bold">
+        <span
+          className={cn("grid size-6 place-items-center rounded-full", tone)}
+        >
+          <Icon className="size-4" aria-hidden />
+        </span>
+        {VERDICT[state]}
+        {state !== "ok" && (
+          <span
+            className={cn(
+              "text-sm font-normal",
+              dark ? "text-white/70" : "text-body-medium"
+            )}
+          >
+            , im Bild {state === "nein" ? "rot" : "gelb"} markiert
+          </span>
+        )}
+      </p>
+      {problems.length > 0 && (
+        <ul className="m-0 mt-3 flex list-none flex-col gap-2 ps-0">
+          {problems.map(row)}
+        </ul>
+      )}
+      <details className="group mt-2">
+        <summary
+          className={cn(
+            "flex min-h-11 cursor-pointer list-none items-center gap-1 text-sm font-bold [&::-webkit-details-marker]:hidden",
+            dark ? "text-white/80" : "text-primary"
+          )}
+        >
+          Alle Abstände
+          <ChevronDown
+            aria-hidden
+            className="size-4 transition-transform group-open:rotate-180"
+          />
+        </summary>
+        <ul className="m-0 mt-1 flex list-none flex-col gap-2 ps-0">
+          {checks.map(row)}
+        </ul>
+      </details>
+    </section>
+  )
+}
+
+export default SandboxPanel

@@ -19,7 +19,8 @@ const FEATURED: Record<SectionKey, NavFeatured> = {
   grundlagen: {
     eyebrow: "Zum Anfassen",
     label: "PC in 3D",
-    description: "Dreh ihn, zieh ihn auseinander, schau dir jedes Teil an.",
+    description:
+      "Der Sandkasten: Teile nach Maß, Riser, Kabel, Licht und Passprüfung.",
     href: "/3d-pc/",
   },
   kaufen: {

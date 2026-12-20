@@ -1,6 +1,7 @@
 import type { Part3d } from "./parts-3d"
 
-import type { PartId, PcBuild } from "@/three/pc"
+import { presetOf } from "@/lib/sandbox"
+import type { PartId, PcBuild, Rig } from "@/three/pc"
 
 type Option<T extends string> = {
   id: T
@@ -215,10 +216,27 @@ export const optionOf = (key: keyof PcBuild, build: PcBuild) =>
     BUILD_GROUPS.find((group) => group.key === key)!.options as Option<string>[]
   ).find(({ id }) => id === build[key])!
 
+/** Kurzform eines Sandkastens, soweit seine Teile einem fertigen Modell entsprechen */
+const simpleOf = (rig: Rig): PcBuild | null => {
+  const card = presetOf(rig.card)
+  return card
+    ? { case: rig.case, cooler: rig.cooler, card, fans: rig.fans }
+    : null
+}
+
 /** Beschreibung eines Teils, passend zur gewählten Ausführung */
-export const describe = (part: Part3d, build: PcBuild): Part3d => {
+export const describe = (part: Part3d, rig: Rig): Part3d => {
   const group = BUILD_GROUPS.find(
     (item) => "about" in item && item.about === part.id
   )
-  return group ? { ...part, ...optionOf(group.key, build).part } : part
+  if (!group) return part
+  const simple = simpleOf(rig)
+  if (group.key === "card" && !simple) return part
+  const build = simple ?? {
+    case: rig.case,
+    cooler: rig.cooler,
+    card: "premium-3" as const,
+    fans: rig.fans,
+  }
+  return { ...part, ...optionOf(group.key, build).part }
 }

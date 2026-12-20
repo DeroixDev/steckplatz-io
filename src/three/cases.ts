@@ -1,6 +1,8 @@
 import { HOLES } from "./board"
 import { type CaseSpec, type FanSpot, MIDI, mountOf } from "./case"
 
+import { type CaseId, RADIATORS } from "@/lib/sandbox"
+
 type P2 = [number, number]
 
 /** Bohrbild: mATX ist kürzer, E-ATX breiter als ATX */
@@ -181,12 +183,23 @@ const MAXI_PANORAMA = draft(
 )
 
 export type BoardFormat = "matx" | "atx" | "eatx"
+/** Radiatoren kommen aus der gemeinsamen Tabelle, damit Knöpfe und Modell übereinstimmen */
+const fit = (id: CaseId, spec: CaseSpec): CaseSpec => ({
+  ...spec,
+  radiator: RADIATORS[id],
+})
 export const CASES = {
-  "matx-mesh": { format: "matx", spec: MIKRO_MESH },
-  "matx-panorama": { format: "matx", spec: MIKRO_PANORAMA },
-  "atx-mesh": { format: "atx", spec: MIDI },
-  "atx-silent": { format: "atx", spec: MIDI_SILENT },
-  "eatx-mesh": { format: "eatx", spec: MAXI_MESH },
-  "eatx-panorama": { format: "eatx", spec: MAXI_PANORAMA },
-} satisfies Record<string, { format: BoardFormat; spec: CaseSpec }>
-export type CaseId = keyof typeof CASES
+  "matx-mesh": { format: "matx", spec: fit("matx-mesh", MIKRO_MESH) },
+  "matx-panorama": {
+    format: "matx",
+    spec: fit("matx-panorama", MIKRO_PANORAMA),
+  },
+  "atx-mesh": { format: "atx", spec: fit("atx-mesh", MIDI) },
+  "atx-silent": { format: "atx", spec: fit("atx-silent", MIDI_SILENT) },
+  "eatx-mesh": { format: "eatx", spec: fit("eatx-mesh", MAXI_MESH) },
+  "eatx-panorama": {
+    format: "eatx",
+    spec: fit("eatx-panorama", MAXI_PANORAMA),
+  },
+} satisfies Record<CaseId, { format: BoardFormat; spec: CaseSpec }>
+export type { CaseId }

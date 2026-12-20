@@ -13,7 +13,9 @@ const CARD_AT: P3 = [-0.1, -18, 1.1]
 /** Passt die Kabelwege an Gehäuse, Boardbreite und Karte an */
 export const routesFor = (
   spec: CaseSpec,
-  plug: CardPlug
+  plug: CardPlug,
+  /** Senkrecht stehende Karte: Slotblech, Unterkante und Platine, vom Board aus */
+  upright?: { x: number; y: number; z: number }
 ): Record<CableId, Plan> => {
   const wide = spec.pass - BASE.pass
   const drop = BASE.height - spec.size.y
@@ -57,20 +59,55 @@ export const routesFor = (
   ]
   const { front } = PLANS.gpu
   const start = front[0].at
-  const gpu: Stop[] = front.map((stop, i) => {
-    const part = (axis: 0 | 1 | 2) =>
-      (stop.at[axis] - start[axis]) / (BASE.card[axis] - start[axis])
-    const from: P3 = [start[0] + wide, start[1], start[2]]
-    const at = ([0, 1, 2] as const).map(
-      (axis) => from[axis] + part(axis) * (goal[axis] - from[axis])
-    ) as P3
-    const end = i === front.length - 1
-    return {
-      ...stop,
-      at,
-      wide: end || i === front.length - 2 ? (plug.cols === 8 ? 1.15 : 1) : 0.85,
-    }
-  })
+  const wideEnd = plug.cols === 8 ? 1.15 : 1
+  // Senkrecht kommt das Kabel von oben an die Buchse auf der Oberkante
+  const top: Stop[] | null = upright
+    ? (() => {
+        const end: P3 = [
+          upright.x + plug.x,
+          upright.y + plug.y + 0.9,
+          upright.z + plug.z,
+        ]
+        const from = front[0]
+        return [
+          { ...from, at: [from.at[0] + wide, from.at[1], from.at[2]] },
+          { at: [26.3 + wide, -13.7, 4], side: [0, 1, 0], wide: 0.85 },
+          {
+            at: [end[0] + 4.5, end[1] + 4.5, (end[2] + 4) / 2 + 2],
+            side: [-0.5, 0.85, 0],
+            wide: 0.9,
+          },
+          {
+            at: [end[0] + 1.2, end[1] + 2.6, end[2]],
+            side: [-1, 0.1, 0],
+            wide: wideEnd,
+          },
+          {
+            at: [end[0] + 0.1, end[1] + 1.2, end[2]],
+            side: [-1, 0, 0],
+            wide: wideEnd,
+          },
+          { at: end, side: [-1, 0, 0], wide: wideEnd },
+        ]
+      })()
+    : null
+  const gpu: Stop[] =
+    top ??
+    front.map((stop, i) => {
+      const part = (axis: 0 | 1 | 2) =>
+        (stop.at[axis] - start[axis]) / (BASE.card[axis] - start[axis])
+      const from: P3 = [start[0] + wide, start[1], start[2]]
+      const at = ([0, 1, 2] as const).map(
+        (axis) => from[axis] + part(axis) * (goal[axis] - from[axis])
+      ) as P3
+      const end = i === front.length - 1
+      return {
+        ...stop,
+        at,
+        wide:
+          end || i === front.length - 2 ? (plug.cols === 8 ? 1.15 : 1) : 0.85,
+      }
+    })
   const pins = plug.cols
   return {
     atx: {

@@ -5,26 +5,35 @@ import {
   type Build,
   type Climate,
   climateOf,
-  type CoolerId,
   createFlow,
   type FanTier,
 } from "./airflow"
 import { cpu, ram, RAM_X, SLOT_Y, SOCKET, ssd } from "./board"
 import { board } from "./boards"
-import { type Card, type CardId, CARDS } from "./cards"
-import { mountOf, psuAt, tower } from "./case"
-import { type BoardFormat, type CaseId, CASES } from "./cases"
+import { type Card, cardOf, resistanceOf } from "./cards"
+import { type CaseSpec, mountOf, psuAt, tower } from "./case"
+import { CASES } from "./cases"
 import { flatCooler, liquidCooler } from "./coolers"
 import { fan, type Rotor } from "./fans"
+import { type Check, fitOf } from "./fit"
 import {
+  add,
   applyTheme,
+  box,
   createMaterials,
   setGlow,
   type Theme,
   tileable,
 } from "./kit"
 import { cables, cooler, psu } from "./parts"
+import { FINGERS, riser, riserPath } from "./riser"
 import { routesFor } from "./routes"
+
+import { radiatorOf, type Rig, SLEEVES } from "@/lib/sandbox"
+
+export type { PcBuild, Rig } from "@/lib/sandbox"
+/** Lichteffekt der Beleuchtung */
+export type LightMode = "statisch" | "atmen" | "regenbogen"
 
 export type PartId =
   | "gehaeuse"
@@ -46,17 +55,11 @@ type Part = {
   enter: number
 }
 
-/** Was im Viewer zur Auswahl steht */
-export type PcBuild = {
-  case: CaseId
-  cooler: CoolerId
-  card: CardId
-  fans: FanTier
-}
-
 const MAX_LIGHTS = 7
+/** Abstand der Platine einer senkrechten Karte von der Scheibe, ohne Kartendicke */
+const UPRIGHT = 6.9
 
-export const createPc = (theme: Theme, first: PcBuild) => {
+export const createPc = (theme: Theme, first: Rig) => {
   const m = createMaterials()
   tileable(m)
   applyTheme(m, theme)
@@ -99,12 +102,9 @@ export const createPc = (theme: Theme, first: PcBuild) => {
 
   // ---------- Teile, die in jedem PC gleich bleiben
   const chip = cpu(m)
-  const kit = new THREE.Group()
-  for (const i of [1, 3]) {
-    const stick = ram(m)
-    stick.position.set(RAM_X[i] - RAM_X[2], 0, 0)
-    kit.add(stick)
-  }
+  let kit = new THREE.Group()
+  /** Oberkante eines Riegels über dem Board */
+  let stickTop = 0
   const drive = ssd(m)
   const power = psu(m)
 
@@ -112,9 +112,13 @@ export const createPc = (theme: Theme, first: PcBuild) => {
   let build = first
   let shell: ReturnType<typeof tower>
   let plate: ReturnType<typeof board>
-  let cooling: { group: THREE.Group; rotors: Rotor[] }
+  let cooling: { group: THREE.Group; rotors: Rotor[]; radiator?: THREE.Group }
   let card: Card
   let wires: THREE.Group
+  let bridge: THREE.Group | null = null
+  let checks: Check[] = []
+  const zones = new THREE.Group()
+  root.add(zones)
   let rotors: Rotor[] = []
   let climate: Climate
   const keys: Record<string, string> = {}
@@ -132,19 +136,22 @@ export const createPc = (theme: Theme, first: PcBuild) => {
     return { light, share: 0 }
   })
 
-  const assemble = (next: PcBuild) => {
+  const assemble = (next: Rig) => {
     build = next
     const initial = !keys.case
-    const {
-      spec,
-      format,
-    }: { spec: (typeof CASES)[CaseId]["spec"]; format: BoardFormat } =
-      CASES[next.case]
+    const { spec: base, format } = CASES[next.case]
+    // Radiator in der gewählten Länge, höchstens so lang, wie das Gehäuse erlaubt
+    const spec: CaseSpec = {
+      ...base,
+      radiator: { ...base.radiator, length: radiatorOf(next) },
+    }
     const mount = mountOf(spec)
     const at = (x: number, y: number, z: number) =>
       new THREE.Vector3(mount[0] + x, mount[1] + y, mount[2] + z)
     const liquid = next.cooler === "aio"
     const split = spec.behind > 8
+    const upright = next.mount === "senkrecht"
+    const [hx, hy, hz] = [spec.size.x / 2, spec.size.y / 2, spec.size.z / 2]
 
     if (changed("case", [next.case, next.fans, liquid].join())) {
       drop(shell?.group)
@@ -167,7 +174,7 @@ export const createPc = (theme: Theme, first: PcBuild) => {
     place("cpu", chip, at(SOCKET[0], SOCKET[1], 0.5), [0, 0, 22])
     const newCooler = changed(
       "cooler",
-      liquid ? [next.case, next.fans].join() : next.cooler
+      liquid ? [next.case, next.fans, spec.radiator.length].join() : next.cooler
     )
     if (newCooler) {
       drop(cooling?.group)
@@ -184,38 +191,119 @@ export const createPc = (theme: Theme, first: PcBuild) => {
       liquid ? [0, 10, 36] : [-3, 9, 33],
       newCooler && !initial
     )
-    place("ram", kit, at(RAM_X[2], -8.9, 0.45), [7, 7, 26])
+
+    // Speicher: zwei oder vier Riegel, auf Wunsch mit Lichtleiste
+    if (changed("ram", [next.ram.count, next.ram.rgb].join())) {
+      drop(kit)
+      kit = new THREE.Group()
+      const slots = next.ram.count === 4 ? [0, 1, 2, 3] : [1, 3]
+      for (const i of slots) {
+        const stick = ram(m)
+        stick.position.set(RAM_X[i] - RAM_X[2], 0, 0)
+        if (!stickTop) stickTop = new THREE.Box3().setFromObject(stick).max.z
+        if (next.ram.rgb) {
+          add(stick, box(0.5, 12.9, 1.1, 0.22), m.glow, 0, 0, stickTop + 0.5)
+          add(stick, box(0.6, 13.1, 0.16, 0.05), m.black, 0, 0, stickTop + 1.12)
+        }
+        kit.add(stick)
+      }
+    }
+    place("ram", kit, at(RAM_X[2], -8.9, 0.45), [7, 7, 26], false)
     place("ssd", drive.group, at(9.7, -15.4, 0.6), [-9, -1, 24])
 
-    const newCard = changed("card", next.card)
+    const cardKey = JSON.stringify(next.card)
+    const newCard = changed("card", cardKey)
     if (newCard) {
       drop(card?.group)
-      card = CARDS[next.card](m)
-      card.group.rotation.x = Math.PI / 2
+      card = cardOf(m, next.card)
     }
+    const [L, H, D] = card.size
+    const x0 = -hx + 0.4
+    // Senkrecht steht die Karte auf einem Sockel über dem Boden oder der Abdeckung
+    const bottoms = spec.fans
+      .filter(
+        ({ role, at: p }) => role === "bottom" && p[0] > x0 && p[0] < x0 + L + 6
+      )
+      .map(({ at: p }) => p[1] + 1.3)
+    const floorY = Math.max(split ? -hy + 0.9 : -hy + 10.87, ...bottoms)
+    const yb = floorY + 2.6
+    const zp = hz - 0.3 - UPRIGHT
+    card.group.rotation.set(upright ? 0 : Math.PI / 2, 0, 0)
     place(
       "grafikkarte",
       card.group,
-      new THREE.Vector3(
-        -spec.size.x / 2 + 0.4,
-        mount[1] + SLOT_Y,
-        mount[2] + 1.1
-      ),
-      [2, -6, 36],
+      upright
+        ? new THREE.Vector3(x0, yb, zp)
+        : new THREE.Vector3(x0, mount[1] + SLOT_Y, mount[2] + 1.1),
+      upright ? [2, 0, 34] : [2, -6, 36],
       newCard && !initial
     )
-    // Hochkant steht das Netzteil mit dem Lüfter nach hinten
+
+    // Riser zwischen Slot und Sockel, Weg je nach Länge neu gelegt
+    drop(bridge ?? undefined)
+    bridge = null
+    let path: ReturnType<typeof riserPath> | null = null
+    if (upright) {
+      path = riserPath(
+        [mount[1] + SLOT_Y, mount[2] + 2.1],
+        [yb - 0.75, zp - 1],
+        next.riser.length,
+        {
+          // Zwischen Boden und Kühler, zwischen Board und Rückseite der Karte
+          y: [floorY + 0.5, mount[1] + SOCKET[1] - 7],
+          z: [mount[2] + 0.6, zp - 1],
+        }
+      )
+      bridge = riser(m, {
+        x: x0,
+        path: path.points,
+        card: { y: yb, z: zp, height: H },
+      })
+      bridge.userData.part = "grafikkarte"
+      root.add(bridge)
+    }
+
+    // Netzteil: hinten bündig, je nach Länge weiter nach vorn
+    const psuLength = next.psu
+    const [, py, pz] = psuAt(spec)
     power.group.rotation.x = split ? Math.PI / 2 : 0
+    power.group.scale.set(psuLength / 15, 1, 1)
     place(
       "netzteil",
       power.group,
-      new THREE.Vector3(...psuAt(spec)),
+      new THREE.Vector3(-hx + 0.3 + psuLength / 2, py, pz),
       split ? [-2, -4, -34] : [-2, -8, 34]
     )
 
-    if (changed("wires", [next.case, next.card, next.cooler].join())) {
+    // Kabelfarbe ändert nur das Material
+    const [wire, accent] = SLEEVES[next.sleeve]
+    m.cable.color.set(wire)
+    m.cableAccent.color.set(accent)
+
+    if (
+      changed(
+        "wires",
+        [
+          next.case,
+          cardKey,
+          next.cooler,
+          next.mount,
+          spec.radiator.length,
+        ].join()
+      )
+    ) {
       drop(wires)
-      wires = cables(m, routesFor(spec, card.plug), mount).group
+      wires = cables(
+        m,
+        routesFor(
+          spec,
+          card.plug,
+          upright
+            ? { x: x0 - mount[0], y: yb - mount[1], z: zp - mount[2] }
+            : undefined
+        ),
+        mount
+      ).group
       wires.userData.part = "gehaeuse"
       const leads =
         next.cooler === "turm"
@@ -246,15 +334,108 @@ export const createPc = (theme: Theme, first: PcBuild) => {
       ...card.rotors,
       ...power.rotors,
     ]
+    const glassZ = hz - 0.3
     const state: Build = {
       spec,
       cooler: next.cooler,
       fans: next.fans,
       card,
-      cardId: next.card,
+      cardWatt: next.card.watt,
+      cardResistance: resistanceOf(next.card),
+      upright: upright ? { y: yb, z: zp, gap: glassZ - zp - D } : null,
     }
     climate = climateOf(state)
     flow.lay(state, climate)
+
+    // ---------- Passt alles? Hüllkörper im Gehäuse, ohne Auseinanderziehen
+    const boxOf = (item: THREE.Object3D, home: THREE.Vector3) => {
+      const old = item.position.clone()
+      item.position.copy(home)
+      item.updateMatrixWorld(true)
+      const result = new THREE.Box3()
+      const skip = cooling.radiator
+      item.traverse((child) => {
+        if (!(child instanceof THREE.Mesh) || !child.visible) return
+        for (let p = child.parent; p; p = p.parent) if (p === skip) return
+        child.geometry.computeBoundingBox()
+        const local = child.geometry
+          .boundingBox!.clone()
+          .applyMatrix4(child.matrixWorld)
+        const size = local.getSize(new THREE.Vector3())
+        // Schläuche der Wasserkühlung reichen bis zum Radiator, sie zählen nicht
+        if (liquid && item === cooling.group && Math.max(size.x, size.y) > 9)
+          return
+        result.union(local)
+      })
+      item.position.copy(old)
+      item.updateMatrixWorld(true)
+      return result
+    }
+    const radiatorBox = () => {
+      const old = cooling.group.position.clone()
+      cooling.group.position.copy(parts.kuehler.home)
+      cooling.group.updateMatrixWorld(true)
+      const result = new THREE.Box3().setFromObject(cooling.radiator!)
+      cooling.group.position.copy(old)
+      cooling.group.updateMatrixWorld(true)
+      return result
+    }
+    const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
+    const cardBox = upright
+      ? new THREE.Box3(v(x0 + 0.9, yb, zp - 0.65), v(x0 + L, yb + H, zp + D))
+      : new THREE.Box3(
+          v(x0 + 0.9, mount[1] + SLOT_Y - D, mount[2] + 1.1),
+          v(x0 + L, mount[1] + SLOT_Y + 0.65, mount[2] + 1.1 + H)
+        )
+    const psuSize = split ? v(psuLength, 15, 8.6) : v(psuLength, 8.6, 15)
+    const psuBox = new THREE.Box3().setFromCenterAndSize(
+      v(-hx + 0.3 + psuLength / 2, py, pz),
+      psuSize
+    )
+    checks = fitOf({
+      spec,
+      liquid,
+      vertical: upright,
+      card: cardBox,
+      slots: Math.ceil(next.card.slots),
+      cooler: boxOf(cooling.group, parts.kuehler.home),
+      radiator: liquid && cooling.radiator ? radiatorBox() : null,
+      ram: boxOf(kit, parts.ram.home),
+      psu: psuBox,
+      riser: path && {
+        ...path,
+        length: next.riser.length,
+        from: x0 + FINGERS.from,
+        to: x0 + FINGERS.to,
+      },
+    })
+    // Rote und gelbe Kästen zeigen, wo es kracht oder eng wird
+    for (const child of [...zones.children]) drop(child)
+    for (const { zone, state: grade } of checks) {
+      if (!zone) continue
+      const size = zone.getSize(new THREE.Vector3()).max(v(0.3, 0.3, 0.3))
+      const color = grade === "nein" ? "#ff4d3d" : "#ffb02e"
+      const shape = new THREE.BoxGeometry(size.x, size.y, size.z)
+      const fill = new THREE.Mesh(
+        shape,
+        new THREE.MeshBasicMaterial({
+          color,
+          transparent: true,
+          opacity: grade === "nein" ? 0.42 : 0.3,
+          depthWrite: false,
+          toneMapped: false,
+        })
+      )
+      const edge = new THREE.LineSegments(
+        new THREE.EdgesGeometry(shape),
+        new THREE.LineBasicMaterial({ color, toneMapped: false })
+      )
+      const spot = new THREE.Group()
+      spot.add(fill, edge)
+      zone.getCenter(spot.position)
+      spot.renderOrder = 10
+      zones.add(spot)
+    }
 
     // Licht sitzt dort, wo etwas leuchtet, und nirgends sonst
     const spots: [THREE.Vector3, number][] = []
@@ -289,8 +470,15 @@ export const createPc = (theme: Theme, first: PcBuild) => {
           0.9,
         ])
     }
-    if (next.card.startsWith("premium"))
-      spots.push([at(20, SLOT_Y + 3, 15.5), 0.5])
+    if (next.ram.rgb && spots.length < MAX_LIGHTS)
+      spots.push([at(RAM_X[2], -8.9, 8), 0.45])
+    if (next.card.style === "premium")
+      spots.push([
+        upright
+          ? v(x0 + L * 0.5, yb + H + 2, zp + D + 1)
+          : at(20, SLOT_Y + 3, 15.5),
+        0.5,
+      ])
     lamps.forEach((lamp, i) => {
       const spot = spots[i]
       lamp.share = spot ? spot[1] : 0
@@ -299,6 +487,12 @@ export const createPc = (theme: Theme, first: PcBuild) => {
   }
 
   let glow = theme.glow
+  let light = theme.light
+  let effect: LightMode = "statisch"
+  let phase = 0
+  /** Helligkeit der Beleuchtung, beim Atmen schwankt sie */
+  let pulse = 1
+  const tint = new THREE.Color()
   /** 0 Studiolicht an, 1 nur noch die Beleuchtung des PCs */
   let dark = 0
   let explode = 0
@@ -323,17 +517,33 @@ export const createPc = (theme: Theme, first: PcBuild) => {
     for (const [id, { group }] of Object.entries(parts))
       group.visible = !solo || solo === id
     wires.visible = !solo && e < 0.02 && parts.grafikkarte.enter < 0.02
+    if (bridge) bridge.visible = wires.visible
+    zones.visible = !solo && e < 0.02 && !arriving
     shell.glass.visible =
       (!solo || solo === "gehaeuse") && e < 0.75 && !arriving
-    setGlow(m, glow ? 1 : 0, dark)
-    for (const { light, share } of lamps) {
-      const base = m.shell.metalness < 0.1 ? 26 : 70
-      light.intensity =
-        glow && !solo ? share * base * (1 + dark * 1.1) * (1 - e * 0.7) : 0
-      if (glow) light.color.set(glow)
-    }
     shell.cover.visible = (!solo || solo === "gehaeuse") && e < 0.6
     flow.tick(0, airy && !solo && e < 0.02 ? windy : 0)
+    shine()
+  }
+  /** Farbe und Helligkeit der Beleuchtung, bei Effekten in jedem Bild neu */
+  const shine = () => {
+    const e = explode
+    if (glow) {
+      if (effect === "regenbogen") tint.setHSL((phase * 0.07) % 1, 0.9, 0.56)
+      else tint.set(glow)
+      m.glow.emissive.copy(tint)
+      m.blade.emissive.copy(tint)
+      m.halo.color.copy(tint)
+    }
+    setGlow(m, glow ? pulse : 0, dark)
+    for (const { light: lamp, share } of lamps) {
+      const base = m.shell.metalness < 0.1 ? 26 : 70
+      lamp.intensity =
+        glow && !solo
+          ? share * base * (1 + dark * 1.1) * (1 - e * 0.7) * pulse
+          : 0
+      if (glow) lamp.color.copy(tint)
+    }
   }
   assemble(first)
   layout()
@@ -341,13 +551,15 @@ export const createPc = (theme: Theme, first: PcBuild) => {
   return {
     root,
     parts,
-    setBuild: (next: PcBuild) => {
+    setBuild: (next: Rig) => {
       assemble(next)
       plate.post(stage)
       layout()
     },
     /** Schätzwerte zur aktuellen Zusammenstellung */
     climate: () => climate,
+    /** Ergebnis der Passprüfung */
+    checks: () => checks,
     /** Halbmesser der Kugel, in die das Gehäuse passt */
     reach: () => {
       const { x, y, z } = CASES[build.case].spec.size
@@ -366,10 +578,21 @@ export const createPc = (theme: Theme, first: PcBuild) => {
       return moving
     },
     setTheme: (next: Theme) => {
+      if (next.glow === glow && next.light === light) return
       applyTheme(m, next)
       glow = next.glow
+      light = next.light
       layout()
     },
+    /** Statisch, atmend oder durch alle Farben */
+    setEffect: (next: LightMode) => {
+      if (next === effect) return
+      effect = next
+      pulse = 1
+      layout()
+    },
+    /** Läuft ein Lichteffekt, der neue Bilder braucht? */
+    animated: () => !!glow && effect !== "statisch",
     setExplode: (value: number) => {
       explode = value
       layout()
@@ -384,6 +607,14 @@ export const createPc = (theme: Theme, first: PcBuild) => {
     /** Drehzahl von 0 bis 1 und Zeit seit dem letzten Bild */
     run: (rate: number, seconds: number) => {
       windy = rate
+      if (glow && effect !== "statisch") {
+        phase += seconds
+        pulse =
+          effect === "atmen"
+            ? 0.18 + 0.82 * (0.5 - 0.5 * Math.cos(phase * 1.7))
+            : 1
+        shine()
+      }
       for (const { item, speed } of rotors)
         item.rotation.z += speed * 2.2 * rate * seconds
       flow.tick(

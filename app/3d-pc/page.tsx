@@ -8,7 +8,7 @@ export const metadata = getMetadata({
   path: "/3d-pc/",
   title: "PC in 3D",
   description:
-    "Ein PC zum Drehen, Auseinanderziehen und Umbauen. Vergleich sechs Gehäuse, drei Kühler und vier Grafikkarten samt Luftstrom.",
+    "Ein 3D-Sandkasten für deinen PC: Gehäuse, Kühler, Grafikkarte nach Maß, Riser, RAM, Netzteil, Kabel und Licht frei kombinieren. Die Passprüfung zeigt, was nicht passt.",
 })
 
 const Page = () => (
@@ -16,7 +16,7 @@ const Page = () => (
     <PageHero
       breadcrumbs={{ path: "/3d-pc/" }}
       title="PC in 3D"
-      description="Dreh ihn, zieh ihn auseinander und tausch Gehäuse, Kühler, Grafikkarte und Lüfter. Du siehst sofort, was das mit Luftstrom und Temperatur macht."
+      description="Ein Sandkasten zum Rumspielen. Bau eine Grafikkarte nach Maß, stell sie per Riser senkrecht, wähl Kabelfarben und Licht. Du siehst sofort, ob alles passt und was das mit Luftstrom und Temperatur macht."
       variant="no-divider"
       className="[&>div]:pb-0!"
     />
@@ -26,7 +26,9 @@ const Page = () => (
         Alle Gehäuse, Boards und Teile sind in echten Maßen gebaut. Es sind
         eigene Entwürfe ohne Vorbild eines bestimmten Herstellers. Deins kann
         anders aussehen, die wichtigen Merkmale sitzen aber an denselben
-        Stellen.
+        Stellen. Die Passprüfung rechnet mit Hüllmaßen und etwas Luft für
+        Stecker und Kabel. Bei knappen Werten zählen die Angaben im Datenblatt
+        deiner Teile.
       </p>
     </div>
   </MainArticle>

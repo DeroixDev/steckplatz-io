@@ -111,7 +111,9 @@ Für einen neuen Artikel kommt in `banners.ts` ein Eintrag `<bereich>-<artikel>`
 | `case.ts`            | baut ein Gehäuse aus einem Maßblatt (`CaseSpec`), dazu die Anschlussblende   |
 | `cases.ts`           | die sechs Maßblätter: je zwei für mATX, ATX und E-ATX                        |
 | `boards.ts`          | leitet mATX und E-ATX vom ATX-Board ab                                       |
-| `cards.ts`           | die vier Grafikkarten                                                        |
+| `cards.ts`           | Grafikkarte aus Maßen (`cardOf`), dazu die vier fertigen Modelle             |
+| `riser.ts`           | Riserkabel: Verlauf zwischen Slot und Kontaktleiste, Flachband, Halterung    |
+| `fit.ts`             | Passprüfung mit Hüllmaßen, liefert Abstände und Zonen für die Warnfarben     |
 | `coolers.ts`         | flacher Luftkühler und AIO, der Radiator richtet sich nach dem Gehäuse       |
 | `routes.ts`          | passt die Kabelwege an Gehäuse und Karte an                                  |
 | `airflow.ts`         | Strömungslinien und die Schätzung von Luftmenge und Temperatur               |
@@ -123,7 +125,9 @@ Für einen neuen Artikel kommt in `banners.ts` ein Eintrag `<bereich>-<artikel>`
 
 Es gibt eine Werkstatt für alle Schritte. Was ein Schritt nicht einbaut, liegt an seinem Platz auf der Platte. Beim Wechsel wandern Teile und Kamera von der alten in die neue Lage, deshalb gibt es keine Schnitte. Die Kamera wechselt innerhalb eines Schritts nur, wenn in `camera` ein zweiter Eintrag steht. Das ist für Stellen gedacht, die sonst verdeckt wären.
 
-Umbauen gibt es nur auf der Seite 3D-PC, die Bauanleitung nutzt immer dasselbe ATX-Gehäuse. Namen und Texte der Auswahl stehen in `src/data/builds-3d.ts`. Temperatur und Luftmenge kommen aus `climateOf` in `airflow.ts`. Das ist eine einfache Wärmebilanz mit angenommenen Wattzahlen und Lüfterwerten, sie taugt zum Vergleichen und nicht als Messwert. Die Annahmen stehen oben in der Datei.
+Umbauen gibt es nur auf der Seite 3D-PC, die Bauanleitung nutzt immer dasselbe ATX-Gehäuse.
+
+Der Sandkasten auf der Seite 3D-PC beschreibt einen PC als `Rig` in `src/lib/sandbox.ts`: Gehäuse, Kühler, Radiatorlänge, Grafikkarte als Maße (Länge, Höhe, Slots, Lüfter, Bauart, Watt), Einbau waagerecht oder senkrecht mit Riserlänge, RAM, Netzteillänge und Kabelfarbe. Die Datei kommt ohne three.js aus, damit Bedienfeld, Planer und Artikel die 3D-Bibliothek nicht mitladen. `encodeRig` macht daraus den Teil hinter `#sandkasten=` im Link, `rigFromPlan` übernimmt die Werte aus dem PC-Planer. Der Riser wird zwischen Slot und Kontaktleiste als Kurve gespannt. Ist er zu lang, wölbt er sich in den freien Raum, ist er zu kurz, meldet die Passprüfung das. Jede Prüfung in `fit.ts` misst den Abstand zweier Hüllen. Unter null ist es rot, knapp ist es gelb, die betroffene Stelle wird im Bild als Kasten markiert. Das Bedienfeld steht in `src/components/Pc3d/SandboxPanel.tsx`, die letzte Einstellung bleibt im Browser gespeichert. Namen und Texte der Auswahl stehen in `src/data/builds-3d.ts`. Temperatur und Luftmenge kommen aus `climateOf` in `airflow.ts`. Das ist eine einfache Wärmebilanz mit angenommenen Wattzahlen und Lüfterwerten, sie taugt zum Vergleichen und nicht als Messwert. Die Annahmen stehen oben in der Datei.
 
 Licht: `setGlow` in `kit.ts` regelt alles, was am PC leuchtet. Das sind die Ringe in den Lüfterrahmen, der Streifen an der Grafikkarte, die Leisten am RAM, an der Anschlussabdeckung und am Gehäuse. Lüfterblätter leuchten nicht selbst, sie fangen das Licht des Rings an den Spitzen ein. Die Debug-LEDs auf dem Board steuert `post`.
 

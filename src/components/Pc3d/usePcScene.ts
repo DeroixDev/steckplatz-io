@@ -4,7 +4,8 @@ import { describe } from "@/data/builds-3d"
 import { PARTS_3D } from "@/data/parts-3d"
 
 import type { Climate } from "@/three/airflow"
-import type { PartId, PcBuild } from "@/three/pc"
+import type { Check } from "@/three/fit"
+import type { LightMode, PartId, Rig } from "@/three/pc"
 
 export type PcSettings = {
   selected: PartId | null
@@ -18,11 +19,19 @@ export type PcSettings = {
   studio: boolean
   /** Strömungslinien zeigen, solange der PC läuft */
   airy: boolean
-  build: PcBuild
+  build: Rig
+  /** Lichteffekt, ohne Angabe leuchtet es gleichmäßig */
+  effect?: LightMode
+}
+
+export type SceneValues = {
+  now: Climate
+  before: Climate | null
+  checks: Check[]
 }
 
 type Api = {
-  apply: (settings: PcSettings) => Climate
+  apply: (settings: PcSettings) => { climate: Climate; checks: Check[] }
   look: (yaw: number, pitch: number) => void
   zoom: (factor: number) => void
   /** Im Vollbild gehören Mausrad und zwei Finger dem Modell statt der Seite */
@@ -184,7 +193,11 @@ const start = async (
     if (fading) dim(dark + (night - dark) * (calm ? 1 : 1 - Math.exp(-dt * 4)))
     else if (dark !== night) dim(night)
     renderer.render(scene, camera)
-    if (visible && (rate > 0 || aimed || fading || now - awake < 400)) request()
+    if (
+      visible &&
+      (rate > 0 || aimed || fading || pc.animated() || now - awake < 400)
+    )
+      request()
   }
   const request = () => {
     if (!frame) frame = requestAnimationFrame(tick)
@@ -300,6 +313,7 @@ const start = async (
       const rebuilt = next.build !== settings.build
       settings = next
       pc.setTheme(next)
+      pc.setEffect(next.effect ?? "statisch")
       pc.setAir(next.airy)
       if (rebuilt) {
         pc.setBuild(next.build)
@@ -324,7 +338,7 @@ const start = async (
         renderer.shadowMap.needsUpdate = true
       } else aim()
       wake()
-      return pc.climate()
+      return { climate: pc.climate(), checks: pc.checks() }
     },
     look: (yaw, pitch) => {
       flight = { yaw, pitch }
@@ -359,10 +373,7 @@ export const usePcScene = (
   onPick: (id: PartId) => void
 ) => {
   const [state, setState] = useState<"laden" | "bereit" | "fehler">("laden")
-  const [values, setValues] = useState<{
-    now: Climate
-    before: Climate | null
-  } | null>(null)
+  const [values, setValues] = useState<SceneValues | null>(null)
   const api = useRef<Api | null>(null)
   const latest = useRef({ settings, onPick })
   latest.current = { settings, onPick }
@@ -376,10 +387,8 @@ export const usePcScene = (
       .then((created) => {
         if (stopped) return created.dispose()
         api.current = created
-        setValues({
-          now: created.apply(latest.current.settings),
-          before: null,
-        })
+        const { climate, checks } = created.apply(latest.current.settings)
+        setValues({ now: climate, before: null, checks })
         setState("bereit")
       })
       .catch(() => {
@@ -392,10 +401,19 @@ export const usePcScene = (
     }
   }, [ref])
 
-  const { selected, explode, light, glow, spinning, studio, airy, build } =
-    settings
+  const {
+    selected,
+    explode,
+    light,
+    glow,
+    spinning,
+    studio,
+    airy,
+    build,
+    effect,
+  } = settings
   useEffect(() => {
-    const now = api.current?.apply({
+    const result = api.current?.apply({
       selected,
       explode,
       light,
@@ -404,12 +422,19 @@ export const usePcScene = (
       studio,
       airy,
       build,
+      effect,
     })
-    if (now)
+    if (result)
       setValues((old) =>
-        old?.now === now ? old : { now, before: old?.now ?? null }
+        old?.now === result.climate
+          ? old
+          : {
+              now: result.climate,
+              before: old?.now ?? null,
+              checks: result.checks,
+            }
       )
-  }, [selected, explode, light, glow, spinning, studio, airy, build])
+  }, [selected, explode, light, glow, spinning, studio, airy, build, effect])
 
   return { state, api, values }
 }
