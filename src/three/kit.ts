@@ -11,6 +11,8 @@ import {
   WORDMARK_WIDTH,
 } from "@/components/Brand/paths"
 
+import { haloMaterial } from "./rgb"
+
 /**
  * Baukasten für die 3D-Bauteile. Alle Maße in Zentimetern. Oberflächen kommen
  * aus kleinen, zur Laufzeit gezeichneten Texturen, es wird nichts nachgeladen.
@@ -170,24 +172,8 @@ export const createMaterials = () => {
       emissiveIntensity: 1.15,
       roughness: 0.4,
     }),
-    /** Lichtsaum um den Ring, hellt auf, was dahinter liegt */
-    halo: new THREE.MeshBasicMaterial({
-      color: "#35e0c8",
-      map: radial([
-        [0, 0],
-        [0.35, 0.1],
-        [0.62, 0.5],
-        [0.71, 0.75],
-        [0.82, 0.4],
-        [0.92, 0.08],
-        [1, 0],
-      ]),
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-      toneMapped: false,
-    }),
+    /** Lichtsaum um den Ring: weicher Schein, der aus dem Ring tritt */
+    halo: haloMaterial(null),
     /** Dunkle Lüfterblätter ohne Licht, etwa an Grafikkarte und Netzteil */
     vane: std({
       color: "#171c1f",
@@ -215,6 +201,27 @@ export const createMaterials = () => {
       clearcoat: 0.5,
       side: THREE.DoubleSide,
     }),
+    /** Blätter mit eigenem Licht: aus der Nabe heraus hell, außen schwächer */
+    bladeGlow: new THREE.MeshPhysicalMaterial({
+      color: "#3a4447",
+      emissive: "#35e0c8",
+      emissiveIntensity: 1.1,
+      emissiveMap: radial([
+        [0, 1],
+        [0.3, 0.95],
+        [0.6, 0.62],
+        [0.85, 0.4],
+        [1, 0.3],
+      ]),
+      roughness: 0.4,
+      metalness: 0,
+      transmission: 0,
+      transparent: true,
+      opacity: 0.94,
+      side: THREE.DoubleSide,
+    }),
+    /** Dunkles Spiegelglas vor Unendlichkeitslüftern */
+    mirror: std({ color: "#06090a", roughness: 0.06, metalness: 0.9 }),
     glass: new THREE.MeshPhysicalMaterial({
       color: "#9fb9bb",
       roughness: 0.04,
@@ -240,10 +247,11 @@ export type Materials = ReturnType<typeof createMaterials>
 
 /** Helligkeit der Beleuchtung: 0 aus, 1 an. `dark` verstärkt sie im Dunkeln */
 export const setGlow = (m: Materials, power: number, dark = 0) => {
-  m.glow.emissiveIntensity = (1.15 + dark * 0.75) * power
+  m.glow.emissiveIntensity = (1.35 + dark * 0.75) * power
   m.blade.emissiveIntensity = (0.42 + dark * 0.5) * power
-  m.halo.opacity = (0.34 + dark * 0.5) * power
-  m.halo.visible = m.halo.opacity > 0.01
+  m.bladeGlow.emissiveIntensity = (1.1 + dark * 0.6) * power
+  m.halo.uniforms.haloPower.value = (0.32 + dark * 0.45) * power
+  m.halo.visible = m.halo.uniforms.haloPower.value > 0.01
 }
 
 export const applyTheme = (m: Materials, { light, glow }: Theme) => {
@@ -255,7 +263,8 @@ export const applyTheme = (m: Materials, { light, glow }: Theme) => {
   m.glow.emissive.set(glow ?? "#000000")
   m.glow.color.set(glow ? "#0b2b2b" : "#8f9a9c")
   m.blade.emissive.set(glow ?? "#000000")
-  m.halo.color.set(glow ?? "#000000")
+  m.bladeGlow.emissive.set(glow ?? "#000000")
+  m.halo.uniforms.rgbColor.value.set(glow ?? "#000000")
 }
 
 // ---------- Formen

@@ -100,28 +100,29 @@ Für einen neuen Artikel kommt in `banners.ts` ein Eintrag `<bereich>-<artikel>`
 
 `src/three` baut den PC zur Laufzeit aus Maßen und gezeichneten Oberflächen, es gibt keine Modelldateien. Alle Maße sind Zentimeter, Bohrungen, Anschlüsse und Schlitze sitzen an den Stellen, an denen sie auch beim echten Teil sitzen. three.js wird erst geladen, wenn eine Seite es braucht.
 
-| Datei in `src/three` | Inhalt                                                                       |
-| -------------------- | ---------------------------------------------------------------------------- |
-| `board.ts`           | Mainboard, CPU, RAM, SSD und die gemeinsamen Maße (`HOLES`, `IO_PORTS`)      |
-| `parts.ts`           | Kühler, Grafikkarte, Netzteil, Gehäuse mit Anschlussblende, Kabel            |
-| `fans.ts`            | Lüfter. Vorn saugt er an, zur Seite mit den Streben bläst er aus             |
-| `ports.ts`           | Buchsen und die passenden Aussparungen der Blende                            |
-| `film.ts`            | Schutzfolien, die sich beim Abziehen aufrollen                               |
-| `cable.ts`           | Kabelbündel, deren Verlauf sich in jedem Bild neu legen lässt                |
-| `case.ts`            | baut ein Gehäuse aus einem Maßblatt (`CaseSpec`), dazu die Anschlussblende   |
-| `cases.ts`           | die sechs Maßblätter: je zwei für mATX, ATX und E-ATX                        |
-| `boards.ts`          | leitet mATX und E-ATX vom ATX-Board ab                                       |
-| `cards.ts`           | Grafikkarte aus Maßen (`cardOf`), dazu die vier fertigen Modelle             |
-| `riser.ts`           | Riserkabel: Verlauf zwischen Slot und Kontaktleiste, Flachband, Halterung    |
-| `fit.ts`             | Passprüfung mit Hüllmaßen, liefert Abstände und Zonen für die Warnfarben     |
-| `coolers.ts`         | flacher Luftkühler und AIO, der Radiator richtet sich nach dem Gehäuse       |
-| `routes.ts`          | passt die Kabelwege an Gehäuse und Karte an                                  |
-| `airflow.ts`         | Strömungslinien und die Schätzung von Luftmenge und Temperatur               |
-| `pc.ts`              | setzt die gewählte Zusammenstellung für die Seite 3D-PC zusammen             |
-| `guide/world.ts`     | Werkstatt: alle Teile auf der Arbeitsplatte, Parkplätze, Werkzeug, Übergänge |
-| `guide/steps.ts`     | die Schritte: Blickwinkel, Bewegungen, Nummern                               |
-| `guide/player.ts`    | zeichnet einen Schritt zu einer Sekunde, blendet Schritte über               |
-| `guide/highlight.ts` | Leuchtender Umriss um das Teil, auf das es gerade ankommt                    |
+| Datei in `src/three` | Inhalt                                                                           |
+| -------------------- | -------------------------------------------------------------------------------- |
+| `board.ts`           | Mainboard, CPU, RAM, SSD und die gemeinsamen Maße (`HOLES`, `IO_PORTS`)          |
+| `parts.ts`           | Kühler, Grafikkarte, Netzteil, Gehäuse mit Anschlussblende, Kabel                |
+| `fans.ts`            | Lüfter. Vorn saugt er an, zur Seite mit den Streben bläst er aus                 |
+| `ports.ts`           | Buchsen und die passenden Aussparungen der Blende                                |
+| `film.ts`            | Schutzfolien, die sich beim Abziehen aufrollen                                   |
+| `cable.ts`           | Kabelbündel, deren Verlauf sich in jedem Bild neu legen lässt                    |
+| `case.ts`            | baut ein Gehäuse aus einem Maßblatt (`CaseSpec`), dazu die Anschlussblende       |
+| `cases.ts`           | die sechs Maßblätter: je zwei für mATX, ATX und E-ATX                            |
+| `boards.ts`          | leitet mATX und E-ATX vom ATX-Board ab                                           |
+| `cards.ts`           | Grafikkarte aus Maßen (`cardOf`), dazu die vier fertigen Modelle                 |
+| `riser.ts`           | Riserkabel: Verlauf zwischen Slot und Kontaktleiste, Flachband, Halterung        |
+| `rgb.ts`             | Lichtzonen wie ein RGB-Controller: Farbe und Effekt je Zone, im Shader berechnet |
+| `fit.ts`             | Passprüfung mit Hüllmaßen, liefert Abstände und Zonen für die Warnfarben         |
+| `coolers.ts`         | flacher Luftkühler und AIO, der Radiator richtet sich nach dem Gehäuse           |
+| `routes.ts`          | passt die Kabelwege an Gehäuse und Karte an                                      |
+| `airflow.ts`         | Strömungslinien und die Schätzung von Luftmenge und Temperatur                   |
+| `pc.ts`              | setzt die gewählte Zusammenstellung für die Seite 3D-PC zusammen                 |
+| `guide/world.ts`     | Werkstatt: alle Teile auf der Arbeitsplatte, Parkplätze, Werkzeug, Übergänge     |
+| `guide/steps.ts`     | die Schritte: Blickwinkel, Bewegungen, Nummern                                   |
+| `guide/player.ts`    | zeichnet einen Schritt zu einer Sekunde, blendet Schritte über                   |
+| `guide/highlight.ts` | Leuchtender Umriss um das Teil, auf das es gerade ankommt                        |
 
 Es gibt eine Werkstatt für alle Schritte. Was ein Schritt nicht einbaut, liegt an seinem Platz auf der Platte. Beim Wechsel wandern Teile und Kamera von der alten in die neue Lage, deshalb gibt es keine Schnitte. Die Kamera wechselt innerhalb eines Schritts nur, wenn in `camera` ein zweiter Eintrag steht. Das ist für Stellen gedacht, die sonst verdeckt wären.
 
@@ -132,6 +133,8 @@ Der Sandkasten auf der Seite 3D-PC beschreibt einen PC als `Rig` in `src/lib/san
 Licht: `setGlow` in `kit.ts` regelt alles, was am PC leuchtet. Das sind die Ringe in den Lüfterrahmen, der Streifen an der Grafikkarte, die Leisten am RAM, an der Anschlussabdeckung und am Gehäuse. Lüfterblätter leuchten nicht selbst, sie fangen das Licht des Rings an den Spitzen ein. Die Debug-LEDs auf dem Board steuert `post`.
 
 Der erste Schritt wartet auf die Starttaste. Wer danach zum nächsten Schritt geht, sieht ihn einmal bis zum Ende ablaufen, nichts wiederholt sich. Anhalten geht über die Taste, Zurückspulen über den Regler. Teile und Blick lassen sich in der Anleitung nicht mit dem Finger bewegen: Die Blickwinkel sind je Schritt in `steps.ts` festgelegt, und wo Stifte oder Kontakte gezeigt werden, gibt es eine Ansicht senkrecht von oben (`src/components/Guide/stepPlayer.ts`). Frei drehen lässt sich nur der 3D-PC. Vorher und ohne WebGL steht das Bild aus `public/anleitung` da.
+
+Die Trockenübung auf der Startseite nutzt dieselbe Werkstatt im Übungsmodus (`practice` an `StepStage`): nichts läuft von selbst, man zieht das Teil, das sich im Schritt am weitesten bewegt, an seinen Platz. `track` in `guide/player.ts` liefert dafür den Weg auf dem Bildschirm, `grab`, `pull` und `release` in `stepPlayer.ts` folgen dem Finger. Ein kurzer Zug in die richtige Richtung genügt, der Rest läuft allein. Geschaffte Schritte lassen sich als Animation wiederholen.
 
 Bauschritte und 3D-PC haben ein Vollbild (`src/hooks/useFullView.ts`). Dort steht nichts im Bild, Steuerung und Erklärung liegen darunter, im Querformat daneben.
 

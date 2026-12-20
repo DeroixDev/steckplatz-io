@@ -21,19 +21,55 @@ import { cn } from "@/lib/utils/cn"
 import { describe, FIRST_BUILD } from "@/data/builds-3d"
 import { PARTS_3D } from "@/data/parts-3d"
 
-import SandboxPanel, { GLOWS } from "./SandboxPanel"
+import SandboxPanel from "./SandboxPanel"
 import { usePcScene } from "./usePcScene"
 
 import { useFullView } from "@/hooks/useFullView"
-import { decodeRig, encodeRig, type Rig, rigOf } from "@/lib/sandbox"
-import type { LightMode, PartId } from "@/three/pc"
+import {
+  decodeRig,
+  type Effect,
+  encodeRig,
+  type Lighting,
+  LIGHTING_DEFAULT,
+  type Rig,
+  rigOf,
+  ZONE_IDS,
+} from "@/lib/sandbox"
+import type { PartId } from "@/three/pc"
 
 const STORE = "sandkasten"
 type Saved = {
   rig: Rig
-  glow: string | null
-  effect: LightMode
+  lighting: Lighting
   light: boolean
+}
+
+/** Liest auch die alte Form mit einer Farbe und einem Effekt */
+const lightingOf = (saved: {
+  lighting?: Partial<Lighting>
+  glow?: string | null
+  effect?: string
+}): Lighting | undefined => {
+  if (saved.lighting)
+    return {
+      ...LIGHTING_DEFAULT,
+      ...saved.lighting,
+      zones: { ...LIGHTING_DEFAULT.zones, ...saved.lighting.zones },
+    }
+  if (saved.glow === undefined) return undefined
+  if (!saved.glow) return { ...LIGHTING_DEFAULT, on: false }
+  const effect = (
+    ["statisch", "atmen", "regenbogen"].includes(saved.effect ?? "")
+      ? saved.effect
+      : "statisch"
+  ) as Effect
+  return {
+    ...LIGHTING_DEFAULT,
+    all: { color: saved.glow, effect },
+    zones: Object.fromEntries(
+      ZONE_IDS.map((id) => [id, { color: saved.glow!, effect }])
+    ) as Lighting["zones"],
+  }
 }
 
 /** Aufbau aus der Adresse oder dem letzten Besuch */
@@ -44,7 +80,9 @@ const restore = (): Partial<Saved> => {
     if (rig) return { rig }
     const saved = JSON.parse(localStorage.getItem(STORE) ?? "null")
     const again = saved?.code && decodeRig(saved.code)
-    return again ? { ...saved, rig: again } : {}
+    return again
+      ? { light: saved.light, lighting: lightingOf(saved), rig: again }
+      : {}
   } catch {
     return {}
   }
@@ -66,8 +104,8 @@ const PcViewer = () => {
   const [selected, setSelected] = useState<PartId | null>(null)
   const [explode, setExplode] = useState(0)
   const [light, setLight] = useState(false)
-  const [glow, setGlow] = useState<string | null>(GLOWS[0][1])
-  const [effect, setEffect] = useState<LightMode>("statisch")
+  const [lighting, setLighting] = useState<Lighting>(LIGHTING_DEFAULT)
+  const glow = lighting.on ? lighting.all.color : null
   const [spinning, setSpinning] = useState(false)
   const [studio, setStudio] = useState(true)
   const [airy, setAiry] = useState(true)
@@ -77,8 +115,7 @@ const PcViewer = () => {
   useEffect(() => {
     const saved = restore()
     if (saved.rig) setBuild(saved.rig)
-    if (saved.glow !== undefined) setGlow(saved.glow)
-    if (saved.effect) setEffect(saved.effect)
+    if (saved.lighting) setLighting(saved.lighting)
     if (saved.light !== undefined) setLight(saved.light)
     setReady(true)
   }, [])
@@ -87,12 +124,12 @@ const PcViewer = () => {
     try {
       localStorage.setItem(
         STORE,
-        JSON.stringify({ code: encodeRig(build), glow, effect, light })
+        JSON.stringify({ code: encodeRig(build), lighting, light })
       )
     } catch {
       // Ohne Speicher geht es auch
     }
-  }, [ready, build, glow, effect, light])
+  }, [ready, build, lighting, light])
   /** Im Vollbild ist Platz für eins von beiden: umbauen oder Teile ansehen */
   const [mode, setMode] = useState<"umbauen" | "teile">("umbauen")
   // Erst die Auswahl zeigen, dann das Modell umbauen
@@ -108,7 +145,7 @@ const PcViewer = () => {
       studio,
       airy,
       build: built,
-      effect,
+      lighting,
     },
     (id) => {
       setSelected(id)
@@ -150,13 +187,8 @@ const PcViewer = () => {
       values={values}
       light={light}
       onLight={setLight}
-      glow={glow}
-      onGlow={(next) => {
-        setGlow(next)
-        if (!next) setEffect("statisch")
-      }}
-      effect={effect}
-      onEffect={setEffect}
+      lighting={lighting}
+      onLighting={setLighting}
       airy={flowing}
       onAir={toggleAir}
       dark={full}

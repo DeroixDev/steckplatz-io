@@ -1019,6 +1019,8 @@ export type Plan = {
   hidden?: boolean
   /** Aufdruck auf dem Stecker */
   text?: string
+  /** Richtung, in der das Kabel die Buchse verlässt, sonst +z vom Board weg */
+  entry?: P3
 }
 
 /** Alle Maße im Koordinatensystem des Boards, wie `BOARD_AT` sie setzt */
@@ -1039,9 +1041,8 @@ export const PLANS: Record<"atx" | "eps" | "gpu", Plan> = {
     ],
     front: [
       { at: [26.9, -9, 0.9], side: [0, -1, 0], wide: 0.85 },
-      { at: [26.2, -9, 2.9], side: [0, -1, 0], wide: 0.9 },
-      { at: [24.5, -9, 3.9], side: [0, -1, 0], wide: 0.95 },
-      { at: [23.15, -9, 3.5], side: [0, -1, 0] },
+      { at: [26.9, -9, 5.6], side: [0, -1, 0], wide: 0.92 },
+      { at: [23, -9, 5.6], side: [0, -1, 0] },
       { at: [23, -9, 2.2], side: [0, -1, 0] },
     ],
     arc: [1.2, 0, 2],
@@ -1065,9 +1066,8 @@ export const PLANS: Record<"atx" | "eps" | "gpu", Plan> = {
     ],
     front: [
       { at: [4.9, 1.45, 0.9], side: [1, 0, 0] },
-      { at: [4.9, 1.05, 2.7], side: [1, 0, 0] },
-      { at: [4.9, 0, 3.5], side: [1, 0, 0] },
-      { at: [4.9, -0.82, 3.1], side: [1, 0, 0] },
+      { at: [4.9, 1.45, 5.2], side: [1, 0, 0] },
+      { at: [4.9, -0.95, 5.2], side: [1, 0, 0] },
       { at: [4.9, -0.95, 2.1], side: [1, 0, 0] },
     ],
     arc: [0, 0.8, 1.6],
@@ -1090,10 +1090,8 @@ export const PLANS: Record<"atx" | "eps" | "gpu", Plan> = {
     ],
     front: [
       { at: [26.85, -13.7, 1.2], side: [0, 1, 0], wide: 0.85 },
-      { at: [26.3, -13.7, 6.5], side: [-0.12, 1, 0], wide: 0.9 },
-      { at: [24.4, -14.1, 12.4], side: [-0.4, 0.9, 0.1], wide: 0.9 },
-      { at: [21, -15.9, 16.3], side: [-0.75, 0.66, 0], wide: 0.95 },
-      { at: [18.2, -18.1, 16.9], side: [-0.98, 0.2, 0] },
+      { at: [26.85, -13.7, 17.2], side: [-0.3, 1, 0], wide: 0.9 },
+      { at: [17.3, -18.95, 17.2], side: [-1, 0, 0] },
       { at: [17.3, -18.95, 14.6], side: [-1, 0, 0] },
     ],
     arc: [1.5, 2.6, 2.4],
@@ -1105,6 +1103,25 @@ export type CableId = keyof typeof PLANS
 
 /** Hebt den Stecker zum Einstecken an */
 const HOVER = 2.6
+
+/**
+ * Sorgt dafür, dass das Kabel auf den letzten Zentimetern gerade aus der
+ * Buchse kommt. Liegt der vorletzte Punkt schief, kommt ein Punkt in
+ * Steckrichtung dazu.
+ */
+const straightEnd = (stops: Stop[], entry: P3, lead: number): Stop[] => {
+  const n = stops.length - 1
+  const end = new THREE.Vector3(...stops[n].at)
+  const back = new THREE.Vector3(...stops[n - 1].at).sub(end)
+  const dir = new THREE.Vector3(...entry).normalize()
+  if (back.length() >= lead && back.normalize().dot(dir) > 0.998) return stops
+  const at = end.addScaledVector(dir, lead)
+  return [
+    ...stops.slice(0, n),
+    { ...stops[n], at: [at.x, at.y, at.z] },
+    stops[n],
+  ]
+}
 
 /**
  * Gesleevte Stromkabel, vom Anschluss am Netzteil bis zum Stecker ein Strang.
@@ -1124,9 +1141,10 @@ export const cables = (m: Materials, plans = PLANS, mount = MOUNT) => {
       combs,
       hidden,
       text,
+      entry = [0, 0, 1],
     } = plans[id]
     const group = new THREE.Group()
-    const steps = (rear.length + front.length) * 7
+    const steps = Math.max(150, (rear.length + front.length) * 12)
     const wires = bundle({
       cols,
       rows: 2,
@@ -1235,16 +1253,22 @@ export const cables = (m: Materials, plans = PLANS, mount = MOUNT) => {
         return {
           ...stop,
           at: [
-            stop.at[0] + arc[0] * bow,
-            stop.at[1] + arc[1] * bow,
-            stop.at[2] + lift + arc[2] * bow,
+            stop.at[0] + arc[0] * bow + entry[0] * lift,
+            stop.at[1] + arc[1] * bow + entry[1] * lift,
+            stop.at[2] + arc[2] * bow + entry[2] * lift,
           ],
         }
       })
-      wires.lay([
-        ...blendStops(slack, rear, tidy),
-        ...blendStops(tucked, raised, feed),
-      ])
+      wires.lay(
+        straightEnd(
+          [
+            ...blendStops(slack, rear, tidy),
+            ...blendStops(tucked, raised, feed),
+          ],
+          entry,
+          h + 1.2
+        )
+      )
       // Solange das Ende in der Durchführung steckt, ist vorn nichts zu sehen
       wires.grow(feed > 0.001 ? 1 : share * grow)
       wires.seat(plug, 1, -h / 2 + 0.05)

@@ -184,10 +184,58 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
       }
     })
 
+  /**
+   * Weg des Teils, das sich in diesem Schritt am weitesten bewegt, so wie die
+   * Kamera es gerade sieht. Für die Trockenübung: wer das Teil zieht, folgt
+   * diesem Weg. Liefert Bildpunkte von 0 bis 1 und die Zeit dazu.
+   */
+  const track = (from: number, samples = 32) => {
+    const { duration } = MOTIONS[id]
+    type Spot = { t: number; p: [number, number] }
+    const paths = new Map<THREE.Object3D, Spot[]>()
+    const bounds = new THREE.Box3()
+    const note = (item: THREE.Object3D, t: number, center: boolean) => {
+      if (center) bounds.setFromObject(item).getCenter(point)
+      else item.getWorldPosition(point)
+      point.project(camera)
+      if (!paths.has(item)) paths.set(item, [])
+      paths.get(item)!.push({ t, p: [(point.x + 1) / 2, (1 - point.y) / 2] })
+    }
+    for (let i = 0; i <= samples; i++) {
+      const t = from + ((duration - from) * i) / samples
+      pose(t)
+      world.apply()
+      world.space.updateMatrixWorld(true)
+      for (const item of world.actors) if (item.visible) note(item, t, false)
+      // Hervorgehobene Teile drehen sich oft nur, etwa ein Hebel: dafür zählt
+      // die Mitte ihrer Hülle statt ihres Drehpunkts
+      for (const { item } of world.glows)
+        if (item && !world.actors.includes(item)) note(item, t, true)
+    }
+    let best: Spot[] = []
+    let most = 0
+    for (const path of paths.values()) {
+      if (path.length < 3) continue
+      let length = 0
+      for (let i = 1; i < path.length; i++)
+        length += Math.hypot(
+          path[i].p[0] - path[i - 1].p[0],
+          (path[i].p[1] - path[i - 1].p[1]) / camera.aspect
+        )
+      if (length > most) [most, best] = [length, path]
+    }
+    return {
+      points: best.map(({ p }) => p),
+      times: best.map(({ t }) => t),
+      length: most,
+    }
+  }
+
   return {
     canvas,
     render,
     marks,
+    track,
     /** Lüfter laufen und Luft strömt, auch wenn die Zeit steht */
     alive: (t: number) => t > (FANS_FROM[id] ?? Infinity) || spin > 0.02,
     /** `flow`: vom jetzigen Bild aus weiterbewegen statt umzuschalten */

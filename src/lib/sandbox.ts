@@ -100,6 +100,69 @@ export const verdict = (checks: { state: FitState }[]): FitState =>
       ? "eng"
       : "ok"
 
+// ---------- Licht: Zonen wie bei einem RGB-Controller
+export const ZONES = [
+  ["luefter", "Gehäuselüfter"],
+  ["kuehler", "Kühler"],
+  ["ram", "Arbeitsspeicher"],
+  ["karte", "Grafikkarte"],
+  ["board", "Mainboard"],
+  ["gehaeuse", "Gehäuse und Netzteil"],
+  ["kabel", "Leuchtkabel"],
+] as const
+export type ZoneId = (typeof ZONES)[number][0]
+export const ZONE_IDS = ZONES.map(([id]) => id)
+
+/** Reihenfolge zählt: sie steckt im Shader als Zahl */
+export const EFFECT_IDS = [
+  "aus",
+  "statisch",
+  "atmen",
+  "regenbogen",
+  "welle",
+  "komet",
+  "wechsel",
+] as const
+export type Effect = (typeof EFFECT_IDS)[number]
+export const EFFECTS: [Effect, string][] = [
+  ["statisch", "Gleichmäßig"],
+  ["atmen", "Atmen"],
+  ["regenbogen", "Regenbogen"],
+  ["welle", "Welle durchs Gehäuse"],
+  ["komet", "Lauflicht"],
+  ["wechsel", "Farbwechsel"],
+  ["aus", "Aus"],
+]
+
+export type Zone = { color: string; effect: Effect }
+export type Lighting = {
+  /** Hauptschalter */
+  on: boolean
+  /** Alle Zonen gleich, wie Synchronisieren in der Software */
+  sync: boolean
+  all: Zone
+  zones: Record<ZoneId, Zone>
+  /** Helligkeit 0,2 bis 1 */
+  level: number
+}
+export const LIGHTING_DEFAULT: Lighting = {
+  on: true,
+  sync: true,
+  all: { color: "#35e0c8", effect: "statisch" },
+  zones: Object.fromEntries(
+    ZONE_IDS.map((id) => [id, { color: "#35e0c8", effect: "statisch" }])
+  ) as Record<ZoneId, Zone>,
+  level: 1,
+}
+export const zoneOf = (lighting: Lighting, id: ZoneId): Zone =>
+  lighting.sync ? lighting.all : lighting.zones[id]
+/** Braucht die Beleuchtung laufend neue Bilder? */
+export const lightingMoves = (lighting: Lighting) =>
+  lighting.on &&
+  ZONE_IDS.some(
+    (id) => !["aus", "statisch"].includes(zoneOf(lighting, id).effect)
+  )
+
 /** Kabelfarben: Adern und Akzentader */
 export const SLEEVES = {
   standard: ["#171b1d", "#c96a33"],
@@ -108,6 +171,8 @@ export const SLEEVES = {
   kontrast: ["#15181a", "#e6eaea"],
   kupfer: ["#b8602c", "#2a1a12"],
   tuerkis: ["#1f9d8d", "#e6eaea"],
+  /** Leuchtkabel: milchige Lichtleiter über den Adern, Farbe aus der Zone */
+  leucht: ["#cfdcdc", "#cfdcdc"],
 } as const
 export type SleeveId = keyof typeof SLEEVES
 
@@ -165,6 +230,7 @@ export const radiatorOf = (rig: Rig) =>
 
 // ---------- Teilen per Adresse
 const COOLERS: CoolerId[] = ["flach", "turm", "aio"]
+const FAN_TIERS: FanTier[] = ["budget", "premium", "blatt", "spiegel"]
 const SLEEVE_IDS = Object.keys(SLEEVES) as SleeveId[]
 const clamp = (value: number, low: number, high: number) =>
   Math.min(high, Math.max(low, value))
@@ -185,7 +251,7 @@ export const encodeRig = (rig: Rig) =>
     rig.mount === "senkrecht" ? 1 : 0,
     rig.riser.length,
     rig.riser.gen,
-    rig.fans === "premium" ? 1 : 0,
+    FAN_TIERS.indexOf(rig.fans),
     rig.ram.count,
     rig.ram.rgb ? 1 : 0,
     rig.psu,
@@ -213,7 +279,7 @@ export const decodeRig = (text: string): Rig | null => {
       length: clamp(round(v[10], 5), 15, 30),
       gen: (clamp(v[11], 3, 5) as RiserGen) || 4,
     },
-    fans: v[12] ? "premium" : "budget",
+    fans: FAN_TIERS[clamp(v[12], 0, FAN_TIERS.length - 1)],
     ram: { count: v[13] === 4 ? 4 : 2, rgb: !!v[14] },
     psu: clamp(round(v[15], 1), 14, 20),
     sleeve: SLEEVE_IDS[clamp(v[16], 0, SLEEVE_IDS.length - 1)],

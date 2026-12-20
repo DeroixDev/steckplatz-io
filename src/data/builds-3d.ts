@@ -206,6 +206,16 @@ const FANS: Group<"fans"> = {
       label: "Premium",
       note: "Entkoppelte Ecken, mehr Luft und ein Leuchtring im Rahmen.",
     },
+    {
+      id: "blatt",
+      label: "Leuchtende Blätter",
+      note: "LEDs in der Nabe strahlen in milchige Blätter, der ganze Rotor leuchtet. Die etwas dickeren Blätter kosten ein wenig Luft.",
+    },
+    {
+      id: "spiegel",
+      label: "Unendlichkeitsspiegel",
+      note: "Ein dunkler Spiegel vor dem Rahmen wirft die Leuchtringe mehrfach zurück, sie scheinen in die Tiefe zu laufen.",
+    },
   ],
 }
 

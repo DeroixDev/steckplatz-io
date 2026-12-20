@@ -22,7 +22,9 @@ import {
   CARD_PRESETS,
   type CardId,
   depthOf,
+  EFFECTS,
   encodeRig,
+  type Lighting,
   LIMITS,
   presetOf,
   RADIATORS,
@@ -31,17 +33,18 @@ import {
   type SleeveId,
   SLEEVES,
   verdict,
+  type Zone,
+  type ZoneId,
+  ZONES,
 } from "@/lib/sandbox"
 import type { Check } from "@/three/fit"
-import type { LightMode } from "@/three/pc"
-
-export const GLOWS: [label: string, color: string | null][] = [
+export const GLOWS: [label: string, color: string][] = [
   ["Türkis", "#35e0c8"],
   ["Kupfer", "#ff8a4a"],
   ["Violett", "#9b7bff"],
   ["Rot", "#ff4d5e"],
+  ["Blau", "#4d8bff"],
   ["Weiß", "#e8f1ff"],
-  ["Aus", null],
 ]
 
 const TABS = [
@@ -60,12 +63,19 @@ const SLEEVE_NAMES: Record<SleeveId, string> = {
   kontrast: "Schwarz und weiß",
   kupfer: "Kupfer",
   tuerkis: "Türkis",
+  leucht: "Leuchtkabel",
 }
-const EFFECTS: [LightMode, string][] = [
-  ["statisch", "Gleichmäßig"],
-  ["atmen", "Atmen"],
-  ["regenbogen", "Regenbogen"],
-]
+/** Woran man sieht, ob eine Zone im aktuellen Aufbau überhaupt leuchtet */
+const zoneShown = (rig: Rig, id: ZoneId) =>
+  id === "luefter"
+    ? rig.fans !== "budget"
+    : id === "ram"
+      ? rig.ram.rgb
+      : id === "karte"
+        ? rig.card.style === "premium"
+        : id === "kabel"
+          ? rig.sleeve === "leucht"
+          : true
 const GEN_NOTE = {
   3: "PCIe 3.0 halbiert die Bandbreite je Lane. In Spielen kostet das meist nur wenige Prozent.",
   4: "PCIe 4.0 reicht für jede aktuelle Karte praktisch ohne Verlust.",
@@ -167,6 +177,98 @@ const Slider = ({
   </label>
 )
 
+/** Vorschau einer Zone als Farbfleck */
+const swatch = ({ color, effect }: Zone) =>
+  effect === "aus"
+    ? "linear-gradient(135deg,#59666a 46%,#fff 47%,#fff 53%,#59666a 54%)"
+    : ["regenbogen", "welle", "wechsel"].includes(effect)
+      ? "conic-gradient(#ff4d5e,#ffb02e,#e8f560,#35e0c8,#4d8bff,#9b7bff,#ff4d5e)"
+      : color
+
+/** Farbe und Effekt für eine Zone oder für alle */
+const ZoneEditor = ({
+  zone,
+  onZone,
+  disabled,
+  dark,
+}: {
+  zone: Zone
+  onZone: (zone: Zone) => void
+  disabled: boolean
+  dark: boolean
+}) => {
+  const rainbow = ["regenbogen", "welle", "wechsel"].includes(zone.effect)
+  return (
+    <div className="flex flex-col gap-4">
+      <Choice
+        dark={dark}
+        label="Effekt"
+        value={zone.effect}
+        options={EFFECTS.map(([id, text]) => [id, text, disabled])}
+        onChange={(effect) => onZone({ ...zone, effect })}
+      />
+      <div
+        className={cn(
+          "flex flex-col gap-2",
+          (rainbow || zone.effect === "aus" || disabled) && "opacity-40"
+        )}
+      >
+        <p className="m-0 text-sm font-bold">
+          Farbe{rainbow ? ": kommt beim Regenbogen von selbst" : ""}
+        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          {GLOWS.map(([label, color]) => (
+            <button
+              key={label}
+              type="button"
+              aria-label={label}
+              title={label}
+              disabled={disabled || rainbow}
+              aria-pressed={zone.color === color}
+              onClick={() => onZone({ ...zone, color })}
+              className={cn(
+                "size-11 cursor-pointer rounded-full border-4 ring-2 transition-shadow focus-visible:outline-4 focus-visible:outline-primary-hover disabled:cursor-not-allowed",
+                dark ? "border-[#0a1618]" : "border-background",
+                zone.color === color
+                  ? "ring-primary"
+                  : dark
+                    ? "ring-white/30"
+                    : "ring-body-light"
+              )}
+              style={{ background: color }}
+            />
+          ))}
+          <label
+            title="Eigene Farbe"
+            className={cn(
+              "relative size-11 cursor-pointer overflow-hidden rounded-full border-4 ring-2",
+              dark ? "border-[#0a1618]" : "border-background",
+              !GLOWS.some(([, c]) => c === zone.color)
+                ? "ring-primary"
+                : dark
+                  ? "ring-white/30"
+                  : "ring-body-light"
+            )}
+            style={{
+              background:
+                "conic-gradient(#ff4d5e,#ffb02e,#e8f560,#35e0c8,#4d8bff,#9b7bff,#ff4d5e)",
+            }}
+          >
+            <span className="sr-only">Eigene Farbe</span>
+            <input
+              type="color"
+              value={zone.color}
+              disabled={disabled || rainbow}
+              onChange={(e) => onZone({ ...zone, color: e.target.value })}
+              className="absolute inset-0 cursor-pointer opacity-0"
+            />
+          </label>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 type Props = {
   rig: Rig
   onRig: (rig: Rig) => void
@@ -175,10 +277,8 @@ type Props = {
   onAir: () => void
   light: boolean
   onLight: (light: boolean) => void
-  glow: string | null
-  onGlow: (glow: string | null) => void
-  effect: LightMode
-  onEffect: (effect: LightMode) => void
+  lighting: Lighting
+  onLighting: (lighting: Lighting) => void
   /** Vollbild, immer auf dunklem Grund */
   dark: boolean
 }
@@ -192,10 +292,8 @@ const SandboxPanel = ({
   onAir,
   light,
   onLight,
-  glow,
-  onGlow,
-  effect,
-  onEffect,
+  lighting,
+  onLighting,
   dark,
 }: Props) => {
   const [tab, setTab] = useState<Tab>("gehaeuse")
@@ -209,6 +307,7 @@ const SandboxPanel = ({
 
   const caseGroup = BUILD_GROUPS.find(({ key }) => key === "case")!
   const coolerGroup = BUILD_GROUPS.find(({ key }) => key === "cooler")!
+  const fanGroup = BUILD_GROUPS.find(({ key }) => key === "fans")!
   const preset = presetOf(rig.card)
   const maxRadiator = RADIATORS[rig.case].length
 
@@ -247,13 +346,11 @@ const SandboxPanel = ({
           options={[
             ["budget", "Schlicht"],
             ["premium", "Mit Leuchtring"],
+            ["blatt", "Leuchtende Blätter"],
+            ["spiegel", "Unendlichkeitsspiegel"],
           ]}
           onChange={(fans) => set({ fans })}
-          note={
-            rig.fans === "budget"
-              ? "Schlichte Lüfter ohne Licht. Sie bewegen bei gleicher Größe weniger Luft."
-              : "Entkoppelte Ecken, mehr Luft und ein Leuchtring im Rahmen."
-          }
+          note={fanGroup.options.find(({ id }) => id === rig.fans)?.note}
         />
       </>
     ),
@@ -461,71 +558,106 @@ const SandboxPanel = ({
     ),
     licht: (
       <>
-        <div className="flex flex-col gap-2">
-          <p className="m-0 text-sm font-bold">Farbe</p>
-          <div className="flex flex-wrap items-center gap-3">
-            {GLOWS.map(([label, color]) => (
-              <button
-                key={label}
-                type="button"
-                aria-label={label}
-                title={label}
-                aria-pressed={glow === color}
-                onClick={() => onGlow(color)}
-                className={cn(
-                  "size-11 cursor-pointer rounded-full border-4 ring-2 transition-shadow focus-visible:outline-4 focus-visible:outline-primary-hover",
-                  dark ? "border-[#0a1618]" : "border-background",
-                  glow === color
-                    ? "ring-primary"
-                    : dark
-                      ? "ring-white/30"
-                      : "ring-body-light"
-                )}
-                style={{
-                  background:
-                    color ??
-                    "linear-gradient(135deg,#59666a 46%,#fff 47%,#fff 53%,#59666a 54%)",
-                }}
-              />
-            ))}
-            <label
-              title="Eigene Farbe"
-              className={cn(
-                "relative size-11 cursor-pointer overflow-hidden rounded-full border-4 ring-2",
-                dark ? "border-[#0a1618]" : "border-background",
-                glow && !GLOWS.some(([, c]) => c === glow)
-                  ? "ring-primary"
-                  : dark
-                    ? "ring-white/30"
-                    : "ring-body-light"
-              )}
-              style={{
-                background:
-                  "conic-gradient(#ff4d5e,#ffb02e,#e8f560,#35e0c8,#4d8bff,#9b7bff,#ff4d5e)",
-              }}
-            >
-              <span className="sr-only">Eigene Farbe</span>
-              <input
-                type="color"
-                value={glow ?? "#35e0c8"}
-                onChange={(e) => onGlow(e.target.value)}
-                className="absolute inset-0 cursor-pointer opacity-0"
-              />
-            </label>
-          </div>
-        </div>
         <Choice
           dark={dark}
-          label="Effekt"
-          value={effect}
-          options={EFFECTS.map(([id, text]) => [id, text, !glow])}
-          onChange={onEffect}
-          note={
-            rig.fans === "budget" && rig.card.style === "budget" && !rig.ram.rgb
-              ? "Gerade leuchtet kaum etwas. Licht haben die Lüfter mit Leuchtring, Karten aus Metall und RAM mit Lichtleiste."
-              : undefined
-          }
+          label="Beleuchtung"
+          value={lighting.on}
+          options={[
+            [true, "An"],
+            [false, "Aus"],
+          ]}
+          onChange={(on) => onLighting({ ...lighting, on })}
         />
+        <Choice
+          dark={dark}
+          label="Steuerung"
+          value={lighting.sync}
+          options={[
+            [true, "Alles gleich"],
+            [false, "Jede Zone einzeln"],
+          ]}
+          onChange={(sync) => onLighting({ ...lighting, sync })}
+          note="Wie ein RGB-Controller: entweder laufen alle Teile synchron, oder jede Zone bekommt eigene Farbe und eigenen Effekt."
+        />
+        {lighting.sync ? (
+          <ZoneEditor
+            dark={dark}
+            zone={lighting.all}
+            disabled={!lighting.on}
+            onZone={(all) => onLighting({ ...lighting, all })}
+          />
+        ) : (
+          <div className="flex flex-col gap-3">
+            {ZONES.map(([id, label]) => (
+              <details
+                key={id}
+                className={cn(
+                  "group rounded-xl border px-3",
+                  dark ? "border-white/15" : ""
+                )}
+              >
+                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 text-sm font-bold">
+                  <span
+                    aria-hidden
+                    className="size-4 shrink-0 rounded-full ring-1 ring-black/20"
+                    style={{ background: swatch(lighting.zones[id]) }}
+                  />
+                  <span className="flex-1">{label}</span>
+                  <span className={cn("text-xs font-normal", muted)}>
+                    {!zoneShown(rig, id)
+                      ? "im Aufbau nicht vorhanden"
+                      : EFFECTS.find(
+                          ([e]) => e === lighting.zones[id].effect
+                        )?.[1]}
+                  </span>
+                </summary>
+                <div className="pb-3">
+                  <ZoneEditor
+                    dark={dark}
+                    zone={lighting.zones[id]}
+                    disabled={!lighting.on}
+                    onZone={(zone) =>
+                      onLighting({
+                        ...lighting,
+                        zones: { ...lighting.zones, [id]: zone },
+                      })
+                    }
+                  />
+                </div>
+              </details>
+            ))}
+          </div>
+        )}
+        <label className="flex flex-col gap-1">
+          <span className="flex items-baseline justify-between gap-3 text-sm font-bold">
+            Helligkeit
+            <span className="tabular-nums">
+              {Math.round(lighting.level * 100)} %
+            </span>
+          </span>
+          <input
+            type="range"
+            min={20}
+            max={100}
+            step={5}
+            value={Math.round(lighting.level * 100)}
+            disabled={!lighting.on}
+            onChange={(e) =>
+              onLighting({ ...lighting, level: Number(e.target.value) / 100 })
+            }
+            className="h-11 w-full min-w-0 cursor-pointer accent-brand-400"
+          />
+        </label>
+        {rig.fans === "budget" &&
+          rig.card.style === "budget" &&
+          !rig.ram.rgb &&
+          rig.sleeve !== "leucht" && (
+            <p className={cn("m-0 text-sm leading-snug", muted)}>
+              Gerade leuchtet kaum etwas. Licht haben Lüfter mit Leuchtring,
+              leuchtenden Blättern oder Spiegel, Karten aus Metall, RAM mit
+              Lichtleiste und Leuchtkabel.
+            </p>
+          )}
         <div className="flex flex-col gap-2">
           <p className="m-0 text-sm font-bold">Kabel</p>
           <div role="group" aria-label="Kabel" className="flex flex-wrap gap-2">
@@ -544,7 +676,10 @@ const SandboxPanel = ({
                   aria-hidden
                   className="size-4 shrink-0 rounded-full border border-black/20"
                   style={{
-                    background: `linear-gradient(90deg,${SLEEVES[id][0]} 50%,${SLEEVES[id][1]} 50%)`,
+                    background:
+                      id === "leucht"
+                        ? "linear-gradient(90deg,#ff4d5e,#ffb02e,#35e0c8,#4d8bff,#9b7bff)"
+                        : `linear-gradient(90deg,${SLEEVES[id][0]} 50%,${SLEEVES[id][1]} 50%)`,
                   }}
                 />
                 {SLEEVE_NAMES[id]}

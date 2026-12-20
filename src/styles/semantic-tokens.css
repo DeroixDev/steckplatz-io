@@ -13,8 +13,8 @@
 
     --disabled: var(--gray-400);
 
-    --background: var(--white);
-    --background-highlight: var(--gray-50);
+    --background: var(--paper);
+    --background-highlight: 168, 22%, 94%;
     --background-low: var(--gray-100);
     --background-medium: var(--gray-200);
     --background-high: var(--gray-300);
@@ -107,8 +107,8 @@
 
     --disabled: var(--gray-500);
 
-    --background: var(--black);
-    --background-highlight: var(--gray-900);
+    --background: var(--paper-dark);
+    --background-highlight: 196, 18%, 13%;
     --background-low: var(--gray-700);
     --background-medium: var(--gray-600);
     --background-high: var(--gray-800);

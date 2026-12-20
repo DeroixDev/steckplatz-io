@@ -21,19 +21,27 @@ import {
   applyTheme,
   box,
   createMaterials,
-  setGlow,
   type Theme,
   tileable,
 } from "./kit"
 import { cables, cooler, psu } from "./parts"
+import { colorAt, createZones, haloMaterial, zoneMaterial } from "./rgb"
 import { FINGERS, riser, riserPath } from "./riser"
 import { routesFor } from "./routes"
 
-import { radiatorOf, type Rig, SLEEVES } from "@/lib/sandbox"
+import {
+  type Lighting,
+  LIGHTING_DEFAULT,
+  lightingMoves,
+  radiatorOf,
+  type Rig,
+  SLEEVES,
+  ZONE_IDS,
+  type ZoneId,
+  zoneOf,
+} from "@/lib/sandbox"
 
-export type { PcBuild, Rig } from "@/lib/sandbox"
-/** Lichteffekt der Beleuchtung */
-export type LightMode = "statisch" | "atmen" | "regenbogen"
+export type { Lighting, PcBuild, Rig } from "@/lib/sandbox"
 
 export type PartId =
   | "gehaeuse"
@@ -98,7 +106,108 @@ export const createPc = (theme: Theme, first: Rig) => {
     }
   }
   const blow = (tier: FanTier) => (materials: typeof m, size: number) =>
-    fan(materials, size, undefined, { plain: tier === "budget" })
+    fan(materials, size, undefined, {
+      kind:
+        tier === "budget"
+          ? "schlicht"
+          : tier === "blatt"
+            ? "blatt"
+            : tier === "spiegel"
+              ? "spiegel"
+              : "ring",
+    })
+
+  // ---------- Licht je Zone, wie an einem RGB-Controller
+  const rgb = createZones(ZONE_IDS)
+  /** Milchige Lichtleiter über den Adern eines Leuchtkabels */
+  const frost = new THREE.MeshStandardMaterial({
+    color: "#2e3739",
+    roughness: 0.3,
+    emissive: "#ffffff",
+    emissiveIntensity: 1.5,
+  })
+  const lit = Object.fromEntries(
+    ZONE_IDS.map((id) => {
+      const zone = rgb.zones[id]
+      return [
+        id,
+        {
+          glow: zoneMaterial(m.glow, zone),
+          blade: zoneMaterial(m.blade, zone, "winkel", true),
+          bladeGlow: zoneMaterial(m.bladeGlow, zone, "winkel", true),
+          halo: haloMaterial(zone),
+          cable: zoneMaterial(frost, zone),
+        },
+      ]
+    })
+  ) as Record<
+    ZoneId,
+    {
+      glow: THREE.MeshStandardMaterial
+      blade: THREE.MeshPhysicalMaterial
+      bladeGlow: THREE.MeshPhysicalMaterial
+      halo: THREE.ShaderMaterial
+      cable: THREE.MeshStandardMaterial
+    }
+  >
+  for (const set of Object.values(lit))
+    for (const material of Object.values(set)) own.add(material)
+  own.add(frost)
+  let lighting: Lighting = theme.glow
+    ? {
+        ...LIGHTING_DEFAULT,
+        all: { color: theme.glow, effect: "statisch" },
+      }
+    : { ...LIGHTING_DEFAULT, on: false }
+  rgb.set(lighting)
+
+  /** Zone eines Teils: der nächste Vorfahr mit Zone oder Bauteil */
+  const zoneFor = (item: THREE.Object3D): ZoneId | null => {
+    let fanned = false
+    for (let node: THREE.Object3D | null = item; node; node = node.parent) {
+      if (node.userData.zone) return node.userData.zone
+      if (node.userData.fan) fanned = true
+      const part = node.userData.part as PartId | undefined
+      if (!part) continue
+      if (part === "gehaeuse") return fanned ? "luefter" : "gehaeuse"
+      if (part === "netzteil") return "gehaeuse"
+      if (part === "kuehler") return "kuehler"
+      if (part === "ram") return "ram"
+      if (part === "grafikkarte") return "karte"
+      if (part === "mainboard") return "board"
+      return "gehaeuse"
+    }
+    return null
+  }
+  /** Gibt jedem leuchtenden Teil das Material seiner Zone */
+  const paint = () => {
+    const glowing = build.sleeve === "leucht"
+    root.traverse((child) => {
+      if (!(child instanceof THREE.Mesh)) return
+      const was = child.userData.base ?? child.material
+      const key =
+        was === m.glow
+          ? "glow"
+          : was === m.blade
+            ? "blade"
+            : was === m.bladeGlow
+              ? "bladeGlow"
+              : was === m.halo
+                ? "halo"
+                : was === m.cable || was === m.cableAccent
+                  ? "cable"
+                  : null
+      if (!key) return
+      const zone = zoneFor(child)
+      if (!zone || zone === ("aus" as ZoneId)) return
+      child.userData.base = was
+      if (key === "cable") {
+        child.material = glowing && zone === "kabel" ? lit.kabel.cable : was
+        return
+      }
+      child.material = lit[zone][key]
+    })
+  }
 
   // ---------- Teile, die in jedem PC gleich bleiben
   const chip = cpu(m)
@@ -133,7 +242,7 @@ export const createPc = (theme: Theme, first: Rig) => {
   const lamps = Array.from({ length: MAX_LIGHTS }, () => {
     const light = new THREE.PointLight("#000", 0, 34, 1.6)
     root.add(light)
-    return { light, share: 0 }
+    return { light, share: 0, zone: "luefter" as ZoneId }
   })
 
   const assemble = (next: Rig) => {
@@ -305,6 +414,7 @@ export const createPc = (theme: Theme, first: Rig) => {
         mount
       ).group
       wires.userData.part = "gehaeuse"
+      wires.userData.zone = "kabel"
       const leads =
         next.cooler === "turm"
           ? LEADS
@@ -322,6 +432,7 @@ export const createPc = (theme: Theme, first: Rig) => {
               ]
       for (const { at: plug, way } of leads) {
         const lead = fanLead(m, way)
+        lead.userData.zone = "aus"
         lead.position.set(...plug)
         wires.add(lead)
       }
@@ -438,8 +549,8 @@ export const createPc = (theme: Theme, first: Rig) => {
     }
 
     // Licht sitzt dort, wo etwas leuchtet, und nirgends sonst
-    const spots: [THREE.Vector3, number][] = []
-    const bright = next.fans === "premium"
+    const spots: [THREE.Vector3, number, ZoneId][] = []
+    const bright = next.fans !== "budget"
     if (bright) {
       const inner = spec.fans.filter(
         ({ role }) => !(liquid && role === spec.radiator.place)
@@ -455,44 +566,49 @@ export const createPc = (theme: Theme, first: Rig) => {
             spot[2] + (way === "+z" ? s : 0)
           ),
           1,
+          "luefter",
         ])
       }
     }
     if (next.cooler === "turm")
-      spots.push([at(SOCKET[0] + 8, SOCKET[1], 10), 0.9])
+      spots.push([at(SOCKET[0] + 8, SOCKET[1], 10), 0.9, "kuehler"])
     if (liquid) {
-      spots.push([at(SOCKET[0], SOCKET[1], 8), 0.5])
+      spots.push([at(SOCKET[0], SOCKET[1], 8), 0.5, "kuehler"])
       if (bright)
         spots.push([
           spec.radiator.place === "top"
             ? new THREE.Vector3(0, spec.size.y / 2 - 8.5, spec.size.z / 2 - 7)
             : new THREE.Vector3(spec.size.x / 2 - 10, 6, 0),
           0.9,
+          "kuehler",
         ])
     }
     if (next.ram.rgb && spots.length < MAX_LIGHTS)
-      spots.push([at(RAM_X[2], -8.9, 8), 0.45])
+      spots.push([at(RAM_X[2], -8.9, 8), 0.45, "ram"])
     if (next.card.style === "premium")
       spots.push([
         upright
           ? v(x0 + L * 0.5, yb + H + 2, zp + D + 1)
           : at(20, SLOT_Y + 3, 15.5),
         0.5,
+        "karte",
       ])
+    if (next.sleeve === "leucht" && spots.length < MAX_LIGHTS)
+      spots.push([at(24, -11, 7), 0.4, "kabel"])
     lamps.forEach((lamp, i) => {
       const spot = spots[i]
       lamp.share = spot ? spot[1] : 0
+      lamp.zone = spot ? spot[2] : "luefter"
       if (spot) lamp.light.position.copy(spot[0])
     })
+    paint()
   }
 
-  let glow = theme.glow
   let light = theme.light
-  let effect: LightMode = "statisch"
+  /** Zeit der Lichteffekte */
   let phase = 0
-  /** Helligkeit der Beleuchtung, beim Atmen schwankt sie */
-  let pulse = 1
   const tint = new THREE.Color()
+  const base = new THREE.Color()
   /** 0 Studiolicht an, 1 nur noch die Beleuchtung des PCs */
   let dark = 0
   let explode = 0
@@ -525,24 +641,34 @@ export const createPc = (theme: Theme, first: Rig) => {
     flow.tick(0, airy && !solo && e < 0.02 ? windy : 0)
     shine()
   }
-  /** Farbe und Helligkeit der Beleuchtung, bei Effekten in jedem Bild neu */
+  /** Helligkeit der Beleuchtung und Farbe der Lampen, bei Effekten in jedem Bild neu */
   const shine = () => {
     const e = explode
-    if (glow) {
-      if (effect === "regenbogen") tint.setHSL((phase * 0.07) % 1, 0.9, 0.56)
-      else tint.set(glow)
-      m.glow.emissive.copy(tint)
-      m.blade.emissive.copy(tint)
-      m.halo.color.copy(tint)
+    const on = lighting.on ? 1 : 0
+    for (const set of Object.values(lit)) {
+      set.glow.emissiveIntensity = (1.35 + dark * 0.75) * on
+      set.blade.emissiveIntensity = (0.42 + dark * 0.5) * on
+      set.bladeGlow.emissiveIntensity = (1.1 + dark * 0.6) * on
+      set.cable.emissiveIntensity = (0.75 + dark * 0.35) * on
+      set.halo.uniforms.haloPower.value = (0.32 + dark * 0.45) * on
+      set.halo.visible = !!on
     }
-    setGlow(m, glow ? pulse : 0, dark)
-    for (const { light: lamp, share } of lamps) {
-      const base = m.shell.metalness < 0.1 ? 26 : 70
+    rgb.time.value = phase
+    for (const { light: lamp, share, zone } of lamps) {
+      const { color, effect } = zoneOf(lighting, zone)
+      colorAt(effect, base.set(color), phase, tint)
+      const strength = Math.max(tint.r, tint.g, tint.b)
+      const power = m.shell.metalness < 0.1 ? 26 : 70
       lamp.intensity =
-        glow && !solo
-          ? share * base * (1 + dark * 1.1) * (1 - e * 0.7) * pulse
+        lighting.on && !solo
+          ? share *
+            power *
+            (1 + dark * 1.1) *
+            (1 - e * 0.7) *
+            strength *
+            lighting.level
           : 0
-      if (glow) lamp.color.copy(tint)
+      if (strength > 0) lamp.color.copy(tint).multiplyScalar(1 / strength)
     }
   }
   assemble(first)
@@ -577,22 +703,21 @@ export const createPc = (theme: Theme, first: Rig) => {
       if (moving) layout()
       return moving
     },
+    /** Gehäusefarbe. Die Beleuchtung steuert `setLighting`. */
     setTheme: (next: Theme) => {
-      if (next.glow === glow && next.light === light) return
+      if (next.light === light) return
       applyTheme(m, next)
-      glow = next.glow
       light = next.light
       layout()
     },
-    /** Statisch, atmend oder durch alle Farben */
-    setEffect: (next: LightMode) => {
-      if (next === effect) return
-      effect = next
-      pulse = 1
+    /** Farben und Effekte aller Zonen */
+    setLighting: (next: Lighting) => {
+      lighting = next
+      rgb.set(next)
       layout()
     },
     /** Läuft ein Lichteffekt, der neue Bilder braucht? */
-    animated: () => !!glow && effect !== "statisch",
+    animated: () => lightingMoves(lighting),
     setExplode: (value: number) => {
       explode = value
       layout()
@@ -607,12 +732,8 @@ export const createPc = (theme: Theme, first: Rig) => {
     /** Drehzahl von 0 bis 1 und Zeit seit dem letzten Bild */
     run: (rate: number, seconds: number) => {
       windy = rate
-      if (glow && effect !== "statisch") {
+      if (lightingMoves(lighting)) {
         phase += seconds
-        pulse =
-          effect === "atmen"
-            ? 0.18 + 0.82 * (0.5 - 0.5 * Math.cos(phase * 1.7))
-            : 1
         shine()
       }
       for (const { item, speed } of rotors)

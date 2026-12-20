@@ -23,7 +23,12 @@ import { asset } from "@/lib/utils/asset"
 import { cn } from "@/lib/utils/cn"
 
 import {
+  grab,
+  hint,
+  pull,
   register,
+  release,
+  replay,
   seek,
   seekMark,
   setStep,
@@ -52,6 +57,15 @@ type StepStageProps = {
   jumpRef?: RefObject<((label: number) => void) | null>
   /** Legende und Text neben oder unter dem Bild, Nummern springen zur Stelle */
   children?: (jump: (label: number) => void, current: number[]) => ReactNode
+  /**
+   * Trockenübung: nichts läuft von selbst. Man zieht im Bild das Teil an
+   * seinen Platz, ein Zug in die richtige Richtung reicht.
+   */
+  practice?: boolean
+  /** Beim Üben: den Schritt als Animation vorführen. Jede neue Zahl spielt ihn von vorn. */
+  demo?: number
+  /** Beim Üben: der Schritt ist geschafft */
+  onDone?: () => void
 }
 
 const round =
@@ -73,6 +87,9 @@ const StepStage = ({
   onMarks,
   jumpRef,
   children,
+  practice = false,
+  demo = 0,
+  onDone,
 }: StepStageProps) => {
   const box = useRef<HTMLDivElement>(null)
   const bar = useRef<HTMLInputElement>(null)
@@ -86,6 +103,17 @@ const StepStage = ({
   const first = useRef(id)
   const report = useRef(onMarks)
   report.current = onMarks
+  const finish = useRef(onDone)
+  finish.current = onDone
+  const showing = useRef(demo)
+  showing.current = demo
+  const [arrow, setArrow] = useState<{
+    x: number
+    y: number
+    ex: number
+    ey: number
+  } | null>(null)
+  const holding = useRef(false)
 
   useEffect(() => {
     if (!box.current) return
@@ -95,7 +123,12 @@ const StepStage = ({
       el: box.current,
       solo,
       eager,
-      onState: setState,
+      practice,
+      onState: (next) => {
+        setState(next)
+        // Geschafft zählt nur, wenn man selbst gezogen hat, nicht nach einer Vorführung
+        if (practice && next === "ende" && !showing.current) finish.current?.()
+      },
       onFrame: ({ time, duration, marks: views }) => {
         // Unter dem Finger bleibt der Regler, wo der Finger ist. Das Bild zieht nach.
         if (bar.current && !held.current) {
@@ -135,11 +168,37 @@ const StepStage = ({
       leave()
       slot.current = null
     }
-  }, [solo, eager])
+  }, [solo, eager, practice])
 
   useEffect(() => {
-    if (slot.current) setStep(slot.current, id)
-  }, [id])
+    if (!slot.current) return
+    setStep(slot.current, id)
+    if (practice && demo) replay(slot.current)
+  }, [id, practice, demo])
+
+  // Pfeil zeigt, welches Teil wohin will, sobald der Schritt bereitsteht
+  useEffect(() => {
+    if (!practice || demo || state !== "bereit" || !slot.current) {
+      setArrow(null)
+      return
+    }
+    const entry = slot.current
+    // Während Teile und Kamera noch in den Schritt wandern, gibt es keinen Pfeil
+    let tries = 0
+    const timer = window.setInterval(() => {
+      const next = hint(entry)
+      if (next || ++tries > 50) {
+        setArrow(next)
+        window.clearInterval(timer)
+      }
+    }, 300)
+    return () => window.clearInterval(timer)
+  }, [practice, demo, state, id])
+
+  const spot = (e: React.PointerEvent) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    return [e.clientX - rect.left, e.clientY - rect.top] as const
+  }
 
   const jump = (label: number) => {
     if (slot.current) seekMark(slot.current, label)
@@ -171,7 +230,56 @@ const StepStage = ({
           className
         )}
       >
-        <div ref={box} className="absolute inset-0">
+        <div
+          ref={box}
+          className={cn(
+            "absolute inset-0",
+            practice &&
+              !demo &&
+              live &&
+              state !== "ende" &&
+              "cursor-grab touch-none active:cursor-grabbing"
+          )}
+          onPointerDown={
+            practice && !demo
+              ? (e) => {
+                  if (!slot.current || e.button > 0) return
+                  const [x, y] = spot(e)
+                  if (!grab(slot.current, x, y)) return
+                  e.currentTarget.setPointerCapture(e.pointerId)
+                  holding.current = true
+                  setArrow(null)
+                }
+              : undefined
+          }
+          onPointerMove={
+            practice && !demo
+              ? (e) => {
+                  if (!holding.current || !slot.current) return
+                  const [x, y] = spot(e)
+                  pull(slot.current, x, y)
+                }
+              : undefined
+          }
+          onPointerUp={
+            practice && !demo
+              ? () => {
+                  if (!holding.current || !slot.current) return
+                  holding.current = false
+                  release(slot.current)
+                }
+              : undefined
+          }
+          onPointerCancel={
+            practice && !demo
+              ? () => {
+                  if (!holding.current || !slot.current) return
+                  holding.current = false
+                  release(slot.current)
+                }
+              : undefined
+          }
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={asset(`/anleitung/${id}.webp`)}
@@ -216,6 +324,47 @@ const StepStage = ({
           ))}
         </div>
 
+        {arrow && (
+          <svg
+            aria-hidden
+            className="pointer-events-none absolute inset-0 size-full overflow-visible"
+          >
+            <defs>
+              <marker
+                id="zug-spitze"
+                viewBox="0 0 10 10"
+                refX="6"
+                refY="5"
+                markerWidth="5"
+                markerHeight="5"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0L10 5L0 10z" fill="#fff" />
+              </marker>
+            </defs>
+            <line
+              x1={`${arrow.x * 100}%`}
+              y1={`${arrow.y * 100}%`}
+              x2={`${(arrow.x + (arrow.ex - arrow.x) * 0.7) * 100}%`}
+              y2={`${(arrow.y + (arrow.ey - arrow.y) * 0.7) * 100}%`}
+              stroke="#fff"
+              strokeWidth="4"
+              strokeDasharray="2 10"
+              strokeLinecap="round"
+              markerEnd="url(#zug-spitze)"
+              className="animate-pulse"
+            />
+            <circle
+              cx={`${arrow.x * 100}%`}
+              cy={`${arrow.y * 100}%`}
+              r="16"
+              fill="none"
+              stroke="#fff"
+              strokeWidth="3"
+              className="origin-center animate-ping [transform-box:fill-box]"
+            />
+          </svg>
+        )}
         {state === "laden" && (
           <p className="absolute start-4 top-4 m-0 rounded-full bg-black/55 px-3 py-1.5 text-xs font-bold text-white">
             3D lädt
@@ -234,7 +383,7 @@ const StepStage = ({
           </button>
         )}
       </div>
-      {state !== "fehler" && (
+      {state !== "fehler" && !practice && (
         <div className="flex items-center gap-2 border-b px-3 py-2 md:gap-3 md:px-5">
           <button
             type="button"

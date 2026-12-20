@@ -7,7 +7,8 @@ import { radiatorAt } from "./coolers"
 
 type P3 = [number, number, number]
 export type CoolerId = "turm" | "flach" | "aio"
-export type FanTier = "budget" | "premium"
+/** Schlicht, Leuchtring, leuchtende Blätter, Unendlichkeitsspiegel */
+export type FanTier = "budget" | "premium" | "blatt" | "spiegel"
 export type Build = {
   spec: CaseSpec
   cooler: CoolerId
@@ -30,6 +31,10 @@ const COOLER_RESISTANCE = { turm: 0.27, flach: 0.42 }
 const FREE: Record<FanTier, [small: number, large: number]> = {
   budget: [66, 86],
   premium: [96, 122],
+  // Durchscheinende Blätter sind etwas dicker und bewegen etwas weniger Luft
+  blatt: [88, 112],
+  // Der Spiegel engt den Einlass am Rand etwas ein
+  spiegel: [90, 114],
 }
 /** Was Gitter, Filter und Umlenkung übrig lassen */
 const THROUGH = {

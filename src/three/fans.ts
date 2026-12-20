@@ -135,6 +135,8 @@ export const rotor = (
     cap = true,
     /** Beleuchteter Lüfter: milchige Blätter statt schwarzer */
     lit = false,
+    /** Blätter, die selbst leuchten: LEDs in der Nabe strahlen hinein */
+    shine = false,
     /** Schlichte graue Nabe statt Kupferring */
     grey = false,
   } = {}
@@ -148,7 +150,7 @@ export const rotor = (
       depth,
       hand: speed < 0 ? -1 : 1,
     }),
-    lit ? m.blade : m.vane
+    shine ? m.bladeGlow : lit ? m.blade : m.vane
   )
   // Nabe mit gerundeter Kante zur Ansaugseite
   const d = depth * 0.5
@@ -237,14 +239,30 @@ const arrow = (
  * auf der Seite mit den Streben (-z) aus. Ob er schiebt oder zieht, hängt nur
  * davon ab, welche Seite zum Kühler zeigt.
  */
+/**
+ * Lüfterarten: schlicht ohne Licht, Leuchtring im Rahmen, leuchtende Blätter
+ * mit Licht aus der Nabe, Unendlichkeitsspiegel mit Ringen, die in die Tiefe
+ * zu laufen scheinen.
+ */
+export type FanKind = "schlicht" | "ring" | "blatt" | "spiegel"
+
 export const fan = (
   m: Materials,
   size = 12,
   speed = 4.5,
   /** Einfacher Lüfter ohne Licht, mit weniger Blättern und ohne Gummiecken */
-  { plain = false } = {}
+  {
+    plain = false,
+    kind = plain ? "schlicht" : "ring",
+  }: {
+    plain?: boolean
+    kind?: FanKind
+  } = {}
 ) => {
+  plain = kind === "schlicht"
   const group = new THREE.Group()
+  // Für die Lichtzonen: alles darin gehört zu einem Lüfter
+  group.userData.fan = true
   const [s, d] = [size / 2, 2.5]
   const throat = size * 0.468
   const halos = new THREE.Group()
@@ -282,7 +300,8 @@ export const fan = (
     [1, throat + 0.08, 0.34],
     [-1, throat + 0.16, 0.22],
   ] as const
-  for (const [side, r, w] of plain ? [] : rings) {
+  const lit = kind === "ring" ? rings : kind === "spiegel" ? rings.slice(1) : []
+  for (const [side, r, w] of lit) {
     const band = [
       [r, -0.1],
       [r, 0.03],
@@ -301,19 +320,35 @@ export const fan = (
       side * (d / 2),
       UP
     )
-    // Saum: u läuft von innen nach außen über den Ring
-    const [r0, r1] = [r - 1.7, r + w + 0.6]
-    const rim = new THREE.RingGeometry(r0, r1, 72, 1)
-    const { position, uv } = rim.attributes
-    for (let i = 0; i < uv.count; i++)
-      uv.setXY(
-        i,
-        (Math.hypot(position.getX(i), position.getY(i)) - r0) / (r1 - r0),
-        0.5
-      )
-    const halo = new THREE.Mesh(rim, m.halo)
-    halo.position.z = side * (d / 2 + 0.14)
+    // Lichtsaum: ein Schlauch um den Ring, hell wo er zur Kamera zeigt.
+    // So scheint Licht aus dem Ring zu treten, ohne Scheibe davor.
+    const halo = new THREE.Mesh(
+      new THREE.TorusGeometry(r + w / 2, w * 0.5 + 0.32, 10, 96),
+      m.halo
+    )
+    halo.position.z = side * (d / 2 + 0.02)
     halos.add(halo)
+  }
+  if (kind === "spiegel") {
+    // Dunkler Spiegel vor dem Rahmen, darin Ringe, die nach innen dunkler
+    // werden. `rgbFade` dämpft jeden Ring, die Farbe kommt aus der Zone.
+    const outer = s - 0.45
+    const inner = throat + 0.32
+    const glass = new THREE.Shape()
+    glass.absarc(0, 0, outer, 0, Math.PI * 2, false)
+    glass.holes.push(hole(0, 0, inner))
+    add(group, plate(glass, 0.06, 0, 72), m.mirror, 0, 0, d / 2 + 0.01)
+    const count = 6
+    for (let i = 0; i < count; i++) {
+      const k = i / (count - 1)
+      const r = outer - 0.25 - k * (outer - inner - 0.5)
+      const ring = new THREE.TorusGeometry(r, 0.07, 6, 96)
+      const fade = new Float32Array(ring.attributes.position.count).fill(
+        Math.min(0.92, k * 0.95)
+      )
+      ring.setAttribute("rgbFade", new THREE.BufferAttribute(fade, 1))
+      add(group, ring, m.glow, 0, 0, d / 2 + 0.08)
+    }
   }
   // Schraubdome und Gummiecken gegen Vibration
   for (const [x, y] of spots) {
@@ -425,8 +460,20 @@ export const fan = (
       { density: 180 }
     )
   }
+  if (kind === "blatt") {
+    // Leuchtring um die Nabe auf der Ansaugseite
+    add(
+      group,
+      new THREE.TorusGeometry(throat * 0.36, 0.09, 8, 72),
+      m.glow,
+      0,
+      0,
+      0.95
+    )
+  }
   const blades = rotor(m, throat - 0.07, {
     blades: plain ? 7 : 9,
+    shine: kind === "blatt",
     depth: plain ? 1.55 : 1.75,
     hub: plain ? 0.4 : 0.35,
     speed,

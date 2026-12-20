@@ -3,9 +3,10 @@ import { type RefObject, useEffect, useRef, useState } from "react"
 import { describe } from "@/data/builds-3d"
 import { PARTS_3D } from "@/data/parts-3d"
 
+import { type Lighting, LIGHTING_DEFAULT } from "@/lib/sandbox"
 import type { Climate } from "@/three/airflow"
 import type { Check } from "@/three/fit"
-import type { LightMode, PartId, Rig } from "@/three/pc"
+import type { PartId, Rig } from "@/three/pc"
 
 export type PcSettings = {
   selected: PartId | null
@@ -20,8 +21,8 @@ export type PcSettings = {
   /** Strömungslinien zeigen, solange der PC läuft */
   airy: boolean
   build: Rig
-  /** Lichteffekt, ohne Angabe leuchtet es gleichmäßig */
-  effect?: LightMode
+  /** Farben und Effekte je Zone, ohne Angabe leuchtet alles in `glow` */
+  lighting?: Lighting
 }
 
 export type SceneValues = {
@@ -313,7 +314,15 @@ const start = async (
       const rebuilt = next.build !== settings.build
       settings = next
       pc.setTheme(next)
-      pc.setEffect(next.effect ?? "statisch")
+      pc.setLighting(
+        next.lighting ??
+          (next.glow
+            ? {
+                ...LIGHTING_DEFAULT,
+                all: { color: next.glow, effect: "statisch" },
+              }
+            : { ...LIGHTING_DEFAULT, on: false })
+      )
       pc.setAir(next.airy)
       if (rebuilt) {
         pc.setBuild(next.build)
@@ -410,7 +419,7 @@ export const usePcScene = (
     studio,
     airy,
     build,
-    effect,
+    lighting,
   } = settings
   useEffect(() => {
     const result = api.current?.apply({
@@ -422,7 +431,7 @@ export const usePcScene = (
       studio,
       airy,
       build,
-      effect,
+      lighting,
     })
     if (result)
       setValues((old) =>
@@ -434,7 +443,7 @@ export const usePcScene = (
               checks: result.checks,
             }
       )
-  }, [selected, explode, light, glow, spinning, studio, airy, build, effect])
+  }, [selected, explode, light, glow, spinning, studio, airy, build, lighting])
 
   return { state, api, values }
 }

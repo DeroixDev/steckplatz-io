@@ -15,6 +15,8 @@ export type StageSlot = {
   solo?: boolean
   /** Lädt die Bühne, sobald der Rahmen zu sehen ist, sonst erst beim Antippen */
   eager?: boolean
+  /** Trockenübung: der Schritt wartet, bis man das Teil selbst zieht */
+  practice?: boolean
 }
 
 export type StageState =
@@ -210,7 +212,14 @@ export const setStep = (slot: StageSlot, id: string) => {
     )
     if (taken || failed) return
     activate(slot).then(() => {
-      if (active === slot && ready && slot.id === id && !calm()) start()
+      if (
+        active === slot &&
+        ready &&
+        slot.id === id &&
+        !calm() &&
+        !slot.practice
+      )
+        start()
     })
     return
   }
@@ -220,8 +229,8 @@ export const setStep = (slot: StageSlot, id: string) => {
   goal = null
   time = 0
   blend = calm() ? 1 : 0
-  // Wer weniger Bewegung wünscht, startet selbst
-  queued = !calm()
+  // Wer weniger Bewegung wünscht, startet selbst. Beim Üben zieht man selbst.
+  queued = !calm() && !slot.practice
   ready.show(id, !calm())
   tell()
   request()
@@ -329,4 +338,165 @@ export const seekMark = async (slot: StageSlot, label: number) => {
   if (calm()) time = goal
   tell()
   request()
+}
+
+// ---------- Trockenübung: das Teil selbst an seinen Platz ziehen
+type Grip = {
+  points: [number, number][]
+  times: number[]
+  /** Fingerposition beim Zugreifen und Lage des Teils zu dem Zeitpunkt */
+  x: number
+  y: number
+  hx: number
+  hy: number
+  from: number
+  /** Kein Teil bewegt sich sichtbar: dann zählt nur, wie weit man zieht */
+  loose: boolean
+  /** Wie weit man das Teil gezogen hat, Anteil am Weg */
+  reach: number
+}
+let grip: Grip | null = null
+
+/**
+ * Punkt des Wegs, der dem Finger am nächsten liegt: als Zeit und als Anteil
+ * am ganzen Weg auf dem Bildschirm
+ */
+const nearest = (g: Grip, x: number, y: number) => {
+  let best = Infinity
+  let at = g.from
+  let share = 0
+  let walked = 0
+  let total = 0
+  for (let i = 1; i < g.points.length; i++)
+    total += Math.hypot(
+      g.points[i][0] - g.points[i - 1][0],
+      g.points[i][1] - g.points[i - 1][1]
+    )
+  for (let i = 1; i < g.points.length; i++) {
+    const [ax, ay] = g.points[i - 1]
+    const [bx, by] = g.points[i]
+    const [dx, dy] = [bx - ax, by - ay]
+    const span = dx * dx + dy * dy
+    const k = span
+      ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / span))
+      : 0
+    const d = Math.hypot(ax + dx * k - x, ay + dy * k - y)
+    if (d < best) {
+      best = d
+      at = g.times[i - 1] + (g.times[i] - g.times[i - 1]) * k
+      share = (walked + Math.sqrt(span) * k) / (total || 1)
+    }
+    walked += Math.sqrt(span)
+  }
+  return { at, share }
+}
+
+/** Fingerposition in Pixeln relativ zur Bühne. Liefert, ob gegriffen wurde. */
+export const grab = (slot: StageSlot, x: number, y: number) => {
+  if (active !== slot || !ready || blend < 1) return false
+  const end = durations[slot.id]
+  if (time >= end - 0.01) return false
+  playing = false
+  queued = false
+  goal = null
+  const { clientWidth: w, clientHeight: h } = slot.el
+  const { points, times, length } = ready.track(time)
+  const px = points.map(([u, v]): [number, number] => [u * w, v * h])
+  grip = {
+    points: px,
+    times,
+    x,
+    y,
+    hx: px[0]?.[0] ?? x,
+    hy: px[0]?.[1] ?? y,
+    from: time,
+    loose: length < 0.03 || px.length < 2,
+    reach: 0,
+  }
+  draw()
+  tell()
+  return true
+}
+
+export const pull = (slot: StageSlot, x: number, y: number) => {
+  if (!grip || active !== slot) return
+  const end = durations[slot.id]
+  if (grip.loose) {
+    const { clientWidth: w, clientHeight: h } = slot.el
+    const k = Math.hypot(x - grip.x, y - grip.y) / (Math.min(w, h) * 0.45)
+    time = Math.min(end, grip.from + (end - grip.from) * Math.min(1, k))
+    grip.reach = Math.max(grip.reach, k)
+  } else {
+    const { at, share } = nearest(
+      grip,
+      grip.hx + x - grip.x,
+      grip.hy + y - grip.y
+    )
+    time = at
+    grip.reach = Math.max(grip.reach, share)
+  }
+  request()
+}
+
+/**
+ * Loslassen. Wer das Teil ein Stück in die richtige Richtung gezogen hat,
+ * muss nicht bis zum Ende ziehen: der Rest läuft allein. Sonst gleitet es zurück.
+ */
+export const release = (slot: StageSlot) => {
+  if (!grip || active !== slot) return
+  const end = durations[slot.id]
+  const { from, reach } = grip
+  grip = null
+  // Ein kurzer Zug in die richtige Richtung genügt
+  if (reach > 0.12 || time - from > Math.max(0.2, (end - from) * 0.06)) start()
+  else {
+    goal = from
+    if (calm()) time = from
+    tell()
+    request()
+  }
+}
+
+/** Spielt einen Schritt von vorn als Animation ab */
+export const replay = (slot: StageSlot) => {
+  if (active !== slot || !ready) return
+  ready.show(slot.id, !calm())
+  blend = calm() ? 1 : 0
+  time = 0
+  goal = null
+  playing = false
+  queued = !calm()
+  if (calm()) start()
+  tell()
+  request()
+}
+
+/** Setzt den Schritt auf den Anfang zurück, ohne abzuspielen */
+export const rewind = (slot: StageSlot) => {
+  if (active !== slot || !ready) return
+  playing = false
+  queued = false
+  goal = 0
+  if (calm()) time = 0
+  tell()
+  request()
+}
+
+/**
+ * Hinweispfeil: wo das Teil gerade ist und wohin es zuerst geht, in Anteilen
+ * der Bühne. `null`, wenn es nichts zu zeigen gibt.
+ */
+export const hint = (slot: StageSlot) => {
+  if (active !== slot || !ready || blend < 1) return null
+  const { points, length } = ready.track(time, 16)
+  draw()
+  if (length < 0.03 || points.length < 2) return null
+  // Liegt das Teil am Rand oder knapp außerhalb, beginnt der Pfeil am ersten
+  // sichtbaren Punkt seines Wegs
+  const inside = ([u, v]: [number, number]) =>
+    u > 0.06 && u < 0.94 && v > 0.08 && v < 0.92
+  const first = points.find(inside) ?? points[0]
+  const [x, y] = first
+  const [ex, ey] = points[points.length - 1]
+  return { x, y, ex, ey }
 }
