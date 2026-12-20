@@ -93,6 +93,10 @@ const draw = (dt = 0) => {
   if (!ready || !active) return
   const duration = durations[active.id]
   count++
+  // Umschauen nur, wenn der Schritt zu Ende gespielt ist und niemand zieht
+  ready.setFree(
+    time >= duration - 0.01 && blend >= 1 && !playing && !queued && !grip
+  )
   ready.render(
     time,
     dt,
@@ -147,7 +151,13 @@ const tick = (now: number) => {
     }
   }
   const running = ready.alive(time) && !calm() && (slots.get(active) ?? 1) > 0
-  const more = playing || queued || goal !== null || blend < 1 || running
+  const more =
+    playing ||
+    queued ||
+    goal !== null ||
+    blend < 1 ||
+    running ||
+    ready.returning()
   if (more) watchSpeed(ms)
   draw(dt)
   if (more) request()
@@ -499,4 +509,20 @@ export const hint = (slot: StageSlot) => {
   const [x, y] = first
   const [ex, ey] = points[points.length - 1]
   return { x, y, ex, ey }
+}
+
+// ---------- Umschauen nach dem Ende eines Schritts
+/** Ziehen in Pixeln dreht den Blick */
+export const orbit = (slot: StageSlot, dx: number, dy: number) => {
+  if (active !== slot || !ready) return
+  if (time < durations[slot.id] - 0.01 || playing || blend < 1) return
+  ready.look(-dx * 0.35, dy * 0.25)
+  request()
+}
+/** Faktor größer als 1 zoomt heraus */
+export const zoom = (slot: StageSlot, factor: number) => {
+  if (active !== slot || !ready) return
+  if (time < durations[slot.id] - 0.01 || playing || blend < 1) return
+  ready.look(0, 0, factor)
+  request()
 }

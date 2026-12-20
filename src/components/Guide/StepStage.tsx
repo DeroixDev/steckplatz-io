@@ -25,6 +25,7 @@ import { cn } from "@/lib/utils/cn"
 import {
   grab,
   hint,
+  orbit,
   pull,
   register,
   release,
@@ -35,6 +36,7 @@ import {
   type StageSlot,
   type StageState,
   toggle,
+  zoom,
 } from "./stepPlayer"
 
 const StepFullView = lazy(() => import("./StepFullView"))
@@ -114,6 +116,8 @@ const StepStage = ({
     ey: number
   } | null>(null)
   const holding = useRef(false)
+  /** Finger, die gerade den Blick drehen */
+  const looking = useRef(new Map<number, [number, number]>())
 
   useEffect(() => {
     if (!box.current) return
@@ -195,6 +199,20 @@ const StepStage = ({
     return () => window.clearInterval(timer)
   }, [practice, demo, state, id])
 
+  // Mausrad zoomt nach dem Ende: im Vollbild immer, sonst mit gedrückter Strg-Taste,
+  // damit das Scrollen der Seite nicht hängen bleibt
+  useEffect(() => {
+    const el = box.current
+    if (!el || state !== "ende") return
+    const wheel = (e: WheelEvent) => {
+      if (!slot.current || (!solo && !e.ctrlKey)) return
+      e.preventDefault()
+      zoom(slot.current, Math.exp(e.deltaY * 0.0015))
+    }
+    el.addEventListener("wheel", wheel, { passive: false })
+    return () => el.removeEventListener("wheel", wheel)
+  }, [state, solo])
+
   const spot = (e: React.PointerEvent) => {
     const rect = e.currentTarget.getBoundingClientRect()
     return [e.clientX - rect.left, e.clientY - rect.top] as const
@@ -232,53 +250,76 @@ const StepStage = ({
       >
         <div
           ref={box}
+          title={
+            live && state === "ende"
+              ? solo
+                ? "Ziehen zum Umschauen, Mausrad oder zwei Finger zum Zoomen"
+                : "Ziehen zum Umschauen, Strg und Mausrad zum Zoomen"
+              : undefined
+          }
           className={cn(
             "absolute inset-0",
             practice &&
               !demo &&
               live &&
               state !== "ende" &&
-              "cursor-grab touch-none active:cursor-grabbing"
+              "cursor-grab touch-none active:cursor-grabbing",
+            // Fertig gespielt: man darf sich umschauen. Senkrecht wischen
+            // scrollt am Handy weiter die Seite, im Vollbild geht alles.
+            live &&
+              state === "ende" &&
+              cn(
+                "cursor-grab active:cursor-grabbing",
+                solo ? "touch-none" : "touch-pan-y"
+              )
           )}
-          onPointerDown={
-            practice && !demo
-              ? (e) => {
-                  if (!slot.current || e.button > 0) return
-                  const [x, y] = spot(e)
-                  if (!grab(slot.current, x, y)) return
-                  e.currentTarget.setPointerCapture(e.pointerId)
-                  holding.current = true
-                  setArrow(null)
-                }
-              : undefined
-          }
-          onPointerMove={
-            practice && !demo
-              ? (e) => {
-                  if (!holding.current || !slot.current) return
-                  const [x, y] = spot(e)
-                  pull(slot.current, x, y)
-                }
-              : undefined
-          }
-          onPointerUp={
-            practice && !demo
-              ? () => {
-                  if (!holding.current || !slot.current) return
-                  holding.current = false
-                  release(slot.current)
-                }
-              : undefined
-          }
-          onPointerCancel={
-            practice && !demo
-              ? () => {
-                  if (!holding.current || !slot.current) return
-                  holding.current = false
-                  release(slot.current)
-                }
-              : undefined
-          }
+          onPointerDown={(e) => {
+            if (!slot.current || e.button > 0) return
+            const [x, y] = spot(e)
+            if (state === "ende") {
+              looking.current.set(e.pointerId, [x, y])
+              e.currentTarget.setPointerCapture(e.pointerId)
+              return
+            }
+            if (!practice || demo) return
+            if (!grab(slot.current, x, y)) return
+            e.currentTarget.setPointerCapture(e.pointerId)
+            holding.current = true
+            setArrow(null)
+          }}
+          onPointerMove={(e) => {
+            if (!slot.current) return
+            const [x, y] = spot(e)
+            const seen = looking.current
+            const was = seen.get(e.pointerId)
+            if (was) {
+              if (seen.size === 2) {
+                // Zwei Finger: Abstand ändern zoomt
+                const [other] = [...seen].filter(([id]) => id !== e.pointerId)
+                const [ox, oy] = other[1]
+                const before = Math.hypot(was[0] - ox, was[1] - oy)
+                const after = Math.hypot(x - ox, y - oy)
+                if (before > 10 && after > 10)
+                  zoom(slot.current, before / after)
+              } else orbit(slot.current, x - was[0], y - was[1])
+              seen.set(e.pointerId, [x, y])
+              return
+            }
+            if (!holding.current) return
+            pull(slot.current, x, y)
+          }}
+          onPointerUp={(e) => {
+            looking.current.delete(e.pointerId)
+            if (!holding.current || !slot.current) return
+            holding.current = false
+            release(slot.current)
+          }}
+          onPointerCancel={(e) => {
+            looking.current.delete(e.pointerId)
+            if (!holding.current || !slot.current) return
+            holding.current = false
+            release(slot.current)
+          }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

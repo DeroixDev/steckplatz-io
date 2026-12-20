@@ -87,6 +87,12 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
   }
 
   /** `blend` läuft beim Schrittwechsel von 0 bis 1 */
+  /**
+   * Eigener Blick nach dem Ende eines Schritts: Abweichung von der geplanten
+   * Kamera. Ist sie nicht frei, gleitet sie zurück auf den gewollten Winkel.
+   */
+  const look = { yaw: 0, pitch: 0, zoom: 1 }
+  let free = false
   const render = (t: number, dt = 0, blend = 1, shadows = true) => {
     world.clock += dt
     pose(t)
@@ -123,10 +129,23 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
       for (const { item, speed } of world.rotors)
         item.rotation.z += speed * 1.6 * spin * dt
 
+    if (!free && dt > 0) {
+      const back = 1 - Math.exp(-dt * 3.2)
+      look.yaw -= look.yaw * back
+      look.pitch -= look.pitch * back
+      look.zoom += (1 - look.zoom) * back
+      if (
+        Math.abs(look.yaw) + Math.abs(look.pitch) + Math.abs(look.zoom - 1) <
+        0.01
+      )
+        Object.assign(look, { yaw: 0, pitch: 0, zoom: 1 })
+    }
     // Schmaler als 4:3 weicht die Kamera zurück, damit nichts abgeschnitten wird
-    const distance = view.distance * Math.max(1, ASPECT / camera.aspect)
+    const distance =
+      view.distance * Math.max(1, ASPECT / camera.aspect) * look.zoom
     view.pitch = clamp(view.pitch, 4, 88)
-    eye.set(distance, rad(90 - view.pitch), rad(view.yaw))
+    const pitch = clamp(view.pitch + look.pitch, 4, 88)
+    eye.set(distance, rad(90 - pitch), rad(view.yaw + look.yaw))
     camera.position.setFromSpherical(eye).add(view.target)
     camera.near = distance * 0.08
     camera.far = Math.max(distance * 5, 700)
@@ -234,6 +253,20 @@ export const createPlayer = (canvas: HTMLCanvasElement) => {
   return {
     canvas,
     render,
+    /** Umschauen erlauben (Ende des Schritts) oder zurückgleiten lassen */
+    setFree: (on: boolean) => {
+      free = on
+    },
+    /** Blick drehen in Grad und zoomen als Faktor */
+    look: (yaw: number, pitch: number, zoom = 1) => {
+      look.yaw += yaw
+      look.pitch = clamp(look.pitch + pitch, -70, 70)
+      look.zoom = clamp(look.zoom * zoom, 0.45, 2.2)
+    },
+    /** Gleitet der Blick noch zurück? */
+    returning: () =>
+      !free &&
+      Math.abs(look.yaw) + Math.abs(look.pitch) + Math.abs(look.zoom - 1) > 0,
     marks,
     track,
     /** Lüfter laufen und Luft strömt, auch wenn die Zeit steht */
