@@ -12,7 +12,6 @@ import {
   GEHAEUSE,
   GPU_CHIPS,
   GRAFIKKARTEN,
-  shortName,
 } from "@/data/teile"
 
 const META = {
