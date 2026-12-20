@@ -34,7 +34,7 @@ const contentMotion = cn(
 
 const triggerClasses = (isCurrent: boolean) =>
   cn(
-    "group relative gap-1 px-3 py-2 whitespace-nowrap lg:px-4 group-data-[density=compact]/navbar:px-2!",
+    "group relative h-full gap-1 rounded-none px-3 py-2 font-semibold whitespace-nowrap hover:bg-transparent lg:px-4 group-data-[density=compact]/navbar:px-2!",
     isCurrent ? "text-primary" : "text-body"
   )
 
@@ -64,10 +64,14 @@ const Menu = (props: NavMenuProps) => {
               <Item key={sectionKey} value={sectionKey}>
                 <Trigger asChild {...triggerProps(sectionKey)}>
                   <Button variant="ghost" className={triggerClasses(isCurrent)}>
-                    {isOpen && (
+                    {/* Aktiver Bereich: Leiste an der Unterkante der Kopfzeile */}
+                    {(isOpen || (isCurrent && !value)) && (
                       <motion.div
                         layoutId="active-section-highlight"
-                        className="absolute inset-0 z-0 rounded bg-primary-low-contrast"
+                        className={cn(
+                          "absolute inset-x-3 -bottom-px z-0 h-[3px] rounded-t-sm lg:inset-x-4",
+                          isOpen ? "bg-copper-500" : "bg-primary"
+                        )}
                         transition={{ duration: 0.2 }}
                       />
                     )}
@@ -101,8 +105,8 @@ const Menu = (props: NavMenuProps) => {
           <Viewport
             {...viewportProps}
             className={cn(
-              "pointer-events-auto relative mt-2 h-(--radix-navigation-menu-viewport-height) w-full max-w-6xl origin-top overflow-hidden",
-              "rounded-base border bg-background text-body shadow-lg",
+              "pointer-events-auto relative h-(--radix-navigation-menu-viewport-height) w-full max-w-6xl origin-top overflow-hidden",
+              "rounded-b-2xl border border-t-0 bg-background text-body shadow-xl",
               "transition-[height] duration-200 ease-out motion-reduce:transition-none",
               "motion-safe:data-[state=closed]:animate-nav-panel-out motion-safe:data-[state=open]:animate-nav-panel-in"
             )}

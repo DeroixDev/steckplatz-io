@@ -6,43 +6,46 @@ import { List, ListItem } from "@/components/ui/list"
 import { cn } from "@/lib/utils/cn"
 import { formatDate } from "@/lib/utils/date"
 
-import { REPO_URL, SITE_TITLE } from "@/lib/constants"
+import { REPO_URL, SITE_CLAIM, SITE_TITLE } from "@/lib/constants"
 
 import GoToTopButton from "./GoToTopButton"
 
 import { FOOTER_LEGAL, FOOTER_SECTIONS } from "@/lib/nav"
 
 const linkClasses =
-  "text-body-medium no-underline hover:text-primary hover:after:text-primary"
+  "text-white/70 no-underline hover:text-copper-300 hover:after:text-copper-300 focus-visible:text-copper-300"
 
+/** Dunkler Abschluss wie die Rückseite eines Gehäuses, mit Kupferkante oben */
 const Footer = () => (
-  <footer className="border-t *:px-page">
-    <div className="flex flex-wrap items-center justify-center gap-8 py-4 md:justify-between">
-      <p className="text-sm text-body-medium italic">
-        Zuletzt aktualisiert: {formatDate(new Date().toISOString())}
-      </p>
+  <footer className="mt-8 border-t-4 border-copper-500 bg-brand-900 text-white *:px-page dark:bg-[#071113]">
+    <div className="flex flex-wrap items-start justify-between gap-6 pt-10 pb-4">
+      <div className="flex flex-col gap-3">
+        <BaseLink
+          href="/"
+          aria-label={SITE_TITLE}
+          className="inline-flex items-center gap-4 no-underline"
+        >
+          <BrandMark className="size-12" />
+          <Wordmark className="h-5 text-white sm:h-7 [&>path:last-child]:fill-copper-300" />
+        </BaseLink>
+        <p className="m-0 text-sm text-white/70">
+          {SITE_CLAIM}. Stand {formatDate(new Date().toISOString())}
+        </p>
+      </div>
 
       <GoToTopButton label="Nach oben" />
     </div>
 
-    <div className="py-4">
-      <BaseLink
-        href="/"
-        aria-label={SITE_TITLE}
-        className="inline-flex items-center gap-4 no-underline"
-      >
-        <BrandMark className="size-12" />
-        <Wordmark className="h-5 sm:h-7" />
-      </BaseLink>
-    </div>
-
-    <div className="grid auto-cols-auto justify-between gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
+    <div className="grid auto-cols-auto justify-between gap-4 pb-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
       {FOOTER_SECTIONS.map(({ title, links }) => (
         <div key={title}>
-          <h3 className="my-5 text-sm">{title}</h3>
+          <h3 className="my-5 flex items-center gap-2 text-sm text-white">
+            <span aria-hidden className="h-3 w-1 rounded-full bg-copper-500" />
+            {title}
+          </h3>
           <List className="m-0 mb-4 list-none text-sm">
             {links.map(({ href, text }) => (
-              <ListItem key={href} className="mb-4">
+              <ListItem key={href} className="mb-3">
                 <BaseLink
                   href={href}
                   className={linkClasses}
@@ -57,20 +60,10 @@ const Footer = () => (
       ))}
     </div>
 
-    <div className="flex flex-col items-center justify-center bg-background-highlight py-6 text-sm">
-      {REPO_URL && (
-        <BaseLink
-          href={REPO_URL}
-          hideArrow
-          className="text-body hover:text-primary"
-        >
-          <Github aria-hidden="true" className="size-9" />
-          <span className="sr-only">GitHub</span>
-        </BaseLink>
-      )}
-      <List className="m-0 flex list-none flex-col flex-wrap justify-center p-5 text-sm font-normal sm:flex-row sm:justify-between md:justify-center">
+    <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-5 text-sm sm:flex-row">
+      <List className="m-0 flex list-none flex-col flex-wrap gap-x-6 gap-y-2 text-sm font-normal sm:flex-row">
         {FOOTER_LEGAL.map(({ href, text }) => (
-          <ListItem key={href} className="px-2 text-center">
+          <ListItem key={href} className="m-0 text-center">
             <BaseLink
               href={href}
               className={cn("w-full sm:w-auto", linkClasses)}
@@ -81,10 +74,16 @@ const Footer = () => (
           </ListItem>
         ))}
       </List>
-      <p className="max-w-xl px-4 text-center text-xs text-body-medium">
-        Der Quellcode basiert auf der Website von ethereum.org (MIT-Lizenz).
-        Dieses Projekt steht in keiner Verbindung zu Ethereum.
-      </p>
+      {REPO_URL && (
+        <BaseLink
+          href={REPO_URL}
+          hideArrow
+          className="text-white/70 hover:text-copper-300"
+        >
+          <Github aria-hidden="true" className="size-7" />
+          <span className="sr-only">GitHub</span>
+        </BaseLink>
+      )}
     </div>
   </footer>
 )

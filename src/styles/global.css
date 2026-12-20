@@ -32,4 +32,11 @@
     @slot;
   }
 }
+/* Vollbild des 3D-PC: Steuerung rechts neben dem Bild statt darunter.
+   Gilt im Querformat und ab Tabletbreite, im Hochformat am Handy wäre das Bild sonst zu schmal */
+@custom-variant beside {
+  @media (orientation: landscape), (min-width: 48rem) {
+    @slot;
+  }
+}
 @custom-variant hover-link (&:hover, &:where(.group\/link:hover *));

@@ -41,11 +41,14 @@ export const HubCard = ({
       href={hub.href}
       size="md"
       hoverLift={false}
-      className={cn("bg-tint-primary", className)}
+      className={cn(
+        "border-0 bg-brand-800 text-white hover:bg-brand-700 dark:bg-brand-700 [&_*]:text-white!",
+        className
+      )}
       {...props}
     >
       <CardContent className="space-y-2">
-        <Icon className="size-7 text-primary" aria-hidden />
+        <Icon className="size-7 text-copper-300!" aria-hidden />
         <CardTitle asChild size="sm" spacing="none">
           <span className="flex items-center gap-1 font-bold">
             {hub.label}
@@ -91,17 +94,30 @@ export const FeaturedCard = ({
 
 // Block-level flex for both variants: an inline-flex link would sit on the parent's taller line box
 const headingClasses =
-  "flex w-fit items-center gap-1 text-sm font-bold tracking-wider text-body-medium uppercase"
+  "flex w-fit items-center gap-1.5 text-sm font-bold text-body"
 
 type GroupHeadingProps = {
   group: NavGroup
   headingId: string
+  index?: number
 }
+
+/** Zweistellige Nummer vor der Gruppe, wie die Beschriftung an einem Steckplatz */
+const Slot = ({ index }: { index?: number }) =>
+  index === undefined ? null : (
+    <span
+      aria-hidden
+      className="font-mono text-xs font-bold text-copper-600 dark:text-copper-400"
+    >
+      {String(index + 1).padStart(2, "0")}
+    </span>
+  )
 
 /** Group label; links to the group's hub page when it has one */
 export const GroupHeading = ({
   group,
   headingId,
+  index,
   ...props
 }: GroupHeadingProps) =>
   group.href ? (
@@ -116,11 +132,13 @@ export const GroupHeading = ({
       )}
       {...props}
     >
+      <Slot index={index} />
       {group.label}
       <ChevronNext className="size-3.5 transition-transform group-hover/heading:translate-x-0.5 motion-reduce:transition-none rtl:group-hover/heading:-translate-x-0.5" />
     </BaseLink>
   ) : (
     <p id={headingId} className={headingClasses}>
+      <Slot index={index} />
       {group.label}
     </p>
   )
@@ -249,9 +267,9 @@ const MenuPanel = ({ sectionKey, section, pathname }: MenuPanelProps) => {
           isPartiallyActive={false}
           activeClassName=""
           className={cn(
-            "-mx-2 block rounded-md px-2 py-1.5 text-body no-underline",
-            "hover:bg-background-highlight hover:text-primary focus-visible:bg-background-highlight focus-visible:text-primary",
-            "data-active:bg-background-highlight data-active:text-primary"
+            "block border-s-2 border-transparent py-1.5 ps-3 text-body-medium no-underline transition-colors",
+            "hover:border-copper-500 hover:text-body focus-visible:border-copper-500 focus-visible:text-body",
+            "data-active:border-primary data-active:font-bold data-active:text-primary"
           )}
         >
           {label}
@@ -293,7 +311,7 @@ const MenuPanel = ({ sectionKey, section, pathname }: MenuPanelProps) => {
 
       {/* Headings share a subgrid row, so one that wraps doesn't push its list below the others */}
       <div className="grid flex-1 grid-cols-2 gap-x-8 gap-y-6 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none lg:grid-rows-[auto_1fr] lg:gap-y-3">
-        {section.groups.map((group) => {
+        {section.groups.map((group, index) => {
           const headingId = `nav-${group.id.replace("/", "-")}`
           return (
             <div
@@ -303,14 +321,22 @@ const MenuPanel = ({ sectionKey, section, pathname }: MenuPanelProps) => {
             >
               {group.href ? (
                 <NavigationMenuLink asChild active={isActive(group.href)}>
-                  <GroupHeading group={group} headingId={headingId} />
+                  <GroupHeading
+                    group={group}
+                    headingId={headingId}
+                    index={index}
+                  />
                 </NavigationMenuLink>
               ) : (
-                <GroupHeading group={group} headingId={headingId} />
+                <GroupHeading
+                  group={group}
+                  headingId={headingId}
+                  index={index}
+                />
               )}
               <ul
                 aria-labelledby={headingId}
-                className="m-0 mt-3 list-none space-y-0.5 lg:mt-0"
+                className="m-0 mt-3 list-none space-y-0 border-s border-border lg:mt-0"
               >
                 {group.items.map(renderLink)}
               </ul>

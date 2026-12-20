@@ -58,7 +58,7 @@ export const ClimateBar = ({
       aria-label="Geschätzte Werte bei Volllast"
       className={cn(
         "m-0 grid grid-cols-2 gap-x-5 gap-y-2 sm:grid-cols-4",
-        dark && "[@media(max-height:500px)]:grid-cols-2"
+        dark && "beside:grid-cols-2"
       )}
     >
       {cells.map(([label, value, change, unit, good]) => (

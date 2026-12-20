@@ -63,8 +63,6 @@ next-env.d.ts
 .vscode
 .idea
 
-# Crowdin report output
-src/data/crowdin/bucketsAwaitingReviewReport.csv
 
 # Storybook
 build-storybook.log

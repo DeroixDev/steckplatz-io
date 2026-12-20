@@ -51,11 +51,11 @@ const Search = () => {
       <Button
         variant="ghost"
         onClick={() => setOpen(true)}
-        className="me-3 border border-disabled text-body group-data-[density=compact]/navbar:hidden! hover:border-primary-hover max-xl:hidden [&>svg]:size-4"
+        className="me-3 min-w-44 justify-start rounded-full bg-background-highlight px-4 text-body-medium group-data-[density=compact]/navbar:hidden! hover:bg-background-medium hover:text-body max-xl:hidden [&>svg]:size-4"
       >
         <SearchIcon />
         Suche
-        <KBD className="ms-2">/</KBD>
+        <KBD className="ms-auto">/</KBD>
       </Button>
       {open && <SearchDialog open={open} onOpenChange={setOpen} />}
     </>

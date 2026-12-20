@@ -40,13 +40,11 @@ const HubHero = ({
         className={cn(
           "gap-4 p-4 lg:p-8",
           "text-center xl:text-start",
-          "xl:rounded",
-          "xl:bg-background/80 xl:dark:bg-background-highlight/80",
-          "xl:absolute xl:top-1/2 xl:max-w-sm",
-          "xl:-translate-y-1/2 xl:transform",
-          "xl:backdrop-blur xl:backdrop-filter",
+          "xl:rounded-se-3xl xl:border-t-4 xl:border-copper-500",
+          "xl:bg-background xl:dark:bg-background-highlight",
+          "xl:absolute xl:bottom-0 xl:max-w-md xl:pe-10",
           "break-words",
-          "xl:start-[32px]"
+          "xl:start-0"
         )}
       >
         {breadcrumbs && (

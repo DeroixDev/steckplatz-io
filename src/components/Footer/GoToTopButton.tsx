@@ -13,12 +13,14 @@ type GoToTopButtonProps = {
 const GoToTopButton = ({ label }: GoToTopButtonProps) => {
   return (
     <Button
-      variant="outline"
-      isSecondary
+      variant="ghost"
       onClick={() => scrollIntoView("body")}
       data-testid="footer-go-to-top"
+      aria-label={label}
+      title={label}
+      className="size-11 rounded-full border border-white/25 p-0 text-white hover:border-copper-300 hover:bg-white/10 hover:text-copper-300"
     >
-      <ChevronUp /> {label}
+      <ChevronUp />
     </Button>
   )
 }

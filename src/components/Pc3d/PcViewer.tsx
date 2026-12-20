@@ -10,6 +10,7 @@ import {
   Minus,
   Plus,
   RotateCw,
+  Wind,
 } from "lucide-react"
 
 import Illustration from "@/components/Illustration"
@@ -131,6 +132,14 @@ const PcViewer = () => {
   )
 
   const flowing = airy && spinning
+  const toggleAir = () => {
+    setAiry(!flowing)
+    if (!flowing) {
+      setSpinning(true)
+      setSelected(null)
+      setExplode(0)
+    }
+  }
   const buildPanel = (
     <SandboxPanel
       rig={build}
@@ -149,14 +158,7 @@ const PcViewer = () => {
       effect={effect}
       onEffect={setEffect}
       airy={flowing}
-      onAir={() => {
-        setAiry(!flowing)
-        if (!flowing) {
-          setSpinning(true)
-          setSelected(null)
-          setExplode(0)
-        }
-      }}
+      onAir={toggleAir}
       dark={full}
     />
   )
@@ -194,7 +196,7 @@ const PcViewer = () => {
       className={cn(
         "overflow-hidden",
         full
-          ? "fixed inset-0 z-[9999] flex h-dvh flex-col bg-[#0a1618] text-white [@media(max-height:500px)]:flex-row"
+          ? "fixed inset-0 z-[9999] flex h-dvh flex-col bg-[#0a1618] text-white beside:flex-row"
           : "rounded-3xl border bg-background shadow-lg"
       )}
     >
@@ -245,12 +247,12 @@ const PcViewer = () => {
         className={cn(
           "flex flex-col gap-3",
           full
-            ? "shrink-0 border-t border-white/15 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] [@media(max-height:500px)]:w-72 [@media(max-height:500px)]:justify-between [@media(max-height:500px)]:overflow-y-auto [@media(max-height:500px)]:border-s [@media(max-height:500px)]:border-t-0"
+            ? "shrink-0 border-t border-white/15 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] beside:w-[clamp(18rem,30vw,26rem)] beside:justify-between beside:overflow-hidden beside:border-s beside:border-t-0"
             : "border-b px-5 py-3 md:px-8"
         )}
       >
         {full && (
-          <div className="mx-auto flex w-full max-w-3xl flex-col gap-2">
+          <div className="mx-auto flex w-full max-w-3xl flex-col gap-2 beside:-me-2 beside:min-h-0 beside:flex-1 beside:overflow-y-auto beside:pe-2">
             <div
               role="group"
               aria-label="Bereich"
@@ -266,7 +268,7 @@ const PcViewer = () => {
                     if (id === "umbauen") setSelected(null)
                   }}
                   className={cn(
-                    "min-h-9 cursor-pointer rounded-full px-4 text-sm font-bold transition-colors focus-visible:outline-4 focus-visible:outline-primary-hover",
+                    "min-h-9 cursor-pointer rounded-full px-4 text-sm font-bold whitespace-nowrap transition-colors focus-visible:outline-4 focus-visible:outline-primary-hover",
                     mode === id
                       ? "bg-white text-[#12282b]"
                       : "text-white/80 hover:text-white"
@@ -278,14 +280,14 @@ const PcViewer = () => {
             </div>
             {mode === "umbauen" ? (
               // Im Vollbild bleibt mindestens die Hälfte für das Modell
-              <div className="-me-2 max-h-[44dvh] overflow-y-auto pe-2 [@media(max-height:500px)]:max-h-none">
+              <div className="-me-2 max-h-[44dvh] overflow-y-auto pe-2 beside:max-h-none">
                 {buildPanel}
               </div>
             ) : (
               <div
                 role="group"
                 aria-label="Bauteil auswählen"
-                className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4"
+                className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 beside:mx-0 beside:flex-wrap beside:overflow-visible beside:px-0"
               >
                 <button
                   type="button"
@@ -310,8 +312,7 @@ const PcViewer = () => {
           className={cn(
             "flex min-h-14 items-center gap-2",
             full &&
-              "mx-auto w-full max-w-3xl [@media(max-height:500px)]:sticky [@media(max-height:500px)]:bottom-0 [@media(max-height:500px)]:shrink-0 [@media(max-height:500px)]:bg-[#0a1618] [@media(max-height:500px)]:pt-1",
-            full && part && "[@media(max-height:500px)]:flex-wrap"
+              "mx-auto w-full max-w-3xl beside:shrink-0 beside:flex-wrap beside:justify-end beside:gap-y-1 beside:border-t beside:border-white/15 beside:pt-2"
           )}
         >
           {part && !full ? (
@@ -328,7 +329,7 @@ const PcViewer = () => {
           ) : part ? (
             <p
               aria-live="polite"
-              className="me-2 min-w-0 flex-1 text-sm leading-snug [@media(max-height:500px)]:basis-full"
+              className="me-2 min-w-0 flex-1 text-sm leading-snug beside:basis-full"
             >
               {part.task}
             </p>
@@ -337,7 +338,7 @@ const PcViewer = () => {
               className={cn(
                 "me-2 flex min-w-0 flex-1 items-center gap-x-3 text-sm font-bold max-sm:flex-col max-sm:items-start",
                 full &&
-                  "[@media(max-height:500px)]:flex-col [@media(max-height:500px)]:items-start"
+                  "beside:me-0 beside:basis-full beside:flex-row beside:items-center"
               )}
             >
               <span className="shrink-0">Auseinander</span>
@@ -356,7 +357,7 @@ const PcViewer = () => {
             className={cn(
               tool,
               !(full && part) && "max-sm:hidden",
-              full && !part && "[@media(max-height:500px)]:hidden"
+              full && !part && "beside:hidden"
             )}
             aria-label="Weiter weg"
             onClick={() => api.current?.zoom(1.25)}
@@ -368,13 +369,30 @@ const PcViewer = () => {
             className={cn(
               tool,
               !(full && part) && "max-sm:hidden",
-              full && !part && "[@media(max-height:500px)]:hidden"
+              full && !part && "beside:hidden"
             )}
             aria-label="Näher heran"
             onClick={() => api.current?.zoom(0.8)}
           >
             <Plus className="size-5" />
           </button>
+          {full && !part && (
+            <button
+              type="button"
+              className={cn(
+                tool,
+                "hidden beside:grid",
+                flowing &&
+                  "border-transparent bg-primary-action text-white hover:bg-primary-action hover:text-white"
+              )}
+              aria-label="Luftstrom zeigen"
+              title="Luftstrom zeigen"
+              aria-pressed={flowing}
+              onClick={toggleAir}
+            >
+              <Wind className="size-5" />
+            </button>
+          )}
           <button
             type="button"
             className={cn(

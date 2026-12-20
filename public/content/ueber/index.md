@@ -15,4 +15,4 @@ Meldungen nennen immer ihre Quellen. Automatisch erstellte Texte sind als solche
 
 ## Technik und Lizenz {#technik}
 
-Die Website baut auf dem quelloffenen Code von [ethereum.org](https://github.com/ethereum/ethereum-org-website) auf, der unter der MIT-Lizenz steht. Inhalte, Farben und alle Illustrationen sind neu. Es besteht keine Verbindung zu Ethereum.
+Der Quellcode der Website ist offen und steht unter der MIT-Lizenz. Alle Texte, Illustrationen und 3D-Modelle sind eigene Arbeit. Die Seite ist statisch gebaut, es gibt keine Anmeldung und keine Datenbank.

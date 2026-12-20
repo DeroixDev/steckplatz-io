@@ -574,7 +574,12 @@ const SandboxPanel = ({
         <div
           role="tablist"
           aria-label="Was möchtest du umbauen?"
-          className="flex min-w-0 [scrollbar-width:none] gap-5 overflow-x-auto"
+          className={cn(
+            "flex min-w-0 [scrollbar-width:none] gap-5 overflow-x-auto",
+            // Neben dem Bild ist die Spalte schmal, dort brechen die Reiter um
+            dark &&
+              "beside:flex-wrap beside:gap-x-4 beside:gap-y-0 beside:overflow-visible"
+          )}
         >
           {TABS.map(([id, label]) => (
             <button
@@ -612,7 +617,8 @@ const SandboxPanel = ({
           title="Luftstrom zeigen"
           onClick={onAir}
           className={cn(
-            "ms-auto inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3 text-sm font-bold transition-colors focus-visible:outline-4 focus-visible:outline-primary-hover sm:px-4",
+            "ms-auto inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 self-start rounded-full border px-3 text-sm font-bold transition-colors focus-visible:outline-4 focus-visible:outline-primary-hover sm:px-4",
+            dark && "beside:hidden",
             airy
               ? "border-transparent bg-primary-action text-white"
               : dark

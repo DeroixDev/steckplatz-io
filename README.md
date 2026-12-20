@@ -155,6 +155,6 @@ Die Preisreihen in `src/data/prices.ts` werden von Hand gepflegt, jeder Wert mit
 - `public/content/impressum` und `public/content/datenschutz` sind Entwürfe mit Platzhaltern
 - `NEXT_PUBLIC_SITE_URL` setzen
 
-## Herkunft und Lizenz
+## Lizenz
 
-Aufbau und viele Komponenten stammen aus [ethereum-org-website](https://github.com/ethereum/ethereum-org-website) (MIT). Die ursprüngliche `LICENSE` bleibt deshalb im Repository. Das Projekt steht in keiner Verbindung zu ethereum.org.
+MIT-Lizenz, siehe `LICENSE`.

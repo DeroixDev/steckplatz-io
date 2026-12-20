@@ -98,14 +98,18 @@ const DrillDownNav = ({ className }: { className?: string }) => {
                 )}
               </div>
 
-              {section.groups.map((group) => {
+              {section.groups.map((group, index) => {
                 const headingId = `mobile-nav-${group.id.replace("/", "-")}`
                 return (
                   <div key={group.id}>
-                    <GroupHeading group={group} headingId={headingId} />
+                    <GroupHeading
+                      group={group}
+                      headingId={headingId}
+                      index={index}
+                    />
                     <ul
                       aria-labelledby={headingId}
-                      className="m-0 mt-2 list-none"
+                      className="m-0 mt-2 list-none border-s border-border"
                     >
                       {group.items.map(({ label, href }) => {
                         const isActive = isHrefActive(href, pathname, false)
@@ -117,9 +121,9 @@ const DrillDownNav = ({ className }: { className?: string }) => {
                               activeClassName=""
                               aria-current={isActive ? "page" : undefined}
                               className={cn(
-                                "-mx-3 flex min-h-11 items-center rounded-md px-3 py-2 text-body no-underline hover:bg-background-highlight",
+                                "flex min-h-11 items-center border-s-2 border-transparent py-2 ps-3 text-body no-underline hover:border-copper-500",
                                 isActive &&
-                                  "bg-background-highlight font-bold text-primary"
+                                  "border-primary font-bold text-primary"
                               )}
                             >
                               {label}
@@ -133,17 +137,25 @@ const DrillDownNav = ({ className }: { className?: string }) => {
               })}
             </div>
           ) : (
-            <ul className="m-0 list-none">
+            <ul className="m-0 list-none pt-4">
               {SECTION_LABELS.map((key) => {
                 const { label, hub } = linkSections[key]
                 const Icon = NAV_SECTION_ICONS[key]
                 const isCurrent = currentSection === key
                 const content = (
                   <>
-                    <Icon
-                      className="size-6 shrink-0 text-primary"
+                    {/* Nummerierter Steckplatz statt Symbol */}
+                    <span
                       aria-hidden
-                    />
+                      className={cn(
+                        "grid size-10 shrink-0 place-items-center rounded-lg border font-mono text-sm font-bold",
+                        isCurrent
+                          ? "border-transparent bg-primary text-white"
+                          : "border-copper-500/40 bg-copper-500/10 text-copper-700 dark:text-copper-300"
+                      )}
+                    >
+                      <Icon className="size-5" />
+                    </span>
                     <span className="flex-1">
                       <span
                         className={cn(
@@ -165,7 +177,10 @@ const DrillDownNav = ({ className }: { className?: string }) => {
                 )
 
                 return (
-                  <li key={key} className="mb-0 border-b border-body-light">
+                  <li
+                    key={key}
+                    className="mx-4 mb-2 overflow-hidden rounded-xl border"
+                  >
                     <Button
                       variant="ghost"
                       className={rowClasses}
