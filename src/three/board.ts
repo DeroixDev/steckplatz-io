@@ -1282,7 +1282,7 @@ export const mainboard = (m: Materials) => {
         const latch = new THREE.Group()
         latch.position.set(x, y, T + 0.1)
         const s = end ? -1 : 1
-        add(latch, clip(s), m.white)
+        add(latch, clip(s), m.black)
         for (let k = 0; k < 3; k++)
           add(
             latch,
