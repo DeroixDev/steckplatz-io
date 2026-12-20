@@ -175,6 +175,7 @@ const start = async (
     cine = false
     pc.setLighting(lightingFor(settings))
     pc.setSolo(settings.selected)
+    pc.showChecks(true)
     renderer.shadowMap.needsUpdate = true
     const done = onEnd
     onEnd = null
@@ -467,6 +468,7 @@ const start = async (
         const shell = new THREE.Box3().setFromObject(pc.parts.gehaeuse.group)
         broll.start(spots, settings.studio, shell)
         pc.setLighting(cineLighting(settings))
+        pc.showChecks(false)
         renderer.shadowMap.needsUpdate = true
         cine = true
         onEnd = end

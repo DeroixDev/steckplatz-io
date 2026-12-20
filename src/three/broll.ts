@@ -3,36 +3,40 @@ import * as THREE from "three"
 import type { Pc } from "./pc"
 
 /**
- * B-Roll: 15 Sekunden automatische Kamerafahrt wie für Social Media.
+ * B-Roll: 15 Sekunden automatische Kamerafahrt wie ein Social-Media-Edit.
  *
- * Die Kamera wird nicht frei bewegt, sondern über Posen geführt: ein Zielpunkt,
- * Blickwinkel, sichtbare Breite am Ziel, Brennweite, Rollwinkel und Stärke der
- * Fischaugen-Verzerrung. Jeder Shot geht von einer Pose in eine andere, mit
- * Easing, zwischen den Shots gibt es harte Schnitte. Alle Maße hängen am
- * Gehäuse, so passt dieselbe Fahrt zu kleinen und großen Türmen.
+ * Etwa 15 kurze Clips mit harten Schnitten. Jeder Clip führt die Kamera von
+ * einer Einstellung zur nächsten: Kameraposition, Blickpunkt, Brennweite,
+ * Rollwinkel und Stärke der Fischaugen-Verzerrung, dazu eine Beschleunigungs-
+ * kurve (Speed-Ramp). Die Fahrten folgen den Linien der Bauteile, Maße und
+ * Orte kommen aus dem Modell. So passen sie zu kleinen und großen Gehäusen.
  */
 
 export const BROLL_SECONDS = 15
 /** Rückkehr in die Ansicht von vorher */
 const RETURN_SECONDS = 1.1
+/** Abstand der Kamera zum Gehäuse. Die Near-Plane sinkt dafür auf 1. */
+const MARGIN = 2.6
+const NEAR = 1
 
 const rad = (deg: number) => (deg * Math.PI) / 180
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k
 const ease = {
   /** Weich hinein, weich heraus */
   io: (k: number) => 0.5 - 0.5 * Math.cos(Math.PI * k),
-  /** Schnell los, sanft auslaufend */
+  /** Schnell los, lange auslaufend */
   out: (k: number) => 1 - (1 - k) ** 3,
-  /** Fast gleichmäßig, nur die Enden gerundet, für Slider */
-  glide: (k: number) => k * k * k * (k * (k * 6 - 15) + 10),
+  /** Sehr schnell los, fast stehend am Ende */
+  hard: (k: number) => 1 - (1 - k) ** 5,
+  /** Langsam an, dann beschleunigt in den Schnitt */
+  in: (k: number) => k ** 2.4,
+  /** Kräftig in der Mitte, Enden gerundet */
+  snap: (k: number) => k * k * k * (k * (k * 6 - 15) + 10),
 }
 
-type Pose = {
-  at: THREE.Vector3
-  yaw: number
-  pitch: number
-  /** Sichtbare Breite am Ziel in Welteinheiten */
-  wide: number
+type Key = {
+  pos: THREE.Vector3
+  look: THREE.Vector3
   fov: number
   roll: number
   bulge: number
@@ -40,151 +44,379 @@ type Pose = {
 type Shot = {
   name: string
   len: number
-  from: Pose
-  to: Pose
+  from: Key
+  to: Key
   ease: (k: number) => number
+  /** Wischunschärfe in den Schnitt: Stärke und Richtung in Grad */
+  whip?: { amount: number; angle: number }
 }
 
-const pose = (
-  at: THREE.Vector3 | [number, number, number],
-  yaw: number,
-  pitch: number,
-  wide: number,
-  fov: number,
-  roll = 0,
-  bulge = 0
-): Pose => ({
-  at: Array.isArray(at) ? new THREE.Vector3(...at) : at.clone(),
-  yaw,
-  pitch,
-  wide,
-  fov,
-  roll,
-  bulge,
-})
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z)
 
 export type Spots = {
+  shell: THREE.Box3
+  card: THREE.Box3
+  cooler: THREE.Box3
+  ram: THREE.Box3
+  psu: THREE.Box3
+  cpu: THREE.Box3
+  cable: THREE.Box3
   center: THREE.Vector3
   half: THREE.Vector3
-  /** Mitte der Grafikkarte und ihre längste Kante */
-  card: THREE.Vector3
-  cardLength: number
-  /** Ein Lüfter an der Front und einer auf der Karte */
   frontFan: THREE.Vector3
   cardFan: THREE.Vector3
+  rearFan: THREE.Vector3
   /** Faustmaß für kleine und große Gehäuse, 1 bei einem Mini-Tower */
   scale: number
 }
 
-/** Misst Gehäuse, Karte und Lüfter. Vorher Teile zusammenschieben. */
+/** Misst Gehäuse, Teile und Lüfter. Vorher alles zusammenschieben. */
 export const measure = (pc: Pc): Spots => {
   pc.root.updateWorldMatrix(true, true)
-  const shell = new THREE.Box3().setFromObject(pc.parts.gehaeuse.group)
-  const gpu = new THREE.Box3().setFromObject(pc.parts.grafikkarte.group)
+  const box = (object: THREE.Object3D | undefined) =>
+    new THREE.Box3().setFromObject(object ?? pc.root)
+  const shell = box(pc.parts.gehaeuse.group)
   const center = shell.getCenter(new THREE.Vector3())
   const half = shell.getSize(new THREE.Vector3()).multiplyScalar(0.5)
-  const card = gpu.getCenter(new THREE.Vector3())
-  const cardSize = gpu.getSize(new THREE.Vector3())
+  // Fehlt ein Teil oder ist seine Hülle leer, dient ein Bereich im Gehäuse
+  const region = (
+    found: THREE.Box3,
+    fx: [number, number],
+    fy: [number, number]
+  ) => {
+    if (!found.isEmpty()) return found
+    const at = (f: number, axis: "x" | "y") =>
+      lerp(shell.min[axis], shell.max[axis], f)
+    return new THREE.Box3(
+      V(at(fx[0], "x"), at(fy[0], "y"), center.z - 2),
+      V(at(fx[1], "x"), at(fy[1], "y"), center.z + 2)
+    )
+  }
+  const card = region(box(pc.parts.grafikkarte.group), [0.2, 0.8], [0.35, 0.5])
+  const cooler = region(box(pc.parts.kuehler.group), [0.3, 0.55], [0.5, 0.9])
+  const ram = region(box(pc.parts.ram.group), [0.55, 0.62], [0.6, 0.9])
+  const psu = region(box(pc.parts.netzteil.group), [0.1, 0.9], [0.02, 0.2])
+  const cpu = region(box(pc.parts.cpu.group), [0.4, 0.5], [0.6, 0.7])
+  const wires = pc.root.children.find((item) => item.userData.zone === "kabel")
+  const cable = region(box(wires), [0.2, 0.8], [0.2, 0.8])
+
   const fans = pc.fans()
   const nearMid = (a: { at: THREE.Vector3 }, b: { at: THREE.Vector3 }) =>
     Math.abs(a.at.y - center.y) - Math.abs(b.at.y - center.y)
   const front = fans
     .filter(({ normal, at }) => Math.abs(normal.x) > 0.7 && at.x > center.x)
     .sort(nearMid)[0]
+  const rear = fans
+    .filter(({ normal, at }) => Math.abs(normal.x) > 0.7 && at.x < center.x)
+    .sort((a, b) => b.at.y - a.at.y)[0]
   const onCard = fans
-    .filter(({ at }) => gpu.clone().expandByScalar(2).containsPoint(at))
+    .filter(({ at }) => card.clone().expandByScalar(2).containsPoint(at))
     .sort((a, b) => b.at.z - a.at.z)[0]
   return {
+    shell,
+    card,
+    cooler,
+    ram,
+    psu,
+    cpu,
+    cable,
     center,
     half,
-    card,
-    cardLength: Math.max(cardSize.x, cardSize.y, cardSize.z),
     frontFan:
-      front?.at.clone() ??
-      new THREE.Vector3(center.x + half.x * 0.9, center.y, center.z),
-    cardFan: onCard?.at.clone() ?? card.clone(),
+      front?.at.clone() ?? V(center.x + half.x * 0.9, center.y, center.z),
+    cardFan: onCard?.at.clone() ?? card.getCenter(new THREE.Vector3()),
+    rearFan:
+      rear?.at.clone() ??
+      V(center.x - half.x * 0.9, center.y + half.y * 0.5, center.z),
     scale: half.x / 21,
   }
 }
 
-/** Die Shot-Liste, 15 Sekunden in Summe */
-const shotsFor = (s: Spots, calm: boolean): Shot[] => {
-  const { center: c, half, scale: k } = s
-  const L = half.x * 2
+/** Die Clip-Liste, 15 Sekunden in Summe */
+const shotsFor = (s: Spots, calm: boolean, aspect: number): Shot[] => {
+  const { center: c, half, shell, scale: k } = s
   const R = Math.hypot(half.x, half.y, half.z) * 0.92
-  const mid = (x: number, y = 0.05) =>
-    pose([c.x + half.x * x, c.y + half.y * y, c.z], 20, 5, L * 1.3, 34)
+  /** Die Kamera fährt knapp vor dem Glas, dort ist sie dem Innenleben am nächsten */
+  const glass = shell.max.z + MARGIN
+  const point = (b: THREE.Box3, fx: number, fy: number, fz = 0.5) =>
+    V(
+      lerp(b.min.x, b.max.x, fx),
+      lerp(b.min.y, b.max.y, fy),
+      lerp(b.min.z, b.max.z, fz)
+    )
+  const key = (
+    pos: THREE.Vector3,
+    look: THREE.Vector3,
+    fov: number,
+    roll = 0,
+    bulge = 0
+  ): Key => ({ pos, look, fov, roll, bulge })
+  /** Auf der Glasebene, um `x` und `y` versetzt zum Blickpunkt */
+  const glassAt = (look: THREE.Vector3, x: number, y: number) =>
+    V(look.x + x, look.y + y, glass)
+  /** Kugelkoordinaten um einen Punkt, `wide` ist die sichtbare Breite */
+  const orbit = (
+    at: THREE.Vector3,
+    yaw: number,
+    pitch: number,
+    wide: number,
+    fov: number
+  ) => {
+    const dist = wide / 2 / (Math.tan(rad(fov / 2)) * Math.min(1, aspect))
+    const phi = rad(90 - pitch)
+    const theta = rad(yaw)
+    return at
+      .clone()
+      .add(
+        V(
+          Math.sin(phi) * Math.sin(theta),
+          Math.cos(phi),
+          Math.sin(phi) * Math.cos(theta)
+        ).multiplyScalar(dist)
+      )
+  }
+  /**
+   * Linie durch ein Teil entlang der längeren Kante in der Ansicht. Liefert
+   * Anfang, Ende und die Richtung quer dazu, damit die Kamera schräg steht.
+   */
+  const line = (b: THREE.Box3, from = 0.08, to = 0.92, reverse = false) => {
+    const size = b.getSize(V())
+    const flat = size.x >= size.y
+    const a = flat ? point(b, from, 0.5) : point(b, 0.5, from)
+    const z = flat ? point(b, to, 0.5) : point(b, 0.5, to)
+    const side = flat ? V(0, 1) : V(1, 0)
+    return reverse ? { a: z, b: a, side } : { a, b: z, side }
+  }
+  /** Fahrt entlang einer Linie, die Kamera mitten im Schrägblick */
+  const follow = (
+    name: string,
+    len: number,
+    b: THREE.Box3,
+    o: {
+      reverse?: boolean
+      lean: number
+      fov: [number, number]
+      roll: [number, number]
+      ease: Shot["ease"]
+    }
+  ): Shot => {
+    const { a, b: z, side } = line(b, 0.08, 0.92, o.reverse)
+    const lean = side.clone().multiplyScalar(o.lean)
+    return {
+      name,
+      len,
+      from: key(glassAt(a, lean.x, lean.y), a, o.fov[0], o.roll[0]),
+      to: key(glassAt(z, lean.x * 0.6, lean.y * 0.6), z, o.fov[1], o.roll[1]),
+      ease: o.ease,
+    }
+  }
+
+  const heroFrom = orbit(c, 70, 10, R * 1.5, 28)
+  const hero = (): Shot => ({
+    name: "Hero",
+    len: 2.25,
+    from: key(heroFrom, c, 28, 5),
+    to: key(orbit(c, 28, 13, R * 2.15, 28), c, 28, 0),
+    ease: ease.out,
+  })
 
   if (calm) {
     // Wenig Bewegung, wenige Schnitte: drei lange, ruhige Einstellungen
+    const gc = point(s.card, 0.5, 0.5)
     return [
       {
-        name: "Slider",
+        name: "Orbit",
         len: 5,
-        from: mid(-0.3),
-        to: { ...mid(0.3), pitch: 3 },
-        ease: ease.io,
-      },
-      {
-        name: "Langsamer Orbit",
-        len: 5,
-        from: pose(c, 10, 10, R * 2.5, 30),
-        to: pose(c, 46, 14, R * 2.5, 30),
+        from: key(orbit(c, 10, 10, R * 2.5, 30), c, 30),
+        to: key(orbit(c, 46, 14, R * 2.5, 30), c, 30),
         ease: ease.io,
       },
       {
         name: "Heranfahren",
         len: 5,
-        from: pose(s.card, -18, 6, s.cardLength * 2.2, 30),
-        to: pose(s.card, -10, 4, s.cardLength * 1.5, 30),
+        from: key(orbit(gc, -18, 6, s.card.getSize(V()).x * 2.2, 30), gc, 30),
+        to: key(orbit(gc, -10, 4, s.card.getSize(V()).x * 1.5, 30), gc, 30),
+        ease: ease.io,
+      },
+      {
+        name: "Hero",
+        len: 5,
+        from: key(orbit(c, 60, 10, R * 2.3, 28), c, 28),
+        to: key(orbit(c, 30, 13, R * 2.3, 28), c, 28),
         ease: ease.io,
       },
     ]
   }
 
+  const f = s.frontFan
+  const fc = s.cardFan
+  const rr = s.rearFan
+  const cooler = s.cooler
+  const coolerA = point(cooler, 0.5, 0.1)
+  const coolerB = point(cooler, 0.5, 0.92)
+  const edgeTop = V(shell.max.x - 1, shell.max.y - 4, shell.max.z - 1)
+  const edgeBottom = V(shell.max.x - 1, shell.min.y + 4, shell.max.z - 1)
+  const wire = s.cable
+  const wa = point(wire, 0.1, 0.9)
+  const wb = point(wire, 0.9, 0.1)
+  const psuA = point(s.psu, 0.1, 0.85)
+  const psuB = point(s.psu, 0.9, 0.2)
+  const cpu = point(s.cpu, 0.5, 0.5)
+  const gcard = point(s.card, 0.5, 0.5)
+  const topEdgeA = V(shell.min.x + 3, shell.max.y, shell.max.z)
+  const topEdgeB = V(shell.max.x - 3, shell.max.y, shell.max.z)
+
   return [
+    // 1 Fischauge an der Front, schnell herein
     {
-      name: "Fischauge an der Front",
-      len: 2.4,
-      from: pose(s.frontFan, 62, 5, 56 * k, 100, 8, 0.55),
-      to: pose(s.frontFan, 44, 9, 36 * k, 104, 4, 0.6),
-      ease: ease.out,
+      name: "Fischauge Front",
+      len: 0.9,
+      from: key(f.clone().add(V(16 * k, 5 * k, 10 * k)), f, 105, 14, 0.6),
+      to: key(f.clone().add(V(7 * k, -2 * k, 4 * k)), f, 108, 4, 0.65),
+      ease: ease.hard,
     },
+    // 2 Kartenlänge entlang, von unten, beschleunigend
+    follow("Karte entlang", 0.8, s.card, {
+      lean: -7,
+      fov: [62, 56],
+      roll: [-8, -18],
+      ease: ease.in,
+    }),
+    // 3 Speicherriegel hinauf
+    follow("RAM hinauf", 0.7, s.ram, {
+      lean: 6,
+      fov: [50, 46],
+      roll: [10, 18],
+      ease: ease.snap,
+    }),
+    // 4 Kühlerlamellen nach oben, länger und weicher
     {
-      name: "Slider an der Glasseite",
-      len: 2.7,
-      from: mid(-0.5, 0.1),
-      to: { ...mid(0.5, 0.1), pitch: 2 },
-      ease: ease.glide,
-    },
-    {
-      name: "Schräg auf die Karte",
-      len: 2.6,
-      from: pose(s.card, -30, -9, s.cardLength * 1.8, 44, -13),
-      to: pose(s.card, -12, -3, s.cardLength * 1.3, 44, -9),
-      ease: ease.out,
-    },
-    {
-      name: "Fischauge an der Karte",
-      len: 2.4,
-      from: pose(s.cardFan, 30, 14, 32 * k, 108, 8, 0.6),
-      to: pose(s.cardFan, -8, 8, 21 * k, 108, 14, 0.65),
+      name: "Kühlerlamellen",
+      len: 1.1,
+      from: key(glassAt(coolerA, 8, 2), coolerA, 56, -14),
+      to: key(glassAt(coolerB, 4, -1), coolerB, 50, 8),
       ease: ease.io,
     },
+    // 5 Wischer von der Karte zum Kühler
     {
-      name: "Reveal von hinten",
-      len: 2.8,
-      from: pose([c.x, c.y + half.y * 0.05, c.z], -100, 24, L * 1.2, 30, -4),
-      to: pose([c.x, c.y + half.y * 0.05, c.z], 30, 9, R * 2.5, 30, 0),
+      name: "Wischer",
+      len: 0.45,
+      from: key(
+        V(c.x + half.x * 0.3, c.y - half.y * 0.2, glass + 4),
+        gcard,
+        60,
+        -4
+      ),
+      to: key(
+        V(c.x + half.x * 0.3, c.y - half.y * 0.2, glass + 4),
+        coolerB,
+        60,
+        6
+      ),
+      ease: ease.snap,
+      whip: { amount: 0.05, angle: 55 },
+    },
+    // 6 Gehäusekante hinunter
+    {
+      name: "Kante hinunter",
+      len: 1,
+      from: key(edgeTop.clone().add(V(5, 3, 5)), edgeTop, 72, 20),
+      to: key(edgeBottom.clone().add(V(5, 3, 5)), edgeBottom, 72, 26),
+      ease: ease.in,
+    },
+    // 7 Kabelstrang folgen, diagonal durchs Bild
+    {
+      name: "Kabelstrang",
+      len: 1.2,
+      from: key(glassAt(wa, -4, 4), wa, 58, 10),
+      to: key(glassAt(wb, -3, 3), wb, 52, -12),
       ease: ease.io,
     },
-    {
-      name: "Orbit",
-      len: 2.1,
-      from: pose(c, 30, 12, R * 2.1, 28, 4),
-      to: pose(c, 78, 16, R * 2.3, 28, 0),
+    // 8 Kartenhaube zurück, enger und steiler
+    follow("Kartenhaube", 1, s.card, {
+      reverse: true,
+      lean: 6,
+      fov: [46, 38],
+      roll: [18, 10],
       ease: ease.out,
+    }),
+    // 9 Netzteilabdeckung diagonal
+    {
+      name: "Netzteil",
+      len: 0.8,
+      from: key(glassAt(psuA, -6, 5), psuA, 54, -12),
+      to: key(glassAt(psuB, -4, 4), psuB, 48, -20),
+      ease: ease.hard,
     },
+    // 10 Fischauge am Kartenlüfter
+    {
+      name: "Fischauge Karte",
+      len: 0.9,
+      from: key(V(fc.x - 9 * k, fc.y + 7 * k, glass), fc, 108, 8, 0.6),
+      to: key(V(fc.x + 5 * k, fc.y - 3 * k, glass), fc, 110, 18, 0.7),
+      ease: ease.io,
+    },
+    // 11 Heranfahren an den Prozessor, Roll läuft aus
+    {
+      name: "Prozessor",
+      len: 0.9,
+      from: key(glassAt(cpu, -12, 9), cpu, 62, 16),
+      to: key(glassAt(cpu, -3, 2), cpu, 36, 0),
+      ease: ease.hard,
+    },
+    // 12 Glaskante entlang, Fischauge
+    {
+      name: "Glaskante",
+      len: 1,
+      from: key(
+        topEdgeA.clone().add(V(0, 2, 3)),
+        topEdgeA.clone().add(V(7, -13, -2)),
+        100,
+        -20,
+        0.5
+      ),
+      to: key(
+        topEdgeB.clone().add(V(0, 2, 3)),
+        topEdgeB.clone().add(V(-7, -13, -2)),
+        100,
+        -8,
+        0.55
+      ),
+      ease: ease.snap,
+    },
+    // 13 Wischer am Heck
+    {
+      name: "Heck",
+      len: 0.7,
+      from: key(V(shell.min.x - MARGIN - 4, rr.y + 3, rr.z + 8), rr, 66, 12),
+      to: key(
+        V(shell.min.x - MARGIN - 4, rr.y + 3, rr.z + 8),
+        V(shell.min.x, rr.y - half.y * 0.6, rr.z - 4),
+        66,
+        -6
+      ),
+      ease: ease.snap,
+      whip: { amount: 0.05, angle: 80 },
+    },
+    // 14 Bogen um die Karte, Vordergrund schiebt sich vorbei
+    {
+      name: "Bogen",
+      len: 1.3,
+      from: key(
+        orbit(gcard, -42, -6, s.card.getSize(V()).x * 1.1, 52),
+        gcard,
+        52,
+        -8
+      ),
+      to: key(
+        orbit(gcard, 2, 9, s.card.getSize(V()).x * 0.9, 52),
+        gcard,
+        52,
+        8
+      ),
+      ease: ease.io,
+    },
+    hero(),
   ]
 }
 
@@ -208,6 +440,7 @@ const quadFragment = /* glsl */ `
   uniform float bulge;
   uniform float aspect;
   uniform float plain;
+  uniform vec2 blur;
   uniform vec3 bgNear;
   uniform vec3 bgMid;
   uniform vec3 bgFar;
@@ -222,6 +455,13 @@ const quadFragment = /* glsl */ `
     q.x /= aspect;
     vec2 uv = q * 0.5 + 0.5;
     vec4 scene = texture2D(tScene, uv);
+    if (dot(blur, blur) > 0.0) {
+      // Wischunschärfe: zwölf Proben entlang der Bewegung, sonst Geisterbilder
+      scene = vec4(0.0);
+      for (int i = 0; i < 12; i++)
+        scene += texture2D(tScene, uv + blur * (float(i) / 11.0 - 0.5));
+      scene /= 12.0;
+    }
 
     // Hintergrund wie der Verlauf hinter der Leinwand
     vec2 at = (vUv - vec2(0.5, 0.58)) * vec2(aspect, 1.0);
@@ -263,6 +503,7 @@ export const createBroll = ({
     bulge: { value: 0 },
     aspect: { value: 1 },
     plain: { value: 0 },
+    blur: { value: new THREE.Vector2() },
     bgNear: { value: new THREE.Color("#2b5557") },
     bgMid: { value: new THREE.Color("#12282b") },
     bgFar: { value: new THREE.Color("#0a1618") },
@@ -297,14 +538,9 @@ export const createBroll = ({
     bulge: 0,
   }
 
-  const cur = {
-    at: new THREE.Vector3(),
-    spot: new THREE.Vector3(),
-    dir: new THREE.Vector3(),
-  }
-  const margin = 7
+  const baseNear = camera.near
   const keepOut = (pos: THREE.Vector3) => {
-    const box = shell.clone().expandByScalar(margin)
+    const box = shell.clone().expandByScalar(MARGIN)
     if (!box.containsPoint(pos)) return pos
     // Auf dem kürzesten Weg aus dem Blech heraus
     const pushes: [number, "x" | "y" | "z", number][] = [
@@ -320,48 +556,47 @@ export const createBroll = ({
     return pos
   }
 
-  const place = (p: Pose) => {
-    const tan = Math.tan(rad(p.fov / 2)) * Math.min(1, camera.aspect)
-    const dist = p.wide / 2 / tan
-    const phi = rad(90 - p.pitch)
-    const theta = rad(p.yaw)
-    cur.dir.set(
-      Math.sin(phi) * Math.sin(theta),
-      Math.cos(phi),
-      Math.sin(phi) * Math.cos(theta)
-    )
-    camera.position.copy(p.at).addScaledVector(cur.dir, dist)
+  const place = (p: Key, whip: Shot["whip"], k: number) => {
+    camera.position.copy(p.pos)
     keepOut(camera.position)
     camera.up.set(0, 1, 0)
-    camera.lookAt(p.at)
+    camera.lookAt(p.look)
     camera.rotateZ(rad(p.roll))
-    if (camera.fov !== p.fov) {
+    if (camera.fov !== p.fov || camera.near !== NEAR) {
       camera.fov = p.fov
+      camera.near = NEAR
       camera.updateProjectionMatrix()
     }
     uniforms.bulge.value = p.bulge
+    // Wischer: Unschärfe wächst zur Mitte des Clips und fällt wieder ab
+    if (whip) {
+      const power = whip.amount * Math.sin(Math.PI * k) ** 1.5
+      const a = rad(whip.angle + p.roll)
+      uniforms.blur.value.set(
+        Math.cos(a) * power,
+        Math.sin(a) * power * uniforms.aspect.value
+      )
+    } else uniforms.blur.value.set(0, 0)
   }
 
-  const blend = (a: Pose, b: Pose, k: number): Pose => ({
-    at: a.at.clone().lerp(b.at, k),
-    yaw: lerp(a.yaw, b.yaw, k),
-    pitch: lerp(a.pitch, b.pitch, k),
-    wide: lerp(a.wide, b.wide, k),
+  const blend = (a: Key, b: Key, k: number): Key => ({
+    pos: a.pos.clone().lerp(b.pos, k),
+    look: a.look.clone().lerp(b.look, k),
     fov: lerp(a.fov, b.fov, k),
     roll: lerp(a.roll, b.roll, k),
     bulge: lerp(a.bulge, b.bulge, k),
   })
 
+  /** Setzt die Kamera auf den Stand der Fahrt zur Zeit `t` */
   const shotAt = (t: number) => {
     let start = 0
     for (const shot of shots) {
       if (t < start + shot.len || shot === shots[shots.length - 1]) {
         const k = Math.min(1, Math.max(0, (t - start) / shot.len))
-        return blend(shot.from, shot.to, shot.ease(k))
+        return place(blend(shot.from, shot.to, shot.ease(k)), shot.whip, k)
       }
       start += shot.len
     }
-    return shots[0].from
   }
 
   const sync = () => {
@@ -379,7 +614,7 @@ export const createBroll = ({
     progress: () =>
       phase === "spielt" ? Math.min(1, elapsed() / BROLL_SECONDS) : -1,
     start: (spots: Spots, studio: boolean, bounds: THREE.Box3) => {
-      shots = shotsFor(spots, calm)
+      shots = shotsFor(spots, calm, camera.aspect)
       shell = bounds.clone()
       uniforms.plain.value = studio ? 0 : 1
       t0 = performance.now()
@@ -410,7 +645,7 @@ export const createBroll = ({
     frame: (now: number) => {
       if (phase === "spielt") {
         const t = fixed ?? (now - t0) / 1000
-        place(shotAt(Math.min(t, BROLL_SECONDS)))
+        shotAt(Math.min(t, BROLL_SECONDS))
         return t >= BROLL_SECONDS ? ("ende" as const) : ("spielt" as const)
       }
       if (phase === "zurueck") {
@@ -428,8 +663,10 @@ export const createBroll = ({
           camera.updateProjectionMatrix()
         }
         uniforms.bulge.value = lerp(back.bulge, 0, e)
+        uniforms.blur.value.set(0, 0)
         if (k >= 1) {
           phase = "aus"
+          camera.near = baseNear
           camera.fov = baseFov
           camera.updateProjectionMatrix()
           return "aus" as const

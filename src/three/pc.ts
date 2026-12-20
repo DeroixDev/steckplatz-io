@@ -228,6 +228,8 @@ export const createPc = (theme: Theme, first: Rig) => {
   let bridge: THREE.Group | null = null
   let checks: Check[] = []
   const zones = new THREE.Group()
+  /** Passprüfungs-Kästen zeigen, für Aufnahmen abschaltbar */
+  let checked = true
   root.add(zones)
   let rotors: Rotor[] = []
   let climate: Climate
@@ -639,7 +641,7 @@ export const createPc = (theme: Theme, first: Rig) => {
     const plugged = whole * (1 - ramp(parts.grafikkarte.enter, 0, 0.25))
     setFade(wires, plugged)
     if (bridge) setFade(bridge, plugged)
-    setFade(zones, arriving ? 0 : whole)
+    setFade(zones, arriving || !checked ? 0 : whole)
     const own = !solo || solo === "gehaeuse"
     setFade(shell.glass, own && !arriving ? 1 - ramp(e, 0.45, 0.75) : 0)
     setFade(shell.cover, own ? 1 - ramp(e, 0.35, 0.6) : 0)
@@ -694,6 +696,11 @@ export const createPc = (theme: Theme, first: Rig) => {
     reach: () => {
       const { x, y, z } = specOf(build).spec.size
       return Math.hypot(x, y, z) * 0.46
+    },
+    /** Rote und gelbe Passprüfungs-Kästen ein- oder ausblenden */
+    showChecks: (on: boolean) => {
+      checked = on
+      layout()
     },
     /** Maße des Gehäuses */
     size: () => specOf(build).spec.size,
