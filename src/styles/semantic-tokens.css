@@ -14,10 +14,10 @@
     --disabled: var(--gray-400);
 
     --background: var(--paper);
-    --background-highlight: 168, 22%, 94%;
-    --background-low: var(--gray-100);
-    --background-medium: var(--gray-200);
-    --background-high: var(--gray-300);
+    --background-highlight: 158, 20%, 89.5%;
+    --background-low: 158, 16%, 86.5%;
+    --background-medium: 158, 13%, 81%;
+    --background-high: 158, 10%, 70%;
 
     /* Modal/sheet backdrop dim; only token with alpha baked in */
     --overlay: var(--black), 0.75;
