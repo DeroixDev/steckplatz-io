@@ -695,6 +695,16 @@ export const createPc = (theme: Theme, first: Rig) => {
       const { x, y, z } = specOf(build).spec.size
       return Math.hypot(x, y, z) * 0.46
     },
+    /** Maße des Gehäuses */
+    size: () => specOf(build).spec.size,
+    /** Lage und Blickrichtung aller Lüfter in Weltkoordinaten, für Kamerafahrten */
+    fans: () => {
+      root.updateWorldMatrix(true, true)
+      return rotors.map(({ item }) => ({
+        at: item.getWorldPosition(new THREE.Vector3()),
+        normal: item.getWorldDirection(new THREE.Vector3()),
+      }))
+    },
     /** Neue Teile gleiten herein. Liefert, ob noch etwas unterwegs ist. */
     settle: (seconds: number) => {
       let moving = false

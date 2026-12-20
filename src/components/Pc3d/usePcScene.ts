@@ -3,8 +3,9 @@ import { type RefObject, useEffect, useRef, useState } from "react"
 import { describe } from "@/data/builds-3d"
 import { PARTS_3D } from "@/data/parts-3d"
 
-import { type Lighting, LIGHTING_DEFAULT } from "@/lib/sandbox"
+import { type Lighting, LIGHTING_DEFAULT, lightingMoves } from "@/lib/sandbox"
 import type { Climate } from "@/three/airflow"
+import type { Clip } from "@/three/broll"
 import type { Check } from "@/three/fit"
 import type { PartId, Rig } from "@/three/pc"
 
@@ -31,12 +32,27 @@ export type SceneValues = {
   checks: Check[]
 }
 
+export type BrollOptions = {
+  record: boolean
+  /** Die Fahrt ist vorbei und die Kamera wieder in der alten Ansicht */
+  onEnd: () => void
+  /** Die Aufnahme liegt als Datei vor */
+  onClip: (clip: Clip) => void
+}
+
 type Api = {
   apply: (settings: PcSettings) => { climate: Climate; checks: Check[] }
   look: (yaw: number, pitch: number) => void
   zoom: (factor: number) => void
   /** Im Vollbild gehören Mausrad und zwei Finger dem Modell statt der Seite */
   setFree: (free: boolean) => void
+  /** B-Roll starten oder beenden, Fortschritt von 0 bis 1 oder -1 im Ruhezustand */
+  broll: {
+    start: (options: BrollOptions) => boolean
+    stop: () => void
+    running: () => boolean
+    progress: () => number
+  }
   dispose: () => void
 }
 
@@ -48,15 +64,22 @@ const start = async (
   initial: PcSettings,
   onPick: (id: PartId) => void
 ): Promise<Api> => {
-  const [THREE, { OrbitControls }, { createPc }, { createStage }] =
-    await Promise.all([
-      import("three"),
-      import("three/examples/jsm/controls/OrbitControls.js"),
-      import("@/three/pc"),
-      import("@/three/stage"),
-    ])
+  const [
+    THREE,
+    { OrbitControls },
+    { createPc },
+    { createStage },
+    { createBroll, measure, recordCanvas },
+  ] = await Promise.all([
+    import("three"),
+    import("three/examples/jsm/controls/OrbitControls.js"),
+    import("@/three/pc"),
+    import("@/three/stage"),
+    import("@/three/broll"),
+  ])
 
   const { renderer, scene, camera, key, rim, fill } = createStage(canvas)
+  const baseFov = camera.fov
   const room = [key, rim, fill].map((lamp) => ({ lamp, full: lamp.intensity }))
   const pc = createPc(initial, initial.build)
   scene.add(pc.root)
@@ -89,7 +112,7 @@ const start = async (
   const size = new THREE.Vector3()
 
   const aim = () => {
-    const tan = Math.tan(rad(camera.fov / 2))
+    const tan = Math.tan(rad(baseFov / 2))
     if (settings.selected) {
       pc.setExplode(0)
       bounds.setFromObject(pc.parts[settings.selected].group)
@@ -121,6 +144,42 @@ const start = async (
   let visible = true
   let last = 0
   let awake = 0
+  const broll = createBroll({ renderer, scene, camera, baseFov, calm })
+  /** Läuft B-Roll (auch beim Zurückblenden), gilt eigene Beleuchtung und Dunkelheit */
+  let cine = false
+  let recorder: ReturnType<typeof recordCanvas> = null
+  let onEnd: (() => void) | null = null
+  /** Der Fingerdruck, der B-Roll beendet hat, soll kein Teil auswählen */
+  let swallow = false
+  const lightingFor = (next: PcSettings): Lighting =>
+    next.lighting ??
+    (next.glow
+      ? {
+          ...LIGHTING_DEFAULT,
+          all: { color: next.glow, effect: "statisch" },
+        }
+      : { ...LIGHTING_DEFAULT, on: false })
+  /** Eigenes Licht für B-Roll: läuft bei dir schon ein Effekt, bleibt er */
+  const cineLighting = (next: PcSettings): Lighting => {
+    const own = lightingFor(next)
+    return own.on && lightingMoves(own)
+      ? own
+      : {
+          ...LIGHTING_DEFAULT,
+          all: { color: "#35e0c8", effect: "regenbogen" },
+          level: 1,
+        }
+  }
+  const endCine = () => {
+    if (!cine) return
+    cine = false
+    pc.setLighting(lightingFor(settings))
+    pc.setSolo(settings.selected)
+    renderer.shadowMap.needsUpdate = true
+    const done = onEnd
+    onEnd = null
+    done?.()
+  }
 
   /** Drehzahl der Lüfter, 0 bis 1. Anlaufen geht schneller als Auslaufen. */
   let rate = 0
@@ -140,7 +199,7 @@ const start = async (
     last = now
     const ease = calm ? 1 : 1 - Math.exp(-dt * 6)
 
-    const target = settings.selected ? 0 : settings.explode
+    const target = cine || settings.selected ? 0 : settings.explode
     const moving = Math.abs(target - explode) > 0.0008
     if (moving) {
       explode += (target - explode) * ease
@@ -174,7 +233,23 @@ const start = async (
     camera.position.setFromSpherical(offset).add(focus)
     camera.lookAt(focus)
 
+    // Kamerafahrt: die normale Ansicht steht schon in der Kamera und dient
+    // beim Zurückblenden als Ziel
+    let filming = false
+    if (cine) {
+      const state = broll.frame(now)
+      if (state === "ende") {
+        // Aufnahme genau hier schließen, danach nur noch Rückblende
+        recorder?.finish(true)
+        recorder = null
+        broll.stop(now)
+      } else if (state === "aus") {
+        endCine()
+      }
+      filming = cine
+    }
     const settling =
+      filming ||
       moving ||
       arriving ||
       !!flight ||
@@ -182,21 +257,30 @@ const start = async (
       focus.distanceTo(goal.focus) > 0.02
     if (settling) awake = now
     // Trägheit: volle Drehzahl nach gut zwei Sekunden, Auslauf etwa doppelt so lang
-    const aimed = settings.spinning ? 1 : 0
+    const aimed = settings.spinning || cine ? 1 : 0
     rate += (aimed - rate) * (1 - Math.exp(-dt / (aimed ? 0.8 : 1.7)))
     if (!aimed && rate < 0.006) rate = 0
+    // Ohne Luftstrom-Linien wirkt der B-Roll ruhiger, danach wieder wie eingestellt
+    pc.setAir(!cine && settings.airy)
     pc.run(rate, dt)
     if (settings.spinning) started += dt
     else started = 0
     pc.setPost(started ? Math.min(5, 1 + Math.floor(started / 0.75)) : 0)
-    const night = settings.studio ? 0 : 1
+    // B-Roll läuft im abgedunkelten Raum, so kommt das Licht des PCs zur Geltung
+    const night = cine ? 0.7 : settings.studio ? 0 : 1
     const fading = Math.abs(night - dark) > 0.002
     if (fading) dim(dark + (night - dark) * (calm ? 1 : 1 - Math.exp(-dt * 4)))
     else if (dark !== night) dim(night)
-    renderer.render(scene, camera)
+    if (cine) broll.render()
+    else renderer.render(scene, camera)
     if (
       visible &&
-      (rate > 0 || aimed || fading || pc.animated() || now - awake < 400)
+      (cine ||
+        rate > 0 ||
+        aimed ||
+        fading ||
+        pc.animated() ||
+        now - awake < 400)
     )
       request()
   }
@@ -259,7 +343,12 @@ const start = async (
   const onDown = (e: PointerEvent) =>
     Object.assign(down, { x: e.clientX, y: e.clientY })
   const onUp = (e: PointerEvent) => {
+    if (swallow) {
+      swallow = false
+      return
+    }
     if (
+      cine ||
       settings.selected ||
       pinched ||
       Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6
@@ -289,7 +378,26 @@ const start = async (
     const hit = ids.find((id) => id !== "gehaeuse") ?? ids[0]
     if (hit) onPick(hit)
   }
-  canvas.addEventListener("pointerdown", onDown)
+  const stopBroll = () => {
+    if (!cine || broll.phase !== "spielt") return false
+    recorder?.finish(false)
+    recorder = null
+    broll.stop(performance.now())
+    wake()
+    return true
+  }
+  const onPress = (e: PointerEvent) => {
+    onDown(e)
+    if (stopBroll()) swallow = true
+  }
+  const onEsc = (e: KeyboardEvent) => {
+    if (e.key !== "Escape" || !stopBroll()) return
+    // Esc beendet erst die Fahrt, nicht gleich das Vollbild
+    e.stopImmediatePropagation()
+    e.preventDefault()
+  }
+  window.addEventListener("keydown", onEsc, true)
+  canvas.addEventListener("pointerdown", onPress)
   canvas.addEventListener("pointerup", onUp)
   canvas.addEventListener("wheel", onWheel, { passive: false })
   const touches = ["pointerdown", "pointermove", "pointerup", "pointercancel"]
@@ -304,7 +412,7 @@ const start = async (
   })
   sight.observe(canvas)
 
-  return {
+  const api: Api = {
     apply: (next) => {
       // Beim ersten Mal gilt auch eine Auswahl, die von Anfang an feststeht
       const changed =
@@ -314,15 +422,9 @@ const start = async (
       const rebuilt = next.build !== settings.build
       settings = next
       pc.setTheme(next)
-      pc.setLighting(
-        next.lighting ??
-          (next.glow
-            ? {
-                ...LIGHTING_DEFAULT,
-                all: { color: next.glow, effect: "statisch" },
-              }
-            : { ...LIGHTING_DEFAULT, on: false })
-      )
+      // Wer währenddessen etwas umstellt, beendet die Fahrt
+      stopBroll()
+      if (!cine) pc.setLighting(lightingFor(next))
       pc.setAir(next.airy)
       if (rebuilt) {
         pc.setBuild(next.build)
@@ -354,6 +456,33 @@ const start = async (
       wake()
     },
     zoom: zoomBy,
+    broll: {
+      start: ({ record, onEnd: end, onClip }) => {
+        if (cine) return false
+        // Alles zusammenstecken und messen, danach läuft der Rest über `tick`
+        pc.setSolo(null)
+        explode = 0
+        pc.setExplode(0)
+        const spots = measure(pc)
+        const shell = new THREE.Box3().setFromObject(pc.parts.gehaeuse.group)
+        broll.start(spots, settings.studio, shell)
+        pc.setLighting(cineLighting(settings))
+        renderer.shadowMap.needsUpdate = true
+        cine = true
+        onEnd = end
+        recorder = record
+          ? recordCanvas(canvas, (clip) => clip && onClip(clip))
+          : null
+        flight = null
+        wake()
+        return true
+      },
+      stop: () => {
+        stopBroll()
+      },
+      running: () => cine,
+      progress: () => broll.progress(),
+    },
     setFree: (next) => {
       free = next
       zoom = 1
@@ -365,7 +494,10 @@ const start = async (
       visible = false
       sizes.disconnect()
       sight.disconnect()
-      canvas.removeEventListener("pointerdown", onDown)
+      recorder?.finish(false)
+      broll.dispose()
+      window.removeEventListener("keydown", onEsc, true)
+      canvas.removeEventListener("pointerdown", onPress)
       canvas.removeEventListener("pointerup", onUp)
       canvas.removeEventListener("wheel", onWheel)
       touches.forEach((type) => canvas.removeEventListener(type, onTouch))
@@ -374,6 +506,18 @@ const start = async (
       renderer.dispose()
     },
   }
+
+  // Prüfhilfe: mit ?brolltest in der Adresse lässt sich die Fahrt an eine Sekunde stellen
+  if (location.search.includes("brolltest"))
+    Object.assign(window, {
+      __broll: (seconds: number | null) => {
+        if (!cine)
+          api.broll.start({ record: false, onEnd: () => {}, onClip: () => {} })
+        broll.freeze(seconds)
+        wake()
+      },
+    })
+  return api
 }
 
 export const usePcScene = (

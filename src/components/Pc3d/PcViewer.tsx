@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils/cn"
 import { describe, FIRST_BUILD } from "@/data/builds-3d"
 import { PARTS_3D } from "@/data/parts-3d"
 
+import { BrollButton, BrollOverlay, useBroll } from "./BrollButton"
 import SandboxPanel from "./SandboxPanel"
 import { usePcScene } from "./usePcScene"
 
@@ -152,6 +153,7 @@ const PcViewer = () => {
       setMode("teile")
     }
   )
+  const broll = useBroll(api, state === "bereit")
   const [full, setFull] = useState(false)
   useFullView(root, full, () => setFull(false))
   const picked = PARTS_3D.find(({ id }) => id === selected)
@@ -260,6 +262,7 @@ const PcViewer = () => {
             state === "bereit" ? "opacity-100" : "opacity-0"
           )}
         />
+        <BrollOverlay broll={broll} />
         {state !== "bereit" && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8 text-center text-white">
             {state === "fehler" && (
@@ -342,7 +345,7 @@ const PcViewer = () => {
         )}
         <div
           className={cn(
-            "flex min-h-14 items-center gap-2",
+            "flex min-h-14 items-center gap-2 max-sm:flex-wrap max-sm:justify-end",
             full &&
               "mx-auto w-full max-w-3xl beside:shrink-0 beside:flex-wrap beside:justify-end beside:gap-y-1 beside:border-t beside:border-white/15 beside:pt-2"
           )}
@@ -368,7 +371,7 @@ const PcViewer = () => {
           ) : (
             <label
               className={cn(
-                "me-2 flex min-w-0 flex-1 items-center gap-x-3 text-sm font-bold max-sm:flex-col max-sm:items-start",
+                "me-2 flex min-w-0 flex-1 items-center gap-x-3 text-sm font-bold max-sm:basis-full max-sm:flex-col max-sm:items-start",
                 full &&
                   "beside:me-0 beside:basis-full beside:flex-row beside:items-center"
               )}
@@ -425,6 +428,11 @@ const PcViewer = () => {
               <Wind className="size-5" />
             </button>
           )}
+          <BrollButton
+            broll={broll}
+            className={cn(tool, "disabled:cursor-default disabled:opacity-50")}
+            activeClass="border-transparent bg-primary-action text-white hover:bg-primary-action hover:text-white"
+          />
           <button
             type="button"
             className={cn(
