@@ -71,7 +71,7 @@ Beim Lärm wird es noch deutlicher. Laut Same Sky steigt das Geräusch eines Lü
 
 Das ist der Grund, warum leise PCs mit vielen langsam drehenden Lüftern arbeiten und nicht mit wenigen schnellen.
 
-Ein Rechenbeispiel mit diesen Regeln: Ein Lüfter dreht mit 1.500 Umdrehungen pro Minute. Zwei gleiche Lüfter mit je 750 Umdrehungen bewegen zusammen dieselbe Luftmenge. Jeder von ihnen ist nach der Faustregel von Same Sky etwa 15 dB leiser als der schnelle. Zwei gleich laute Quellen addieren sich zu 3 dB mehr. Unterm Strich bleiben die beiden langsamen Lüfter also rund 12 dB leiser als der eine schnelle. Das ist mehr als eine Halbierung der empfundenen Lautstärke.
+Ein Rechenbeispiel mit diesen Regeln: Ein Lüfter dreht mit 1.500 Umdrehungen pro Minute. Zwei gleiche Lüfter mit je 750 Umdrehungen bewegen zusammen dieselbe Luftmenge, zumindest ohne großen Widerstand davor. Jeder von ihnen ist nach der Faustregel von Same Sky etwa 15 dB leiser als der schnelle. Zwei gleich laute Quellen addieren sich zu 3 dB mehr. Unterm Strich bleiben die beiden langsamen Lüfter also rund 12 dB leiser als der eine schnelle. Das ist mehr als eine Halbierung der empfundenen Lautstärke.
 
 ## Mehrere Lüfter {#mehrere-luefter}
 
