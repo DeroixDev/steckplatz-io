@@ -11,70 +11,65 @@ sources:
     url: "https://www.intel.com/content/www/us/en/support/processors/000007223.html"
 ---
 
-Ein Moment Unachtsamkeit, und im gleichmäßigen Muster des Sockels ist eine Lücke. Atme durch. Ein einzelner schiefer Kontakt ist oft zu retten. Schlimm wird es meist erst durch hektisches Biegen.
-
-<Facts items={[
-["Werkzeug", "Lupe und feine Spitze", "Handy mit Zoom genügt oft"],
-["Dauer", "10 bis 30 Minuten", "ohne Eile"],
-["Risiko", "Hoch", "ein Kontakt kann abbrechen"],
-["Garantie", "Meist ausgeschlossen", "gilt als mechanischer Schaden"]
-]} />
+Fehlt nach dem Einbau ein ganzer Speicherkanal, läuft die Grafikkarte nur mit x8 oder x4, oder bleibt die CPU-LED an, obwohl alle Stecker sitzen, lohnt ein Blick in den Sockel. Ein einzelner schiefer Kontakt reicht für jeden dieser Fehler. Er ist oft zu retten. Schlimm wird es meist erst durch hektisches Biegen.
 
 ## Schaden einschätzen {#schaden-einschaetzen}
 
+Nimm den Prozessor heraus, leuchte flach von der Seite in den Sockel und mach mit dem Handy ein Foto mit maximalem Zoom. Auf dem Bildschirm siehst du mehr als mit bloßem Auge. Im schrägen Licht wirft jeder abweichende Kontakt einen Schatten, der das gleichmäßige Muster unterbricht. Sieh aus allen vier Richtungen hin.
+
 <Diagram name="pins" />
 
-Leuchte schräg hinein und mach mit dem Handy ein Foto mit maximalem Zoom. Auf dem Bildschirm siehst du mehr als mit bloßem Auge.
+Welche Kontakte betroffen sind, verrät oft das Symptom:
 
 | Symptom | Betroffener Bereich |
 | --- | --- |
-| Ein Speicherkanal fehlt | Kontakte für den RAM |
-| Grafikkarte nur mit x8 oder x4 | PCIe-Kontakte |
+| Ein Speicherkanal fehlt | Kontakte für den Arbeitsspeicher |
+| Grafikkarte nur mit x8 oder x4 | Kontakte für PCIe |
 | Kein Start, CPU-LED leuchtet | Strom oder wichtige Signale |
 | Alles läuft | Masse oder unbenutzt, Glück gehabt |
 
-<Decide question="Woran sind die Pins?" options={[
-["Im Sockel des Mainboards (AM5, Intel)", "Sehr fein und federnd", "Im Zweifel reklamieren oder einen Fachbetrieb fragen. Viele bieten das Richten zum Festpreis an, frag vorher danach."],
-["An der CPU (AM4 und älter)", "Dicker und gutmütiger", "Hier sind die Chancen am besten. Ein Druckbleistift ohne Mine passt genau über einen Pin."],
-["Am USB-Anschluss des Boards", "Meist unkritisch", "Mit einer Pinzette gerade biegen. Geht es schief, fällt nur die Frontbuchse aus."]
-]} />
+Viele Kontakte führen Masse oder sind gar nicht belegt. Ein verbogener Kontakt bedeutet deshalb nicht automatisch ein kaputtes Board.
 
 <Example title="Ein ganzer Speicherkanal fehlte">
 
 Ein neu gebauter PC erkennt nur 16 von 32 GB. Beide Riegel funktionieren einzeln, aber nur in zwei der vier Slots. Der Verdacht fällt auf das Board.
 
-Ein Foto des Sockels mit starkem Zoom zeigte zwei Kontakte am Rand, die leicht zur Seite geneigt waren. Sie gehörten zu den Leitungen des zweiten Speicherkanals. Mit einer feinen Nadel aufgerichtet, wurden alle vier Slots erkannt. Fehlt genau ein Kanal, sieh dir zuerst den Sockel an.
+Ein Foto des Sockels mit starkem Zoom zeigte zwei Kontakte am Rand, die leicht zur Seite geneigt waren. Sie gehörten zu den Leitungen des zweiten Speicherkanals. Mit einer feinen Nadel aufgerichtet, wurden alle vier Slots erkannt.
 
 </Example>
 
-## Pins richten {#pins-richten}
-
 <Alert variant="warning">
 <AlertContent>
-<AlertTitle>Vorher nachdenken</AlertTitle>
+<AlertTitle>Neues Board? Erst reklamieren</AlertTitle>
 
-Ist das Board neu und der Schaden schon beim Auspacken da, biege nichts. Mach Fotos und reklamiere. Nach deinem Versuch ist es dein Schaden, siehe [Teile auspacken und prüfen](/bauen/vorbereitung/teile-pruefen/).
+Ist der Schaden schon beim Auspacken da, biege nichts. Mach Fotos und reklamiere. Nach deinem Versuch ist es dein Schaden. Hersteller werten verbogene Kontakte fast immer als Bedienfehler, nicht als Garantiefall. Einige bieten eine kostenpflichtige Reparatur an. Siehe [Teile auspacken und prüfen](/bauen/vorbereitung/teile-pruefen/).
 
 </AlertContent>
 </Alert>
 
-<Flow title="Sockel mit Federkontakten" steps={[
-["Strom weg, Board auf den Tisch", "Batterie darf drinbleiben. Dich selbst entladen."],
-["Vergrößerung und Licht", "Lupe, Mikroskop oder Handy auf einem Stativ."],
-["Werkzeug", "Feine Nadel oder Pinzette mit gerader Spitze."],
+## Pins richten {#pins-richten}
+
+Wie du vorgehst, hängt davon ab, wo die Pins sitzen.
+
+<Decide question="Wo sind die verbogenen Pins?" options={[
+["Im Sockel des Mainboards (AM5, aktuelle Intel-Sockel)", "Sehr fein und federnd", "Machbar, aber heikel. Im Zweifel einen Fachbetrieb fragen, viele richten das zum Festpreis. Frag vorher nach dem Preis."],
+["Am Prozessor (AM4 und älter)", "Dicker und gutmütiger", "Hier stehen die Chancen am besten. Eine Kreditkarte oder Klinge zwischen den Reihen richtet eine ganze Reihe gemeinsam aus, die leere Hülse eines 0,5-mm-Druckbleistifts passt genau über einen einzelnen Pin."],
+["Am USB- oder Frontanschluss des Boards", "Meist unkritisch", "Mit einer Pinzette gerade biegen. Geht es schief, fällt nur die Frontbuchse aus."]
+]} />
+
+Für die feinen Federkontakte im Sockel:
+
+<Flow steps={[
+["Strom weg, Board flach auf den Tisch", "Dich vorher selbst an einem Heizkörper oder Gehäuse entladen."],
+["Vergrößerung und Licht", "Lupe, Mikroskop oder Handy auf einem Stativ, Licht flach von der Seite."],
+["Werkzeug", "Feine Nähnadel oder eine Pinzette mit gerader Spitze. Kein Schraubendreher, kein Messer, keine Kraft."],
 ["Vergleichen", "Wie stehen die Nachbarn? Das ist dein Ziel."],
-["In winzigen Schritten", "Lieber zehnmal ein Haarbreit als einmal zu weit. Metall bricht beim Zurückbiegen."],
-["Nichts berühren lassen", "Kein Kontakt darf an den Nachbarn kommen."],
-["CPU einsetzen und testen", "Danach RAM-Menge, Kanäle und PCIe-Anbindung prüfen."]
+["In winzigen Schritten", "Immer nur einen Kontakt anfassen, lieber zehnmal ein Haarbreit als einmal zu weit. Nicht hin und her biegen: Metall ermüdet und bricht."],
+["Nichts berühren lassen", "Kein Kontakt darf an seinen Nachbarn kommen."],
+["Prozessor einsetzen und testen", "Danach Speichermenge, Kanäle und PCIe-Anbindung prüfen und einen Stabilitätstest laufen lassen."]
 ]} />
 
-Bei **Pins an der CPU** schiebst du eine Kreditkarte oder Klinge zwischen die Reihen und richtest sie gemeinsam auf. Die CPU muss danach ohne jeden Druck in den Sockel fallen. Tut sie das nicht, ist noch ein Pin schief.
-
-<Tabs title="Womit du arbeitest" tabs={[
-["Sehen", ["Handykamera mit höchstem Zoom und eingeschaltetem Licht", "Lupe oder Uhrmacherlupe, wenn vorhanden", "Licht flach von der Seite, dann wirft jeder abweichende Kontakt einen Schatten", "Aus allen vier Richtungen ansehen"]],
-["Richten", ["Feine Nähnadel oder die Spitze einer spitzen Pinzette", "Leerer Druckbleistift mit 0,5 mm: Die Hülse passt bei CPU-Stiften genau über einen Pin", "Kreditkarte, um bei CPU-Stiften eine ganze Reihe auszurichten", "Kein Schraubendreher, kein Messer, keine Kraft"]],
-["Vorgehen", ["Immer nur einen Kontakt anfassen", "In kleinen Schritten bewegen und nach jedem neu ansehen", "Nicht hin und her biegen, Metall ermüdet schnell", "Aufhören, wenn das Muster wieder gleichmäßig aussieht"]]
-]} />
+Bei Pins am Prozessor gilt nach dem Richten: Er muss ohne jeden Druck in den Sockel fallen. Tut er das nicht, ist noch ein Pin schief.
 
 ## Wann Schluss ist {#wann-schluss-ist}
 
@@ -83,13 +78,8 @@ Bei **Pins an der CPU** schiebst du eine Kreditkarte oder Klinge zwischen die Re
 - Der Kunststoff des Sockels ist gerissen oder verfärbt.
 - Deine Hände zittern. Morgen ist auch noch ein Tag.
 
-Ein neues Board ist dann günstiger als eine beschädigte CPU. Damit es nicht wieder passiert, zeigt [CPU einsetzen](/bauen/zusammenbau/cpu-einsetzen/), wie der Prozessor ganz ohne Kraft an seinen Platz kommt.
+Ein neues Board ist dann günstiger als ein beschädigter Prozessor. Ein fehlender Stift an einem älteren Prozessor ist nicht immer sein Ende: Manche sind doppelt vorhanden oder unbenutzt, ein Belegungsplan des Sockels zeigt es.
 
-<Myths items={[
-["Ein verbogener Kontakt bedeutet ein kaputtes Board", "falsch", "Viele Kontakte führen Masse oder sind gar nicht belegt. Leicht verbogene lassen sich oft richten, und das Board läuft danach jahrelang."],
-["Das ist ein Fall für die Garantie", "falsch", "Hersteller werten verbogene Kontakte fast immer als Bedienfehler. Einige bieten eine kostenpflichtige Reparatur an."],
-["Ein fehlender Stift an einer älteren CPU ist ihr Ende", "teils", "Das hängt davon ab, welcher es ist. Manche sind doppelt vorhanden oder unbenutzt. Ein Belegungsplan des Sockels zeigt es."],
-["Wenn der PC startet, ist alles in Ordnung", "teils", "Prüf danach, ob aller Speicher erkannt wird, alle Slots funktionieren und ein Stabilitätstest durchläuft."]
-]} />
+<Rule text="Der Prozessor wird senkrecht eingelegt und fällt von selbst an seinen Platz. Wer schiebt oder drückt, macht etwas falsch." />
 
-<Rule text="Die CPU wird senkrecht eingelegt und fällt von selbst an ihren Platz. Wer schiebt oder drückt, macht etwas falsch." />
+Wie das ganz ohne Kraft geht, zeigt [CPU einsetzen](/bauen/zusammenbau/cpu-einsetzen/).
