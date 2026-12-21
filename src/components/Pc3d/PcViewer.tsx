@@ -156,6 +156,19 @@ const PcViewer = () => {
   const broll = useBroll(api, state === "bereit")
   const [full, setFull] = useState(false)
   useFullView(root, full, () => setFull(false))
+  // Am Handy schrumpft das Modell, sobald man zu den Einstellungen scrollt,
+  // bleibt aber oben stehen. So sieht man jede Änderung sofort.
+  const [kompakt, setKompakt] = useState(false)
+  useEffect(() => {
+    if (full) return
+    const pruefen = () => {
+      const oben = root.current?.getBoundingClientRect().top ?? 1
+      setKompakt(oben < 60)
+    }
+    pruefen()
+    window.addEventListener("scroll", pruefen, { passive: true })
+    return () => window.removeEventListener("scroll", pruefen)
+  }, [full])
   const picked = PARTS_3D.find(({ id }) => id === selected)
   const part = picked && describe(picked, build)
 
@@ -228,373 +241,391 @@ const PcViewer = () => {
       aria-modal={full || undefined}
       aria-label={full ? "PC in 3D, Vollbild" : undefined}
       className={cn(
-        "overflow-hidden",
         full
-          ? "fixed inset-0 z-[9999] flex h-dvh flex-col bg-[#0a1618] text-white beside:flex-row"
-          : "rounded-3xl border bg-background shadow-lg"
+          ? "fixed inset-0 z-[9999] flex h-dvh flex-col overflow-hidden bg-[#0a1618] text-white beside:flex-row"
+          : // clip statt hidden, sonst bleibt das Modell beim Scrollen nicht stehen
+            "overflow-clip rounded-3xl border bg-background shadow-lg lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(22rem,2fr)] lg:items-start"
       )}
     >
+      {/* Modell und Steuerleiste. Außerhalb des Vollbilds bleiben sie oben
+          stehen, während rechts oder darunter eingestellt wird. */}
       <div
         className={cn(
-          "relative bg-[#040809]",
           full
-            ? "min-h-0 min-w-0 flex-1"
-            : "h-[56svh] max-h-176 min-h-96 md:h-[68svh]"
+            ? "contents"
+            : "sticky top-19 z-10 bg-background max-lg:border-b lg:top-[5.5rem] lg:border-e"
         )}
       >
         <div
-          aria-hidden
           className={cn(
-            "absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,#2b5557,#12282b_55%,#0a1618)] transition-opacity duration-700",
-            !studio && "opacity-0"
-          )}
-        />
-        <canvas
-          ref={canvas}
-          aria-label={
-            part
-              ? `${part.label} als drehbares 3D-Modell`
-              : "Fertiger PC als drehbares 3D-Modell"
-          }
-          role="img"
-          className={cn(
-            "relative block size-full cursor-grab transition-opacity duration-700 active:cursor-grabbing",
-            state === "bereit" ? "opacity-100" : "opacity-0"
-          )}
-        />
-        <BrollOverlay broll={broll} />
-        {state !== "bereit" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8 text-center text-white">
-            {state === "fehler" && (
-              <Illustration scene="gehaeuse" className="h-1/2 w-auto" />
-            )}
-            <p aria-live="polite">
-              {state === "fehler"
-                ? "Dein Browser kann die 3D-Ansicht nicht darstellen. Die Beschreibungen unten funktionieren trotzdem."
-                : "3D-Modell wird aufgebaut"}
-            </p>
-          </div>
-        )}
-      </div>
-
-      {/* Steuerung immer neben dem Bild, nie darin */}
-      <div
-        className={cn(
-          "flex flex-col gap-3",
-          full
-            ? "shrink-0 border-t border-white/15 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] beside:w-[clamp(18rem,30vw,26rem)] beside:justify-between beside:overflow-hidden beside:border-s beside:border-t-0"
-            : "border-b px-5 py-3 md:px-8"
-        )}
-      >
-        {full && (
-          <div className="mx-auto flex w-full max-w-3xl flex-col gap-2 beside:-me-2 beside:min-h-0 beside:flex-1 beside:overflow-y-auto beside:pe-2">
-            <div
-              role="group"
-              aria-label="Bereich"
-              className="flex gap-1 self-center rounded-full bg-white/10 p-1"
-            >
-              {(["umbauen", "teile"] as const).map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={mode === id}
-                  onClick={() => {
-                    setMode(id)
-                    if (id === "umbauen") setSelected(null)
-                  }}
-                  className={cn(
-                    "min-h-9 cursor-pointer rounded-full px-4 text-sm font-bold whitespace-nowrap transition-colors focus-visible:outline-4 focus-visible:outline-primary-hover",
-                    mode === id
-                      ? "bg-white text-[#12282b]"
-                      : "text-white/80 hover:text-white"
-                  )}
-                >
-                  {id === "umbauen" ? "Sandkasten" : "Teile ansehen"}
-                </button>
-              ))}
-            </div>
-            {mode === "umbauen" ? (
-              // Im Vollbild bleibt mindestens die Hälfte für das Modell
-              <div className="-me-2 max-h-[44dvh] overflow-y-auto pe-2 beside:max-h-none">
-                {buildPanel}
-              </div>
-            ) : (
-              <div
-                role="group"
-                aria-label="Bauteil auswählen"
-                className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 beside:mx-0 beside:flex-wrap beside:overflow-visible beside:px-0"
-              >
-                <button
-                  type="button"
-                  aria-pressed={!selected}
-                  onClick={() => setSelected(null)}
-                  className={cn(
-                    chip,
-                    "shrink-0",
-                    selected
-                      ? "border-white/25 hover:bg-white/15"
-                      : "border-transparent bg-white text-[#12282b]"
-                  )}
-                >
-                  Ganzer PC
-                </button>
-                {partChips}
-              </div>
-            )}
-          </div>
-        )}
-        <div
-          className={cn(
-            "flex min-h-14 items-center gap-2 max-sm:flex-wrap max-sm:justify-end",
-            full &&
-              "mx-auto w-full max-w-3xl beside:shrink-0 beside:flex-wrap beside:justify-end beside:gap-y-1 beside:border-t beside:border-white/15 beside:pt-2"
+            "relative bg-[#040809]",
+            full
+              ? "min-h-0 min-w-0 flex-1"
+              : cn(
+                  "transition-[height] duration-300 motion-reduce:transition-none lg:h-[calc(100svh-11rem)] lg:max-h-none lg:min-h-0",
+                  kompakt
+                    ? "h-[34svh] min-h-52"
+                    : "h-[56svh] max-h-176 min-h-96 md:h-[68svh]"
+                )
           )}
         >
-          {part && !full ? (
-            <button
-              type="button"
-              onClick={() => setSelected(null)}
-              className={cn(
-                chip,
-                "me-auto min-h-11 hover:border-primary hover:text-primary"
+          <div
+            aria-hidden
+            className={cn(
+              "absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,#2b5557,#12282b_55%,#0a1618)] transition-opacity duration-700",
+              !studio && "opacity-0"
+            )}
+          />
+          <canvas
+            ref={canvas}
+            aria-label={
+              part
+                ? `${part.label} als drehbares 3D-Modell`
+                : "Fertiger PC als drehbares 3D-Modell"
+            }
+            role="img"
+            className={cn(
+              "relative block size-full cursor-grab transition-opacity duration-700 active:cursor-grabbing",
+              state === "bereit" ? "opacity-100" : "opacity-0"
+            )}
+          />
+          <BrollOverlay broll={broll} />
+          {state !== "bereit" && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8 text-center text-white">
+              {state === "fehler" && (
+                <Illustration scene="gehaeuse" className="h-1/2 w-auto" />
               )}
-            >
-              Zurück zum PC
-            </button>
-          ) : part ? (
-            <p
-              aria-live="polite"
-              className="me-2 min-w-0 flex-1 text-sm leading-snug beside:basis-full"
-            >
-              {part.task}
-            </p>
-          ) : (
-            <label
-              className={cn(
-                "me-2 flex min-w-0 flex-1 items-center gap-x-3 text-sm font-bold max-sm:basis-full max-sm:flex-col max-sm:items-start",
-                full &&
-                  "beside:me-0 beside:basis-full beside:flex-row beside:items-center"
-              )}
-            >
-              <span className="shrink-0">Auseinander</span>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={Math.round(explode * 100)}
-                onChange={(e) => setExplode(Number(e.target.value) / 100)}
-                className="h-6 w-full min-w-0 cursor-pointer accent-brand-400"
-              />
-            </label>
+              <p aria-live="polite">
+                {state === "fehler"
+                  ? "Dein Browser kann die 3D-Ansicht nicht darstellen. Die Beschreibungen unten funktionieren trotzdem."
+                  : "3D-Modell wird aufgebaut"}
+              </p>
+            </div>
           )}
-          <button
-            type="button"
+        </div>
+
+        {/* Steuerung immer neben dem Bild, nie darin */}
+        <div
+          className={cn(
+            "flex flex-col gap-3",
+            full
+              ? "shrink-0 border-t border-white/15 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] beside:w-[clamp(18rem,30vw,26rem)] beside:justify-between beside:overflow-hidden beside:border-s beside:border-t-0"
+              : "border-b px-5 py-3 md:px-8"
+          )}
+        >
+          {full && (
+            <div className="mx-auto flex w-full max-w-3xl flex-col gap-2 beside:-me-2 beside:min-h-0 beside:flex-1 beside:overflow-y-auto beside:pe-2">
+              <div
+                role="group"
+                aria-label="Bereich"
+                className="flex gap-1 self-center rounded-full bg-white/10 p-1"
+              >
+                {(["umbauen", "teile"] as const).map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={mode === id}
+                    onClick={() => {
+                      setMode(id)
+                      if (id === "umbauen") setSelected(null)
+                    }}
+                    className={cn(
+                      "min-h-9 cursor-pointer rounded-full px-4 text-sm font-bold whitespace-nowrap transition-colors focus-visible:outline-4 focus-visible:outline-primary-hover",
+                      mode === id
+                        ? "bg-white text-[#12282b]"
+                        : "text-white/80 hover:text-white"
+                    )}
+                  >
+                    {id === "umbauen" ? "Sandkasten" : "Teile ansehen"}
+                  </button>
+                ))}
+              </div>
+              {mode === "umbauen" ? (
+                // Im Vollbild bleibt mindestens die Hälfte für das Modell
+                <div className="-me-2 max-h-[44dvh] overflow-y-auto pe-2 beside:max-h-none">
+                  {buildPanel}
+                </div>
+              ) : (
+                <div
+                  role="group"
+                  aria-label="Bauteil auswählen"
+                  className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 beside:mx-0 beside:flex-wrap beside:overflow-visible beside:px-0"
+                >
+                  <button
+                    type="button"
+                    aria-pressed={!selected}
+                    onClick={() => setSelected(null)}
+                    className={cn(
+                      chip,
+                      "shrink-0",
+                      selected
+                        ? "border-white/25 hover:bg-white/15"
+                        : "border-transparent bg-white text-[#12282b]"
+                    )}
+                  >
+                    Ganzer PC
+                  </button>
+                  {partChips}
+                </div>
+              )}
+            </div>
+          )}
+          <div
             className={cn(
-              tool,
-              !(full && part) && "max-sm:hidden",
-              full && !part && "beside:hidden"
+              "flex min-h-14 items-center gap-2 max-sm:flex-wrap max-sm:justify-end",
+              full &&
+                "mx-auto w-full max-w-3xl beside:shrink-0 beside:flex-wrap beside:justify-end beside:gap-y-1 beside:border-t beside:border-white/15 beside:pt-2"
             )}
-            aria-label="Weiter weg"
-            onClick={() => api.current?.zoom(1.25)}
           >
-            <Minus className="size-5" />
-          </button>
-          <button
-            type="button"
-            className={cn(
-              tool,
-              !(full && part) && "max-sm:hidden",
-              full && !part && "beside:hidden"
+            {part && !full ? (
+              <button
+                type="button"
+                onClick={() => setSelected(null)}
+                className={cn(
+                  chip,
+                  "me-auto min-h-11 hover:border-primary hover:text-primary"
+                )}
+              >
+                Zurück zum PC
+              </button>
+            ) : part ? (
+              <p
+                aria-live="polite"
+                className="me-2 min-w-0 flex-1 text-sm leading-snug beside:basis-full"
+              >
+                {part.task}
+              </p>
+            ) : (
+              <label
+                className={cn(
+                  "me-2 flex min-w-0 flex-1 items-center gap-x-3 text-sm font-bold max-sm:basis-full max-sm:flex-col max-sm:items-start",
+                  full &&
+                    "beside:me-0 beside:basis-full beside:flex-row beside:items-center"
+                )}
+              >
+                <span className="shrink-0">Auseinander</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={Math.round(explode * 100)}
+                  onChange={(e) => setExplode(Number(e.target.value) / 100)}
+                  className="h-6 w-full min-w-0 cursor-pointer accent-brand-400"
+                />
+              </label>
             )}
-            aria-label="Näher heran"
-            onClick={() => api.current?.zoom(0.8)}
-          >
-            <Plus className="size-5" />
-          </button>
-          {full && !part && (
             <button
               type="button"
               className={cn(
                 tool,
-                "hidden beside:grid",
-                flowing &&
+                !(full && part) && "max-sm:hidden",
+                full && !part && "beside:hidden"
+              )}
+              aria-label="Weiter weg"
+              onClick={() => api.current?.zoom(1.25)}
+            >
+              <Minus className="size-5" />
+            </button>
+            <button
+              type="button"
+              className={cn(
+                tool,
+                !(full && part) && "max-sm:hidden",
+                full && !part && "beside:hidden"
+              )}
+              aria-label="Näher heran"
+              onClick={() => api.current?.zoom(0.8)}
+            >
+              <Plus className="size-5" />
+            </button>
+            {full && !part && (
+              <button
+                type="button"
+                className={cn(
+                  tool,
+                  "hidden beside:grid",
+                  flowing &&
+                    "border-transparent bg-primary-action text-white hover:bg-primary-action hover:text-white"
+                )}
+                aria-label="Luftstrom zeigen"
+                title="Luftstrom zeigen"
+                aria-pressed={flowing}
+                onClick={toggleAir}
+              >
+                <Wind className="size-5" />
+              </button>
+            )}
+            <BrollButton
+              broll={broll}
+              className={cn(
+                tool,
+                "disabled:cursor-default disabled:opacity-50"
+              )}
+              activeClass="border-transparent bg-primary-action text-white hover:bg-primary-action hover:text-white"
+            />
+            <button
+              type="button"
+              className={cn(
+                tool,
+                spinning &&
+                  "border-transparent bg-primary-action text-white hover:bg-primary-action hover:text-white",
+                full && part && "max-sm:hidden"
+              )}
+              aria-label="PC einschalten"
+              title={spinning ? "PC ausschalten" : "PC einschalten"}
+              aria-pressed={spinning}
+              onClick={() => setSpinning(!spinning)}
+            >
+              <Fan className="size-5" />
+            </button>
+            <button
+              type="button"
+              className={cn(
+                tool,
+                !studio &&
                   "border-transparent bg-primary-action text-white hover:bg-primary-action hover:text-white"
               )}
-              aria-label="Luftstrom zeigen"
-              title="Luftstrom zeigen"
-              aria-pressed={flowing}
-              onClick={toggleAir}
+              aria-label="Licht im Raum"
+              title={
+                studio
+                  ? "Licht im Raum ausschalten"
+                  : "Licht im Raum einschalten"
+              }
+              aria-pressed={studio}
+              onClick={() => setStudio(!studio)}
             >
-              <Wind className="size-5" />
+              {studio ? (
+                <Lightbulb className="size-5" />
+              ) : (
+                <LightbulbOff className="size-5" />
+              )}
             </button>
-          )}
-          <BrollButton
-            broll={broll}
-            className={cn(tool, "disabled:cursor-default disabled:opacity-50")}
-            activeClass="border-transparent bg-primary-action text-white hover:bg-primary-action hover:text-white"
-          />
-          <button
-            type="button"
-            className={cn(
-              tool,
-              spinning &&
-                "border-transparent bg-primary-action text-white hover:bg-primary-action hover:text-white",
-              full && part && "max-sm:hidden"
-            )}
-            aria-label="PC einschalten"
-            title={spinning ? "PC ausschalten" : "PC einschalten"}
-            aria-pressed={spinning}
-            onClick={() => setSpinning(!spinning)}
-          >
-            <Fan className="size-5" />
-          </button>
-          <button
-            type="button"
-            className={cn(
-              tool,
-              !studio &&
-                "border-transparent bg-primary-action text-white hover:bg-primary-action hover:text-white"
-            )}
-            aria-label="Licht im Raum"
-            title={
-              studio ? "Licht im Raum ausschalten" : "Licht im Raum einschalten"
-            }
-            aria-pressed={studio}
-            onClick={() => setStudio(!studio)}
-          >
-            {studio ? (
-              <Lightbulb className="size-5" />
-            ) : (
-              <LightbulbOff className="size-5" />
-            )}
-          </button>
-          <button
-            type="button"
-            className={cn(
-              tool,
-              full &&
-                "border-transparent bg-white text-[#12282b] hover:bg-white/85"
-            )}
-            aria-label={full ? "Vollbild schließen" : "Vollbild öffnen"}
-            title={full ? "Vollbild schließen" : "Vollbild öffnen"}
-            onClick={() => setFull(!full)}
-          >
-            {full ? (
-              <Minimize className="size-5" />
-            ) : (
-              <Maximize className="size-5" />
-            )}
-          </button>
+            <button
+              type="button"
+              className={cn(
+                tool,
+                full &&
+                  "border-transparent bg-white text-[#12282b] hover:bg-white/85"
+              )}
+              aria-label={full ? "Vollbild schließen" : "Vollbild öffnen"}
+              title={full ? "Vollbild schließen" : "Vollbild öffnen"}
+              onClick={() => setFull(!full)}
+            >
+              {full ? (
+                <Minimize className="size-5" />
+              ) : (
+                <Maximize className="size-5" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
       {!full && (
-        <section
-          aria-label="Sandkasten"
-          className="flex flex-col gap-3 border-b px-5 pt-3 pb-5 md:px-8"
-        >
-          {buildPanel}
-          <details className="text-sm text-body-medium">
-            <summary className="min-h-11 cursor-pointer content-center font-bold">
-              Grobe Schätzung bei Volllast, keine Messung
-            </summary>
-            <p className="m-0 max-w-3xl pb-2">
-              Gerechnet wird eine einfache Wärmebilanz: 22 °C im Raum, 125 W für
-              die CPU und die Leistung, die du für die Karte einstellst. Dazu
-              kommt, wie viel Luft die Lüfter durch Front, Boden oder Radiator
-              schaffen. Echte Werte hängen von deinen Teilen, den Lüfterkurven
-              und dem Raum ab. Zum Vergleichen taugt es: Tausch ein Teil, und du
-              siehst, in welche Richtung es geht. Die Farbe der Linien zeigt,
-              wie warm die Luft dort ist, von Blau für kühl bis Rot für heiß.
-            </p>
-            <p className="m-0 max-w-3xl pb-2">
-              Die Passprüfung vergleicht Hüllkörper: Quader um jedes Teil, so
-              groß wie seine Maße. Die Teile sind eigene Entwürfe ohne echte
-              Logos. Gebaut wird aus den Maßen, die du einstellst oder die ein
-              gewähltes echtes Teil mitbringt, deshalb trägt der Vergleich. Ob
-              ein bestimmtes Modell passt, sagt am Ende das Datenblatt von
-              Gehäuse und Karte.
-            </p>
-          </details>
-        </section>
-      )}
-
-      <div
-        className={cn(
-          "gap-8 p-5 md:p-8 lg:grid-cols-[1fr_20rem]",
-          full ? "hidden" : "grid"
-        )}
-      >
-        <div className="flex flex-col gap-6">
-          <div
-            className="flex flex-wrap gap-2"
-            role="group"
-            aria-label="Bauteil auswählen"
+        <div className="min-w-0">
+          <section
+            aria-label="Sandkasten"
+            className="flex flex-col gap-3 border-b px-5 pt-3 pb-5 md:px-8"
           >
-            {partChips}
-          </div>
+            {buildPanel}
+            <details className="text-sm text-body-medium">
+              <summary className="min-h-11 cursor-pointer content-center font-bold">
+                Grobe Schätzung bei Volllast, keine Messung
+              </summary>
+              <p className="m-0 max-w-3xl pb-2">
+                Gerechnet wird eine einfache Wärmebilanz: 22 °C im Raum, 125 W
+                für die CPU und die Leistung, die du für die Karte einstellst.
+                Dazu kommt, wie viel Luft die Lüfter durch Front, Boden oder
+                Radiator schaffen. Echte Werte hängen von deinen Teilen, den
+                Lüfterkurven und dem Raum ab. Zum Vergleichen taugt es: Tausch
+                ein Teil, und du siehst, in welche Richtung es geht. Die Farbe
+                der Linien zeigt, wie warm die Luft dort ist, von Blau für kühl
+                bis Rot für heiß.
+              </p>
+              <p className="m-0 max-w-3xl pb-2">
+                Die Passprüfung vergleicht Hüllkörper: Quader um jedes Teil, so
+                groß wie seine Maße. Die Teile sind eigene Entwürfe ohne echte
+                Logos. Gebaut wird aus den Maßen, die du einstellst oder die ein
+                gewähltes echtes Teil mitbringt, deshalb trägt der Vergleich. Ob
+                ein bestimmtes Modell passt, sagt am Ende das Datenblatt von
+                Gehäuse und Karte.
+              </p>
+            </details>
+          </section>
 
-          <div aria-live="polite" className="min-h-56">
-            {part ? (
-              <div className="flex flex-col gap-4">
-                <h2 className="m-0 text-3xl font-black">{part.label}</h2>
-                <p className="m-0 text-lg text-body-medium">{part.task}</p>
-                <div>
-                  <p className="mb-2 text-sm font-bold">
-                    Daran erkennst du das Teil
-                  </p>
-                  <ul className="m-0 flex list-none flex-col gap-2">
-                    {part.spot.map((item) => (
-                      <li key={item} className="m-0 flex gap-3">
-                        <span
-                          className="mt-2.5 size-2 shrink-0 rounded-full bg-copper-600"
-                          aria-hidden
-                        />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <ButtonLink href={part.href} className="self-start">
-                  Mehr zum Thema {part.label}
-                </ButtonLink>
+          <div className="grid gap-8 p-5 md:p-8">
+            <div className="flex flex-col gap-6">
+              <div
+                className="flex flex-wrap gap-2"
+                role="group"
+                aria-label="Bauteil auswählen"
+              >
+                {partChips}
               </div>
-            ) : (
-              <div className="flex flex-col gap-3">
-                <h2 className="m-0 text-3xl font-black">Teile ansehen</h2>
-                <p className="m-0 text-lg text-body-medium">
-                  Zieh am PC, um ihn zu drehen. Tipp ein Teil an, um es einzeln
-                  zu sehen, oder schieb den Regler und zieh alles auseinander.
-                  Das Lüfter-Symbol schaltet den PC ein, die Glühbirne macht das
-                  Licht im Raum aus.
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
 
-        <div className="flex flex-col gap-6 lg:border-s lg:ps-8">
-          <fieldset className="m-0 border-0 p-0">
-            <legend className="mb-2 text-sm font-bold">Blickwinkel</legend>
-            <div className="flex flex-wrap gap-2">
-              {VIEWS.map(([label, yaw, pitch]) => (
-                <button
-                  key={label}
-                  type="button"
-                  onClick={() => api.current?.look(yaw, pitch)}
-                  className={cn(
-                    chip,
-                    "inline-flex items-center gap-1.5 hover:border-primary hover:text-primary"
-                  )}
-                >
-                  <RotateCw className="size-3.5" aria-hidden />
-                  {label}
-                </button>
-              ))}
+              <div aria-live="polite" className="min-h-56">
+                {part ? (
+                  <div className="flex flex-col gap-4">
+                    <h2 className="m-0 text-3xl font-black">{part.label}</h2>
+                    <p className="m-0 text-lg text-body-medium">{part.task}</p>
+                    <div>
+                      <p className="mb-2 text-sm font-bold">
+                        Daran erkennst du das Teil
+                      </p>
+                      <ul className="m-0 flex list-none flex-col gap-2">
+                        {part.spot.map((item) => (
+                          <li key={item} className="m-0 flex gap-3">
+                            <span
+                              className="mt-2.5 size-2 shrink-0 rounded-full bg-copper-600"
+                              aria-hidden
+                            />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <ButtonLink href={part.href} className="self-start">
+                      Mehr zum Thema {part.label}
+                    </ButtonLink>
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-3">
+                    <h2 className="m-0 text-3xl font-black">Teile ansehen</h2>
+                    <p className="m-0 text-lg text-body-medium">
+                      Zieh am PC, um ihn zu drehen. Tipp ein Teil an, um es
+                      einzeln zu sehen, oder schieb den Regler und zieh alles
+                      auseinander. Das Lüfter-Symbol schaltet den PC ein, die
+                      Glühbirne macht das Licht im Raum aus.
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
-          </fieldset>
+
+            <div className="flex flex-col gap-6">
+              <fieldset className="m-0 border-0 p-0">
+                <legend className="mb-2 text-sm font-bold">Blickwinkel</legend>
+                <div className="flex flex-wrap gap-2">
+                  {VIEWS.map(([label, yaw, pitch]) => (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => api.current?.look(yaw, pitch)}
+                      className={cn(
+                        chip,
+                        "inline-flex items-center gap-1.5 hover:border-primary hover:text-primary"
+                      )}
+                    >
+                      <RotateCw className="size-3.5" aria-hidden />
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }

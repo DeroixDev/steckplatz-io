@@ -10,38 +10,20 @@ import { cn } from "@/lib/utils/cn"
 
 import { useRouter } from "@/i18n/navigation"
 import type { SearchEntry } from "@/lib/search"
+import { prepare, search } from "@/lib/search-match"
 import { zaehle } from "@/lib/statistik"
 
+// Reihenfolge bei gleich guten Treffern: Artikel vor der Bauanleitung
 const GROUPS: SearchEntry["group"][] = [
   "Seiten",
-  "Bauanleitung",
   "Artikel",
+  "Bauanleitung",
+  "Fehlercodes",
+  "Teile",
   "News",
   "Glossar",
 ]
 const MAX_PER_GROUP = 6
-
-const normalize = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/ä/g, "ae")
-    .replace(/ö/g, "oe")
-    .replace(/ü/g, "ue")
-    .replace(/ß/g, "ss")
-
-/** Alle Wörter müssen vorkommen, Treffer im Titel zählen mehr */
-const score = (entry: SearchEntry, words: string[]) => {
-  const title = normalize(entry.title)
-  const rest = normalize(`${entry.context} ${entry.keywords ?? ""}`)
-  let total = 0
-  for (const word of words) {
-    if (title.startsWith(word)) total += 6
-    else if (title.includes(word)) total += 4
-    else if (rest.includes(word)) total += 1
-    else return 0
-  }
-  return total
-}
 
 let cache: SearchEntry[] | null = null
 
@@ -70,22 +52,28 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
       .catch(() => setFailed(true))
   }, [])
 
+  const prepared = useMemo(() => prepare(entries), [entries])
   const groups = useMemo(() => {
-    const words = normalize(query).split(/\s+/).filter(Boolean)
-    const hits = words.length
-      ? entries
-          .map((entry) => ({ entry, rank: score(entry, words) }))
-          .filter(({ rank }) => rank > 0)
-          .sort((a, b) => b.rank - a.rank)
-          .map(({ entry }) => entry)
-      : entries.filter(({ group }) => group === "Seiten")
-    return GROUPS.map((group) => ({
-      group,
-      items: hits
-        .filter((entry) => entry.group === group)
-        .slice(0, words.length ? MAX_PER_GROUP : 10),
-    })).filter(({ items }) => items.length)
-  }, [entries, query])
+    const searching = query.trim().length > 0
+    const hits = searching
+      ? search(prepared, query)
+      : entries
+          .filter(({ group }) => group === "Seiten")
+          .map((entry) => ({ entry, rank: 0 }))
+    // Die Gruppe mit dem besten Treffer steht oben
+    return GROUPS.map((group) => {
+      const items = hits.filter(({ entry }) => entry.group === group)
+      return {
+        group,
+        best: items[0]?.rank ?? 0,
+        items: items
+          .slice(0, searching ? MAX_PER_GROUP : 10)
+          .map(({ entry }) => entry),
+      }
+    })
+      .filter(({ items }) => items.length)
+      .sort((a, b) => b.best - a.best)
+  }, [entries, prepared, query])
 
   const treffer = groups.reduce((sum, { items }) => sum + items.length, 0)
   // Gezählt wird der Begriff, mit dem die Suche endet: Auswahl oder Schließen
