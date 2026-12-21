@@ -9,4 +9,4 @@ Stand 21. Dezember 2026. Alles andere aus dem Gutachten wird ohne Rückfrage abg
 5. **News (B12):** Automatik einschalten und mindestens zwei Meldungen je Woche freigeben, oder News aus der Hauptnavigation nehmen, bis genug Bestand da ist.
 6. **Rückkanal je Artikel (B15):** Welche Adresse soll „Fehler gefunden? Schreib uns“ nutzen?
 7. **Eigene Messungen (C01):** Gibt es ein Testsystem und Zeit dafür?
-8. **Quellen prüfen:** Ein Lauf, der alle Quelladressen auf Status 200 prüft, braucht offenes Netz, etwa auf dem eigenen Rechner oder als GitHub-Action.
+8. **Quellen prüfen:** Die GitHub-Action „Quellen prüfen“ läuft montags und lässt sich unter Actions auch von Hand starten. Das Ergebnis steht in der Zusammenfassung des Laufs, 403 oder 429 heißt meist nur Bot-Sperre.
