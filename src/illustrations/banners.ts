@@ -447,8 +447,8 @@ export const BANNERS = {
     "grundlagen",
     (p) => [
       p(desk(S.frametimes), -24, -4),
-      p(clipboard(S.fps), 22, 4),
-      p(magnifier(), 40, 16),
+      p(tag("1 % Low"), 18, 8),
+      p(magnifier(), 36, 14),
     ],
     { pitch: 30 }
   ),
@@ -831,8 +831,18 @@ export const BANNERS = {
     (p) => [
       p(desk(S.stresstest), -28, -4),
       p(card(), 12, 4),
-      p(magnifier(), 36, 12),
-      p(clipboard(S.teileliste), 46, -6),
+      p(
+        sheet(15, 20, (s) => {
+          s.t(1.2, 2.2, "Prüfliste", 1.8, INK)
+          s.t(1.2, 5.6, "Stecker ohne Spuren", 1.3, SOFT)
+          s.t(1.2, 8, "20 min unter Last", 1.3, SOFT)
+          s.r(1.2, 11, 12.6, 4.6, "#d2ebe5")
+          s.t(2, 13.3, "Käuferschutz", 1.5, "#1f7f6d")
+        }),
+        36,
+        6
+      ),
+      p(magnifier(), 48, 14),
     ],
     { pitch: 32 }
   ),
@@ -1279,7 +1289,8 @@ export const BANNERS = {
     (p) => [
       p(desk(S.biosExpo), -28, -4),
       p(kit("DDR5 16 GB"), 10, 2),
-      p(clipboard(S.speichertest), 38, 6),
+      p(tag("CL30"), 30, 12),
+      p(usbStick("MEMTEST"), 40, 0),
     ],
     { pitch: 30 }
   ),
