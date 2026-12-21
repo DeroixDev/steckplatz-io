@@ -14,13 +14,14 @@ URL="https://$DOMAIN"
 
 cd "$(dirname "$0")/.."
 
-# Nicht mit Platzhaltern in Impressum oder Datenschutz online gehen
-NEXT_PUBLIC_SITE_URL="$URL" pnpm -s pruefen
-
 # Ohne Unterordner und mit der richtigen Adresse für Sitemap, Canonical und llms.txt
 # STATISTIK=0 schaltet die Reichweitenmessung ab (siehe statistik-einrichten.sh)
 NEXT_PUBLIC_SITE_URL="$URL" NEXT_PUBLIC_BASE_PATH="" \
   NEXT_PUBLIC_STATISTIK="${STATISTIK:-1}" pnpm build
+
+# Erst nach dem Build: prüft Rechtstexte, Links gegen out/ und die Builds.
+# Mit Platzhaltern in Impressum oder Datenschutz geht nichts online.
+NEXT_PUBLIC_SITE_URL="$URL" pnpm -s pruefen
 
 if [ -n "${INDEXNOW_KEY:-}" ]; then
   printf '%s' "$INDEXNOW_KEY" > "out/$INDEXNOW_KEY.txt"
