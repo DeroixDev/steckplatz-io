@@ -1,5 +1,6 @@
 ---
 title: "PC für lokale KI"
+published: 2026-12-21
 description: "Sprachmodelle auf dem eigenen Rechner: warum der Grafikspeicher alles entscheidet."
 updated: 2026-12-21
 related:

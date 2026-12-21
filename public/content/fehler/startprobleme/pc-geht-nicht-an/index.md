@@ -1,5 +1,6 @@
 ---
 title: "PC geht nicht an"
+published: 2026-12-19
 description: "Keine LED, kein Lüfter, kein Geräusch."
 updated: 2026-12-21
 related:

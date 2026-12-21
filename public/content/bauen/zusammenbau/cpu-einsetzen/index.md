@@ -1,5 +1,6 @@
 ---
 title: "CPU einsetzen"
+published: 2026-12-19
 description: "Ausrichten, einlegen, verriegeln, ganz ohne Kraft."
 updated: 2026-12-21
 related:

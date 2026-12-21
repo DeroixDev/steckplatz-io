@@ -1,5 +1,6 @@
 ---
 title: "Formfaktoren und Einbaumaße"
+published: 2026-12-20
 description: "ATX, Micro-ATX, Mini-ITX und die drei Maße, die fast jeder vergisst."
 updated: 2026-12-21
 related:

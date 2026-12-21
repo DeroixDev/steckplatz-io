@@ -1,5 +1,6 @@
 ---
 title: "Aufrüsten statt neu kaufen"
+published: 2026-12-20
 description: "Welches Teil den größten Sprung bringt."
 updated: 2026-12-21
 related:

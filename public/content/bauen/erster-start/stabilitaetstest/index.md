@@ -1,5 +1,6 @@
 ---
 title: "Stabilität und Temperaturen testen"
+published: 2026-12-20
 description: "Last erzeugen, Werte lesen, Probleme früh finden."
 updated: 2026-12-21
 related:

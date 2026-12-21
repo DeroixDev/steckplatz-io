@@ -1,5 +1,6 @@
 ---
 title: "Übertakten"
+published: 2026-12-20
 description: "Was heute noch drin ist und welche Risiken bleiben."
 updated: 2026-12-21
 related:

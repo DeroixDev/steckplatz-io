@@ -1,5 +1,6 @@
 ---
 title: "TDP, Leistungsaufnahme und Stromkosten"
+published: 2026-12-20
 description: "Was TDP, PPT und TGP bedeuten und was der PC im Jahr kostet."
 updated: 2026-12-21
 related:

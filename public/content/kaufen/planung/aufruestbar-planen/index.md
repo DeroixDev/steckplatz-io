@@ -1,5 +1,6 @@
 ---
 title: "Aufrüstbar planen"
+published: 2026-12-20
 description: "Welche Reserven sich lohnen und welche verschenktes Geld sind."
 updated: 2026-12-21
 related:

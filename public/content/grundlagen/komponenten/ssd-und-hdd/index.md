@@ -1,5 +1,6 @@
 ---
 title: "SSD und Festplatte"
+published: 2026-12-20
 description: "NVMe, SATA und HDD: wo der Unterschied spürbar ist und wo nicht."
 updated: 2026-12-21
 related:

@@ -1,5 +1,6 @@
 ---
 title: "RAM einbauen"
+published: 2026-12-19
 description: "Die richtigen Slots und das Klicken, auf das du wartest."
 updated: 2026-12-21
 related:

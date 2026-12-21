@@ -21,3 +21,9 @@ export const toIsoDate = (value: unknown): string | undefined => {
     ? undefined
     : date.toISOString().slice(0, 10)
 }
+
+/** Heutiger Tag als ISO-Datum in deutscher Zeit, kurz nach Mitternacht gilt schon der neue Tag */
+export const heute = () =>
+  new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(
+    new Date()
+  )

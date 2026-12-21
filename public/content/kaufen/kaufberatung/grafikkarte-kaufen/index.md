@@ -1,5 +1,6 @@
 ---
 title: "Grafikkarte kaufen"
+published: 2026-12-20
 description: "Leistung, VRAM, Kühler und Preis gegeneinander abwägen."
 updated: 2026-12-21
 related:

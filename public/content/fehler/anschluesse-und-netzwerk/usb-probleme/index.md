@@ -1,5 +1,6 @@
 ---
 title: "USB-Geräte fallen aus"
+published: 2026-12-20
 description: "Trennungen, zu wenig Strom, falscher Port."
 updated: 2026-12-21
 related:

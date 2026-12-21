@@ -1,5 +1,6 @@
 ---
 title: "Netzteil kaufen"
+published: 2026-12-19
 description: "Die richtige Wattzahl und Qualität ohne Angstzuschlag."
 updated: 2026-12-21
 related:

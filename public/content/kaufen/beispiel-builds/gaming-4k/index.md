@@ -1,5 +1,7 @@
 ---
 title: "Build: Gaming in 4K"
+published: 2026-12-20
+pruefen_bis: 2026-12-28
 description: "Viel GPU, vernünftiger Rest."
 updated: 2026-12-21
 related:

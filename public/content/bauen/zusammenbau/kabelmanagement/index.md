@@ -1,5 +1,6 @@
 ---
 title: "Kabelmanagement"
+published: 2026-12-19
 description: "Ordnung für Luftstrom und spätere Wartung."
 updated: 2026-12-21
 related:

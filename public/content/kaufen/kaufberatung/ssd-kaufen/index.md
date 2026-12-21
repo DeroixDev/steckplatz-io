@@ -1,5 +1,6 @@
 ---
 title: "SSD kaufen"
+published: 2026-12-20
 description: "Controller, Cache und TBW statt nur MB/s auf der Packung."
 updated: 2026-12-21
 related:

@@ -1,5 +1,7 @@
 ---
 title: "Build: Mini-ITX"
+published: 2026-12-20
+pruefen_bis: 2026-12-28
 description: "Viel Leistung auf wenig Platz und der Preis dafür."
 updated: 2026-12-21
 related:

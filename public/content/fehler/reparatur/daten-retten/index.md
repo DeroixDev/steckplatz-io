@@ -1,5 +1,6 @@
 ---
 title: "Daten retten"
+published: 2026-12-20
 description: "Erst sichern, dann reparieren."
 updated: 2026-12-21
 related:

@@ -1,5 +1,6 @@
 ---
 title: "Verbogene Pins"
+published: 2026-12-20
 description: "Was sich retten lässt und wann du aufhören solltest."
 updated: 2026-12-21
 related:

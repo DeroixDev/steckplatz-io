@@ -1,5 +1,6 @@
 ---
 title: "Speicher-Timings von Hand einstellen und prüfen"
+published: 2026-12-21
 description: "Was die Zahlen bedeuten, in welcher Reihenfolge du vorgehst und wie du Stabilität wirklich nachweist."
 updated: 2026-12-21
 related:

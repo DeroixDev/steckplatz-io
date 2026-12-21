@@ -1,5 +1,6 @@
 ---
 title: "Systematisch vorgehen"
+published: 2026-12-20
 description: "Beobachten, eingrenzen, testen, notieren."
 updated: 2026-12-21
 related:

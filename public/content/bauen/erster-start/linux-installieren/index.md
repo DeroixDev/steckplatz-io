@@ -1,5 +1,6 @@
 ---
 title: "Linux installieren"
+published: 2026-12-20
 description: "Distribution wählen, installieren, Grafiktreiber einrichten."
 updated: 2026-12-21
 related:

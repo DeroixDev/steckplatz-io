@@ -1,5 +1,6 @@
 ---
 title: "Stecker und Anschlüsse"
+published: 2026-12-20
 description: "Alle internen und externen Stecker mit Zweck und Verwechslungsgefahr."
 updated: 2026-12-21
 related:

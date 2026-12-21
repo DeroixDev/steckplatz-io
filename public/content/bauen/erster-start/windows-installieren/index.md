@@ -1,5 +1,6 @@
 ---
 title: "Windows installieren"
+published: 2026-12-20
 description: "Vom USB-Stick bis zum ersten Desktop."
 updated: 2026-12-21
 related:

@@ -1,5 +1,6 @@
 ---
 title: "PC reinigen und warten"
+published: 2026-12-20
 description: "Staub, Filter und Wärmeleitpaste im Jahresrhythmus."
 updated: 2026-12-21
 related:

@@ -1,5 +1,6 @@
 ---
 title: "PC wird zu heiß"
+published: 2026-12-19
 description: "Welche Temperaturen normal sind und was hilft."
 updated: 2026-12-21
 related:

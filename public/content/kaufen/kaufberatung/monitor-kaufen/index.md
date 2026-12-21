@@ -1,5 +1,6 @@
 ---
 title: "Monitor kaufen"
+published: 2026-12-20
 description: "Panel, Auflösung, Hertz und Sync passend zum PC."
 updated: 2026-12-21
 related:

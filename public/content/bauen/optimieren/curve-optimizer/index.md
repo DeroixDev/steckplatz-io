@@ -1,5 +1,6 @@
 ---
 title: "Curve Optimizer je Kern"
+published: 2026-12-21
 description: "Die Spannungskurve von Ryzen-Prozessoren gezielt absenken und Instabilität bei wenig Last richtig deuten."
 updated: 2026-12-21
 related:

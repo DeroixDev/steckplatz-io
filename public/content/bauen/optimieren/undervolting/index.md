@@ -1,5 +1,6 @@
 ---
 title: "Undervolting"
+published: 2026-12-20
 description: "Weniger Spannung, weniger Wärme, fast gleiche Leistung."
 updated: 2026-12-21
 related:

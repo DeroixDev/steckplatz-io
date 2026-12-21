@@ -1,5 +1,6 @@
 ---
 title: "BIOS-Update fehlgeschlagen"
+published: 2026-12-20
 description: "Flashback, zweites BIOS und externe Programmierung."
 updated: 2026-12-21
 related:

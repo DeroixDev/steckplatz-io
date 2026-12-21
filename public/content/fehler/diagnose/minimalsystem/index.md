@@ -1,5 +1,6 @@
 ---
 title: "Minimalsystem aufbauen"
+published: 2026-12-19
 description: "Mit so wenig Teilen wie möglich den Schuldigen finden."
 updated: 2026-12-21
 related:

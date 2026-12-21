@@ -17,6 +17,8 @@ type MetadataInput = {
   description: string
   noIndex?: boolean
   published?: string
+  /** Letzte inhaltliche Änderung, fehlt sie, gilt published */
+  modified?: string
 }
 
 export const getMetadata = ({
@@ -25,6 +27,7 @@ export const getMetadata = ({
   description,
   noIndex,
   published,
+  modified,
 }: MetadataInput): Metadata => {
   const fullTitle =
     path === "/" ? `${SITE_TITLE}: ${SITE_CLAIM}` : `${title} | ${SITE_TITLE}`
@@ -47,7 +50,11 @@ export const getMetadata = ({
       siteName: SITE_TITLE,
       images: [getFullUrl("/og.png")],
       ...(published
-        ? { type: "article", publishedTime: published }
+        ? {
+            type: "article",
+            publishedTime: published,
+            modifiedTime: modified ?? published,
+          }
         : { type: "website" }),
     },
     twitter: { card: "summary_large_image", title: fullTitle, description },

@@ -1,5 +1,6 @@
 ---
 title: "RAM wird nicht vollständig erkannt"
+published: 2026-12-20
 description: "Es fehlt die Hälfte oder der Takt stimmt nicht."
 updated: 2026-12-21
 related:

@@ -1,5 +1,6 @@
 ---
 title: "PC zum Streamen"
+published: 2026-12-21
 description: "Spielen und senden auf einem Rechner: Encoder, Bitrate und was der PC dafür braucht."
 updated: 2026-12-21
 related:
