@@ -1,11 +1,14 @@
 ---
 title: "BIOS aktualisieren"
 description: "Wann ein Update sinnvoll ist und wie es sicher läuft."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /fehler/reparatur/misslungenes-bios-update/
   - /grundlagen/kompatibilitaet/sockel-und-chipsatz/
   - /bauen/erster-start/bios-grundeinstellungen/
+sources:
+  - title: "ASUS: So nutzt du USB BIOS FlashBack"
+    url: "https://www.asus.com/us/support/FAQ/1038568"
 ---
 
 ## Wann aktualisieren? {#wann-aktualisieren}

@@ -1,11 +1,14 @@
 ---
 title: "Spiele stürzen ab"
 description: "Nur ein Spiel oder alle? Davon hängt alles ab."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /fehler/abstuerze/grafikfehler/
   - /bauen/erster-start/treiber-und-updates/
   - /grundlagen/leistung/vram/
+sources:
+  - title: "Microsoft: Timeout Detection and Recovery für Grafiktreiber"
+    url: "https://learn.microsoft.com/windows-hardware/drivers/display/timeout-detection-and-recovery"
 ---
 
 ## Einzelfall oder Muster {#einzelfall-oder-muster}

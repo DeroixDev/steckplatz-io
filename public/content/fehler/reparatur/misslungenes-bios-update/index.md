@@ -1,11 +1,14 @@
 ---
 title: "BIOS-Update fehlgeschlagen"
 description: "Flashback, zweites BIOS und externe Programmierung."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/erster-start/bios-update/
   - /fehler/startprobleme/kein-bild/
   - /fehler/reparatur/rma/
+sources:
+  - title: "ASUS: So nutzt du USB BIOS FlashBack"
+    url: "https://www.asus.com/us/support/FAQ/1038568"
 ---
 
 Schwarzer Bildschirm nach dem Update heißt noch nicht, dass das Board tot ist. Warte **dreißig Minuten**, bevor du irgendetwas tust. Manche Boards aktualisieren danach noch Teile der CPU-Verwaltung und trainieren den Speicher neu, ganz ohne Anzeige.
@@ -37,7 +40,7 @@ Hat dein Board eine Taste mit der Aufschrift <GlossaryTooltip termKey="bios-flas
 ["LED geht aus", "Fertig. Der erste Start dauert wieder lange."]
 ]} />
 
-Blinkt sie nur kurz und geht aus, wurde die Datei nicht angenommen. Versuch einen anderen Stick. Dieser Schritt scheitert häufiger am Stick als am Board.
+Blinkt sie nur wenige Sekunden und geht dann aus oder leuchtet dauerhaft, wurde die Datei nicht angenommen. Bei ASUS heißt fünf Sekunden Blinken mit anschließendem Dauerlicht genau das. Versuch einen anderen Stick. Dieser Schritt scheitert häufiger am Stick als am Board.
 
 <Causes title="Warum das Update über den Taster nicht anläuft" items={[
 ["Falscher Dateiname", "oft", "Die LED blinkt wenige Sekunden und geht aus oder leuchtet dauerhaft.", "Datei exakt so benennen, wie es das Handbuch vorgibt. Auf doppelte Endungen achten."],

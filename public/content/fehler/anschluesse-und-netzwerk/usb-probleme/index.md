@@ -1,11 +1,14 @@
 ---
 title: "USB-Geräte fallen aus"
 description: "Trennungen, zu wenig Strom, falscher Port."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/kompatibilitaet/stecker-und-anschluesse/
   - /bauen/erster-start/treiber-und-updates/
   - /fehler/anschluesse-und-netzwerk/kein-ton/
+sources:
+  - title: "Intel: Störungen von USB 3.0 auf Funkgeräte im 2,4-GHz-Band"
+    url: "https://www.intel.com/content/www/us/en/content-details/841692/usb-3-0-radio-frequency-interference-impact-on-2-4-ghz-wireless-devices-white-paper.html"
 ---
 
 Der Ton "Gerät getrennt, Gerät verbunden" in Dauerschleife hat meist eine banale Ursache. Beginne außen und arbeite dich nach innen vor.

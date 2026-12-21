@@ -1,11 +1,14 @@
 ---
 title: "Minimalsystem aufbauen"
 description: "Mit so wenig Teilen wie möglich den Schuldigen finden."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /fehler/diagnose/systematisch-vorgehen/
   - /fehler/diagnose/debug-leds-und-pieptoene/
   - /fehler/reparatur/rma/
+sources:
+  - title: "ASUS: Fehlersuche mit den Q-LEDs des Mainboards"
+    url: "https://www.asus.com/us/support/FAQ/1042678"
 ---
 
 Ein PC besteht aus vielen möglichen Fehlerquellen. Das Minimalsystem dreht die Suche um: Du nimmst alles weg, was zum Starten nicht nötig ist, und fügst danach ein Teil nach dem anderen hinzu. Tritt der Fehler wieder auf, war es das letzte Teil.

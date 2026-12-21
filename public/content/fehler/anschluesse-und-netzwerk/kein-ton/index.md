@@ -1,11 +1,14 @@
 ---
 title: "Kein Ton"
 description: "Ausgabegerät, Treiber oder Frontanschluss."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/zusammenbau/frontpanel-anschliessen/
   - /bauen/erster-start/treiber-und-updates/
   - /fehler/anschluesse-und-netzwerk/usb-probleme/
+sources:
+  - title: "Microsoft: Audioprobleme in Windows beheben"
+    url: "https://support.microsoft.com/en-us/windows/troubleshoot-audio-problems-in-windows-73025246-b61c-40fb-671a-2535c7cd56c8"
 ---
 
 ## Ausgabegerät {#ausgabegeraet}
