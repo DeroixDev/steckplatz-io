@@ -47,11 +47,11 @@ Am Board gibt es Anschlüsse mit vier Pins. Lüfter gibt es mit drei oder vier.
 
 **Drei Pins (DC):** Das Board regelt die Drehzahl über die Spannung. Das geht auch, aber gröber, und unten herum laufen manche Lüfter nicht sauber an.
 
-Fehlt das Steuersignal, dreht ein PWM-Lüfter mit voller Drehzahl. Das erklärt einen häufigen Fehler:
+Fehlt das Steuersignal, dreht ein PWM-Lüfter laut Noctua mit voller Drehzahl. Ein dreipoliger Lüfter hat gar keinen Eingang für das Signal. An einem Anschluss im PWM-Modus bekommt er dauerhaft die volle Spannung. Daraus entstehen die häufigsten Fehler:
 
 <Causes items={[
-["Anschluss im BIOS auf DC gestellt", "oft", "Der neue PWM-Lüfter läuft immer laut, egal wie die Kurve aussieht.", "Den Modus des Anschlusses im BIOS auf PWM oder Auto stellen."],
-["Lüfter an einem Anschluss ohne Regelung", "manchmal", "Er hängt direkt am Netzteil oder an einem einfachen Adapter.", "An einen Anschluss am Board oder an einen geregelten Verteiler hängen."],
+["Dreipoliger Lüfter an einem Anschluss im PWM-Modus", "oft", "Der Lüfter läuft immer voll, egal wie die Kurve aussieht.", "Den Modus des Anschlusses im BIOS auf DC oder Auto stellen."],
+["PWM-Lüfter ohne Steuersignal", "manchmal", "Er hängt direkt am Netzteil oder an einem einfachen Adapter und läuft voll.", "An einen Anschluss am Board oder an einen geregelten Verteiler hängen."],
 ["Zu viele Lüfter an einem Anschluss", "selten", "Nicht alle drehen an, oder einer bleibt bei niedriger Last stehen.", "Wie viel Strom ein Anschluss verträgt, steht im Handbuch. Sonst einen Verteiler mit eigenem Strom nehmen."]
 ]} />
 
@@ -74,9 +74,9 @@ Größere Lüfter helfen aus demselben Grund. Ein 140er muss für dieselbe Luftm
 
 <Example title="Der neue Lüfter, der nie leiser wird">
 
-Ein Gehäuse bekommt zwei neue Lüfter mit vier Pins. Seitdem rauscht der PC schon auf dem Desktop. Die Lüfterkurve im BIOS ist flach eingestellt und ändert nichts.
+Ein Gehäuse bekommt zwei neue, günstige Lüfter mit drei Pins. Seitdem rauscht der PC schon auf dem Desktop. Die Lüfterkurve im BIOS ist flach eingestellt und ändert nichts.
 
-Der Anschluss am Board stand noch auf DC, weil vorher ein dreipoliger Lüfter dort hing. Ohne Steuersignal liefen die neuen Lüfter voll. Nach dem Umstellen auf PWM folgten sie der Kurve und waren im Leerlauf kaum zu hören.
+Der Anschluss am Board stand auf PWM, weil vorher ein vierpoliger Lüfter dort hing. Die neuen Lüfter haben keinen Eingang für das Steuersignal und bekamen dauerhaft volle Spannung. Nach dem Umstellen auf DC folgten sie der Kurve und waren im Leerlauf kaum zu hören.
 
 </Example>
 
