@@ -10,6 +10,8 @@ import { cn } from "@/lib/utils/cn"
 
 import { SEARCH_ROUNDS_TEXT } from "@/data/suchbild"
 
+import { zaehle } from "@/lib/statistik"
+
 type Miss = { x: number; y: number; key: number }
 
 const TOTAL = SEARCH_ROUNDS_TEXT.reduce((sum, r) => sum + r.faults.length, 0)
@@ -45,8 +47,14 @@ const SearchPicture = () => {
     return () => window.clearTimeout(timer)
   }, [miss])
 
+  useEffect(() => {
+    if (done) zaehle("suchbild-fertig", own)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done])
+
   const tap = (hit: string | null, x: number, y: number) => {
     if (complete) return
+    if (!found.length && !misses && round === 0) zaehle("suchbild-start")
     if (hit && !found.includes(hit)) {
       setFound((list) => [...list, hit])
       setOwn((n) => n + 1)

@@ -1,0 +1,22 @@
+[Unit]
+Description=Steckplatz Statistik (Sammeldienst)
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/steckplatz-statistik/sammler.py
+Environment=STATISTIK_DB=/var/lib/steckplatz-statistik/statistik.db
+Environment=STATISTIK_BOTLOG=/var/log/steckplatz/crawler.log
+EnvironmentFile=-/etc/default/steckplatz-statistik
+# Eigener Benutzer ohne Rechte, Daten unter /var/lib/steckplatz-statistik
+DynamicUser=yes
+StateDirectory=steckplatz-statistik
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ReadOnlyPaths=/var/log/steckplatz
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

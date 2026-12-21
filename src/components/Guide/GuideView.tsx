@@ -19,6 +19,7 @@ import StepLegend from "./StepLegend"
 import StepStage from "./StepStage"
 
 import { useBuildDone } from "@/hooks/useBuildDone"
+import { zaehle } from "@/lib/statistik"
 
 const IDS = BUILD_STEPS.map(({ id }) => id)
 
@@ -104,6 +105,14 @@ const GuideView = ({ children }: { children: ReactNode }) => {
   /** Während des Sprungs zu einem Schritt zählen die Schritte dazwischen nicht */
   const locked = useRef(0)
   const index = IDS.indexOf(id)
+  // Jeder neu erreichte Schritt zählt einmal, so zeigt das Dashboard, wo
+  // Leser aussteigen
+  const weitester = useRef(0)
+  useEffect(() => {
+    if (index < weitester.current) return
+    weitester.current = index + 1
+    zaehle("anleitung-schritt", index + 1)
+  }, [index])
 
   useEffect(() => {
     let timer = 0

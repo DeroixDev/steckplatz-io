@@ -188,6 +188,20 @@ Baut mit `NEXT_PUBLIC_SITE_URL=https://deine-domain.de` und kopiert `out/` per r
 
 Ist `DOMAIN` gesetzt, zeigen auch die GitHub-Pages-Fassung, Sitemap und llms.txt auf die eigene Domain. Läuft der Server, schaltest du Pages am besten ab, damit es nur eine Adresse gibt.
 
+## Statistik
+
+Eigene Reichweitenmessung ohne Cookies und ohne Drittanbieter. Die Website meldet Seitenaufrufe und Werkzeug-Ereignisse an einen kleinen Sammeldienst auf dem eigenen Server (`deploy/statistik/sammler.py`, nur Python 3.9+ und SQLite). Crawler wie Googlebot oder GPTBot schreibt nginx in ein eigenes Protokoll, der Dienst liest es nach. Das Dashboard liegt unter `/statistik/` und ist mit einem Passwort geschützt.
+
+Einrichten, einmalig nach `server-einrichten.sh`:
+
+```bash
+sudo bash deploy/statistik-einrichten.sh steckplatz.de
+```
+
+Das Skript fragt nach dem Passwort (Benutzer `statistik`), richtet den Dienst mit systemd ein und ergänzt nginx. Danach die Seite neu hochladen, `hochladen.sh` baut mit `NEXT_PUBLIC_STATISTIK=1`. Mit `STATISTIK=0` bleibt die Messung aus. Ohne Sammeldienst, etwa auf GitHub Pages oder in der Vorschau, misst die Seite nichts und das Dashboard zeigt deutlich gekennzeichnete Beispieldaten.
+
+Neue Ereignisse brauchen drei Stellen: den Typ in `src/lib/statistik.ts`, die Liste `EREIGNISSE` im Sammeldienst und eine Beschriftung in `src/lib/statistik-daten.ts`. Gemeldet werden nur kurze Kennungen, nie Eingaben von Besuchern außer dem Suchbegriff.
+
 ## Suchmaschinen und KI-Suche
 
 Was die Seite dafür mitbringt:

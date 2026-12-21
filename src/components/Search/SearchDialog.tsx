@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Command as CommandPrimitive } from "cmdk"
 import { Search } from "lucide-react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils/cn"
 
 import { useRouter } from "@/i18n/navigation"
 import type { SearchEntry } from "@/lib/search"
+import { zaehle } from "@/lib/statistik"
 
 const GROUPS: SearchEntry["group"][] = [
   "Seiten",
@@ -86,13 +87,29 @@ const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
     })).filter(({ items }) => items.length)
   }, [entries, query])
 
+  const treffer = groups.reduce((sum, { items }) => sum + items.length, 0)
+  // Gezählt wird der Begriff, mit dem die Suche endet: Auswahl oder Schließen
+  const gemeldet = useRef("")
+  const melden = () => {
+    const begriff = query.trim()
+    if (begriff.length < 2 || begriff === gemeldet.current) return
+    gemeldet.current = begriff
+    zaehle(treffer ? "suche" : "suche-leer", begriff)
+  }
+
   const go = (href: string) => {
+    melden()
     onOpenChange(false)
     router.push(href)
   }
 
+  const wechseln = (offen: boolean) => {
+    if (!offen) melden()
+    onOpenChange(offen)
+  }
+
   return (
-    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
+    <DialogPrimitive.Root open={open} onOpenChange={wechseln}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-overlay bg-overlay data-[state=open]:animate-fade-in" />
         <DialogPrimitive.Content

@@ -28,9 +28,10 @@ const AI_CRAWLERS = [
 ]
 
 const robots = (): MetadataRoute.Robots => ({
+  // Statistik und Sammeldienst sind intern und ohnehin mit Passwort geschützt
   rules: [
-    { userAgent: "*", allow: "/" },
-    { userAgent: AI_CRAWLERS, allow: "/" },
+    { userAgent: "*", allow: "/", disallow: ["/statistik/", "/api/"] },
+    { userAgent: AI_CRAWLERS, allow: "/", disallow: ["/statistik/", "/api/"] },
   ],
   sitemap: getFullUrl("/sitemap.xml"),
 })

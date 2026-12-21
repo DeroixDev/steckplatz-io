@@ -48,6 +48,7 @@ import {
   SOCKETS,
 } from "@/lib/build-check"
 import { encodeRig, rigFromPlan } from "@/lib/sandbox"
+import { zaehle } from "@/lib/statistik"
 
 /** Felder, die eine gewählte Karte oder ein Gehäuse aus der Datenbank füllt */
 const GPU_KEYS: (keyof Build)[] = ["gpu", "gpuLength", "gpuWatts", "gpuPlug"]
@@ -238,7 +239,12 @@ const Picker = ({
     <select
       id={id}
       value={value}
-      onChange={(e) => onChange(e.target.value)}
+      onChange={(e) => {
+        onChange(e.target.value)
+        // Nur welche Teileart, nicht welches Teil
+        if (e.target.value)
+          zaehle("planer-teil", label.split(" ").slice(-2, -1)[0] ?? label)
+      }}
       className="h-11 w-full rounded-lg border bg-background px-3 text-base focus-visible:outline-3 focus-visible:outline-primary-hover"
     >
       <option value="">Eigene Werte eintragen</option>
@@ -778,6 +784,7 @@ const PcPlanner = () => {
               )}`}
               variant="outline"
               className="w-full"
+              onClick={() => zaehle("planer-3d")}
             >
               <Box /> Im 3D-Sandkasten ansehen
             </ButtonLink>

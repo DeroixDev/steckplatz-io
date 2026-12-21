@@ -17,6 +17,7 @@ server {
     server_name __DOMAIN__;
 
     root __ROOT__;
+    include /etc/nginx/steckplatz/*.conf;
     index index.html;
 
     # Umlaute in llms.txt, robots.txt und Sitemap richtig ausliefern

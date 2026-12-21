@@ -93,6 +93,9 @@
     --chart-2: hsl(var(--copper-500));
     --chart-3: hsl(var(--blue-600));
     --chart-4: hsl(318, 48%, 42%);
+    /* Statistik: zwei Reihen, geprüft gegen den Hintergrund auf Farbsehschwäche */
+    --viz-1: #00897a;
+    --viz-2: #c2521a;
 
     /* Fonts */
     --font-inter: Inter, sans-serif;
@@ -156,6 +159,8 @@
     --chart-2: hsl(var(--copper-400));
     --chart-3: hsl(var(--blue-400));
     --chart-4: hsl(318, 65%, 76%);
+    --viz-1: #2fae96;
+    --viz-2: #e8763a;
 
     /* Diagrams */
     --diagram-entity-fill: var(--blue-900);

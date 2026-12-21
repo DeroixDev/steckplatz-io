@@ -17,6 +17,8 @@ import { PASSING_QUIZ_SCORE } from "@/lib/constants"
 
 import { useQuizStats } from "./useQuizStats"
 
+import { zaehle } from "@/lib/statistik"
+
 const shuffle = <T,>(list: T[]): T[] => {
   const copy = [...list]
   for (let i = copy.length - 1; i > 0; i--) {
@@ -62,6 +64,7 @@ const QuizWidget = ({ id, standalone = true, onDone }: QuizWidgetProps) => {
     setIndex(index + 1)
     if (updated.length < total) return
     const points = updated.filter(Boolean).length
+    zaehle("quiz-fertig", `${id}:${points}/${total}`)
     if (onDone) onDone(points, total)
     else save(id, points, total)
   }

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils/cn"
 
 import type { usePcScene } from "./usePcScene"
 
+import { zaehle } from "@/lib/statistik"
 import { BROLL_SECONDS, canRecord, type Clip } from "@/three/broll"
 
 type Api = ReturnType<typeof usePcScene>["api"]
@@ -62,7 +63,10 @@ export const useBroll = (api: RefObject<Api["current"]>, ready: boolean) => {
         setClip(next)
       },
     })
-    if (started) setRunning(true)
+    if (started) {
+      setRunning(true)
+      zaehle("broll", record && capable ? "aufnahme" : "abspielen")
+    }
   }
 
   return {

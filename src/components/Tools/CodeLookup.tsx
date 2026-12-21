@@ -16,6 +16,8 @@ import {
   POST_CODES,
 } from "@/data/codes"
 
+import { zaehle } from "@/lib/statistik"
+
 type Tab = "led" | "blink" | "code" | "piep"
 const TABS: [Tab, string][] = [
   ["led", "Debug-LEDs"],
@@ -145,6 +147,26 @@ const CodeLookup = () => {
   const familyItem = BEEPS.find(({ id }) => id === family)!
   const beepItem =
     familyItem.beeps.find(({ id }) => id === beep) ?? familyItem.beeps[0]
+
+  // Nachgeschlagen ist, was eine Weile stehen bleibt. Die Vorauswahl beim
+  // Öffnen zählt nicht, ein Link mit Anker schon.
+  const gezeigt =
+    tab === "led"
+      ? `led:${led}`
+      : tab === "blink"
+        ? `blinken:${blink}`
+        : tab === "code"
+          ? found
+            ? `code:${found.code}`
+            : ""
+          : `piepen:${familyItem.id}/${beepItem.id}`
+  const erstesMal = useRef(gezeigt)
+  useEffect(() => {
+    if (!gezeigt || gezeigt === erstesMal.current) return
+    erstesMal.current = ""
+    const timer = window.setTimeout(() => zaehle("code", gezeigt), 1500)
+    return () => window.clearTimeout(timer)
+  }, [gezeigt])
 
   return (
     <div

@@ -15,7 +15,9 @@ URL="https://$DOMAIN"
 cd "$(dirname "$0")/.."
 
 # Ohne Unterordner und mit der richtigen Adresse für Sitemap, Canonical und llms.txt
-NEXT_PUBLIC_SITE_URL="$URL" NEXT_PUBLIC_BASE_PATH="" pnpm build
+# STATISTIK=0 schaltet die Reichweitenmessung ab (siehe statistik-einrichten.sh)
+NEXT_PUBLIC_SITE_URL="$URL" NEXT_PUBLIC_BASE_PATH="" \
+  NEXT_PUBLIC_STATISTIK="${STATISTIK:-1}" pnpm build
 
 if [ -n "${INDEXNOW_KEY:-}" ]; then
   printf '%s' "$INDEXNOW_KEY" > "out/$INDEXNOW_KEY.txt"

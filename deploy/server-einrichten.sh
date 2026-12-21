@@ -65,3 +65,5 @@ certbot --nginx --non-interactive --agree-tos --redirect \
 echo
 echo "Fertig. Jetzt vom eigenen Rechner aus hochladen:"
 echo "  SERVER=$USER_NAME@<IP-Adresse> DOMAIN=$DOMAIN ./deploy/hochladen.sh"
+echo "Statistik mit Dashboard, optional:"
+echo "  sudo bash statistik-einrichten.sh $DOMAIN"

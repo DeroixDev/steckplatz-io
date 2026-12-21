@@ -28,6 +28,7 @@ import Figure from "@/components/Guide/Figure"
 import IdAnchor from "@/components/IdAnchor"
 import MarkdownImage from "@/components/Image/MarkdownImage"
 import QuizWidget from "@/components/Quiz/QuizWidget"
+import StatistikSchalter from "@/components/Statistik/Schalter"
 import GpuPriceChart from "@/components/Tools/GpuPriceChart"
 import * as AlertComponents from "@/components/ui/alert"
 import Blockquote from "@/components/ui/blockquote"
@@ -80,6 +81,7 @@ const MdComponents = {
   ul: UnorderedList,
   ...mdxTableComponents,
   ...AlertComponents,
+  StatistikSchalter,
   Bars,
   BuildStep: BuildStepCard,
   ButtonLink,

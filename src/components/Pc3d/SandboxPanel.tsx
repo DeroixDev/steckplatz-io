@@ -53,6 +53,7 @@ import {
   type ZoneId,
   ZONES,
 } from "@/lib/sandbox"
+import { zaehle } from "@/lib/statistik"
 import type { Check } from "@/three/fit"
 export const GLOWS: [label: string, color: string][] = [
   ["Türkis", "#35e0c8"],
@@ -1104,6 +1105,7 @@ const SandboxPanel = ({
     try {
       await navigator.clipboard.writeText(url)
       setCopied("ja")
+      zaehle("sandkasten-teilen")
     } catch {
       setCopied("nein")
     }

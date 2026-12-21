@@ -10,6 +10,8 @@ import { cn } from "@/lib/utils/cn"
 
 import { FAULT_TREE } from "@/data/fault-finder"
 
+import { zaehle } from "@/lib/statistik"
+
 /** Längster Weg ab einem Knoten, für einen ehrlichen Fortschrittsbalken */
 const depthFrom = (id: string): number => {
   const node = FAULT_TREE[id]
@@ -33,8 +35,11 @@ const FaultFinder = () => {
       isFirstRender.current = false
       return
     }
+    if (path.length === 2) zaehle("fehlerfinder-start", path[1])
+    if (node.type === "result") zaehle("fehlerfinder-ergebnis", id)
     headingRef.current?.focus({ preventScroll: true })
     headingRef.current?.scrollIntoView({ block: "center" })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id])
 
   return (
