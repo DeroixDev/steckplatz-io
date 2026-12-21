@@ -1,11 +1,14 @@
 ---
 title: "Netzteil"
 description: "Leistung, Effizienz und Schutzschaltungen des am meisten unterschätzten Teils."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/kaufberatung/netzteil-kaufen/
   - /bauen/zusammenbau/netzteil-einbauen/
   - /grundlagen/kompatibilitaet/stecker-und-anschluesse/
+sources:
+  - title: "Corsair: ATX 3.0 und ATX 3.1 im Vergleich"
+    url: "https://corsair.com/explorer/diy-builder/power-supply-units/atx-30-vs-atx-31-whats-the-difference"
 ---
 
 <Model3d part="netzteil" caption="Modulares ATX-Netzteil. Vorne die Anschlüsse für die Kabel, hinten Schalter und Kaltgerätebuchse." />
@@ -37,7 +40,7 @@ Zwischen Bronze und Gold liegen bei 400 Watt Last rund 20 Watt. Bei zwei Stunden
 
 Grafikkarten ziehen für Bruchteile einer Sekunde deutlich mehr Strom als im Schnitt. Netzteile nach dem Standard ATX 3.0 oder neuer müssen solche Spitzen bis zum Doppelten ihrer Nennleistung kurz aushalten. Ältere Modelle schalten in solchen Momenten manchmal ab, obwohl die Wattzahl rechnerisch reicht. Den Hintergrund zeigt [TDP und Verbrauch](/grundlagen/leistung/tdp-und-verbrauch/).
 
-Mit dem Standard kam ein neuer Stecker. Der 12V-2x6, anfangs 12VHPWR genannt, überträgt bis zu 600 Watt über ein einziges schmales Kabel. Er muss vollständig eingerastet sein, und das Kabel darf direkt am Stecker nicht scharf abknicken. Hat dein Netzteil den Anschluss, nimm das beiliegende Kabel statt eines Adapters.
+Mit dem Standard kam ein neuer Stecker. Der 12V-2x6 ist die überarbeitete Form des älteren 12VHPWR. Er überträgt bis zu 600 Watt über ein einziges schmales Kabel. Er muss vollständig eingerastet sein, und das Kabel darf direkt am Stecker nicht scharf abknicken. Hat dein Netzteil den Anschluss, nimm das beiliegende Kabel statt eines Adapters.
 
 <Myths items={[
 ["Ein 850-Watt-Netzteil verbraucht mehr Strom als eines mit 550 Watt", "falsch", "Ein Netzteil zieht nur, was der PC gerade braucht. Die Zahl nennt die Obergrenze, nicht den Verbrauch."],

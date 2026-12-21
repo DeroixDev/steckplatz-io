@@ -1,11 +1,14 @@
 ---
 title: "Übertakten"
 description: "Was heute noch drin ist und welche Risiken bleiben."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/optimieren/undervolting/
   - /grundlagen/kompatibilitaet/ram-kompatibilitaet/
   - /kaufen/preise-und-deals/garantie-und-widerruf/
+sources:
+  - title: "AMD: EXPO und Hinweis zur Garantie beim Übertakten"
+    url: "https://www.amd.com/en/products/processors/technologies/expo.html"
 ---
 
 ## Lohnt es sich noch? {#lohnt-es-sich-noch}

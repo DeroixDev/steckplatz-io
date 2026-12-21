@@ -1,11 +1,14 @@
 ---
 title: "Netzteil einbauen und verkabeln"
 description: "Ausrichtung des Lüfters und alle Stromstecker."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/zusammenbau/kabelmanagement/
   - /grundlagen/kompatibilitaet/stecker-und-anschluesse/
   - /kaufen/kaufberatung/netzteil-kaufen/
+sources:
+  - title: "ASUS: Fehlersuche bei kein Strom, kein Start, kein Bild"
+    url: "https://www.asus.com/us/support/FAQ/1042632/"
 ---
 
 Das Netzteil ist schnell eingebaut. Wichtig sind die Kabel: Alle großen Stecker rasten ein, und zwei davon sehen sich gefährlich ähnlich.
@@ -44,7 +47,7 @@ Besteht der Stecker aus 20 und 4 Pins, halt beide Teile zusammen und steck sie g
 
 <BuildStep id="strom-cpu" />
 
-Hat das Board zwei CPU-Anschlüsse, reicht für die meisten Prozessoren der erste mit acht Pins. Der zweite liefert Reserve für sehr stromhungrige Modelle. Was dein Board verlangt, steht im Handbuch.
+Hat das Board zwei CPU-Anschlüsse, reicht für die meisten Prozessoren der erste mit acht Pins. Der zweite liefert Reserve für sehr stromhungrige Modelle. ASUS empfiehlt, alle CPU-Anschlüsse zu belegen, wenn das Netzteil die Kabel hat. Was dein Board verlangt, steht im Handbuch.
 
 ## CPU oder PCIe? So erkennst du den Unterschied {#cpu-oder-pcie}
 
@@ -83,6 +86,6 @@ Auch nicht zwischen zwei Modellen desselben Herstellers, solange er sie nicht au
 <Faq items={[
 ["Lüfter nach oben oder nach unten?", "Nach unten, wenn das Gehäuse dort eine Öffnung mit Filter hat. Nach oben nur, wenn der Boden geschlossen ist oder der PC auf Teppich steht."],
 ["Der Lüfter des Netzteils dreht sich nicht.", "Viele Modelle lassen ihn bei niedriger Last stehen. Das ist gewollt und oft per Schalter am Netzteil abschaltbar."],
-["Muss ich beide CPU-Stecker anschließen?", "Für die meisten Prozessoren reicht einer. Der zweite ist für sehr hohe Leistungsaufnahme gedacht. Anschließen schadet nicht."],
+["Muss ich beide CPU-Stecker anschließen?", "Für die meisten Prozessoren reicht einer. Der zweite ist für sehr hohe Leistungsaufnahme gedacht. Hat dein Netzteil das Kabel, schließ ihn an, so empfehlen es auch Boardhersteller wie ASUS."],
 ["Wohin mit den übrigen Kabeln?", "Bei modularen Netzteilen zurück in den Beutel und zusammen mit der Rechnung aufbewahren. Fest angebrachte Kabel im Netzteilschacht verstauen."]
 ]} />

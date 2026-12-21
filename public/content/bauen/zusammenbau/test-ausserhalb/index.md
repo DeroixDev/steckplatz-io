@@ -1,11 +1,14 @@
 ---
 title: "Testlauf außerhalb des Gehäuses"
 description: "Fehler finden, bevor alles verschraubt ist."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /fehler/diagnose/debug-leds-und-pieptoene/
   - /bauen/zusammenbau/gehaeuse-vorbereiten/
   - /fehler/diagnose/minimalsystem/
+sources:
+  - title: "ASUS: Fehlersuche bei kein Strom, kein Start, kein Bild"
+    url: "https://www.asus.com/us/support/FAQ/1042632/"
 ---
 
 Bevor alles im Gehäuse verschwindet, kannst du Board, CPU, RAM und Netzteil auf dem Tisch starten. Das kostet eine Viertelstunde und ist freiwillig. Es erspart dir aber, bei einem Fehler alles wieder auszubauen.

@@ -1,11 +1,16 @@
 ---
 title: "Mainboard"
 description: "Die Platine, die alles verbindet, vom Sockel bis zur Anschlussblende."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/kaufberatung/mainboard-kaufen/
   - /grundlagen/kompatibilitaet/sockel-und-chipsatz/
   - /grundlagen/kompatibilitaet/stecker-und-anschluesse/
+sources:
+  - title: "ASUS: Fehlersuche mit den Q-LEDs des Mainboards"
+    url: "https://www.asus.com/us/support/FAQ/1042678"
+  - title: "AMD: Chipsätze für Sockel AM5"
+    url: "https://www.amd.com/en/products/processors/chipsets/am5.html"
 ---
 
 <Model3d part="mainboard" caption="Ein ATX-Board von allen Seiten. Links die Anschlüsse nach außen, rechts oben der RAM." />

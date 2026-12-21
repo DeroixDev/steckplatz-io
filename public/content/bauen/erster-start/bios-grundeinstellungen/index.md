@@ -1,11 +1,14 @@
 ---
 title: "BIOS-Grundeinstellungen"
 description: "Die wenigen Optionen, die du wirklich anfassen solltest."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/kompatibilitaet/ram-kompatibilitaet/
   - /bauen/erster-start/windows-installieren/
   - /bauen/optimieren/luefterkurven/
+sources:
+  - title: "AMD: EXPO und Hinweis zur Garantie beim Übertakten"
+    url: "https://www.amd.com/en/products/processors/technologies/expo.html"
 ---
 
 Im <GlossaryTooltip termKey="bios">BIOS</GlossaryTooltip> gibt es Hunderte Optionen. Für einen normalen PC brauchst du vier davon. Alles andere darf auf Auto stehen bleiben.
@@ -44,7 +47,7 @@ Was passiert dabei? Auf jedem Riegel sitzt ein kleiner Chip mit geprüften Werte
 <AlertContent>
 <AlertTitle>Streng genommen ist das Übertakten</AlertTitle>
 
-Das Profil liegt oft über dem, was der CPU-Hersteller offiziell zusichert. In der Praxis läuft es meist problemlos. Stürzt der PC danach ab, nimm eine Stufe weniger.
+Das Profil liegt oft über dem, was der CPU-Hersteller offiziell zusichert. AMD schreibt ausdrücklich, dass Speichereinstellungen außerhalb der veröffentlichten Spezifikation die Garantie von AMD erlöschen lassen, auch wenn du sie über EXPO setzt. In der Praxis läuft es meist problemlos. Stürzt der PC danach ab, nimm eine Stufe weniger.
 
 </AlertContent>
 </Alert>

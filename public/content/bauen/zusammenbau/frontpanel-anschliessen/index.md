@@ -1,11 +1,14 @@
 ---
 title: "Frontpanel anschließen"
 description: "Power, Reset, LEDs, USB und Audio ohne Handbuchfrust."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/kompatibilitaet/stecker-und-anschluesse/
   - /fehler/startprobleme/pc-geht-nicht-an/
   - /fehler/anschluesse-und-netzwerk/usb-probleme/
+sources:
+  - title: "Intel: Belegung der Frontpanel-Leiste"
+    url: "https://intel.com/content/www/us/en/support/articles/000008045.html"
 ---
 
 Hier scheitern selbst geübte Hände kurz an der Geduld: winzige Stecker, winzige Beschriftung. Zum Glück kannst du wenig kaputt machen, denn auf diesen Pins liegen nur wenige Volt an.
@@ -26,9 +29,9 @@ Die Leiste hat neun Pins in zwei Reihen zu je fünf Plätzen, an der zehnten Ste
 | | Platz 1 | Platz 2 | Platz 3 | Platz 4 | Platz 5 |
 | --- | --- | --- | --- | --- | --- |
 | **Reihe mit Lücke** | Power-LED Plus | Power-LED Minus | Einschalter | Einschalter | Lücke |
-| **Andere Reihe** | Laufwerks-LED Plus | Laufwerks-LED Minus | Reset | Reset | frei |
+| **Andere Reihe** | Laufwerks-LED Plus | Laufwerks-LED Minus | Reset | Reset | nicht belegen |
 
-Die meisten Boards folgen diesem Schema, aber nicht alle. Das Handbuch hat immer recht.
+Das Schema geht auf Intel zurück, bei dem der letzte Pin der anderen Reihe Spannung führen kann. Steck dort nichts auf. Die meisten Boards folgen diesem Schema, aber nicht alle. Das Handbuch hat immer recht.
 
 <Alert variant="info">
 <AlertContent>

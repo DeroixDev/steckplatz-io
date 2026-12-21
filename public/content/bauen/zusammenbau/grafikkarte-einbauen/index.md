@@ -1,11 +1,14 @@
 ---
 title: "Grafikkarte einbauen"
 description: "Slotblenden, Einrasten und der sichere Sitz des Stromsteckers."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/komponenten/grafikkarte/
   - /fehler/startprobleme/kein-bild/
   - /bauen/optimieren/undervolting/
+sources:
+  - title: "Corsair: ATX 3.0 und ATX 3.1 im Vergleich"
+    url: "https://corsair.com/explorer/diy-builder/power-supply-units/atx-30-vs-atx-31-whats-the-difference"
 ---
 
 Die Grafikkarte kommt fast zum Schluss, weil sie viele Anschlüsse verdeckt. Schalt vorher das Netzteil aus und zieh das Netzkabel.

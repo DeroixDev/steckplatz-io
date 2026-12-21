@@ -1,11 +1,14 @@
 ---
 title: "FPS und Frametimes"
 description: "Warum 100 FPS ruckeln können und was die 1%-Lows verraten."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /fehler/leistung-und-temperatur/ruckler/
   - /kaufen/kaufberatung/monitor-kaufen/
   - /grundlagen/leistung/benchmarks-lesen/
+sources:
+  - title: "Epic Games: Shader-Ruckler und wie Unreal Engine sie vermeidet"
+    url: "https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem"
 ---
 
 <GlossaryTooltip termKey="fps">FPS</GlossaryTooltip> zählen, wie viele Bilder in einer Sekunde ankommen. Sie sagen nicht, ob sie gleichmäßig kommen. Genau das spürst du aber.

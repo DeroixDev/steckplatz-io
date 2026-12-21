@@ -1,11 +1,14 @@
 ---
 title: "Gehäuse"
 description: "Größen, Luftführung und worauf es beim Einbau ankommt."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/kaufberatung/gehaeuse-kaufen/
   - /bauen/zusammenbau/gehaeuse-vorbereiten/
   - /grundlagen/kompatibilitaet/formfaktoren-und-masse/
+sources:
+  - title: "Gamers Nexus: Airflow- gegen Silent-Gehäuse bei gleicher Lautstärke"
+    url: "https://www.gamersnexus.net/guides/3391-airflow-vs-silent-cases-noise-normalized-thermals-silent-base-601"
 ---
 
 Das Gehäuse hat drei Aufgaben: Es hält die Teile, es lenkt die Luft und es dämpft Geräusche. Die zweite wird am meisten unterschätzt. Probier es aus: Lass die Lüfter laufen und tausch das Gehäuse.

@@ -1,11 +1,14 @@
 ---
 title: "Bauplan und Reihenfolge"
 description: "Alle Schritte auf einer Seite, inklusive Zeitplan."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/zusammenbau/cpu-einsetzen/
   - /bauen/zusammenbau/test-ausserhalb/
   - /bauen/erster-start/erstes-einschalten/
+sources:
+  - title: "ASUS: Fehlersuche bei kein Strom, kein Start, kein Bild"
+    url: "https://www.asus.com/us/support/FAQ/1042632/"
 ---
 
 Hier ist der ganze Bau auf einer Seite. Die Reihenfolge ist nicht Geschmackssache: Sie sorgt dafür, dass du immer an die Stelle herankommst, an der du gerade arbeitest.
