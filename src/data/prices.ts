@@ -35,18 +35,21 @@ export const GPU_PRICES = {
 }
 
 /**
- * Spannen statt Einzelwerte, so wie die Quelle sie nennt. Die frühere Reihe
- * stammte aus einer fachfremden Quelle und ist entfallen. Neue Messpunkte nur
- * mit Quelle anhängen, die die Spanne so nennt.
+ * Spannen statt Einzelwerte: günstigstes und teuerstes der neun 32-GB-Kits mit
+ * DDR5, die ComputerBase monatlich beobachtet, jeweils am 15. des Monats. Neue
+ * Messpunkte nur aus derselben Reihe anhängen.
  */
 export const RAM_PRICES = {
-  product: "32 GB DDR5-6000 (Kit)",
-  updated: "2026-12-07",
+  product: "32 GB DDR5 (Kit)",
+  updated: "2026-12-15",
   source: {
-    title: "PC Games Hardware: RAM-Barometer Dezember 2026",
-    url: "https://www.pcgameshardware.de/RAM-Hardware-154108/Specials/DDR5-prices-December-2026-RAM-barometer-1562045/",
+    title: "ComputerBase: Speicherpreise im Check, Dezember 2026",
+    url: "https://www.computerbase.de/news/storage/speicherpreise-im-check-zum-jahresende-gibt-es-neue-hoechststaende.100831/",
   },
-  ranges: [{ label: "Dezember 2026", low: 470, high: 680 }],
+  ranges: [
+    { label: "September 2025", low: 84, high: 136 },
+    { label: "Dezember 2026", low: 519, high: 679 },
+  ],
 }
 
 export const FORECASTS = [
