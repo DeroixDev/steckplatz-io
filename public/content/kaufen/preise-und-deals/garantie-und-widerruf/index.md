@@ -1,5 +1,6 @@
 ---
 title: "Garantie, Gewährleistung und Widerruf"
+published: 2026-12-20
 description: "Welche Rechte du beim Hardwarekauf hast und wie du sie nutzt."
 updated: 2026-12-21
 related:

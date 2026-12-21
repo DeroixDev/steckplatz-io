@@ -1,5 +1,6 @@
 ---
 title: "Grafikkarte einbauen"
+published: 2026-12-19
 description: "Slotblenden, Einrasten und der sichere Sitz des Stromsteckers."
 updated: 2026-12-21
 related:

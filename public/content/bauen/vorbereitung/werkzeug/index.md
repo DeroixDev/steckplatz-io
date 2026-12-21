@@ -1,5 +1,6 @@
 ---
 title: "Welches Werkzeug du brauchst"
+published: 2026-12-20
 description: "Ein guter Schraubendreher und ein paar Kleinigkeiten reichen."
 updated: 2026-12-21
 related:

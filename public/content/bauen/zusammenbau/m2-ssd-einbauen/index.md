@@ -1,5 +1,6 @@
 ---
 title: "M.2-SSD einbauen"
+published: 2026-12-19
 description: "Kühlkörper, Schutzfolie und die winzige Schraube."
 updated: 2026-12-21
 related:

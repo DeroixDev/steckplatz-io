@@ -1,5 +1,6 @@
 ---
 title: "Was steckt in einem PC?"
+published: 2026-12-19
 description: "Alle Bauteile eines Desktop-PCs und ihre Aufgabe im Überblick."
 updated: 2026-12-21
 related:

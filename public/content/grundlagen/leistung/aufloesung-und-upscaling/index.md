@@ -1,5 +1,6 @@
 ---
 title: "Auflösung, Upscaling und Frame Generation"
+published: 2026-12-20
 description: "Was DLSS, FSR und XeSS tun und was sie kosten."
 updated: 2026-12-21
 related:

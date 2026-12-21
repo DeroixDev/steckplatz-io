@@ -1,5 +1,7 @@
 ---
 title: "Build: Gaming in WQHD"
+published: 2026-12-20
+pruefen_bis: 2026-12-28
 description: "Der Punkt mit dem besten Verhältnis aus Bild und Preis."
 updated: 2026-12-21
 related:

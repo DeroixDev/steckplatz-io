@@ -1,5 +1,6 @@
 ---
 title: "Mainboard einbauen"
+published: 2026-12-19
 description: "Absetzen, ausrichten, handfest verschrauben."
 updated: 2026-12-21
 related:

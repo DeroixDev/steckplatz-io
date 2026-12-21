@@ -1,5 +1,6 @@
 ---
 title: "Gebraucht kaufen"
+published: 2026-12-20
 description: "Welche Teile sich gebraucht lohnen und wie du sie prüfst."
 updated: 2026-12-21
 related:

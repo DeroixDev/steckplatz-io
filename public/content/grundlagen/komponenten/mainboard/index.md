@@ -1,5 +1,6 @@
 ---
 title: "Mainboard"
+published: 2026-12-20
 description: "Die Platine, die alles verbindet, vom Sockel bis zur Anschlussblende."
 updated: 2026-12-21
 related:

@@ -1,5 +1,6 @@
 ---
 title: "PC ist zu laut"
+published: 2026-12-20
 description: "Geräuschquelle finden: Lüfter, Pumpe, Spulen."
 updated: 2026-12-21
 related:

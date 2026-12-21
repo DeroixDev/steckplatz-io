@@ -1,5 +1,6 @@
 ---
 title: "BIOS aktualisieren"
+published: 2026-12-20
 description: "Wann ein Update sinnvoll ist und wie es sicher läuft."
 updated: 2026-12-21
 related:

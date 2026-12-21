@@ -1,5 +1,6 @@
 ---
 title: "BIOS-Grundeinstellungen"
+published: 2026-12-19
 description: "Die wenigen Optionen, die du wirklich anfassen solltest."
 updated: 2026-12-21
 related:

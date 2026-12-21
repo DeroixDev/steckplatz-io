@@ -1,5 +1,6 @@
 ---
 title: "Diagnose-Tools"
+published: 2026-12-20
 description: "Bewährte Programme für RAM, SSD, Temperatur und Last."
 updated: 2026-12-21
 related:

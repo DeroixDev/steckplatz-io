@@ -1,5 +1,6 @@
 ---
 title: "Grafikfehler und Artefakte"
+published: 2026-12-20
 description: "Streifen, Punkte, Flackern oder Treiberabstürze."
 updated: 2026-12-21
 related:

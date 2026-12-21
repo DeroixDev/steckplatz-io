@@ -1,5 +1,6 @@
 ---
 title: "SSD im Detail"
+published: 2026-12-21
 description: "Zellen, Controller, Zwischenspeicher und warum eine SSD beim Kopieren plötzlich langsam wird."
 updated: 2026-12-21
 related:

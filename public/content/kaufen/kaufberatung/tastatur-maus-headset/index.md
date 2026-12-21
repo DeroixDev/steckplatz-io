@@ -1,5 +1,6 @@
 ---
 title: "Tastatur, Maus und Headset"
+published: 2026-12-21
 description: "Worauf es bei Eingabegeräten ankommt und welche Zahlen nur Werbung sind."
 updated: 2026-12-21
 related:

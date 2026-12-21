@@ -155,6 +155,7 @@ export const generateMetadata = async ({
     title: frontmatter.title,
     description: frontmatter.description,
     published: frontmatter.published,
+    modified: frontmatter.updated,
     // Leere Gerüste gehören nicht in Suchmaschinen
     noIndex: frontmatter.incomplete,
   })

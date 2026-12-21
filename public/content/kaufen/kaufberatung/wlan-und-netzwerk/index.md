@@ -1,5 +1,6 @@
 ---
 title: "WLAN und Netzwerk"
+published: 2026-12-21
 description: "Wi-Fi 7, 2,5-Gbit-LAN und wann das Kabel gewinnt."
 updated: 2026-12-21
 related:

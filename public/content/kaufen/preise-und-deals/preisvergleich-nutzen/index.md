@@ -1,5 +1,6 @@
 ---
 title: "Preisvergleiche richtig nutzen"
+published: 2026-12-20
 description: "Filter, Preisalarm und Preisverlauf als Werkzeug."
 updated: 2026-12-21
 related:

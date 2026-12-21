@@ -1,5 +1,6 @@
 ---
 title: "Teile auspacken und prüfen"
+published: 2026-12-20
 description: "Vollständigkeit, Schäden und Seriennummern vor dem Einbau."
 updated: 2026-12-21
 related:

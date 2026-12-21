@@ -1,5 +1,6 @@
 ---
 title: "Arbeitsspeicher (RAM)"
+published: 2026-12-20
 description: "Kapazität, Takt, Latenz und Dual Channel verständlich gemacht."
 updated: 2026-12-21
 related:

@@ -25,10 +25,13 @@ export type Frontmatter = {
   /** Gerüst ohne fertigen Text: zeigt den Hinweis "in Arbeit" */
   incomplete?: boolean
   level?: Level
+  /** ISO-Datum der ersten fertigen Fassung, bei News der Erscheinungstag */
+  published?: string
   /** ISO-Datum der letzten inhaltlichen Änderung */
   updated?: string
+  /** Ab dem Tag danach weist die Seite darauf hin, dass Preise und Modelle veraltet sein können */
+  pruefen_bis?: string
   // News
-  published?: string
   tags?: string[]
   scene?: SceneName
   /** Automatisch erstellte Meldungen tragen diese Markierung sichtbar */

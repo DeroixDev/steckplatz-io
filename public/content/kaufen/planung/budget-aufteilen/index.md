@@ -1,5 +1,6 @@
 ---
 title: "Budget sinnvoll aufteilen"
+published: 2026-12-20
 description: "Wie viel Anteil Grafikkarte, CPU und Rest je nach Zweck bekommen."
 updated: 2026-12-21
 related:

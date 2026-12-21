@@ -1,5 +1,6 @@
 ---
 title: "Mainboard kaufen"
+published: 2026-12-20
 description: "Genug Anschlüsse, ordentliche Spannungswandler, kein Aufpreis für Deko."
 updated: 2026-12-21
 related:

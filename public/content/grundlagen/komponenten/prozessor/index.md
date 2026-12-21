@@ -1,5 +1,6 @@
 ---
 title: "Prozessor (CPU)"
+published: 2026-12-20
 description: "Kerne, Takt, Cache und warum mehr davon nicht immer hilft."
 updated: 2026-12-21
 related:

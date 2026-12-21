@@ -3,6 +3,7 @@ import { Construction, Gauge, Route, Timer } from "lucide-react"
 import type { ChildOnlyProp, Frontmatter, ToCItem } from "@/lib/types"
 
 import { Related, Sources } from "@/components/Article/blocks"
+import { PruefHinweis } from "@/components/Article/PruefHinweis"
 import Breadcrumbs from "@/components/Breadcrumbs"
 import DocsNav from "@/components/DocsNav"
 import Illustration from "@/components/Illustration"
@@ -15,7 +16,7 @@ import { Alert, AlertContent, AlertTitle } from "@/components/ui/alert"
 import { ButtonLink } from "@/components/ui/buttons/Button"
 import { Tag } from "@/components/ui/tag"
 
-import { formatDate } from "@/lib/utils/date"
+import { formatDate, heute } from "@/lib/utils/date"
 
 import { faultQuestionFor } from "@/data/fault-finder"
 import { type FlatArticle, LEVEL_LABEL, LEVEL_STATUS } from "@/data/guide"
@@ -38,6 +39,7 @@ export const ArticleLayout = ({
   const { href, section, level } = article
   // Fehlerartikel führen zurück in den Fehlerfinder, an die passende Frage
   const weiter = faultQuestionFor(href)
+  const { published, updated, pruefen_bis } = frontmatter
 
   return (
     <div className="flex w-full flex-col border-b">
@@ -72,10 +74,22 @@ export const ArticleLayout = ({
                   {minutes} Min. Lesezeit
                 </span>
               )}
-              {frontmatter.updated && (
-                <span>Stand: {formatDate(frontmatter.updated)}</span>
+              {published && (
+                <span>
+                  Veröffentlicht am{" "}
+                  <time dateTime={published}>{formatDate(published)}</time>
+                </span>
+              )}
+              {updated && updated !== published && (
+                <span>
+                  Aktualisiert am{" "}
+                  <time dateTime={updated}>{formatDate(updated)}</time>
+                </span>
               )}
             </div>
+            {pruefen_bis && (
+              <PruefHinweis bis={pruefen_bis} beimBau={heute() > pruefen_bis} />
+            )}
 
             {frontmatter.incomplete && (
               <Alert variant="update">

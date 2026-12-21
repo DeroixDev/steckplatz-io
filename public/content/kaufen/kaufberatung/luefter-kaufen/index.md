@@ -1,5 +1,6 @@
 ---
 title: "Gehäuselüfter kaufen"
+published: 2026-12-21
 description: "Größe, Anschluss und Bauart: welche Lüfter wohin gehören."
 updated: 2026-12-21
 related:

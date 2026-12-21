@@ -1,5 +1,6 @@
 ---
 title: "Arbeitsplatz und Schutz vor Entladung"
+published: 2026-12-20
 description: "Wie du statische Aufladung ohne Hysterie in den Griff bekommst."
 updated: 2026-12-21
 related:

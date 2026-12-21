@@ -1,5 +1,6 @@
 ---
 title: "Lüfter im Detail"
+published: 2026-12-21
 description: "Statischer Druck, Fördermenge und Kennlinien: wie Lüfter, Gehäuse und Kühler zusammenspielen."
 updated: 2026-12-21
 related:

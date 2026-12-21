@@ -1,5 +1,6 @@
 ---
 title: "Kühlung"
+published: 2026-12-20
 description: "Luft, Wasser und Gehäuselüfter: wie Wärme aus dem PC kommt."
 updated: 2026-12-21
 related:

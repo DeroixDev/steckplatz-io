@@ -1,5 +1,6 @@
 ---
 title: "Bedarf klären"
+published: 2026-12-20
 description: "Die Fragen, die vor jeder Einkaufsliste stehen."
 updated: 2026-12-21
 related:

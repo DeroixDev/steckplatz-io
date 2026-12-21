@@ -1,5 +1,6 @@
 ---
 title: "Bauplan und Reihenfolge"
+published: 2026-12-20
 description: "Alle Schritte auf einer Seite, inklusive Zeitplan."
 updated: 2026-12-21
 related:

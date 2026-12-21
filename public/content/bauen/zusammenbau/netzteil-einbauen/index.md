@@ -1,5 +1,6 @@
 ---
 title: "Netzteil einbauen und verkabeln"
+published: 2026-12-19
 description: "Ausrichtung des Lüfters und alle Stromstecker."
 updated: 2026-12-21
 related:

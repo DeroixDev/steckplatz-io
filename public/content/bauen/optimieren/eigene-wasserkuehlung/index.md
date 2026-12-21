@@ -1,5 +1,6 @@
 ---
 title: "Eigene Wasserkühlung"
+published: 2026-12-21
 description: "Aufbau, Risiken und Wartung eines selbst gebauten Wasserkreislaufs."
 updated: 2026-12-21
 related:

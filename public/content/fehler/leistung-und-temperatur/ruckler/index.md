@@ -1,5 +1,6 @@
 ---
 title: "Ruckler trotz hoher FPS"
+published: 2026-12-20
 description: "Frametimes, Hintergrundlast und VRAM als übliche Verdächtige."
 updated: 2026-12-21
 related:

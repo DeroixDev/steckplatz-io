@@ -1,5 +1,6 @@
 ---
 title: "Gehäuse kaufen"
+published: 2026-12-20
 description: "Airflow, Platz und Verarbeitung vor Optik."
 updated: 2026-12-21
 related:

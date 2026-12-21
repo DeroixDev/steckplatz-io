@@ -1,5 +1,6 @@
 ---
 title: "Defektes Teil reklamieren (RMA)"
+published: 2026-12-20
 description: "Fehler belegen, Händler oder Hersteller, sicher verpacken."
 updated: 2026-12-21
 related:

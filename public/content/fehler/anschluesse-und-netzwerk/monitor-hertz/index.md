@@ -1,5 +1,6 @@
 ---
 title: "Monitor läuft nur mit 60 Hz"
+published: 2026-12-20
 description: "Kabel, Anschluss und Windows-Einstellung."
 updated: 2026-12-21
 related:

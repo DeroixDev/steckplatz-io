@@ -1,5 +1,6 @@
 ---
 title: "SSD wird nicht erkannt"
+published: 2026-12-19
 description: "Im BIOS oder in Windows fehlt das Laufwerk."
 updated: 2026-12-21
 related:

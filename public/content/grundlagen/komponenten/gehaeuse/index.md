@@ -1,5 +1,6 @@
 ---
 title: "Gehäuse"
+published: 2026-12-20
 description: "Größen, Luftführung und worauf es beim Einbau ankommt."
 updated: 2026-12-21
 related:

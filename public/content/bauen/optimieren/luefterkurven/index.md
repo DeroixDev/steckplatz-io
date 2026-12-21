@@ -1,5 +1,6 @@
 ---
 title: "Lüfterkurven einstellen"
+published: 2026-12-20
 description: "Leise im Alltag, kühl unter Last."
 updated: 2026-12-21
 related:

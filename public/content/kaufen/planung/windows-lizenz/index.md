@@ -1,5 +1,6 @@
 ---
 title: "Windows-Lizenz"
+published: 2026-12-21
 description: "Welche Lizenz du brauchst, was Billig-Keys riskieren und wie der Umzug klappt."
 updated: 2026-12-21
 related:
