@@ -9,83 +9,53 @@ related:
 sources:
   - title: "Microsoft: Neue Datenträger initialisieren"
     url: "https://learn.microsoft.com/windows-server/storage/disk-management/initialize-new-disks"
+  - title: "MSI: Keine Laufwerke bei der Installation von Windows (Intel RST und VMD)"
+    url: "https://www.msi.com/support/technical_details/NB_Installation_Unrecognizable"
 ---
 
-Die erste Frage entscheidet über alles Weitere: Fehlt die SSD schon im BIOS oder erst in Windows? Im ersten Fall ist es ein Problem mit Einbau oder Anschluss. Im zweiten fehlt fast immer nur die Einrichtung.
+Öffne das BIOS und sieh nach, ob die SSD dort in der Liste der Laufwerke steht, meist unter Storage, NVMe oder auf der Startseite. Diese eine Antwort entscheidet über alles Weitere. Fehlt sie dort, ist es ein Problem mit Einbau oder Anschluss. Ist sie da, fehlt in Windows fast immer nur die Einrichtung.
 
-<Facts items={[
-["Erste Frage", "Im BIOS sichtbar?", "trennt Hardware von Windows"],
-["Neue SSD", "Muss eingerichtet werden", "erscheint sonst nicht im Explorer"],
-["Häufig", "Sitz oder geteilter Slot", "Handbuch prüfen"],
-["Vorsicht", "Initialisieren löscht", "nur bei leeren Laufwerken"]
-]} />
+## Fehlt im BIOS {#im-bios-sichtbar}
 
-## Im BIOS sichtbar? {#im-bios-sichtbar}
+Schalt aus, zieh das Netzkabel und arbeite dich vom Einfachen zum Aufwendigen vor.
 
-Öffne das BIOS und such nach der Laufwerksliste, oft unter Storage, NVMe oder auf der Startseite.
-
-Fehlt die SSD dort, schalt aus, zieh das Netzkabel und geh so vor:
-
-1. SSD ausbauen und neu einsetzen, bis die Kontakte fast verschwunden sind.
-2. Einen anderen M.2-Slot probieren.
-3. Bei SATA-Laufwerken beide Kabel tauschen, Strom und Daten.
-4. Das BIOS aktualisieren, falls die SSD neuer ist als das Board.
+**Sitz.** Eine M.2-SSD muss so weit im Slot stecken, dass die goldenen Kontakte fast verschwinden, erst dann wird sie flach gedrückt und verschraubt. Sind noch Kontakte zu sehen, steckt sie nicht ganz.
 
 <Figure step="ssd-einbauen" caption="Bei Punkt 1 müssen die Kontakte ganz im Slot stecken." />
 
-<Causes items={[
-["Neues Laufwerk ist noch nicht eingerichtet", "oft", "Im BIOS vorhanden, im Explorer nicht.", "In der Datenträgerverwaltung initialisieren und ein Volume anlegen."],
-["SSD sitzt nicht ganz im Slot", "oft", "Fehlt im BIOS. Am Stecker sind noch goldene Kontakte zu sehen.", "Neu einsetzen, bis die Kontakte fast verschwinden, dann festschrauben."],
-["Slot teilt sich Leitungen mit anderen Anschlüssen", "manchmal", "Das Laufwerk verschwand, nachdem ein anderes eingebaut wurde.", "Tabelle im Handbuch lesen und anderen Slot oder Anschluss nehmen."],
-["Falsches Protokoll für den Slot", "manchmal", "Eine M.2-SSD mit SATA steckt in einem Slot, der nur NVMe kann.", "Passenden Slot wählen, das Handbuch nennt die unterstützten Arten."],
-["SATA-Kabel oder Stromkabel", "manchmal", "Festplatte dreht nicht hoch oder fehlt gelegentlich.", "Beide Kabel tauschen, anderen Anschluss am Board testen."],
-["Laufwerk defekt", "selten", "Fehlt in jedem Slot und in einem zweiten PC.", "Reklamieren. Bei wichtigen Daten nichts weiter versuchen."]
-]} />
+**Geteilte Anschlüsse.** Verschwand das Laufwerk, nachdem du ein anderes eingebaut hast, teilen sich wahrscheinlich zwei Anschlüsse dieselben Leitungen. Prozessor und Chipsatz haben davon nur eine begrenzte Zahl. Belegst du einen bestimmten M.2-Slot, schaltet das Board zum Beispiel zwei SATA-Anschlüsse ab, oder ein Slot ist nur aktiv, solange eine bestimmte Steckkarte fehlt. Das steht im Handbuch, meist in einer kleinen Tabelle oder Fußnote bei den M.2-Slots. Mehr dazu unter [PCIe: Generationen und Lanes](/grundlagen/kompatibilitaet/pcie-lanes/).
 
-## Geteilte Anschlüsse {#geteilte-anschluesse}
+**Protokoll.** Eine M.2-SSD mit <GlossaryTooltip termKey="sata">SATA</GlossaryTooltip> funktioniert nicht in einem Slot, der nur <GlossaryTooltip termKey="nvme">NVMe</GlossaryTooltip> kann. Das Handbuch nennt für jeden Slot, was er unterstützt.
 
-CPU und Chipsatz haben nur eine begrenzte Zahl an Leitungen. Deshalb teilen sich manche Anschlüsse dieselben. Belegst du einen bestimmten M.2-Slot, schaltet das Board zum Beispiel zwei SATA-Anschlüsse ab.
+**Kabel.** Bei SATA-Laufwerken beide Kabel tauschen, Strom und Daten, und einen anderen Anschluss am Board probieren. Dreht eine Festplatte nicht hoch, fehlt der Strom.
 
-Das steht im Handbuch, meist als kleine Tabelle bei den M.2-Slots. Ein anderer Anschluss löst das Problem sofort.
+**BIOS-Version.** Ist die SSD deutlich neuer als das Board, kann ein BIOS-Update helfen.
 
-Auch das Protokoll muss passen: Eine M.2-SSD mit <GlossaryTooltip termKey="sata">SATA</GlossaryTooltip> funktioniert nicht in einem Slot, der nur <GlossaryTooltip termKey="nvme">NVMe</GlossaryTooltip> kann.
+Fehlt sie danach in jedem Slot und auch in einem zweiten PC, ist sie defekt. Liegen darauf wichtige Daten, versuch nichts weiter und lies zuerst [Daten retten](/fehler/reparatur/daten-retten/).
 
-## Datenträger initialisieren {#datentraeger-initialisieren}
+## Im BIOS da, in Windows nicht {#datentraeger-initialisieren}
 
-Ist die SSD im BIOS da, aber nicht im Explorer? Neue Laufwerke kommen leer, ohne Einteilung und Laufwerksbuchstaben.
+Neue Laufwerke kommen leer, ohne Einteilung und ohne Laufwerksbuchstaben. Windows zeigt sie deshalb nicht im Explorer, sondern nur in der Datenträgerverwaltung.
+
+<Path title="Datenträgerverwaltung öffnen" steps={["Rechtsklick auf Start", "Datenträgerverwaltung", "Laufwerk mit schwarzem Balken", "Rechtsklick: Neues einfaches Volume"]} note="Ein schwarzer Balken heißt nicht zugeordnet. Prüf an der Größe, dass es wirklich das neue Laufwerk ist." />
+
+1. Fragt Windows beim Öffnen nach dem Partitionsstil, nimm GPT.
+2. Rechtsklick auf den nicht zugeordneten Bereich, dann Neues einfaches Volume.
+3. Dem Assistenten folgen und als Dateisystem NTFS wählen.
 
 <Alert variant="warning">
 <AlertContent>
-<AlertTitle>Nur bei neuen Laufwerken</AlertTitle>
+<AlertTitle>Nur bei neuen, leeren Laufwerken</AlertTitle>
 
-Beim Initialisieren und Formatieren gehen vorhandene Daten verloren. Prüf Größe und Nummer des Laufwerks zweimal.
+Beim Initialisieren und Formatieren gehen vorhandene Daten verloren. Will Windows ein Laufwerk initialisieren, auf dem eigentlich Daten liegen, bestätige nicht. Das deutet auf ein beschädigtes Inhaltsverzeichnis hin, und die Suche geht bei [Daten retten](/fehler/reparatur/daten-retten/) weiter.
 
 </AlertContent>
 </Alert>
 
-1. Rechtsklick auf das Startsymbol, dann Datenträgerverwaltung.
-2. Fragt Windows nach dem Partitionsstil, nimm GPT.
-3. Rechtsklick auf den nicht zugeordneten Bereich, dann Neues einfaches Volume.
-4. Dem Assistenten folgen und als Dateisystem NTFS wählen.
+Ist das Laufwerk eingerichtet, hat aber keinen Buchstaben, weist du ihn per Rechtsklick auf das Volume zu. Dabei gehen keine Daten verloren. Bei einer externen Festplatte gelten dieselben Schritte. Davor prüfst du aber Kabel, Anschluss und bei großen Gehäusen das eigene Netzteil.
 
-<Path title="Datenträgerverwaltung öffnen" steps={["Rechtsklick auf Start", "Datenträgerverwaltung", "Laufwerk mit schwarzem Balken", "Rechtsklick: Neues einfaches Volume"]} note="Ein schwarzer Balken heißt nicht zugeordnet. Prüf anhand der Größe, dass es wirklich das neue Laufwerk ist." />
+## Die Windows-Installation findet keine SSD {#installation-sieht-keine-ssd}
 
-## Windows-Installation sieht keine SSD {#installation-sieht-keine-ssd}
+Bei vielen Intel-Systemen ist im BIOS eine Funktion namens VMD aktiv, die die SSD über die Intel Rapid Storage Technology verwaltet. Das Installationsprogramm bringt dafür keinen Treiber mit und zeigt deshalb kein Laufwerk an.
 
-Bei einigen Intel-Systemen ist im BIOS ein RAID-Modus namens VMD aktiv. Dann braucht das Installationsprogramm einen Treiber von der Seite des Board-Herstellers. Nutzt du kein RAID, kannst du VMD vor der Installation abschalten. Danach nicht mehr, sonst startet Windows nicht.
-
-<Example title="Die SSD, die nach dem Umbau fehlte">
-
-Eine zweite M.2-SSD wird nachgerüstet. Sie erscheint weder im BIOS noch in Windows. In einem anderen PC funktioniert sie sofort.
-
-Der gewählte Slot auf dem Board war nur aktiv, wenn im untersten Steckplatz keine Karte steckt. Dort saß eine WLAN-Karte. Im Handbuch stand es in einer Fußnote zur Tabelle der Slots. Die SSD kam in den dritten Slot und lief.
-
-</Example>
-
-## Häufige Fragen {#haeufige-fragen}
-
-<Faq items={[
-["Externe Festplatte wird nicht erkannt. Gilt das auch?", "Die Schritte in Windows ja. Davor aber Kabel, Anschluss und bei großen Gehäusen das eigene Netzteil prüfen."],
-["Das Laufwerk hat keinen Buchstaben.", "In der Datenträgerverwaltung per Rechtsklick auf das Volume einen Laufwerksbuchstaben zuweisen. Dabei gehen keine Daten verloren."],
-["Windows will ein Laufwerk mit Daten initialisieren.", "Nicht bestätigen. Das deutet auf ein beschädigtes Inhaltsverzeichnis hin. Weiter geht es unter Daten retten."]
-]} />
+Lade auf der Supportseite des Boards den Treiber „Intel Rapid Storage Technology“ in der Ausführung für die Installation, entpack ihn auf einen USB-Stick und wähle im Installationsprogramm „Treiber laden“. Danach erscheint die SSD. Der andere Weg ist, VMD im BIOS abzuschalten. Dann gehen keine RAID-Verbünde mehr, und du musst es vor der Installation tun: Wird der Modus danach umgestellt, startet das installierte Windows nicht mehr.
