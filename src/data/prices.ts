@@ -34,20 +34,19 @@ export const GPU_PRICES = {
   ],
 }
 
-/** Spannen statt Einzelwerte, so wie die Quelle sie nennt */
+/**
+ * Spannen statt Einzelwerte, so wie die Quelle sie nennt. Die frühere Reihe
+ * stammte aus einer fachfremden Quelle und ist entfallen. Neue Messpunkte nur
+ * mit Quelle anhängen, die die Spanne so nennt.
+ */
 export const RAM_PRICES = {
   product: "32 GB DDR5-6000 (Kit)",
-  updated: "2026-12-02",
+  updated: "2026-12-07",
   source: {
-    title: "drohnen.de: RAM-Preise Dezember 2026",
-    url: "https://www.drohnen.de/104981/ram-preise-dezember-2026/",
+    title: "PC Games Hardware: RAM-Barometer Dezember 2026",
+    url: "https://www.pcgameshardware.de/RAM-Hardware-154108/Specials/DDR5-prices-December-2026-RAM-barometer-1562045/",
   },
-  ranges: [
-    { label: "Sommer 2025", low: 90, high: 100 },
-    { label: "Januar 2026", low: 180, high: 240 },
-    { label: "April/Mai 2026", low: 350, high: 500 },
-    { label: "Dezember 2026", low: 525, high: 620 },
-  ],
+  ranges: [{ label: "Dezember 2026", low: 470, high: 680 }],
 }
 
 export const FORECASTS = [
@@ -59,20 +58,20 @@ export const FORECASTS = [
   },
   {
     who: "TrendForce",
-    when: "2. Halbjahr 2027",
-    what: "Die Preise stabilisieren sich, Rückgänge in allen Produktgruppen folgen ab Anfang 2028.",
-    url: "https://www.drohnen.de/104981/ram-preise-dezember-2026/",
+    when: "Ende 2027 bis 2028",
+    what: "Die Vertragspreise pendeln sich Ende 2027 ein und sinken 2028.",
+    url: "https://www.notebookcheck.net/1470130.html",
   },
   {
-    who: "GF Securities",
-    when: "bis Anfang 2028",
-    what: "Im Basisszenario halbiert sich der Preis pro Gigabyte gegenüber 2027.",
-    url: "https://www.drohnen.de/104981/ram-preise-dezember-2026/",
+    who: "Bernstein",
+    when: "2027 und 2028",
+    what: "Der Preis pro Gigabyte DRAM steigt 2027 um 43,2 Prozent und fällt 2028 um 52,9 Prozent. Er läge dann noch etwa doppelt so hoch wie vor der Krise.",
+    url: "https://www.notebookcheck.net/DRAM-crisis-Analysts-expect-drastic-price-drop-in-2028.1337992.0.html",
   },
   {
-    who: "Micron",
-    when: "2028",
-    what: "Der Hersteller rechnet damit, dass die Nachfrage auch dann noch über dem Angebot liegt.",
-    url: "https://www.drohnen.de/104981/ram-preise-dezember-2026/",
+    who: "Micron und Dell",
+    when: "bis 2029 oder 2030",
+    what: "Beide warnen, dass das knappe Angebot so lange anhalten könnte.",
+    url: "https://www.notebookcheck.net/1470130.html",
   },
 ]
