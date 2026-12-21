@@ -118,3 +118,13 @@ Ein Überwachungsprogramm zeigt die Temperatur der Wandler am oberen Rand dessen
 <Rule text="Phasen zählen ist ein Spiel mit den Zahlen der Hersteller. Die Temperatur der Wandler unter langer Last im Test ist die Angabe, die zählt." />
 
 Welche Ausstattung beim Kauf sonst noch zählt und wofür sich Aufpreis nicht lohnt, steht unter [Mainboard kaufen](/kaufen/kaufberatung/mainboard-kaufen/).
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Bringen mehr Phasen mehr FPS?", "Nein. Solange die Wandler nicht so heiß werden, dass das Board den Prozessor begrenzt, liefern ein einfaches und ein aufwendiges Board dieselbe Leistung. Mehr Phasen bringen Reserve und niedrigere Temperaturen, keine zusätzliche Geschwindigkeit."],
+["Wie heiß dürfen die Wandler werden?", "Das legt der Hersteller fest und steht selten im Handbuch. Tom's Hardware setzt den Punkt, ab dem Drosseln zum Thema wird, bei etwa 100 Grad an. Liegen deine Werte unter langer Last deutlich darunter, ist alles in Ordnung."],
+["Brauche ich einen Lüfter auf den Wandlern?", "Bei normalen Spiele-PCs nicht. Ein Gehäuse mit Lüftern vorn und oben bewegt genug Luft um den Sockel. Einen zusätzlichen kleinen Lüfter brauchen höchstens Boards mit sehr kleinen Kühlkörpern unter langer Volllast."],
+["Ist ein Board mit wenigen Phasen schlecht verarbeitet?", "Nicht unbedingt. Wenige Phasen mit starken Leistungsstufen können kühler laufen als viele schwache. Entscheidend ist das Zusammenspiel aus Stufen, Strom je Stufe und Kühlkörper, und das zeigt nur ein Test."]
+]} />
+
