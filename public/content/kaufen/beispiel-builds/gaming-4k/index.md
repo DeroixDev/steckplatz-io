@@ -7,6 +7,8 @@ related:
   - /grundlagen/leistung/aufloesung-und-upscaling/
   - /kaufen/kaufberatung/netzteil-kaufen/
 sources:
+  - title: "ComputerBase: Preis-Leistungs-Verhältnis von Grafikkarten"
+    url: "https://www.computerbase.de/artikel/grafikkarten/grafikkarten-preis-leistungs-verhaeltnis.87048/"
   - title: "GameStar: Gaming-PC selbst zusammenstellen, Stand November 2026"
     url: "https://www.gamestar.de/artikel/der-beste-gaming-pc-selbstbau-zusammenstellung-konfiguration-2026,1955515.html"
   - title: "Caseking: Preisentwicklung RTX 5000 und RX 9000"
@@ -54,7 +56,7 @@ Daraus folgen drei Dinge: ein Gehäuse mit offener Front, ein Netzteil mit echte
 
 ## Zwei Weggabelungen {#weggabelungen}
 
-**RX 9070 XT statt RTX 5070 Ti.** Eine RX 9070 XT kostete am 8. Dezember bei Caseking ab 840 €, die 5070 Ti in der Liste am 16. November bei GameStar 1.429 €. Das sind rund 590 € weniger bei gleich viel Grafikspeicher (16 GB). Ohne Raytracing liegt die XT nah dran, mit Raytracing und DLSS spricht mehr für die 5070 Ti. Das Netzteil reicht für beide.
+**RX 9070 XT statt RTX 5070 Ti.** Eine RX 9070 XT kostete am 8. Dezember bei Caseking ab 840 €, die 5070 Ti in der Liste am 16. November bei GameStar 1.429 €. Das sind rund 590 € weniger bei gleich viel Grafikspeicher (16 GB). Die 5070 Ti ist schneller, beim Raytracing liegen beide Hersteller laut ComputerBase inzwischen praktisch gleichauf. Für die 5070 Ti spricht vor allem, wenn du DLSS oder CUDA brauchst. Das Netzteil reicht für beide.
 
 **Ryzen 7 7800X3D statt 9800X3D.** 274 € statt 359 € bei GameStar, also 85 € weniger. Beide haben acht Kerne und 96 MB L3-Cache. In 4K bremst fast immer die Grafikkarte, der Unterschied ist dort klein. Die 85 € sind in einer leiseren Kartenvariante besser angelegt.
 

@@ -15,7 +15,7 @@ Die günstigste GeForce RTX 5070 kostete bei Caseking Ende Juli 564 Euro, am 8. 
 
 ## AMD im Vergleich {#amd}
 
-Die Radeon RX 9070 XT stieg von 649 auf 840 Euro, also um 29 Prozent. ComputerBase beobachtet Mitte Dezember, dass Nvidia-Karten gerade eine Pause einlegen, während AMD-Modelle zuletzt deutlich anzogen. Der Abstand schrumpft also.
+Die Radeon RX 9070 XT stieg im selben Zeitraum, also von Ende Juli bis zum 8. Dezember, von 649 auf 840 Euro und damit um 29 Prozent. ComputerBase beobachtet Mitte Dezember, dass Nvidia-Karten gerade eine Pause einlegen, während AMD-Modelle zuletzt deutlich anzogen. Der Abstand schrumpft also.
 
 ## Was das für deinen PC bedeutet {#bedeutung}
 
