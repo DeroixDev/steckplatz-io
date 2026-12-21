@@ -1,5 +1,6 @@
 ---
 title: "Spiele stürzen ab"
+published: 2026-12-20
 description: "Nur ein Spiel oder alle? Davon hängt alles ab."
 updated: 2026-12-21
 related:

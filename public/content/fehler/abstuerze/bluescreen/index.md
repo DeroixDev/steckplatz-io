@@ -1,5 +1,6 @@
 ---
 title: "Bluescreen verstehen"
+published: 2026-12-20
 description: "Stoppcodes einordnen und die Ursache eingrenzen."
 updated: 2026-12-21
 related:

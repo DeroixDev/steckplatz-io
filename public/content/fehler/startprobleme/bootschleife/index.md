@@ -1,5 +1,6 @@
 ---
 title: "Bootschleife"
+published: 2026-12-20
 description: "Der PC startet immer wieder neu."
 updated: 2026-12-21
 related:

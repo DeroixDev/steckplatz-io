@@ -1,5 +1,6 @@
 ---
 title: "PC läuft, aber kein Bild"
+published: 2026-12-19
 description: "Lüfter drehen, Monitor bleibt schwarz."
 updated: 2026-12-21
 related:

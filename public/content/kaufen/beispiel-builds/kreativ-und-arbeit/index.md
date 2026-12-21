@@ -1,5 +1,7 @@
 ---
 title: "Build: Kreativ-Workstation"
+published: 2026-12-20
+pruefen_bis: 2026-12-28
 description: "Für Videoschnitt, 3D, Foto und Softwareentwicklung."
 updated: 2026-12-21
 related:

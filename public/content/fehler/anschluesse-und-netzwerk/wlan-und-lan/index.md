@@ -1,5 +1,6 @@
 ---
 title: "WLAN oder LAN langsam"
+published: 2026-12-20
 description: "Antennen, Treiber, Kabelkategorie und Router."
 updated: 2026-12-21
 related:

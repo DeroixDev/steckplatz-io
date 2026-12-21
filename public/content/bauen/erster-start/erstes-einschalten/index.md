@@ -1,5 +1,6 @@
 ---
 title: "Das erste Einschalten"
+published: 2026-12-19
 description: "Checkliste vor dem Knopfdruck und was danach normal ist."
 updated: 2026-12-21
 related:

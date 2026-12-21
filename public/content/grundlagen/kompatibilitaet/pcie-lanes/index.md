@@ -1,5 +1,6 @@
 ---
 title: "PCIe: Generationen und Lanes"
+published: 2026-12-20
 description: "Wann x8 statt x16 egal ist und wann ein Slot andere abschaltet."
 updated: 2026-12-21
 related:

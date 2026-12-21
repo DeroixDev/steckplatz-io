@@ -1,5 +1,6 @@
 ---
 title: "CPU-Kühler und Wärmeleitpaste"
+published: 2026-12-19
 description: "Halterung, Paste und gleichmäßiger Anpressdruck."
 updated: 2026-12-21
 related:

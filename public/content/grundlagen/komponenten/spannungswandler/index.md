@@ -1,5 +1,6 @@
 ---
 title: "Spannungswandler auf dem Mainboard"
+published: 2026-12-21
 description: "Phasen, Leistungsstufen und Kühlung: was die Angaben zur Stromversorgung der CPU wirklich bedeuten."
 updated: 2026-12-21
 related:

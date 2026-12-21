@@ -1,5 +1,6 @@
 ---
 title: "Netzteil"
+published: 2026-12-20
 description: "Leistung, Effizienz und Schutzschaltungen des am meisten unterschätzten Teils."
 updated: 2026-12-21
 related:

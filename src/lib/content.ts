@@ -27,10 +27,14 @@ export const readMarkdown = (slug: string) => {
   const file = path.join(ROOT, slug, "index.md")
   const source = fs.readFileSync(file, "utf-8")
   const { data, content } = matter(source)
+  const published = toIsoDate(data.published)
+  const updated = toIsoDate(data.updated)
   const frontmatter = {
     ...data,
-    published: toIsoDate(data.published),
-    updated: toIsoDate(data.updated),
+    published,
+    // Geändert kann ein Artikel erst nach seiner ersten Fassung sein
+    updated: published && updated && updated < published ? published : updated,
+    pruefen_bis: toIsoDate(data.pruefen_bis),
   } as Frontmatter
   return {
     source,

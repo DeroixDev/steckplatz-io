@@ -1,5 +1,6 @@
 ---
 title: "PC friert ein"
+published: 2026-12-20
 description: "Alles steht, nur der Reset hilft."
 updated: 2026-12-21
 related:

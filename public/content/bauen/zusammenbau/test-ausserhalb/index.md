@@ -1,5 +1,6 @@
 ---
 title: "Testlauf außerhalb des Gehäuses"
+published: 2026-12-19
 description: "Fehler finden, bevor alles verschraubt ist."
 updated: 2026-12-21
 related:

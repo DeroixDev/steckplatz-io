@@ -1,5 +1,6 @@
 ---
 title: "So arbeiten die Teile zusammen"
+published: 2026-12-20
 description: "Der Weg der Daten von der SSD über RAM und CPU bis zum Bild."
 updated: 2026-12-21
 related:

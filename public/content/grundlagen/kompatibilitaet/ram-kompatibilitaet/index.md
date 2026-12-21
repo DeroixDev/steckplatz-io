@@ -1,5 +1,6 @@
 ---
 title: "RAM-Kompatibilität, XMP und EXPO"
+published: 2026-12-20
 description: "DDR-Generation, QVL und Speicherprofile ohne Rätselraten."
 updated: 2026-12-21
 related:

@@ -10,7 +10,7 @@
  *   localhost, github.io und ohne Adresse (Vorschau)
  * - `related` und Links im Text, die auf keine Seite oder keinen Anker zeigen
  *   (braucht den Ordner out/, also erst bauen)
- * - `updated` in der Zukunft
+ * - `updated` in der Zukunft oder vor `published`, `pruefen_bis` kein Datum
  * - Teilelisten der Beispiel-Builds: Preis ohne Quelle, Summe auf der fertigen
  *   Seite ungleich der Addition, Teile, die im Planer einen offenen Punkt
  *   oder einen Fehler ergeben
@@ -19,6 +19,10 @@
  * - Quellen von der Sperrliste unten
  * - Wörter in Titeln und Überschriften über 18 Zeichen ohne Trennstelle
  * - Prozentangaben neben einem Preis ohne Zeitraum im selben Satz
+ * - Artikel ohne `published` (setzt `pnpm daten`), abgelaufenes `pruefen_bis`
+ * - Artikel, deren Titel, Beschreibung oder Text im Arbeitsstand oder im
+ *   letzten Commit geändert wurde, ohne dass `updated` mitgezogen ist
+ *   (braucht Git, sonst übersprungen)
  */
 import matter from "gray-matter"
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
@@ -30,6 +34,8 @@ import {
   type PlanParts,
   unknownParts,
 } from "../src/lib/planer-link"
+
+import { git, hatGit, heuteBerlin, inhalt, isoTag } from "./lib/versionen"
 
 /** Quellen ohne erkennbare Redaktion oder fachfremd, siehe Gutachten B01 */
 export const GESPERRTE_QUELLEN = [
@@ -111,7 +117,11 @@ const ZEITRAUM = new RegExp(
 const PROZENT = /\d\s?(%|Prozent)/
 const PREIS = /€|\bEuro\b|\bPreis|\bkostet|\bteurer|\bbilliger|\bgünstiger/i
 
-const heute = new Date().toISOString().slice(0, 10)
+const heute = heuteBerlin()
+/** Seiten ohne Artikeldatum */
+const OHNE_DATUM = ["impressum", "datenschutz", "ueber", "news"].map(
+  (name) => join(INHALT, name) + "/"
+)
 const links: { datei: string; zeile: number; ziel: string }[] = []
 
 type Builds = {
@@ -159,14 +169,21 @@ for (const datei of dateien(INHALT)) {
     })
 
   // Datum
-  const updated =
-    data.updated instanceof Date
-      ? data.updated.toISOString().slice(0, 10)
-      : data.updated
-        ? String(data.updated)
-        : ""
+  const updated = isoTag(data.updated)
+  const published = isoTag(data.published)
+  const pruefenBis = isoTag(data.pruefen_bis)
   if (updated && updated > heute)
     fehler.push(`${datei}: updated ${updated} liegt in der Zukunft`)
+  if (updated && published && updated < published)
+    fehler.push(`${datei}: updated ${updated} liegt vor published ${published}`)
+  if (!published && !OHNE_DATUM.some((ordner) => datei.startsWith(ordner)))
+    hinweise.push(`${datei}: published fehlt, setzt pnpm daten`)
+  if (data.pruefen_bis && !/^\d{4}-\d{2}-\d{2}$/.test(pruefenBis))
+    fehler.push(`${datei}: pruefen_bis ist kein Datum`)
+  else if (pruefenBis && pruefenBis < heute)
+    hinweise.push(
+      `${datei}: pruefen_bis ${pruefenBis} ist abgelaufen, Preise und Modelle prüfen`
+    )
 
   // Gesperrte Quellen in Kopf und Text
   for (const quelle of GESPERRTE_QUELLEN) {
@@ -240,6 +257,67 @@ for (const datei of dateien(INHALT)) {
     }
     ab++
   }
+}
+
+// ---------- Geänderte Artikel ohne neues updated
+
+/**
+ * Tag der jüngsten inhaltlichen Änderung einer Datei bis zum letzten Commit.
+ * Merges zählen nicht, sonst trügen zusammengeführte Texte das Datum des
+ * Merges statt das ihrer Änderung.
+ */
+const geaendertAm = (datei: string): string | null => {
+  const log = git(
+    "log",
+    "--no-merges",
+    "-n",
+    "20",
+    "--format=%H %as",
+    "--",
+    datei
+  )
+  for (const zeile of (log ?? "").trim().split("\n").filter(Boolean)) {
+    const [commit, tag] = zeile.split(" ")
+    const neu = git("show", `${commit}:${datei}`)
+    const alt = git("show", `${commit}^:${datei}`)
+    // Neu angelegt oder unter anderem Namen: published regelt das, nicht updated
+    if (neu === null || alt === null) return null
+    if (inhalt(neu) !== inhalt(alt)) return tag
+  }
+  return null
+}
+
+const geaenderteDateien = (...vergleich: string[]) =>
+  (
+    git("diff", "--name-only", "--diff-filter=M", ...vergleich, "--", INHALT) ??
+    ""
+  )
+    .split("\n")
+    .filter((datei) => datei.endsWith("index.md") && existsSync(datei))
+
+if (hatGit() && git("rev-parse", "--verify", "-q", "HEAD") !== null) {
+  /** Datei und Tag, ab dem ihr updated gelten muss */
+  const pflicht = new Map<string, string>()
+  if (git("rev-parse", "--verify", "-q", "HEAD~1") !== null)
+    for (const datei of geaenderteDateien("HEAD~1", "HEAD")) {
+      const tag = geaendertAm(datei)
+      if (tag) pflicht.set(datei, tag)
+    }
+  for (const datei of geaenderteDateien("HEAD")) {
+    const alt = git("show", `HEAD:${datei}`)
+    if (alt !== null && inhalt(alt) !== inhalt(readFileSync(datei, "utf8")))
+      pflicht.set(datei, heute)
+  }
+  for (const [datei, tag] of pflicht) {
+    if (OHNE_DATUM.some((ordner) => datei.startsWith(ordner))) continue
+    const updated = isoTag(matter(readFileSync(datei, "utf8")).data.updated)
+    if (updated < tag)
+      hinweise.push(
+        `${datei}: Text am ${tag} geändert, updated steht auf ${updated || "nichts"}`
+      )
+  }
+} else {
+  console.log("Kein Git, Prüfung auf nachgezogenes updated übersprungen.")
 }
 
 // ---------- Gesperrte Quellen in den Preisdaten

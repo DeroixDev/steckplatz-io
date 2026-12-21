@@ -1,5 +1,6 @@
 ---
 title: "Datenblätter richtig lesen"
+published: 2026-12-20
 description: "Welche Angaben zählen und welche nur Marketing sind."
 updated: 2026-12-21
 related:

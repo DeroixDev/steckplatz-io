@@ -1,5 +1,6 @@
 ---
 title: "Teileliste erstellen und prüfen"
+published: 2026-12-20
 description: "Von der leeren Liste zur geprüften Konfiguration."
 updated: 2026-12-21
 related:

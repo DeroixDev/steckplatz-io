@@ -1,5 +1,7 @@
 ---
 title: "Build: Office und Alltag"
+published: 2026-12-20
+pruefen_bis: 2026-12-28
 description: "Leise, sparsam und ohne eigene Grafikkarte."
 updated: 2026-12-21
 related:

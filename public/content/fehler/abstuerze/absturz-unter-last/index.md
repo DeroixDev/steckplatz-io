@@ -1,5 +1,6 @@
 ---
 title: "Abstürze unter Last"
+published: 2026-12-20
 description: "Der PC geht beim Spielen oder Rendern aus."
 updated: 2026-12-21
 related:

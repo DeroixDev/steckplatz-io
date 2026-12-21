@@ -1,5 +1,6 @@
 ---
 title: "Flaschenhals: Mythos und Realität"
+published: 2026-12-20
 description: "Warum jeder PC ein Limit hat und wann es dich stören sollte."
 updated: 2026-12-21
 related:

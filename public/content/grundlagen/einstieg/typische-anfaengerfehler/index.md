@@ -1,5 +1,6 @@
 ---
 title: "Typische Anfängerfehler"
+published: 2026-12-20
 description: "Die häufigsten Denkfehler bei Planung, Kauf und Zusammenbau."
 updated: 2026-12-21
 related:

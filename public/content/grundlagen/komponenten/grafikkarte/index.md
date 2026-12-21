@@ -1,5 +1,6 @@
 ---
 title: "Grafikkarte (GPU)"
+published: 2026-12-20
 description: "Was die GPU berechnet und welche Werte ihre Leistung bestimmen."
 updated: 2026-12-21
 related:

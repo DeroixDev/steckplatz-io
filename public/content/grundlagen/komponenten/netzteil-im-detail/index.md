@@ -1,5 +1,6 @@
 ---
 title: "Netzteil im Detail"
+published: 2026-12-21
 description: "Schutzschaltungen, Lastspitzen, ATX 3.1 und was Tests messen, das die Packung nicht sagt."
 updated: 2026-12-21
 related:

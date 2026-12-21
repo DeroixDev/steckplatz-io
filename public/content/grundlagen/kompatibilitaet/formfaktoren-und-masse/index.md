@@ -1,5 +1,6 @@
 ---
 title: "Formfaktoren und Einbaumaße"
+published: 2026-12-20
 description: "ATX, Micro-ATX, Mini-ITX und die drei Maße, die fast jeder vergisst."
 updated: 2026-12-21
 related:
@@ -25,7 +26,7 @@ An diesen Maßen scheitern die meisten Builds. Trag deine Werte in den [PC-Plane
 | Kartendicke | 2 bis 3,5 Slots | Ein Slot sind rund 20 mm. Die Karte verdeckt den Slot darunter |
 | Kartenhöhe | 110 bis 150 mm | Stecker und Kabelbogen brauchen bis zur Scheibe noch Platz |
 | Kühlerhöhe | 45 bis 168 mm | Vorderer Lüfter kann auf hohem RAM sitzen und höher rücken |
-| Netzteillänge | 140 bis 180 mm | Kabel brauchen dahinter noch einmal gut 5 cm |
+| Netzteillänge | 140 bis 180 mm | Dahinter brauchen die Kabel noch Platz, bei nicht modularen Netzteilen mehr |
 
 Im vorhandenen Gehäuse misst du die Kühlerhöhe von der Oberfläche des Prozessors bis zum Seitenteil. Die Kartenlänge misst du vom Slotblech bis zum ersten Hindernis vorn, also Lüfter, Radiator oder Laufwerkskäfig.
 

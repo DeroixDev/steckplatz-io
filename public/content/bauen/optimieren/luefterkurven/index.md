@@ -1,5 +1,6 @@
 ---
 title: "Lüfterkurven einstellen"
+published: 2026-12-20
 description: "Leise im Alltag, kühl unter Last."
 updated: 2026-12-21
 related:
@@ -34,7 +35,7 @@ Bevor die Kurve etwas bewirkt, muss das Board wissen, wie es den Lüfter überha
 | --- | --- | --- |
 | Stecker | 4 Pin | 3 Pin |
 | Regelung | Ein Steuersignal auf dem vierten Pin | Weniger Spannung |
-| Bereich | sehr langsam bis voll, manche bleiben bei 0 % stehen | ab etwa 40 Prozent, darunter bleibt er stehen |
+| Bereich | sehr langsam bis voll, manche bleiben bei 0 % stehen | nur ein Teil des Bereichs, darunter bleibt er stehen |
 
 Bei PWM bekommt der Lüfter ein schnelles Rechtecksignal, nach Noctuas Spezifikation 25.000 Takte pro Sekunde. Je größer der Anteil, in dem das Signal eingeschaltet ist, desto schneller dreht er, und zwar ziemlich linear. Fehlt das Signal, läuft ein PWM-Lüfter mit voller Drehzahl. Ein 3-Pin-Lüfter hat dagegen keinen Eingang für das Signal und wird nur über die Spannung gebremst.
 

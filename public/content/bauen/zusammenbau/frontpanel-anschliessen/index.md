@@ -1,5 +1,6 @@
 ---
 title: "Frontpanel anschließen"
+published: 2026-12-19
 description: "Power, Reset, LEDs, USB und Audio ohne Handbuchfrust."
 updated: 2026-12-21
 related:

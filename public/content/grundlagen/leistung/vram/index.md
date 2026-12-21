@@ -1,5 +1,6 @@
 ---
 title: "Wie viel VRAM ist genug?"
+published: 2026-12-20
 description: "Woran du zu wenig Grafikspeicher erkennst."
 updated: 2026-12-21
 related:

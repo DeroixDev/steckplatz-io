@@ -1,5 +1,6 @@
 ---
 title: "Monitor läuft nur mit 60 Hz"
+published: 2026-12-20
 description: "Kabel, Anschluss und Windows-Einstellung."
 updated: 2026-12-21
 related:
@@ -7,6 +8,8 @@ related:
   - /grundlagen/kompatibilitaet/stecker-und-anschluesse/
   - /grundlagen/leistung/fps-und-frametimes/
 sources:
+  - title: "VESA: DisplayPort 2.1, Kabel DP40 und DP80"
+    url: "https://www.displayport.org/pr/vesa-releases-displayport-2-1-specification/"
   - title: "Microsoft: Bildwiederholfrequenz in Windows ändern"
     url: "https://support.microsoft.com/de-DE/Windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows"
 ---
@@ -41,7 +44,7 @@ Die Versionsnummer auf der Verpackung hilft wenig. Achte auf diese Bezeichnungen
 | 4K mit 120 bis 144 Hz | HDMI 2.1 | Ultra High Speed |
 | 4K mit 240 Hz | DisplayPort 2.1 | DP80 |
 
-Für hohe Bildraten sollten DisplayPort-Kabel kurz sein, höchstens etwa zwei Meter. Wird das Bild zwischendurch kurz schwarz, ist das Kabel der erste Verdächtige.
+Für hohe Bildraten zählt ein zertifiziertes Kabel. Seit DisplayPort 2.1 hält ein DP40-Kabel laut VESA auch über zwei Meter sein volles Tempo, ein DP80-Kabel über einen Meter. Längere oder namenlose Kabel sind bei hohen Bildraten oft der Engpass. Wird das Bild zwischendurch kurz schwarz, ist das Kabel der erste Verdächtige.
 
 ## Adapter vermeiden {#adapter-vermeiden}
 

@@ -1,5 +1,6 @@
 ---
 title: "FPS und Frametimes"
+published: 2026-12-20
 description: "Warum 100 FPS ruckeln können und was die 1%-Lows verraten."
 updated: 2026-12-21
 related:

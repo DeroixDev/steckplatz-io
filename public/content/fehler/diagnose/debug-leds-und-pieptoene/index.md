@@ -1,5 +1,6 @@
 ---
 title: "Debug-LEDs, Codes und Pieptöne"
+published: 2026-12-20
 description: "Was dir das Mainboard vor dem ersten Bild sagt."
 updated: 2026-12-21
 related:

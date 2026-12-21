@@ -1,5 +1,6 @@
 ---
 title: "Treiber und Updates"
+published: 2026-12-20
 description: "Welche Treiber nötig sind und woher du sie bekommst."
 updated: 2026-12-21
 related:

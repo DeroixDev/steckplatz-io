@@ -1,5 +1,6 @@
 ---
 title: "Echte Deals und falsche Rabatte"
+published: 2026-12-20
 description: "Streichpreise prüfen und Aktionsdruck ignorieren."
 updated: 2026-12-21
 related:

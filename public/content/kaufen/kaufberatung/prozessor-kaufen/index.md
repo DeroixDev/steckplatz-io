@@ -1,5 +1,6 @@
 ---
 title: "Prozessor kaufen"
+published: 2026-12-20
 description: "Die passende CPU für Gaming, Arbeit und Mischbetrieb finden."
 updated: 2026-12-21
 related:

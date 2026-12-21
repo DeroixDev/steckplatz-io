@@ -1,5 +1,6 @@
 ---
 title: "Protokolle auswerten"
+published: 2026-12-20
 description: "Ereignisanzeige, WHEA-Fehler und Absturzabbilder lesen."
 updated: 2026-12-21
 related:

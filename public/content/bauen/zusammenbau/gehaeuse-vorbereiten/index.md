@@ -1,5 +1,6 @@
 ---
 title: "Gehäuse vorbereiten"
+published: 2026-12-19
 description: "Abstandshalter, Anschlussblende und Lüfterposition."
 updated: 2026-12-21
 related:

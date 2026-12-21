@@ -1,5 +1,6 @@
 ---
 title: "Selbst bauen oder fertig kaufen?"
+published: 2026-12-20
 description: "Kosten, Aufwand, Garantie und Aufrüstbarkeit im ehrlichen Vergleich."
 updated: 2026-12-21
 related:

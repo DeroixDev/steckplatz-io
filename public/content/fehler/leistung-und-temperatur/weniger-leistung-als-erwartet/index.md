@@ -1,5 +1,6 @@
 ---
 title: "Weniger Leistung als erwartet"
+published: 2026-12-20
 description: "Speicherprofil, Anbindung und Energieplan prüfen."
 updated: 2026-12-21
 related:

@@ -1,5 +1,6 @@
 ---
 title: "Sockel und Chipsatz"
+published: 2026-12-20
 description: "Welche CPU auf welches Mainboard passt und wann ein BIOS-Update nötig ist."
 updated: 2026-12-21
 related:

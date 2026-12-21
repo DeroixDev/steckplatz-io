@@ -1,5 +1,6 @@
 ---
 title: "BIOS aktualisieren"
+published: 2026-12-20
 description: "Wann ein Update sinnvoll ist und wie es sicher läuft."
 updated: 2026-12-21
 related:
@@ -7,6 +8,8 @@ related:
   - /grundlagen/kompatibilitaet/sockel-und-chipsatz/
   - /bauen/erster-start/bios-grundeinstellungen/
 sources:
+  - title: "AORUS: BIOS aktualisieren mit Q-Flash und Q-Flash Plus"
+    url: "https://global.aorus.com/blog/How-to-Update-Your-BIOS-Part-2.php"
   - title: "ASUS: So nutzt du USB BIOS FlashBack"
     url: "https://www.asus.com/us/support/FAQ/1038568"
   - title: "Microsoft: BitLocker-Wiederherstellungsschlüssel finden"

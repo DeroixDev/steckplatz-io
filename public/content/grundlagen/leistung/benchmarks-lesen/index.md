@@ -1,5 +1,6 @@
 ---
 title: "Benchmarks richtig lesen"
+published: 2026-12-20
 description: "Testaufbau, Szene und Einstellungen verstehen statt Balken vergleichen."
 updated: 2026-12-21
 related:

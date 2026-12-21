@@ -1,5 +1,6 @@
 ---
 title: "Aufrüstbar planen"
+published: 2026-12-20
 description: "Welche Reserven sich lohnen und welche verschenktes Geld sind."
 updated: 2026-12-21
 related:
@@ -33,7 +34,7 @@ Das spricht für AM5, wenn du vorhast, die CPU irgendwann zu tauschen. Viele tun
 
 ## Netzteilreserve {#netzteilreserve}
 
-Nimm das Netzteil eine Stufe größer, als du heute brauchst: 750 statt 650 Watt. Der Aufpreis liegt oft unter 20 Euro, und das Gerät überlebt zwei bis drei Grafikkarten. Zwei Stufen größer bringt nichts mehr. Achte auf einen eigenen <GlossaryTooltip termKey="12v-2x6">12V-2x6</GlossaryTooltip>-Anschluss, den brauchen immer mehr Karten.
+Nimm das Netzteil eine Stufe größer, als du heute brauchst: 750 statt 650 Watt. Innerhalb derselben Serie ist der Aufpreis meist klein, schau im Preisvergleich nach. Dafür reicht das Gerät auch noch für die nächste Grafikkarte. Zwei Stufen größer bringt nichts mehr. Achte auf einen eigenen <GlossaryTooltip termKey="12v-2x6">12V-2x6</GlossaryTooltip>-Anschluss, den brauchen immer mehr Karten.
 
 ## Freie Steckplätze {#freie-steckplaetze}
 

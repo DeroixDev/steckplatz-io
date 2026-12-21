@@ -1,5 +1,6 @@
 ---
 title: "Frametimes selbst messen und auswerten"
+published: 2026-12-21
 description: "Werkzeuge, saubere Messläufe und was 1%-Lows wirklich bedeuten."
 updated: 2026-12-21
 related:

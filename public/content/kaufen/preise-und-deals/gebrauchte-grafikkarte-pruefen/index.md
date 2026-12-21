@@ -1,5 +1,6 @@
 ---
 title: "Gebrauchte Grafikkarte prüfen"
+published: 2026-12-21
 description: "Die Prüfliste für Abholung, Versand und die ersten Tage danach."
 updated: 2026-12-21
 related:
