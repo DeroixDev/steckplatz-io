@@ -158,7 +158,11 @@ const QuizWidget = ({ id, standalone = true, onDone }: QuizWidgetProps) => {
         <div className="space-y-6">
           <p role="status" className="text-center font-bold text-primary">
             {isChecked ? (
-              <span className={isCorrect ? "text-success" : "text-error"}>
+              <span
+                className={
+                  isCorrect ? "text-success" : "text-error dark:text-red-300"
+                }
+              >
                 {isCorrect ? "Richtig" : "Leider falsch"}
               </span>
             ) : (
