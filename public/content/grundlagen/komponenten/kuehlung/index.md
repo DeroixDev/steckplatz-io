@@ -6,9 +6,12 @@ related:
   - /kaufen/kaufberatung/kuehler-kaufen/
   - /bauen/optimieren/luefterkurven/
   - /fehler/leistung-und-temperatur/pc-zu-heiss/
+sources:
+  - title: "Arctic: Datenblatt Liquid Freezer III 240"
+    url: "https://www.arctic.de/media/a1/82/1e/1708429821/Spec_Sheet_Liquid_Freezer_III_240_Black_DE.pdf"
 ---
 
-Jedes Watt, das dein PC aus der Steckdose zieht, wird zu Wärme. Ein Gaming-PC mit 450 Watt heizt wie ein kleiner Heizlüfter auf halber Stufe. Kühlung heißt deshalb nicht, Kälte zu erzeugen, sondern diese Wärme schnell genug wegzutragen. Sie hat dafür einen weiten Weg vor sich.
+Jedes Watt, das dein PC aus der Steckdose zieht, wird zu Wärme. Zieht ein Gaming-PC unter Last 450 Watt, gibt er ziemlich genau diese 450 Watt als Wärme an dein Zimmer ab. Kühlung heißt deshalb nicht, Kälte zu erzeugen, sondern diese Wärme schnell genug wegzutragen. Sie hat dafür einen weiten Weg vor sich.
 
 ## Der Weg der Wärme {#der-weg-der-waerme}
 
@@ -44,7 +47,7 @@ Eine <GlossaryTooltip termKey="aio">AiO</GlossaryTooltip> kühlt nicht besser, w
 | | Turmkühler | AiO |
 | --- | --- | --- |
 | Verschleißteile | Lüfter | Lüfter und Pumpe |
-| Lebensdauer | sehr lang, Lüfter tauschbar | meist 5 bis 7 Jahre |
+| Garantie | Kühlkörper hält, Lüfter tauschbar | bei Arctic 6 Jahre, Pumpe nicht tauschbar |
 | Platz | hoch, kann RAM überragen | am Radiatorplatz |
 | Geräusch im Leerlauf | fast unhörbar | Pumpe manchmal hörbar |
 

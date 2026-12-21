@@ -11,6 +11,8 @@ sources:
     url: "https://gamersnexus.net/index%2Ephp/gpus/nvidia-rtx-5090-pcie-50-vs-40-vs-30-x16-scaling-benchmarks"
   - title: "Intel: Core Ultra 200S und Chipsätze der 800er-Serie, Übersicht"
     url: "https://cdrdv2-public.intel.com/874110/intel-core-ultra-200s-series-processors-800-series-chipset-brief-public.pdf"
+  - title: "AMD: Sockel AM5, Kurzübersicht der Chipsätze"
+    url: "https://www.amd.com/content/dam/amd/en/documents/partner-hub/ryzen/amd-socket-am5-quick-reference-guide.pdf"
 ---
 
 Eine neue Grafikkarte liefert rund ein Fünftel weniger FPS als in Tests. Treiber, Temperaturen und CPU sind unauffällig. Die Karte steckt im unteren langen Slot, weil sie dort besser zum Gehäusefenster passt. Der Slot sieht genauso aus wie der obere. Elektrisch ist er etwas ganz anderes.

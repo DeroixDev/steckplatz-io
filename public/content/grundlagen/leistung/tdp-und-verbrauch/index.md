@@ -15,6 +15,8 @@ sources:
     url: "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html"
   - title: "AMD: Ryzen Master, Begriffe PPT, TDC und EDC"
     url: "https://docs.amd.com/r/en-US/68886-ryzen-master-user-guide/CPU"
+  - title: "AnandTech: AMD korrigiert AM5-Angaben, PPT ist 1,35-mal TDP"
+    url: "https://www.anandtech.com/show/17418"
 ---
 
 Ein Ryzen mit 120 W TDP darf bis zu 162 W ziehen. Ein Core Ultra 9 285K, bei dem Intel 125 W Basisleistung angibt, laut demselben Datenblatt bis zu 250 W. Die erste Zahl auf dem Datenblatt ist also selten die, nach der du Kühler und Netzteil aussuchst. Welche es stattdessen ist, und was davon am Ende auf der Stromrechnung landet, klärt dieser Artikel.
