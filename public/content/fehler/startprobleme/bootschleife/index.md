@@ -9,95 +9,92 @@ related:
 sources:
   - title: "Microsoft: Technische Referenz zur Windows-Wiederherstellungsumgebung"
     url: "https://learn.microsoft.com/en-au/windows-hardware/manufacture/desktop/windows-recovery-environment--windows-re--technical-reference?view=windows-11"
+  - title: "Microsoft: Befehlszeilenoptionen von BCDBoot"
+    url: "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bcdboot-command-line-options-techref-di?view=windows-11"
+  - title: "Microsoft: BitLocker-Wiederherstellungsschlüssel finden"
+    url: "https://support.microsoft.com/de-de/windows/suchen-des-bitlocker-wiederherstellungsschl%C3%BCssels-6b71ad27-0b89-ea08-f143-056f5ab347d6"
 ---
 
-Der PC geht an, läuft ein paar Sekunden oder bis zum Windows-Logo und startet von vorn. Alles hängt davon ab, **wie weit** er kommt.
+Die Lüfter drehen hoch, die Beleuchtung geht an, und nach ein paar Sekunden ist alles wieder aus, nur um von vorn zu beginnen. Oder der PC zeigt das Logo des Boards, manchmal sogar das von Windows, und startet dann neu. Von außen sieht beides gleich aus. Für die Suche sind es verschiedene Fehler, und alles hängt davon ab, **wie weit** er kommt.
 
-<Facts items={[
-["Häufigste Ursache", "Speicherprofil", "bei selbst gebauten PCs"],
-["Erster Schritt", "BIOS zurücksetzen", "kostenlos und umkehrbar"],
-["Normal", "1 bis 3 Neustarts", "nach Umbau oder Update"],
-["Daten", "Meist unberührt", "trotzdem zuerst sichern"]
+Schau dir deshalb zwei, drei Durchläufe in Ruhe an, ohne einzugreifen. Ein bis drei Neustarts direkt nach einem Umbau oder BIOS-Update sind normal: Das Board probiert dabei Speichereinstellungen durch und meldet sich danach mit einem Bild.
+
+## Er geht nach ein, zwei Sekunden wieder aus {#sofort-aus}
+
+Noch bevor eine LED wechselt, ist er aus, und gleich wieder an. Das ist keine Bootschleife im eigentlichen Sinn, sondern das Netzteil, das zum Schutz abschaltet. Meist steckt ein Kurzschluss dahinter: eine lose Schraube, ein überzähliger Abstandshalter, ein schlecht sitzender Stromstecker. Wie du ihn findest, steht unter [Lüfter zucken kurz](/fehler/startprobleme/pc-geht-nicht-an/#kurzschluss-suchen).
+
+## Er kommt nie bis zum Bild {#vor-oder-nach-dem-bios}
+
+Der Bildschirm bleibt bei jedem Durchlauf schwarz. Dann scheitert das Board an seinem eigenen Selbsttest, und fast immer geht es um den Arbeitsspeicher.
+
+**Erst warten.** Hast du gerade gebaut, Speicher getauscht oder das BIOS aktualisiert, misst das Board den Speicher aus. Das kann bei DDR5 mehrere Minuten dauern und mit Neustarts dazwischen ablaufen. Wer in dieser Zeit ausschaltet, schickt es zurück an den Anfang. Gib ihm zehn Minuten.
+
+**Dann das Speicherprofil.** Das häufigste Problem bei selbst gebauten PCs: Das Profil aus <GlossaryTooltip termKey="expo-xmp">XMP oder EXPO</GlossaryTooltip> ist für diese Kombination aus Prozessor, Board und Riegeln zu schnell. Begann die Schleife nach dem Einschalten des Profils oder nach einem BIOS-Update, ist es fast sicher.
+
+<Flow title="Speicherprofil abschalten" steps={[
+["Ins BIOS gehen", "Beim Einschalten mehrfach Entf oder F2 drücken. Gelingt das nicht, weil er vorher neu startet: BIOS von außen zurücksetzen, siehe unten."],
+["Profil auf Auto oder Disabled", "Speichern und starten."],
+["Läuft er jetzt?", "Dann war es das Profil. BIOS aktualisieren und das Profil noch einmal versuchen, sonst eine Stufe langsamer einstellen."],
+["Läuft er nicht?", "Undervolting und Übertaktung ebenfalls zurücksetzen und mit einem einzelnen Riegel im zweiten Slot von der CPU aus testen."]
 ]} />
 
-## Vor oder nach dem BIOS? {#vor-oder-nach-dem-bios}
+Welche Geschwindigkeiten mit zwei oder vier Riegeln realistisch sind, erklärt [RAM-Kompatibilität, XMP und EXPO](/grundlagen/kompatibilitaet/ram-kompatibilitaet/).
 
-<Decide question="Was siehst du, bevor er neu startet?" options={[
-["Gar nichts, Bildschirm bleibt schwarz", "Hardware oder Speicher", "Nach einem Umbau erst zehn Minuten warten, das kann Memory Training sein. Danach RAM, CPU-Strom und Kühler prüfen.", "/fehler/diagnose/debug-leds-und-pieptoene/", "Status-LEDs lesen"],
-["Logo des Mainboards, dann Neustart", "Einstellung oder Laufwerk", "Ins BIOS gehen. Bleibt er dort minutenlang stabil, ist die Hardware wahrscheinlich in Ordnung."],
-["Windows-Logo oder Bluescreen", "Windows oder Treiber", "Nach zwei fehlgeschlagenen Starts in Folge erscheint die Reparaturumgebung von selbst."],
-["Er geht nach wenigen Sekunden aus und wieder an", "Kurzschluss oder Schutzschaltung", "Alles abziehen, was nicht nötig ist, und auf lose Schrauben unter dem Board achten.", "/fehler/startprobleme/pc-geht-nicht-an/#kurzschluss-suchen", "Kurzschluss suchen"]
-]} />
+### BIOS zurücksetzen, wenn du nicht hineinkommst {#bios-reset}
 
-Ein **bis drei Neustarts direkt nach einem Umbau** sind normal. Das Board probiert dabei Speichereinstellungen durch.
+Es gibt drei Wege, je nach Board. Bei allen ist zuerst das Netzteil aus.
 
-<Causes items={[
-["Speicherprofil zu scharf", "oft", "Die Schleife begann nach dem Aktivieren von XMP oder EXPO oder nach einem BIOS-Update.", "BIOS zurücksetzen. Danach das Profil mit einer Stufe weniger Takt probieren."],
-["Speichertraining wird unterbrochen", "oft", "Der PC wird nach kurzer Zeit von Hand ausgeschaltet, weil kein Bild kommt.", "Fünf Minuten laufen lassen, ohne einzugreifen."],
-["Fehlerhaftes Windows-Update oder Treiber", "manchmal", "Das Windows-Logo erscheint, dann Neustart. Vorher wurde etwas installiert.", "Über die Reparaturumgebung das letzte Update deinstallieren."],
-["Startbereich beschädigt", "manchmal", "Meldung wie „Kein Startgerät“ oder direkt zurück ins BIOS.", "Starthilfe ausführen, Startreihenfolge prüfen."],
-["Netzteil oder Kurzschluss", "selten", "Der PC geht nach ein bis zwei Sekunden wieder aus, noch bevor eine LED wechselt.", "Minimalsystem außerhalb des Gehäuses aufbauen."]
-]} />
+1. **Taster an der Rückseite.** Viele Boards haben zwischen den Anschlüssen einen kleinen Knopf mit der Aufschrift CLR CMOS. Fünf Sekunden drücken.
+2. **Zwei Stifte auf dem Board.** Sie sind mit CLR_CMOS, JBAT oder CLRTC beschriftet. Beide für zehn Sekunden mit einem Schraubendreher verbinden.
+3. **Batterie herausnehmen.** Die flache Knopfzelle für einige Minuten entfernen und wieder einsetzen.
 
-## Speicherprofil abschalten {#speicherprofil-abschalten}
+Danach stehen alle Einstellungen auf Werk. Datum, Profil und Lüfterkurven musst du neu setzen, und der erste Start dauert wieder länger. Daten und Windows bleiben unberührt.
 
-Der häufigste Grund bei selbst gebauten PCs. Das Profil aus <GlossaryTooltip termKey="expo-xmp">XMP oder EXPO</GlossaryTooltip> ist für diese Kombination zu schnell.
+Bleibt die Schleife trotz zurückgesetztem BIOS, zeigen die Status-LEDs am Board, wo der Start hängt: [Debug-LEDs, Codes und Pieptöne](/fehler/diagnose/debug-leds-und-pieptoene/).
 
-<Flow steps={[
-["Ins BIOS gehen", "Beim Einschalten mehrfach Entf oder F2 drücken."],
-["Kommst du nicht hinein, BIOS zurücksetzen", "PC vom Strom trennen, die CLR_CMOS-Kontakte kurz überbrücken oder die Batterie für fünf Minuten herausnehmen."],
-["Profil auf 'Auto' oder 'Disabled'", "Speichern und starten."],
-["Läuft er jetzt?", "BIOS aktualisieren und das Profil noch einmal versuchen, sonst eine Stufe langsamer einstellen."]
-]} />
+## Er kommt bis zum Logo des Boards {#bis-zum-logo}
 
-Hat sich nichts geändert, setz auch Undervolting und Übertaktung zurück und teste mit einem einzelnen Riegel im zweiten Slot von der CPU aus.
+Das Board hat seinen Teil geschafft und gibt beim Übergang zum Laufwerk auf. Geh ins BIOS und lass den PC dort ein paar Minuten stehen.
 
-### BIOS zurücksetzen, wenn kein Bild kommt {#bios-reset}
+- **Bleibt er im BIOS stabil**, ist die Hardware wahrscheinlich in Ordnung. Sieh nach, ob die SSD mit Windows in der Liste der Laufwerke steht und an erster Stelle der Startreihenfolge. Fehlt sie, geht es weiter bei [SSD wird nicht erkannt](/fehler/startprobleme/laufwerk-nicht-erkannt/).
+- **Startet er auch im BIOS neu**, ist es kein Laufwerksproblem. Dann gilt alles aus dem Abschnitt davor, vom Speicherprofil bis zum einzelnen Riegel.
+- **Hängt vorn ein USB-Stick oder eine externe Platte?** Abziehen. Manche Boards versuchen, davon zu starten.
 
-Kommst du nicht mehr ins BIOS, setzt du es von außen zurück. Es gibt drei Wege, je nach Board.
+## Er kommt bis Windows {#windows-reparieren}
 
-1. **Taster an der Rückseite.** Viele Boards haben zwischen den Anschlüssen einen kleinen Knopf mit der Aufschrift CLR CMOS. PC aus, Knopf fünf Sekunden drücken.
-2. **Zwei Stifte auf dem Board.** Sie sind mit JBAT oder CLRTC beschriftet. Netzteil auf 0, dann beide Stifte für zehn Sekunden mit einem Schraubendreher verbinden.
-3. **Batterie herausnehmen.** Netzteil auf 0, die flache Knopfzelle für eine Minute entfernen, wieder einsetzen.
+Das Windows-Logo erscheint, dreht sich, und dann beginnt alles neu, manchmal mit einem kurzen Bluescreen dazwischen. Die Hardware ist meist in Ordnung. Ein Update, ein Treiber oder ein beschädigter Startbereich hängen.
 
-Danach stehen alle Einstellungen auf Werk. Datum, Profil und Lüfterkurven musst du neu setzen.
-
-## Windows reparieren {#windows-reparieren}
-
-Erscheint der blaue Bildschirm mit "Automatische Reparatur", geh über "Erweiterte Optionen" und "Problembehandlung" weiter:
+Nach zwei fehlgeschlagenen Starts in Folge öffnet Windows von selbst die Wiederherstellungsumgebung, einen blauen Bildschirm mit „Automatische Reparatur“. Geh dort über „Erweiterte Optionen“ und „Problembehandlung“ weiter und probier die Punkte in dieser Reihenfolge:
 
 1. **Starthilfe** einmal laufen lassen.
-2. **Update deinstallieren**, wenn das Problem nach einem Update begann.
-3. **Systemwiederherstellung** auf einen Punkt davor.
-4. **Abgesicherter Modus** über Starteinstellungen. Startet er so, liegt es an einem Treiber oder Programm.
-5. **Eingabeaufforderung** für diese Befehle:
+2. **Updates deinstallieren**, wenn das Problem nach einem Update begann.
+3. **Systemwiederherstellung** auf einen Punkt vor dem Problem.
+4. **Abgesicherter Modus** über die Starteinstellungen. Startet Windows so, liegt es an einem Treiber oder Programm. Entferne dort, was zuletzt dazukam.
+5. **Eingabeaufforderung** für die Befehle unten.
 
 ```text
 chkdsk C: /f
 sfc /scannow /offbootdir=C:\ /offwindir=C:\Windows
-bootrec /fixmbr
-bootrec /rebuildbcd
+bcdboot C:\Windows
 ```
 
-Der Laufwerksbuchstabe kann in dieser Umgebung anders sein. Mit `dir C:` siehst du, ob der Ordner Windows dort liegt.
+Der erste Befehl prüft das Dateisystem, der zweite die Systemdateien, der dritte schreibt die Startdateien aus dem Windows-Ordner neu. Der Laufwerksbuchstabe kann in der Wiederherstellungsumgebung ein anderer sein als im laufenden Windows. Mit `dir C:\` siehst du, ob der Ordner Windows dort liegt, sonst probier D: oder E:.
+
+Gibt es dabei Lesefehler oder meldet die SSD Probleme, hör auf zu reparieren und sichere zuerst die Daten: [Daten retten](/fehler/reparatur/daten-retten/).
 
 <Alert variant="warning">
 <AlertContent>
 <AlertTitle>Fragt er nach einem BitLocker-Schlüssel?</AlertTitle>
 
-Der 48-stellige Schlüssel liegt meist in deinem Microsoft-Konto unter "Geräte". Ohne ihn kommst du nicht an die Daten.
+Das ist kein Defekt. Der 48-stellige Schlüssel liegt meist in deinem Microsoft-Konto, abrufbar unter aka.ms/myrecoverykey. Bei einem Firmen- oder Schulkonto liegt er dort. Andere Orte sind ein Ausdruck oder ein USB-Stick, auf dem du ihn beim Einschalten gespeichert hast. Ohne Schlüssel kommst du nicht an die Daten.
 
 </AlertContent>
 </Alert>
 
-<Checklist id="bootschleife" title="In dieser Reihenfolge" items={["Zehn Minuten gewartet", "Alle USB-Geräte außer Tastatur abgezogen", "BIOS auf Werkseinstellung", "Ein Riegel, zweiter Slot", "Stromstecker von CPU und Karte geprüft", "Startreihenfolge im BIOS geprüft", "Starthilfe ausgeführt"]} />
+### Windows startet, läuft kurz und beginnt von vorn {#kurz-nach-dem-start}
 
-Hilft nichts davon, baust du den PC auf das Nötigste zurück: [Minimalsystem aufbauen](/fehler/diagnose/minimalsystem/). Ist das Laufwerk im BIOS verschwunden, geht es weiter bei [SSD wird nicht erkannt](/fehler/startprobleme/laufwerk-nicht-erkannt/).
+Kommst du bis zum Desktop, und nach ein, zwei Minuten startet der PC neu, steckt fast immer ein Bluescreen dahinter, den du nicht siehst, weil Windows sofort neu startet. Schalte den automatischen Neustart ab, wie unter [Bluescreen verstehen](/fehler/abstuerze/bluescreen/#stoppcode-notieren) beschrieben. Beim nächsten Mal bleibt der Stoppcode stehen, und die Suche hat eine Richtung. Kommst du dafür nicht lange genug in Windows, geh über den abgesicherten Modus.
 
-## Häufige Fragen {#haeufige-fragen}
+Auch das zählt Windows übrigens mit: Zwei unerwartete Abschaltungen oder Neustarts innerhalb von zwei Minuten nach dem Start in Folge öffnen ebenfalls die Wiederherstellungsumgebung.
 
-<Faq items={[
-["Geht beim Zurücksetzen des BIOS etwas kaputt?", "Nein. Es werden nur Einstellungen gelöscht. Deine Daten und Windows bleiben unberührt."],
-["Der PC startet nach dem Zurücksetzen, aber Windows nicht mehr.", "Prüf im BIOS, ob die richtige SSD an erster Stelle der Startreihenfolge steht. Hattest du vorher besondere Speichereinstellungen für Laufwerke, müssen sie wieder gesetzt werden."],
-["Wie komme ich an meine Daten, wenn nichts hilft?", "SSD ausbauen und in einem anderen PC oder einem USB-Gehäuse auslesen. Mehr dazu unter Daten retten."]
-]} />
+Hilft nichts davon und der PC startet nicht einmal den Installationsstick, baust du ihn auf das Nötigste zurück: [Minimalsystem aufbauen](/fehler/diagnose/minimalsystem/).

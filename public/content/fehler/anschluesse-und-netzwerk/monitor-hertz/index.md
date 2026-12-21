@@ -11,42 +11,25 @@ sources:
     url: "https://support.microsoft.com/de-DE/Windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows"
 ---
 
-Ein neuer Monitor mit 165 Hz läuft nach dem Anschließen fast immer mit 60. Windows nimmt den sicheren Wert. Dreißig Sekunden, dann ist es erledigt.
-
-<Facts items={[
-["Häufigste Ursache", "Windows steht auf 60 Hz", "ab Werk"],
-["Zweithäufigste", "Kabel oder Eingang", "schafft die Datenrate nicht"],
-["Sicherste Verbindung", "DisplayPort", "mit dem beiliegenden Kabel"],
-["Dauer", "2 Minuten", "wenn es nur die Einstellung ist"]
-]} />
+Öffne die Anzeigeeinstellungen und sieh nach, welche Bildrate dort gewählt ist. Windows startet einen neuen Monitor oft mit dem sicheren Wert von 60 Hz, auch wenn er 165 kann. Steht der hohe Wert in der Liste, wählst du ihn aus, und nach dreißig Sekunden ist die Sache erledigt.
 
 ## Einstellung in Windows {#einstellung-in-windows}
 
-<Flow steps={[
-["Rechtsklick auf den Desktop, Anzeigeeinstellungen", "Bei mehreren Monitoren oben den richtigen auswählen."],
-["Ganz unten: Erweiterte Anzeige", "Unter Windows 11 im selben Fenster."],
-["Aktualisierungsrate wählen", "Den höchsten Wert nehmen und bestätigen."],
-["Im Spiel nachsehen", "Manche Spiele haben eine eigene Einstellung oder stehen auf Fensterbetrieb."]
-]} />
+<Path title="Bildrate einstellen" steps={["Rechtsklick auf den Desktop", "Anzeigeeinstellungen", "Erweiterte Anzeige", "Aktualisierungsrate"]} value="Höchsten Wert wählen" note="Bei mehreren Monitoren oben zuerst den richtigen auswählen." />
 
-Prüf das Ergebnis auf testufo.com. Dort siehst du nebeneinander, wie 60 und 165 Hz aussehen.
+Die FPS-Anzeige im Spiel hilft hier übrigens nicht weiter. Sie zeigt, wie viele Bilder die Grafikkarte rechnet. Wie viele der Monitor davon zeigt, bestimmt allein diese Einstellung.
 
-<Decide question="Der hohe Wert fehlt in der Liste?" options={[
-["Auch im Menü des Monitors nicht zu finden", "Monitor-Einstellung", "Viele Monitore haben einen Schalter für Übertaktung oder die DisplayPort-Version. Dort nachsehen."],
-["Mit anderem Kabel da", "Altes Kabel war schuld", "Nimm das Kabel, das dem Monitor beilag, oder ein zertifiziertes."],
-["Nur bis 120 oder 144 Hz", "Bandbreite reicht nicht", "Rechne unten nach, was dein Anschluss schafft."],
-["Überhaupt nur 60 Hz", "Falscher Anschluss oder Treiber", "Steckt das Kabel an der Grafikkarte? Ist der richtige Grafiktreiber installiert?", "/bauen/erster-start/treiber-und-updates/", "Treiber und Updates"]
-]} />
+**Windows kann mehr, das Spiel bleibt bei 60?** Dann liegt die Grenze im Spiel oder im Treiber. Stell im Spiel die Bildwiederholrate und den Vollbildmodus ein, prüf eine eingebaute Bildratenbegrenzung und V-Sync, und sieh im Programm der Grafikkarte nach, ob dort eine Grenze für dieses Spiel gesetzt ist.
 
-<Causes items={[
-["In Windows ist die niedrige Bildrate gewählt", "oft", "Der hohe Wert steht in der Liste, ist aber nicht ausgewählt.", "Höchsten Wert einstellen."],
-["Kabel schafft die Datenrate nicht", "oft", "Der hohe Wert fehlt in der Liste oder das Bild fällt kurz aus.", "Beiliegendes DisplayPort-Kabel oder ein zertifiziertes HDMI-Kabel nehmen."],
-["Falscher Eingang am Monitor", "manchmal", "Einer der HDMI-Eingänge ist langsamer als der andere.", "Im Handbuch des Monitors nachsehen, welcher Eingang die volle Bildrate kann."],
-["Einstellung im Menü des Monitors", "manchmal", "Die hohe Bildrate oder die neuere Anschlussversion muss am Monitor erst freigeschaltet werden.", "Im Bildschirmmenü nach Übertaktung, Bildrate oder Version des Anschlusses suchen."],
-["Monitor hängt am Mainboard oder an einer Dockingstation", "selten", "Die Liste endet bei 60 oder 120 Hz.", "Direkt an die Grafikkarte anschließen."]
-]} />
+## Der hohe Wert fehlt in der Liste {#kabel-und-standard}
 
-## Kabel und Standard {#kabel-und-standard}
+Dann kommt die Datenrate nicht durch, oder der Monitor bietet sie gar nicht an. Prüf in dieser Reihenfolge:
+
+1. **Steckt das Kabel an der Grafikkarte?** Am Mainboard, an einer Dockingstation oder einem Umschalter endet die Liste oft früher.
+2. **Ist es das richtige Kabel?** Nimm das, das dem Monitor beilag. Die Tabelle unten zeigt, worauf du bei einem neuen achtest.
+3. **Ist es der richtige Eingang?** Bei manchen Monitoren ist einer der HDMI-Eingänge langsamer als der andere. Das Handbuch nennt, welcher die volle Bildrate kann.
+4. **Muss der Monitor freigeschaltet werden?** Manche haben im Bildschirmmenü einen Schalter für Übertaktung oder für die Version des DisplayPort-Anschlusses.
+5. **Ist der Grafiktreiber installiert?** Ohne den Treiber des Kartenherstellers fehlen manchmal die hohen Werte, siehe [Treiber und Updates](/bauen/erster-start/treiber-und-updates/).
 
 <Calc kind="kabel" />
 
@@ -58,34 +41,10 @@ Die Versionsnummer auf der Verpackung hilft wenig. Achte auf diese Bezeichnungen
 | 4K mit 120 bis 144 Hz | HDMI 2.1 | Ultra High Speed |
 | 4K mit 240 Hz | DisplayPort 2.1 | DP80 |
 
-DisplayPort-Kabel sollten für hohe Bildraten höchstens zwei Meter lang sein. Wird das Bild zwischendurch kurz schwarz, ist das Kabel der erste Verdächtige.
+Für hohe Bildraten sollten DisplayPort-Kabel kurz sein, höchstens etwa zwei Meter. Wird das Bild zwischendurch kurz schwarz, ist das Kabel der erste Verdächtige.
 
 ## Adapter vermeiden {#adapter-vermeiden}
 
-Von DisplayPort auf HDMI klappt es nur mit einem **aktiven** Adapter, und auch der ist oft bei 4K mit 60 Hz am Ende. In die andere Richtung, von HDMI an der Karte zu DisplayPort am Monitor, brauchst du ebenfalls ein aktives Gerät mit eigener Stromversorgung. Ein passendes Kabel ohne Adapter ist billiger und zuverlässiger.
+Von DisplayPort an der Karte zu HDMI am Monitor klappt es nur mit einem **aktiven** Adapter, und auch der ist oft bei 4K mit 60 Hz am Ende. In die andere Richtung brauchst du ebenfalls ein aktives Gerät mit eigener Stromversorgung. Ein passendes Kabel ohne Adapter ist billiger und zuverlässiger. Bei einem Fernseher muss zusätzlich am Fernseher selbst der Eingang für hohe Datenraten und meist der Spielemodus eingeschaltet sein.
 
-Auch Dockingstationen, KVM-Umschalter und der Anschluss am Mainboard begrenzen die Bildrate. Teste immer einmal direkt mit einem Kabel an der [Grafikkarte](/grundlagen/kompatibilitaet/stecker-und-anschluesse/#externe-anschluesse).
-
-<Alert variant="update">
-<AlertContent>
-<AlertTitle>Alles eingestellt, wirkt aber nicht flüssig?</AlertTitle>
-
-165 Hz nützen nur, wenn der PC auch so viele Bilder liefert. Wie FPS und Bildrate zusammenspielen, zeigt [FPS und Frametimes](/grundlagen/leistung/fps-und-frametimes/).
-
-</AlertContent>
-</Alert>
-
-<Myths items={[
-["Das Spiel zeigt 165 FPS, also laufen 165 Hertz", "falsch", "Die FPS-Anzeige sagt, was die Grafikkarte rechnet. Was der Monitor anzeigt, bestimmt die Einstellung in Windows."],
-["Ein teures Kabel bringt ein besseres Bild", "falsch", "Es bringt entweder die nötige Datenrate oder nicht. Entscheidend ist die Zertifizierung, nicht der Preis."],
-["HDMI kann grundsätzlich weniger als DisplayPort", "teils", "Aktuelle Versionen beider Anschlüsse schaffen hohe Bildraten. An Monitoren ist der DisplayPort-Eingang aber oft der besser ausgestattete."],
-["Zwei Monitore mit verschiedenen Bildraten vertragen sich nicht", "falsch", "Windows und aktuelle Treiber kommen damit zurecht. Jeder Monitor wird einzeln eingestellt."]
-]} />
-
-## Häufige Fragen {#haeufige-fragen}
-
-<Faq items={[
-["Wo stelle ich es im Spiel ein?", "In den Grafikeinstellungen unter Bildwiederholrate oder Anzeigemodus. Manche Spiele übernehmen im Vollbildmodus eine eigene, niedrigere Einstellung."],
-["Der Bildschirm flackert mit variabler Bildrate.", "Das tritt vor allem bei stark schwankender Bildrate und in Ladebildschirmen auf. Ein FPS-Limit knapp unter der Bildrate des Monitors hilft meist."],
-["Gilt das auch für Fernseher?", "Ja, und dort muss oft zusätzlich am Fernseher der Eingang für hohe Datenraten und der Spielemodus eingeschaltet werden."]
-]} />
+Läuft der Monitor jetzt mit voller Bildrate, wirkt aber nicht flüssig, liefert der PC vermutlich nicht genug Bilder. Wie FPS und Bildrate zusammenspielen, zeigt [FPS und Frametimes](/grundlagen/leistung/fps-und-frametimes/).

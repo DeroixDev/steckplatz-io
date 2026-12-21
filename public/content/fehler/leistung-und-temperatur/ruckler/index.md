@@ -9,79 +9,69 @@ related:
 sources:
   - title: "Epic Games: Shader-Ruckler und wie Unreal Engine sie vermeidet"
     url: "https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem"
+  - title: "TechSpot: Ein Riegel gegen Dual Channel mit DDR5 (Dezember 2025)"
+    url: "https://www.techspot.com/article/3066-single-stick-vs-dual-channel-ram/"
 ---
 
-Die Anzeige sagt 110 FPS, und trotzdem hakt es. Dann kommen die Bilder ungleichmäßig. Der Durchschnitt verschweigt das, die Bildzeiten nicht.
-
-<Facts items={[
-["Messen mit", "Frametime-Kurve", "nicht mit dem FPS-Zähler"],
-["Regelmäßige Zacken", "Hintergrundprogramm", "oder Laufwerk"],
-["Zacken bei neuem Gebiet", "Shader oder VRAM", "Nachladen"],
-["Auf jedem PC", "Fehler im Spiel", "Patch abwarten"]
-]} />
+Meistens sind es Shader, die das Spiel erst in dem Moment übersetzt, in dem ein Effekt zum ersten Mal auftaucht, oder ein voller Grafikspeicher. Beides erzeugt einzelne lange Bilder zwischen vielen kurzen. Der FPS-Zähler zeigt dann 110, weil er über eine Sekunde mittelt, und verschweigt die eine Zehntelsekunde, in der nichts passiert ist. Die Bildzeiten verschweigen sie nicht.
 
 <Diagram name="frametimes" />
 
-## Frametimes messen {#frametimes-messen}
+## Erst messen {#frametimes-messen}
 
-Blende im Overlay die Frametime-Kurve ein, zum Beispiel mit RTSS oder CapFrameX. Das Muster verrät viel:
+Blende im Overlay die Kurve der Bildzeiten ein, zum Beispiel mit RTSS oder CapFrameX, und spiel die Stelle, an der es hakt. Das Muster verrät die Ursache:
 
 <Decide question="Wie sehen die Zacken aus?" options={[
-["Einzelne, nur an neuen Orten", "Shader und Nachladen", "Beim zweiten Mal an derselben Stelle ist es weg. Siehe unten."],
-["Regelmäßig, alle paar Sekunden", "Ein Hintergrundprogramm", "Überwachung, RGB-Software oder Sicherung. Alles beenden und einzeln wieder starten."],
-["Heftig, wenn du dich schnell drehst", "VRAM voll", "Texturen eine Stufe senken und das Spiel neu starten.", "/grundlagen/leistung/vram/", "VRAM-Bedarf prüfen"],
-["Dauerhaft unruhig in vollen Szenen", "CPU am Limit", "FPS begrenzen, Sichtweite und Menschenmengen senken.", "/grundlagen/leistung/flaschenhals/#cpu-limit-erkennen", "CPU-Limit erkennen"],
-["Kurve ist glatt, es wirkt trotzdem unrund", "Monitor und Synchronisation", "Adaptive Sync einschalten und FPS knapp unter die Bildrate begrenzen."]
-]} />
-
-<Causes items={[
-["Shader werden beim Spielen übersetzt", "oft", "Ruckler beim ersten Auftreten eines Effekts, beim zweiten Mal nicht mehr.", "Shader-Vorbereitung im Menü abwarten. Nach Treiberupdates beginnt sie neu."],
-["Grafikspeicher voll", "oft", "Hänger beim Drehen der Kamera und in neuen Gebieten, die mit der Spielzeit zunehmen.", "Texturqualität eine Stufe senken."],
-["Speicherprofil aus oder nur ein Riegel", "oft", "Niedrige 1%-Lows bei ordentlichem Durchschnitt, vor allem in CPU-lastigen Spielen.", "Profil einschalten, zwei Riegel in die richtigen Slots."],
-["Programm im Hintergrund", "manchmal", "Zacken in festen Abständen, etwa alle paar Sekunden.", "Sauberer Start, Programme einzeln wieder zuschalten."],
-["Zu wenig Arbeitsspeicher", "manchmal", "Lange Hänger, die Laufwerksanzeige flackert, Belegung über 90 Prozent.", "Browser schließen, auf 32 GB aufrüsten."],
-["Spiel auf einer Festplatte", "selten", "Texturen erscheinen spät, lange Hänger beim Betreten neuer Bereiche.", "Spiel auf eine SSD verschieben."]
+["Einzelne, nur an neuen Orten", "Shader und Nachladen", "Beim zweiten Mal an derselben Stelle ist es weg.", "#shader-und-nachladen", "Shader und Nachladen"],
+["Heftig, wenn du dich schnell drehst", "Grafikspeicher voll", "Texturen eine Stufe senken und das Spiel neu starten.", "#vram", "Grafikspeicher"],
+["Regelmäßig, alle paar Sekunden", "Ein Programm im Hintergrund", "Überwachung, Beleuchtung, Sicherung. Alles beenden und einzeln wieder starten.", "#hintergrundprozesse", "Programme im Hintergrund"],
+["Dauerhaft unruhig in vollen Szenen", "Prozessor am Limit", "Bildrate begrenzen, Sichtweite und Menschenmengen senken, Speicherprofil prüfen.", "/grundlagen/leistung/flaschenhals/#cpu-limit-erkennen", "CPU-Limit erkennen"],
+["Kurve ist glatt, es wirkt trotzdem unrund", "Monitor und Synchronisation", "Adaptive Sync einschalten und die Bildrate knapp unter die des Monitors begrenzen."]
 ]} />
 
 ## Shader und Nachladen {#shader-und-nachladen}
 
-Shader sind kleine Programme, die für deine Grafikkarte übersetzt werden müssen. Manche Spiele tun das erst in dem Moment, in dem ein Effekt zum ersten Mal auftaucht.
+Shader sind kleine Programme, die für deine Grafikkarte und deinen Treiber übersetzt werden müssen. Viele Spiele erledigen das vorab, manche erst, wenn ein Effekt zum ersten Mal gebraucht wird. Dann hakt es genau einmal, an jeder neuen Stelle.
 
-- **Shader-Vorbereitung abwarten**, auch wenn der Startbildschirm zehn Minuten braucht.
-- **Nach einem Treiberupdate** sind die ersten Minuten immer ruckelig. Das ist normal.
+- **Shader-Vorbereitung abwarten,** auch wenn der Startbildschirm zehn Minuten braucht.
+- **Nach einem Treiberupdate** sind die ersten Minuten in jedem Spiel ruckelig, weil der Cache neu aufgebaut wird.
 - **Shader-Cache im Treiber** auf unbegrenzt oder mindestens 10 GB stellen.
 - **Spiel auf die SSD.** Offene Welten auf einer Festplatte ruckeln beim Nachladen zwangsläufig.
 
-Manche Spiele ruckeln allerdings auf jedem PC. Such nach dem Namen und "Traversal Stutter", bevor du Hardware kaufst.
+Manche Spiele ruckeln allerdings auf jedem PC. Such nach dem Namen und „Traversal Stutter“, bevor du Hardware kaufst. Dann hilft nur ein Patch.
 
-## Hintergrundprozesse {#hintergrundprozesse}
+## Grafikspeicher voll {#vram}
 
-<Flow title="Sauberer Start zum Testen" steps={[
+Läuft der Grafikspeicher über, muss die Karte Texturen aus dem Arbeitsspeicher nachholen. Typisch sind Hänger beim schnellen Drehen der Kamera und in neuen Gebieten, die mit der Spielzeit zunehmen. Eine Stufe weniger bei den Texturen löst das meist, ohne dass du viel davon siehst. Warum die Anzeige im Overlay hier in die Irre führt, erklärt [Wie viel VRAM ist genug?](/grundlagen/leistung/vram/).
+
+## Programme im Hintergrund {#hintergrundprozesse}
+
+Zacken in festen Abständen kommen fast nie vom Spiel. Häufige Täter sind Programme für Beleuchtung und Maus, mehrere Überwachungstools gleichzeitig, Cloud-Abgleich, eine Aufnahmefunktion im Hintergrund und ein Video im Browser auf dem zweiten Monitor. Beim Browser ist es oft die Hardwarebeschleunigung, die sich mit dem Spiel um die Grafikkarte streitet. Schalte sie dort testweise ab.
+
+<Flow title="Den Störenfried in wenigen Schritten finden" steps={[
 ["Autostart leeren", "Task-Manager, Autostart von Apps. Alles Verzichtbare deaktivieren."],
 ["Neu starten", "Nichts öffnen außer dem Spiel."],
-["Testen", "Ruckelt es nicht mehr, hast du die Richtung."],
-["Halbieren", "Die Hälfte wieder einschalten und testen. So findest du das Programm in wenigen Schritten."]
+["Testen", "Ruckelt es nicht mehr, liegt es an einem der Programme."],
+["Halbieren", "Die Hälfte wieder einschalten und testen, dann die verdächtige Hälfte wieder halbieren."]
 ]} />
-
-Häufige Täter: RGB- und Mausprogramme, mehrere Überwachungstools gleichzeitig, Browser mit Video auf dem zweiten Monitor, Cloud-Abgleich, Aufnahmefunktion im Hintergrund.
-
-<Checklist id="ruckler" title="Außerdem prüfen" items={["RAM läuft mit zwei Riegeln und Speicherprofil", "Temperaturen: Taktet die CPU unter Last herunter?", "Maus mit 8.000 Hz testweise auf 1.000 Hz", "Frame Generation testweise aus", "Energieplan auf 'Ausbalanciert' oder 'Höchstleistung'", "BIOS und Chipsatztreiber aktuell"]} />
-
-Stimmt die Leistung insgesamt nicht, geht es weiter mit [Weniger Leistung als erwartet](/fehler/leistung-und-temperatur/weniger-leistung-als-erwartet/). Die Grundlagen zu Bildzeiten stehen unter [FPS und Frametimes](/grundlagen/leistung/fps-und-frametimes/).
 
 <Example title="Die Maus war es">
 
 In mehreren Spielen stockt das Bild immer dann, wenn die Maus schnell bewegt wird. Steht die Maus still, läuft alles glatt.
 
-Die Maus meldete ihre Position 8.000 Mal pro Sekunde. Einige Spiele und ältere Prozessoren kommen mit dieser Flut nicht zurecht. Im Programm der Maus auf 1.000 Hertz gestellt, war das Ruckeln verschwunden. Einen Unterschied in der Steuerung bemerkt dabei kaum jemand.
+Die Maus meldete ihre Position 8.000 Mal pro Sekunde. Einige Spiele und ältere Prozessoren kommen mit dieser Flut nicht zurecht. Im Programm der Maus auf 1.000 Hertz gestellt, war das Ruckeln verschwunden.
 
 </Example>
 
-## Häufige Fragen {#haeufige-fragen}
+## Wenn es überall ruckelt {#ueberall}
 
-<Faq items={[
-["Hilft der Spielmodus von Windows?", "Er schadet selten und hält Updates während des Spielens zurück. Wunder bewirkt er nicht."],
-["Soll ich die Auslagerungsdatei abschalten?", "Nein. Manche Spiele stürzen ohne sie ab. Lass Windows die Größe verwalten."],
-["Bringt ein Energiesparplan für höchste Leistung etwas?", "Am Desktop kaum messbar. Der ausbalancierte Plan ist in Ordnung. Wichtig ist nur, dass kein Stromsparmodus aktiv ist."],
-["Ruckeln nur bei Videos im Browser während des Spielens?", "Das ist oft die Hardwarebeschleunigung des Browsers, die sich mit dem Spiel um die Grafikkarte streitet. Testweise im Browser abschalten."]
-]} />
+Ruckelt es in jedem Spiel, auch in alten und einfachen, bremst etwas am ganzen System. Prüf der Reihe nach:
+
+- Läuft der Arbeitsspeicher mit zwei Riegeln und eingeschaltetem Speicherprofil? Fehlt eins davon, leiden vor allem die langsamsten Bilder.
+- Taktet der Prozessor unter Last herunter, weil er zu heiß wird?
+- Steht Windows auf einem Energiesparmodus? Ausbalanciert ist in Ordnung.
+- Ist Frame Generation an? Testweise ausschalten.
+- Sind BIOS und Chipsatztreiber aktuell?
+- Stimmt die Bildrate des Monitors in Windows?
+
+Stimmt die Leistung insgesamt nicht, geht es weiter mit [Weniger Leistung als erwartet](/fehler/leistung-und-temperatur/weniger-leistung-als-erwartet/). Die Grundlagen zu Bildzeiten stehen unter [FPS und Frametimes](/grundlagen/leistung/fps-und-frametimes/).

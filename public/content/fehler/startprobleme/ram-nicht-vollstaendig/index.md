@@ -11,75 +11,48 @@ sources:
     url: "https://www.amd.com/en/resources/support-articles/faqs/PA-280.html"
 ---
 
-Windows zeigt 16 statt 32 GB, oder der RAM läuft mit 4.800 statt 6.000. Das sind zwei verschiedene Fälle, und der zweite ist meist gar kein Fehler.
+Fehlt die Hälfte, sitzt fast immer ein Riegel nicht ganz im Slot. Bevor du schraubst, lies aber genau ab, was fehlt. Drei Fälle sehen ähnlich aus und haben ganz verschiedene Ursachen.
 
-<Facts items={[
-["Häufigste Ursache", "Riegel sitzt nicht", "eine Seite nicht eingerastet"],
-["Nachsehen", "Task-Manager", "Leistung, Arbeitsspeicher"],
-["Dauer", "15 Minuten", "mit Einzeltest"],
-["Kosten", "Keine", "bis auf einen defekten Riegel"]
-]} />
+<Path title="Hier steht alles auf einen Blick" steps={["Strg + Umschalt + Esc", "Leistung", "Arbeitsspeicher"]} note="Oben rechts die Gesamtmenge. Unten Geschwindigkeit, belegte Steckplätze und die Zeile „Für Hardware reserviert“." />
 
-<Decide question="Was genau stimmt nicht?" options={[
-["Die Hälfte fehlt", "Ein Riegel wird nicht erkannt", "Sitz prüfen, dann jeden Riegel einzeln testen. Alles dazu steht unten."],
-["Ein paar GB sind 'für Hardware reserviert'", "Meist normal", "Eine Grafikeinheit in der CPU zweigt sich Speicher ab. Je nach Einstellung 0,5 bis 4 GB, regelbar im BIOS."],
-["Menge stimmt, Takt ist zu niedrig", "Profil fehlt", "Ab Werk läuft jeder RAM mit dem langsamen Standard. XMP oder EXPO einschalten.", "/bauen/erster-start/bios-grundeinstellungen/#speicherprofil-aktivieren", "Speicherprofil aktivieren"]
-]} />
+## Die Hälfte fehlt {#sitz-und-slots}
 
-## Sitz und Slots {#sitz-und-slots}
+Ein Riegel wird nicht erkannt. Er braucht beim Einsetzen mehr Druck, als man sich traut, und eine Seite bleibt gern einen Millimeter zu hoch stehen.
 
-RAM ist das Teil, das am häufigsten nicht ganz drinsteckt. Es braucht mehr Druck, als man sich traut.
+1. PC ausschalten, Netzteil auf 0.
+2. Beide Riegel herausnehmen, Kontakte ansehen, Slots ausblasen.
+3. Gerade einsetzen und an beiden Enden drücken, bis die Klammern zuschnappen. Viele Boards haben nur oben eine.
+4. Belegt werden bei zwei Riegeln der zweite und vierte Slot von der CPU aus, außer das Handbuch sagt etwas anderes.
 
 <Figure step="ram-einbauen" caption="Beide Riegel gehören in den zweiten und vierten Slot. Es muss auf jeder Seite klicken." />
 
-1. PC ausschalten, Netzteil auf 0.
-2. Riegel herausnehmen, Kontakte ansehen, bei Schmutz mit Isopropanol abwischen.
-3. Slot mit Druckluft ausblasen.
-4. Gerade einsetzen und an beiden Enden drücken, bis die Klammern zuschnappen. Viele Boards haben nur oben eine.
+Fehlt danach immer noch ein ganzer Speicherkanal, denk an den Kühler. Ist er einseitig zu fest angezogen, verlieren einzelne Kontakte im Sockel die Verbindung. Löse alle Schrauben und zieh sie gleichmäßig über Kreuz an.
 
-Auch der **CPU-Kühler** kann schuld sein. Ist er einseitig zu fest angezogen, verlieren einzelne Kontakte im Sockel die Verbindung, und ein Speicherkanal verschwindet. Löse alle Schrauben und zieh sie gleichmäßig über Kreuz an.
+### Riegel einzeln testen {#riegel-einzeln-testen}
 
-<Causes items={[
-["Riegel nicht ganz eingerastet", "oft", "Ein Riegel fehlt in der Anzeige. Eine Seite steht einen Millimeter höher.", "Herausnehmen und mit Nachdruck einsetzen, bis beide Seiten klicken."],
-["Falsche Slots belegt", "oft", "Der volle Speicher wird angezeigt, im Task-Manager steht aber nur ein belegter Kanal, oder das Profil läuft nicht.", "Zweiten und vierten Slot von der CPU aus nehmen."],
-["Profil nicht aktiviert", "oft", "Die Menge stimmt, die Geschwindigkeit steht auf dem Grundwert.", "XMP oder EXPO im BIOS einschalten."],
-["Speicher für die Prozessorgrafik reserviert", "manchmal", "Es fehlen genau 0,5 bis 2 GB, der Rest ist da.", "Normal. Im BIOS lässt sich die Menge für die integrierte Grafik verkleinern."],
-["Verbogener Kontakt im Sockel", "selten", "Ein ganzer Kanal fehlt, egal welcher Riegel in den Slots steckt.", "CPU herausnehmen und den Sockel prüfen."]
-]} />
+Hilft das nicht, bringen vier Starts Klarheit. Slot A2 und B2 sind der zweite und vierte von der CPU aus.
 
-## Riegel einzeln testen {#riegel-einzeln-testen}
+| Test | Riegel | Slot |
+| --- | --- | --- |
+| 1 | A | A2 |
+| 2 | B | A2 |
+| 3 | A | B2 |
+| 4 | B | B2 |
 
-Vier Starts bringen Klarheit. Nimm immer den zweiten Slot von der CPU aus (A2).
+- **Ein Riegel fällt in beiden Slots aus:** Er ist defekt. Tausch das ganze Kit um, nicht den einzelnen Riegel.
+- **Ein Slot fällt mit beiden Riegeln aus:** Board, Sockel oder CPU. Sieh im Sockel nach [verbogenen Pins](/fehler/reparatur/verbogene-pins/).
+- **Einzeln geht alles, zusammen nicht:** Profil oder Verträglichkeit. BIOS aktualisieren, Profil testweise aus.
 
-| Test | Riegel | Slot | Ergebnis |
-| --- | --- | --- | --- |
-| 1 | A | A2 | startet? |
-| 2 | B | A2 | startet? |
-| 3 | A | B2 | startet? |
-| 4 | B | B2 | startet? |
+## Ein bis zwei Gigabyte fehlen {#was-hardwarereserviert-bedeutet}
 
-- **Riegel B fällt in beiden Slots aus:** Riegel defekt. Kit umtauschen, immer beide zusammen.
-- **Slot B2 fällt mit beiden Riegeln aus:** Board, Sockelkontakte oder CPU. Sockel auf [verbogene Pins](/fehler/reparatur/verbogene-pins/) prüfen.
-- **Einzeln geht alles, zusammen nicht:** Profil oder Verträglichkeit. BIOS aktualisieren.
+Dann steht die Differenz in der Zeile „Für Hardware reserviert“. Wenige hundert Megabyte sind dort bei jedem PC normal, deshalb zeigt Windows etwa 31,9 statt 32 GB.
 
-## Takt prüfen {#takt-pruefen}
+Hat dein Prozessor eine eigene Grafikeinheit, zweigt sie sich zusätzlich Arbeitsspeicher als Grafikspeicher ab. Ab Werk steht die Größe im BIOS auf Auto und richtet sich nach dem eingebauten Speicher. AMD empfiehlt ab 8 GB einen Wert von 1 oder 2 GB. Nutzt du nur die Grafikkarte, kannst du die Grafik des Prozessors im BIOS abschalten und bekommst den Speicher zurück.
 
-Im Task-Manager unter Leistung, Arbeitsspeicher steht die Geschwindigkeit. CPU-Z zeigt unter "Memory" die Hälfte davon an, weil dort der Takt steht und nicht die Datenrate. 3.000 MHz sind also DDR5-6000.
+Steht in der Zeile die Hälfte deines Speichers, erkennt das Board einen Riegel zwar, kann ihn aber nicht ansprechen. Dann gilt der Abschnitt oben.
 
-Stimmt der Wert nicht, obwohl das Profil an ist, hat das Board es vermutlich nach einem Fehlstart abgeschaltet. Das passiert mit vier Riegeln oder sehr schnellen Kits. Wo die Grenzen liegen, erklärt [RAM-Kompatibilität, XMP und EXPO](/grundlagen/kompatibilitaet/ram-kompatibilitaet/).
+## Die Menge stimmt, der Takt nicht {#takt-pruefen}
 
-## Was „Hardwarereserviert“ bedeutet {#was-hardwarereserviert-bedeutet}
+Steht im Task-Manager 4.800 statt 6.000, ist nichts kaputt. Ab Werk läuft jeder Speicher mit einem langsamen Standardwert. Die Geschwindigkeit auf der Packung gibt es erst mit dem Profil aus XMP oder EXPO: [Speicherprofil aktivieren](/bauen/erster-start/bios-grundeinstellungen/#speicherprofil-aktivieren).
 
-Im Task-Manager steht unten rechts eine Zeile, die oft übersehen wird. Sie zeigt, wie viel Speicher Windows nicht nutzen darf.
-
-<Path title="Dort steht es" steps={["Strg + Umschalt + Esc", "Leistung", "Arbeitsspeicher", "Hardwarereserviert"]} note="Daneben stehen Geschwindigkeit, Zahl der belegten Steckplätze und Bauform." />
-
-Wenige hundert Megabyte sind normal. Hat dein Prozessor eine Grafikeinheit, kommen je nach Einstellung bis zu zwei Gigabyte dazu, die als ihr Grafikspeicher dienen. Steht dort die Hälfte deines Speichers, erkennt das Board einen Riegel zwar, kann ihn aber nicht ansprechen. Dann beginnt die Suche beim Sitz der Riegel.
-
-## Häufige Fragen {#haeufige-fragen}
-
-<Faq items={[
-["Windows zeigt 31,9 statt 32 GB. Fehlt etwas?", "Nein. Der kleine Rest ist für Hardware reserviert. Das ist bei jedem PC so."],
-["Der Riegel funktioniert nur in einem bestimmten Slot.", "Dann ist der andere Slot verdächtig, oder ein Kontakt im Sockel. Sieh dir den Slot mit einer Lampe an, manchmal steckt Staub oder ein Fremdkörper darin."],
-["Kann ich mit einem Riegel weiterarbeiten, bis Ersatz da ist?", "Ja. Der PC läuft, nur langsamer. Schick aber immer das komplette Kit ein, nicht den einzelnen Riegel."]
-]} />
+Zwei Stolperfallen dabei. CPU-Z zeigt unter „Memory“ nur die Hälfte an, weil dort der Takt steht und nicht die Datenrate: 3.000 MHz sind DDR5-6000. Und ist das Profil eingeschaltet, der Wert aber trotzdem niedrig, hat das Board es nach einem Fehlstart vermutlich selbst wieder abgeschaltet. Das passiert vor allem mit vier Riegeln oder sehr schnellen Kits. Wo die Grenzen liegen, erklärt [RAM-Kompatibilität, XMP und EXPO](/grundlagen/kompatibilitaet/ram-kompatibilitaet/).

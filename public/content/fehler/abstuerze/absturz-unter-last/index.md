@@ -9,82 +9,93 @@ related:
 sources:
   - title: "Microsoft: Fehlerprüfung 0x124 WHEA_UNCORRECTABLE_ERROR"
     url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x124---whea-uncorrectable-error"
+  - title: "Microsoft: Ereignis 41, Neustart ohne sauberes Herunterfahren"
+    url: "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart"
+  - title: "Seasonic: Lastspitzen von Grafikkarten erklärt (September 2026)"
+    url: "https://seasonic.com/insights/gpu-power-spikes-explained/"
 ---
 
-Am Desktop läuft alles, beim Spielen geht der PC aus. Unter Last steigen genau zwei Dinge: Temperatur und Stromverbrauch. Eins von beiden ist fast immer schuld.
+Geht der PC beim Spielen schlagartig aus, ohne Bluescreen und ohne Vorwarnung, kommt meistens der Strom nicht hinterher. Wird er vorher laut und langsamer, ist es die Hitze. Unter Last steigen genau diese zwei Dinge, Leistungsaufnahme und Temperatur, und eins von beiden ist fast immer schuld. Die Frage ist nur, welches.
 
-<Facts items={[
-["Zwei Verdächtige", "Hitze oder Strom", "selten etwas anderes"],
-["Hitze", "Wird vorher laut", "und langsamer"],
-["Strom", "Schlagartig aus", "ohne Vorwarnung"],
-["Beweis", "Leihnetzteil", "oder gezielter Lasttest"]
+## Wie geht er aus? {#temperatur-oder-strom}
+
+Das Wort „Absturz“ deckt sehr verschiedene Dinge ab. Bevor du nach Strom oder Hitze suchst, schließ die Fälle aus, die woanders hingehören.
+
+<Decide question="Was passiert genau?" options={[
+["Sofort schwarz und aus, als hätte jemand den Stecker gezogen", "Strom", "Das Netzteil hat abgeschaltet oder die Spannung ist eingebrochen. Manchmal startet der PC erst wieder, wenn du den Schalter am Netzteil kurz aus- und einschaltest.", "#netzteil-und-lastspitzen", "Weiter beim Strom"],
+["Erst langsamer, Lüfter laut, dann aus", "Hitze", "Prozessor oder Grafikkarte haben gedrosselt und am Ende zum Schutz abgeschaltet.", "#hitze", "Weiter bei der Hitze"],
+["Bild schwarz, Lüfter der Karte drehen voll, Ton läuft", "Grafikkarte", "Windows hat die Verbindung zur Karte verloren: Stromstecker, Treiber oder die Karte selbst.", "/fehler/abstuerze/grafikfehler/", "Grafikfehler und Artefakte"],
+["Bluescreen", "Meist Speicher, Prozessor oder Treiber", "Der Stoppcode führt weiter.", "/fehler/abstuerze/bluescreen/", "Bluescreen verstehen"],
+["Nur das Spiel schließt sich", "Eher Software", "Windows läuft weiter, also ist die Hardware eher unschuldig.", "/fehler/abstuerze/spiele-stuerzen-ab/", "Spiele stürzen ab"]
 ]} />
 
-## Temperatur oder Strom? {#temperatur-oder-strom}
+Ist er einfach aus, hilft ein Blick in die Ereignisanzeige nach dem Neustart. Dort steht ein Eintrag Kernel-Power 41: Windows wurde nicht sauber beendet. Mehr sagt er für sich nicht, er steht nach jedem Stromausfall genauso da. Interessant ist das Feld BugcheckCode in den Details. Steht dort 0, hat der PC vermutlich ohne Bluescreen den Strom verloren. Das spricht für das Netzteil oder die Versorgung davor. Steht dort eine andere Zahl, gab es einen Stoppcode. Er ist dezimal angegeben und muss für die Suche erst in eine Hexzahl umgerechnet werden, der Taschenrechner von Windows kann das in der Ansicht für Programmierer.
 
-<Decide question="Wie geht er aus?" options={[
-["Sofort schwarz und aus, als hätte jemand den Stecker gezogen", "Strom", "Das Netzteil hat seine Schutzschaltung ausgelöst. Manchmal startet der PC erst wieder, wenn du den Schalter kurz aus- und einschaltest."],
-["Erst langsamer, Lüfter laut, dann aus", "Temperatur", "CPU oder Grafikkarte haben gedrosselt und am Ende abgeschaltet.", "/fehler/leistung-und-temperatur/pc-zu-heiss/", "PC wird zu heiß"],
-["Bild schwarz, Lüfter der Karte auf voller Drehzahl, Ton läuft", "Grafikkarte", "Verbindung zur Karte verloren: Stromstecker, Treiber oder defekte Karte."],
-["Bluescreen", "Meist RAM, CPU oder Treiber", "Der Stoppcode führt weiter.", "/fehler/abstuerze/bluescreen/", "Bluescreen verstehen"],
-["Nur das Spiel schließt sich", "Software", "Windows läuft weiter, also ist die Hardware eher unschuldig.", "/fehler/abstuerze/spiele-stuerzen-ab/", "Spiele stürzen ab"]
-]} />
+## Hitze oder Strom: die Zeichen {#zeichen}
 
 <Matrix title="So unterscheiden sie sich" corner="Beobachtung" cols={["Hitze", "Strom"]} rows={[
 ["Lüfter drehen vorher voll auf", "ja", "nein"],
 ["FPS sinken, bevor es passiert", "ja", "nein"],
-["Zeit bis zum Absturz", "nach Minuten", "oft sofort bei Lastwechsel"],
-["PC lässt sich sofort wieder einschalten", "teils", "teils"],
+["Zeit bis zum Absturz", "nach Minuten", "oft sofort bei einem Lastwechsel"],
 ["Passiert auch mit FPS-Limit", "teils", "nein"],
 ["Passiert mit offenem Seitenteil", "nein", "ja"]
 ]} note="Kein einzelnes Zeichen ist ein Beweis. Zwei oder drei zusammen zeigen die Richtung." />
 
-## Netzteil und Lastspitzen {#netzteil-und-lastspitzen}
+Am sichersten entscheidet eine Aufzeichnung. Lass HWiNFO im Sensormodus mitschreiben, das Symbol mit dem Plus legt eine Tabelle an. Nach dem Absturz zeigt die letzte Zeile, wie heiß die Teile waren und was sie verbraucht haben, kurz bevor es dunkel wurde.
 
-Ein Netzteil kann im Durchschnitt völlig reichen und trotzdem abschalten. Moderne Grafikkarten springen für Millisekunden weit über ihren Normalverbrauch:
+## Strom: warum ein ausreichendes Netzteil trotzdem abschaltet {#netzteil-und-lastspitzen}
+
+Ein Netzteil kann im Durchschnitt völlig reichen und trotzdem aussteigen. Grafikkarten ziehen nicht gleichmäßig Strom, sondern in Spitzen von Mikro- bis Millisekunden, etwa wenn eine aufwendige Szene beginnt oder der Takt hochspringt. Der Durchschnitt, den Programme anzeigen, ändert sich dabei kaum.
 
 <Diagram name="lastspitzen" />
 
+Netzteile nach ATX 3.0 und 3.1 müssen solche Spitzen abfangen: bei manchen Leistungsklassen das Doppelte ihrer Nennleistung für 100 Mikrosekunden, 160 Prozent für 10 Millisekunden. Schafft ein Netzteil eine Spitze nicht, bricht die Spannung kurz ein, und der PC wird instabil, startet neu oder geht aus. Mehr Watt auf dem Etikett garantieren diese Reserve nicht, Seasonic rät, sie getrennt von der Nennleistung zu bewerten. Das erklärt, warum ein PC, dessen Netzteil auf dem Papier reicht, ausgerechnet beim Szenenwechsel ausgeht.
+
 Prüf in dieser Reihenfolge, alles davon ist kostenlos:
 
-1. **Stecker an der Grafikkarte.** Ganz eingesteckt, kein Spalt? Bei Verfärbung oder Geruch sofort aufhören.
-2. **Ein Kabel pro Buchse.** Braucht die Karte zwei 8-Pin-Stecker, nimm zwei getrennte Kabel vom Netzteil statt eines mit Doppelende.
-3. **Steckdose.** Direkt in die Wand, ohne Mehrfachleiste.
-4. **Leistungslimit auf 70 Prozent.** Läuft es dann stabil, ist der Strom das Problem oder die Karte angeschlagen.
+1. **Stecker an der Grafikkarte.** Ganz eingesteckt, ohne Spalt? Bei Verfärbung oder Geruch sofort aufhören.
+2. **Ein Kabel pro Buchse.** Braucht die Karte zwei 8-Pin-Stecker, nimm zwei getrennte Kabel vom Netzteil statt eines mit zwei Enden.
+3. **Steckdose.** Direkt in die Wand, ohne Mehrfachleiste und ohne lange Verlängerung. Billige oder überlastete Leisten lassen die Spannung einbrechen.
+4. **Leistungslimit der Karte auf 70 Prozent.** Im Programm des Kartenherstellers oder in MSI Afterburner. Läuft es dann stabil, ist die Versorgung das Problem oder die Karte angeschlagen.
 
 <Alert variant="error">
 <AlertContent>
 <AlertTitle>Geschmolzener Stecker</AlertTitle>
 
-Riecht es verbrannt oder ist der Stecker braun, schalte den PC aus und benutze weder Kabel noch Karte weiter. Mach Fotos und reklamiere beides.
+Riecht es verbrannt oder ist der Stecker braun verfärbt, schalte den PC aus und benutze weder Kabel noch Karte weiter. Mach Fotos und reklamiere beides.
 
 </AlertContent>
 </Alert>
 
 <Example title="Das Kabel mit den zwei Köpfen">
 
-Eine neue Grafikkarte braucht zwei Stromstecker. Angeschlossen wird sie mit einem einzigen Kabel vom Netzteil, an dessen Ende zwei Stecker hängen. Beim Laden neuer Spielszenen geht der PC aus.
+Eine neue Grafikkarte braucht zwei Stromstecker. Angeschlossen ist sie mit einem einzigen Kabel vom Netzteil, an dessen Ende zwei Stecker hängen. Beim Laden neuer Spielszenen geht der PC aus.
 
-Beide Anschlüsse der Karte hingen an einer einzigen Leitung, die damit überlastet war. Mit zwei getrennten Kabeln vom Netzteil lief der Rechner stabil. Als Regel gilt: ein eigenes Kabel je Anschluss an der Karte.
+Beide Anschlüsse der Karte hingen an einer einzigen Leitung, die damit überlastet war. Mit zwei getrennten Kabeln vom Netzteil lief der Rechner stabil.
 
 </Example>
 
+Ein FPS-Limit senkt Last und Spitzen und kann ein knappes Netzteil entlasten. Als Dauerlösung taugt es nur bedingt: Geht der PC ohne Limit aus, ist die Versorgung zu knapp, und das bleibt sie auch.
+
+## Hitze: Abschalten als Schutz {#hitze}
+
+Prozessoren und Grafikkarten schützen sich selbst. Wird es zu heiß, senken sie erst den Takt, und reicht das nicht, schalten sie ab, bevor sie Schaden nehmen. Das Problem ist dann die Kühlung, nicht der Absturz.
+
+Die Aufzeichnung zeigt es deutlich: Die Temperatur klettert über Minuten, der Takt fällt, dann ist Schluss. Wie du die Kühlung wieder in Ordnung bringst, vom Staub über die Schutzfolie am Kühler bis zum Luftstrom im Gehäuse, steht unter [PC wird zu heiß](/fehler/leistung-und-temperatur/pc-zu-heiss/).
+
 ## Gezielt Last erzeugen {#gezielt-last-erzeugen}
 
+Spiele belasten alles gleichzeitig und unregelmäßig. Mit gezielten Tests trennst du die Verdächtigen voneinander.
+
 <Flow title="So trennst du die Verdächtigen" steps={[
-["Nur CPU belasten", "Cinebench, 10 Minuten. Absturz: CPU, Kühlung, RAM oder Board."],
-["Nur Grafikkarte belasten", "3DMark Steel Nomad in Schleife. Absturz: Karte, ihr Kabel oder Treiber."],
-["Beides zusammen", "OCCT, Test 'Power'. Stürzt er nur hier ab, ist es sehr wahrscheinlich das Netzteil."],
-["Mitschreiben lassen", "HWiNFO zeichnet auf. Die letzte Zeile zeigt Temperatur und Verbrauch kurz vor dem Ende."]
+["Nur den Prozessor belasten", "Cinebench, 10 Minuten. Absturz: Prozessor, Kühlung, Speicher oder Board."],
+["Nur die Grafikkarte belasten", "3DMark Steel Nomad in Schleife. Absturz: Karte, ihr Kabel oder Treiber."],
+["Beides zusammen", "OCCT, Test Power. Stürzt er nur hier ab, ist es sehr wahrscheinlich das Netzteil."],
+["Mitschreiben lassen", "HWiNFO zeichnet im Hintergrund auf. Die letzte Zeile zeigt Temperatur und Verbrauch kurz vor dem Ende."]
 ]} />
 
-Der sicherste Beweis ist ein geliehenes Netzteil. Läuft der PC damit, hast du es. Wie viel Leistung du brauchst, rechnet [Netzteil](/grundlagen/komponenten/netzteil/) aus. Ist das alte noch jünger als zwei Jahre oder in Garantie, hilft [Defektes Teil reklamieren](/fehler/reparatur/rma/).
+Der sicherste Beweis bleibt ein geliehenes Netzteil. Läuft der PC damit, hast du es. Wie viel Leistung du brauchst, rechnet [Netzteil](/grundlagen/komponenten/netzteil/) aus. Ist das alte noch in Garantie, hilft [Defektes Teil reklamieren](/fehler/reparatur/rma/).
 
-## Häufige Fragen {#haeufige-fragen}
+## Und wenn er auch ohne Last ausgeht? {#ohne-last}
 
-<Faq items={[
-["Der PC geht aus und startet von selbst neu. Was sagt mir das?", "Meist eine Schutzabschaltung des Netzteils oder ein schwerer Fehler von Prozessor oder Speicher. In der Ereignisanzeige nach WHEA-Einträgen suchen."],
-["Kann eine Mehrfachsteckdose schuld sein?", "Ja. Billige oder überlastete Leisten und lange Verlängerungen führen zu Spannungseinbrüchen. Teste direkt an der Wandsteckdose."],
-["Hilft ein FPS-Limit als Dauerlösung?", "Es senkt Last und Spitzen und kann ein knappes Netzteil entlasten. Geht der PC ohne Limit aus, ist die Versorgung aber zu knapp bemessen."],
-["Wie alt darf ein Netzteil für eine neue Grafikkarte sein?", "Entscheidend sind Leistung, Stecker und Zustand. Bei Modellen über acht Jahren und starken Karten lohnt ein neues nach aktuellem Standard."]
-]} />
+Dann ist es kein Lastproblem. Geht der PC auch im Leerlauf ohne Muster aus, liegt die Ursache oft vor dem Mainboard: an der Steckdose, an einer Leiste mit Überspannungsschutz oder am Netzteil selbst. Teste direkt an der Wandsteckdose und, wenn möglich, mit einem anderen Netzteil. Gibt es dabei Bluescreens mit wechselnden Codes, geht es eher um Speicher oder Undervolting: [Bluescreen verstehen](/fehler/abstuerze/bluescreen/).
