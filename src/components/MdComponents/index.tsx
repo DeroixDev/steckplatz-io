@@ -28,6 +28,7 @@ import Figure from "@/components/Guide/Figure"
 import IdAnchor from "@/components/IdAnchor"
 import MarkdownImage from "@/components/Image/MarkdownImage"
 import QuizWidget from "@/components/Quiz/QuizWidget"
+import { NurMitStatistik, OhneStatistik } from "@/components/Statistik/Bedingt"
 import StatistikSchalter from "@/components/Statistik/Schalter"
 import GpuPriceChart from "@/components/Tools/GpuPriceChart"
 import * as AlertComponents from "@/components/ui/alert"
@@ -82,6 +83,8 @@ const MdComponents = {
   ...mdxTableComponents,
   ...AlertComponents,
   StatistikSchalter,
+  NurMitStatistik,
+  OhneStatistik,
   Bars,
   BuildStep: BuildStepCard,
   ButtonLink,

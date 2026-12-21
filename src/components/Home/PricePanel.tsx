@@ -20,7 +20,8 @@ const PricePanel = () => {
       text: `${ramBefore.label} waren es noch ${ramBefore.low} bis ${formatEuro(ramBefore.high)}.`,
     },
     {
-      label: gpu.name,
+      // Zeitraum immer dazu, sonst widerspricht die Zahl Meldungen mit anderem Stichtag
+      label: `${gpu.name}, seit ${formatDate(first.date, { day: undefined, year: undefined })}`,
       value: numberToPercent(last.value / first.value - 1, {
         signDisplay: "always",
       }),

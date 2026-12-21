@@ -25,7 +25,7 @@ export const StaticLayout = ({
     <main className="px-page pb-page">
       <div className="flex w-full justify-between gap-x-space-3x max-lg:flex-col">
         <TableOfContents items={toc} maxDepth={1} isMobile />
-        <MainArticle className="flow max-w-3xl flex-1">{children}</MainArticle>
+        <MainArticle as="article" className="flow max-w-3xl flex-1">{children}</MainArticle>
         <TableOfContents items={toc} maxDepth={1} />
       </div>
     </main>

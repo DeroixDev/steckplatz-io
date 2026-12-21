@@ -63,7 +63,7 @@ Von Ultra auf Hoch ist der Unterschied bei Texturen oft kaum zu sehen. Das ist d
 | WQHD | 12 GB | 16 GB |
 | 4K | 16 GB | 16 GB und mehr |
 
-Fachmagazine raten 2026 beim Neukauf zu mindestens 12 GB, auch in günstigen Klassen. Gibt es eine Karte mit 8 und mit 16 GB, ist die größere Version fast immer ihren Aufpreis wert. Nachrüsten geht nicht, der Speicher ist verlötet.
+Für einen Neukauf 2026 gilt: mindestens 12 GB, auch in günstigen Klassen. Gibt es eine Karte mit 8 und mit 16 GB, ist die größere Version fast immer ihren Aufpreis wert. Nachrüsten geht nicht, der Speicher ist verlötet.
 
 Umgekehrt lohnt es nicht, wegen 24 GB eine langsamere Karte zu nehmen. Erst kommt der Chip, dann der Speicher, beides zusammen unter [Grafikkarte kaufen](/kaufen/kaufberatung/grafikkarte-kaufen/). Ob dein Ruckeln wirklich daher kommt, prüfst du mit [Ruckler trotz hoher FPS](/fehler/leistung-und-temperatur/ruckler/).
 

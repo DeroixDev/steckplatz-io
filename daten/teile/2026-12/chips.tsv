@@ -30,6 +30,7 @@ rtx3050-8	GeForce RTX 3050 8 GB	nvidia	RTX 30	2560	1.78	8	GDDR6	128	130	550	1x 8
 rtx3050-6	GeForce RTX 3050 6 GB	nvidia	RTX 30	2304	1.47	6	GDDR6	96	70	300	keiner	https://www.nvidia.com/de-de/geforce/graphics-cards/compare/
 rx9070xt	Radeon RX 9070 XT	amd	RX 9000	4096	2.97	16	GDDR6	256	304	750	2x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html
 rx9070	Radeon RX 9070	amd	RX 9000	3584	2.52	16	GDDR6	256	220	650	2x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html
+rx9070gre	Radeon RX 9070 GRE	amd	RX 9000	3072	2.79	12	GDDR6	192	220	650	2x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070-gre.html
 rx9060xt16	Radeon RX 9060 XT 16 GB	amd	RX 9000	2048	3.13	16	GDDR6	128	160	450	1x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html
 rx7900xtx	Radeon RX 7900 XTX	amd	RX 7000	6144	2.5	24	GDDR6	384	355	800	2x 8-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html
 rx6700xt	Radeon RX 6700 XT	amd	RX 6000	2560	2.58	12	GDDR6	192	230	650	1x 8-Pin und 1x 6-Pin	https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6700-xt.html

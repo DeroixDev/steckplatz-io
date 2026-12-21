@@ -85,7 +85,7 @@ const SectionHub = ({ section }: { section: GuideSection }) => {
       />
 
       <main className="px-page py-page">
-        <MainArticle className="space-y-space-4x">
+        <MainArticle as="article" className="space-y-space-4x">
           <section id="themen" className="space-y-8">
             <p className="max-w-3xl text-lg text-body-medium lg:text-xl">
               {section.intro}

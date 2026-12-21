@@ -1,4 +1,5 @@
 import gehaeuseDaten from "./generiert/gehaeuse.json"
+import { mitMarke } from "./format"
 import type { Belegt } from "./stand"
 
 /**
@@ -29,4 +30,4 @@ export type Gehaeuse = Belegt & {
 /** Aus daten/teile, erzeugt mit `pnpm teile` */
 export const GEHAEUSE = gehaeuseDaten as Gehaeuse[]
 
-export const caseLabel = (item: Gehaeuse) => `${item.brand} ${item.name}`
+export const caseLabel = (item: Gehaeuse) => mitMarke(item.brand, item.name)

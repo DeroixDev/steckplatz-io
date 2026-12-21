@@ -29,7 +29,7 @@ sources:
 ## Teileliste und Begründung {#teileliste-und-begruendung}
 
 <PartsList note="Zusammenstellung und Preise angelehnt an GameStar, Stand Oktober und November 2026. Ohne Windows, Monitor und Versand. Grafikkarten und RAM sind seither teils teurer geworden." rows={[
-["Grafikkarte", "Radeon RX 9070 GRE 12 GB", "Solide WQHD-Klasse. Alternative: GeForce RTX 5070, am 8. Dezember bei Caseking ab 827 €.", 792],
+["Grafikkarte", "Radeon RX 9070 GRE 12 GB", "Solide WQHD-Klasse. Preis laut GameStar vom 16. November. Alternative: GeForce RTX 5070, am 8. Dezember bei Caseking ab 827 €.", 792],
 ["Arbeitsspeicher", "32 GB DDR5-6000 CL36, 2 x 16 GB", "CL30 bringt kaum mehr und kostet deutlich extra.", 499],
 ["SSD", "2 TB NVMe, PCIe 4.0", "Platz für die Spielesammlung. Mit 1 TB sparst du über 100 €.", 311],
 ["Prozessor", "Ryzen 7 7800X3D", "Acht Kerne mit großem Cache. Hält auch die nächste Grafikkarte aus.", 274],
@@ -39,9 +39,9 @@ sources:
 ["Kühler", "Guter Turmkühler", "Die CPU bleibt sparsam, der Kühler leise.", 56]
 ]} />
 
-**Warum nicht die größere Karte?** Für rund 200 Euro mehr gab es im Herbst die RX 9070 XT mit 16 GB. Wer Raytracing nutzt oder fünf Jahre plant, ist damit besser dran. Das Geld dafür lässt sich bei CPU (Ryzen 5 7500X3D statt 7800X3D) und Kühler teilweise einsparen.
+**Warum nicht die größere Karte?** Der Abstand zur RX 9070 XT mit 16 GB ist geschrumpft: Sie kostete am 8. Dezember bei Caseking ab 840 €, die GRE in dieser Liste stammt mit 792 € von Mitte November. Vergleich vor dem Kauf beide Preise am selben Tag. Liegen sie weniger als 100 Euro auseinander, nimm die XT. Wer Raytracing nutzt oder fünf Jahre plant, ist mit ihr ohnehin besser dran. Das Geld dafür lässt sich bei der CPU teilweise einsparen: Der Ryzen 5 7500X3D hat sechs statt acht Kerne, aber denselben großen Cache wie der 7800X3D. Beide Teile findest du auch im [PC-Planer](/planer/).
 
-<Calc kind="fps-euro" />
+Ob sich der Aufpreis lohnt, rechnest du mit dem Vergleich [FPS pro Euro](/kaufen/kaufberatung/grafikkarte-kaufen/#fps-pro-euro) nach.
 
 ## Sinnvolle Erweiterungen {#sinnvolle-erweiterungen}
 

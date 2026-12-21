@@ -1,4 +1,5 @@
 import ramDaten from "./generiert/ram.json"
+import { mitMarke, zahl } from "./format"
 import type { Belegt } from "./stand"
 
 /** RAM-Kits laut Hersteller, `height` ist die Bauhöhe eines Riegels in mm */
@@ -21,6 +22,6 @@ export type RamKit = Belegt & {
 export const RAM_KITS = ramDaten as RamKit[]
 
 export const ramLabel = (item: RamKit) =>
-  `${item.brand} ${item.name}${item.kitGb ? `, ${item.kitGb} GB` : ""}${
-    item.height ? `, ${item.height} mm hoch` : ""
+  `${mitMarke(item.brand, item.name)}${item.kitGb ? `, ${item.kitGb} GB` : ""}${
+    item.height ? `, ${zahl(item.height)} mm hoch` : ""
   }`

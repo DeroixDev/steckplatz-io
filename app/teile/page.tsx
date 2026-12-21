@@ -48,7 +48,12 @@ const Table = ({
   head: string[]
   children: React.ReactNode
 }) => (
-  <div className="overflow-x-auto rounded-2xl border">
+  <div
+    className="overflow-x-auto rounded-2xl border"
+    tabIndex={0}
+    role="region"
+    aria-label={caption}
+  >
     <table className="w-full min-w-[40rem] border-collapse text-sm">
       <caption className="sr-only">{caption}</caption>
       <thead className="bg-background-highlight">
@@ -123,7 +128,7 @@ const Page = () => (
             "Slots",
             "Watt",
             "Stecker",
-            "",
+            "Quelle",
           ]}
         >
           {GPU_CHIPS.flatMap((chip) =>
@@ -167,7 +172,7 @@ const Page = () => (
             "Kühler bis mm",
             "Netzteil bis mm",
             "Außenmaße mm",
-            "",
+            "Quelle",
           ]}
         >
           {GEHAEUSE.map((item) => (
@@ -223,7 +228,7 @@ const Page = () => (
               "Radiator mm",
               "RAM-Freiraum mm",
               "Sockel",
-              "",
+              "Quelle",
             ]}
           >
             {KUEHLER.map((item) => (
@@ -262,7 +267,7 @@ const Page = () => (
               "12V-2x6",
               "PCIe 8-Pin",
               "Effizienz",
-              "",
+              "Quelle",
             ]}
           >
             {[...NETZTEILE]
@@ -303,7 +308,7 @@ const Page = () => (
               "TDP W",
               "Max. W",
               "Grafik",
-              "",
+              "Quelle",
             ]}
           >
             {CPUS.map((item) => (
@@ -349,7 +354,7 @@ const Page = () => (
               "M.2",
               "SATA",
               "WLAN",
-              "",
+              "Quelle",
             ]}
           >
             {BOARDS.map((item) => (
@@ -387,7 +392,16 @@ const Page = () => (
           </h2>
           <Table
             caption="RAM-Kits laut Hersteller"
-            head={["Kit", "Typ", "GB", "MT/s", "CL", "Höhe mm", "RGB", ""]}
+            head={[
+              "Kit",
+              "Typ",
+              "GB",
+              "MT/s",
+              "CL",
+              "Höhe mm",
+              "RGB",
+              "Quelle",
+            ]}
           >
             {RAM_KITS.map((item) => (
               <tr key={item.id} className="border-t" id={item.id}>
@@ -429,7 +443,7 @@ const Page = () => (
               "Lesen MB/s",
               "Schreiben MB/s",
               "TBW",
-              "",
+              "Quelle",
             ]}
           >
             {SSDS.map((item) => (
@@ -471,7 +485,7 @@ const Page = () => (
             "Watt",
             "Netzteil",
             "Stecker",
-            "",
+            "Quelle",
           ]}
         >
           {GPU_CHIPS.map((chip) => (

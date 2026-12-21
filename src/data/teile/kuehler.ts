@@ -1,4 +1,5 @@
 import kuehlerDaten from "./generiert/kuehler.json"
+import { mitMarke, zahl } from "./format"
 import type { Belegt } from "./stand"
 
 /** CPU-Kühler, Maße in mm laut Hersteller */
@@ -25,12 +26,12 @@ export type Kuehler = Belegt & {
 export const KUEHLER = kuehlerDaten as Kuehler[]
 
 export const coolerLabel = (item: Kuehler) =>
-  `${item.brand} ${item.name}${
+  `${mitMarke(item.brand, item.name)}${
     item.typ === "aio"
       ? item.radiator
         ? `, ${item.radiator} mm Radiator`
         : ""
       : item.height
-        ? `, ${item.height} mm hoch`
+        ? `, ${zahl(item.height)} mm hoch`
         : ""
   }`

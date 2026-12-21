@@ -69,7 +69,11 @@ const GpuPriceChart = () => {
               />
               {name}
               <span className="ms-2 text-body-medium">
-                {numberToPercent(change, { signDisplay: "always" })}
+                {numberToPercent(change, { signDisplay: "always" })} seit{" "}
+                {formatDate(points[0].date, {
+                  day: undefined,
+                  year: undefined,
+                })}
               </span>
             </TagButton>
           )

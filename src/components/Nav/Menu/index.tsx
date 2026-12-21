@@ -49,7 +49,12 @@ const Menu = (props: NavMenuProps) => {
 
   return (
     <div {...props}>
-      <Root value={value} onValueChange={onValueChange} className="h-full">
+      <Root
+        value={value}
+        onValueChange={onValueChange}
+        className="h-full"
+        aria-label="Bereiche"
+      >
         <List
           {...listProps}
           id={MAIN_NAV_ID}

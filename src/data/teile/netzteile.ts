@@ -1,4 +1,5 @@
 import netzteilDaten from "./generiert/netzteile.json"
+import { mitMarke } from "./format"
 import type { Belegt } from "./stand"
 
 /** Netzteile, Maße in mm laut Hersteller, `length` ist die Tiefe */
@@ -24,4 +25,4 @@ export type Netzteil = Belegt & {
 export const NETZTEILE = netzteilDaten as Netzteil[]
 
 export const psuLabel = (item: Netzteil) =>
-  `${item.brand} ${item.name}, ${item.watt} W`
+  `${mitMarke(item.brand, item.name)}, ${item.watt} W`

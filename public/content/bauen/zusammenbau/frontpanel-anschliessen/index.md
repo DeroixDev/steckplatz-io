@@ -21,9 +21,9 @@ Hier scheitern selbst geübte Hände kurz an der Geduld: winzige Stecker, winzig
 
 <BuildStep id="frontpanel" />
 
-Die Leiste hat zwei Reihen mit neun Pins, an der zehnten Stelle fehlt einer. Diese Lücke ist dein Orientierungspunkt. Halt das Board so, dass sie rechts liegt. Dann sieht die übliche Belegung so aus:
+Die Leiste hat neun Pins in zwei Reihen zu je fünf Plätzen, an der zehnten Stelle fehlt einer. Diese Lücke ist dein Orientierungspunkt. Halt das Board so, dass sie rechts liegt. Dann sieht die übliche Belegung so aus, gezählt von links:
 
-| | Pin 1 und 2 | Pin 3 und 4 | Pin 5 und 6 | Pin 7 und 8 | Pin 9 und 10 |
+| | Platz 1 | Platz 2 | Platz 3 | Platz 4 | Platz 5 |
 | --- | --- | --- | --- | --- | --- |
 | **Reihe mit Lücke** | Power-LED Plus | Power-LED Minus | Einschalter | Einschalter | Lücke |
 | **Andere Reihe** | Laufwerks-LED Plus | Laufwerks-LED Minus | Reset | Reset | frei |

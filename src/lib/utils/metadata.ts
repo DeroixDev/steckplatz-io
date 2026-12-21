@@ -4,6 +4,12 @@ import { SITE_CLAIM, SITE_TITLE, SITE_URL } from "@/lib/constants"
 
 import { getFullUrl } from "./url"
 
+/**
+ * Die Fassung auf GitHub Pages ist eine Vorschau mit unfertigen Rechtstexten.
+ * Suchmaschinen sollen sie nicht aufnehmen, erst die eigene Domain.
+ */
+const TESTADRESSE = /\.github\.io(\/|$)/.test(SITE_URL)
+
 type MetadataInput = {
   /** Pfad der Seite, z. B. "/bauen/" */
   path: string
@@ -45,6 +51,6 @@ export const getMetadata = ({
         : { type: "website" }),
     },
     twitter: { card: "summary_large_image", title: fullTitle, description },
-    ...(noIndex && { robots: { index: false, follow: true } }),
+    ...((noIndex || TESTADRESSE) && { robots: { index: false, follow: true } }),
   }
 }

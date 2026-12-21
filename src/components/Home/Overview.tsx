@@ -32,18 +32,17 @@ const Overview = () => (
       <div className="hidden h-64 w-px bg-border lg:block" />
       <dl className="m-0 flex flex-col gap-8 lg:w-72">
         {FACTS.map(({ Icon, value, label }) => (
-          <div key={label} className="flex items-start gap-3">
-            <Icon
-              className="mt-1.5 size-8 text-body-medium"
-              strokeWidth={1.5}
-              aria-hidden
-            />
-            <div className="flex flex-col-reverse">
-              <dt className="text-body-medium">{label}</dt>
-              <dd className="m-0 text-4xl leading-tight font-bold tabular-nums">
-                {value}
-              </dd>
-            </div>
+          // dt und dd direkt im div unter dl, so verlangt es HTML
+          <div key={label} className="flex flex-col-reverse">
+            <dt className="ps-11 text-body-medium">{label}</dt>
+            <dd className="m-0 flex items-center gap-3 text-4xl leading-tight font-bold tabular-nums">
+              <Icon
+                className="size-8 shrink-0 text-body-medium"
+                strokeWidth={1.5}
+                aria-hidden
+              />
+              {value}
+            </dd>
           </div>
         ))}
       </dl>

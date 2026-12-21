@@ -1,5 +1,6 @@
 import chipDaten from "./generiert/chips.json"
 import kartenDaten from "./generiert/karten.json"
+import { mitMarke, zahl } from "./format"
 import type { Belegt } from "./stand"
 
 /**
@@ -56,7 +57,7 @@ export const chipOf = (card: Grafikkarte) =>
 
 /** Anzeige im Auswahlfeld: Chip, dann Hersteller und Modell */
 export const cardLabel = (card: Grafikkarte) =>
-  `${card.brand} ${shortName(card)}, ${card.length} mm`
+  `${mitMarke(card.brand, shortName(card))}, ${zahl(card.length)} mm`
 
 /** Modellname ohne Chipmarke, die steht schon in der Gruppe darüber */
 export const shortName = (card: Grafikkarte) =>

@@ -26,16 +26,19 @@ const Page = () => (
       scene="bauen"
       breadcrumbs={{ path: "/bauanleitung/" }}
       title="PC bauen, Schritt für Schritt"
-      description={`${BUILD_STEPS.length} Schritte vom Karton bis zum ersten Bild, alles in einer durchgehenden 3D-Werkstatt. Zieh die Teile selbst an ihren Platz oder spiel den Schritt ab.`}
+      description={`${BUILD_STEPS.length} Schritte vom Karton bis zum ersten Bild, alles in einer durchgehenden 3D-Werkstatt. Jeder Schritt läuft als Animation, du kannst anhalten und zurückspulen. Selbst Hand anlegen kannst du in der Trockenübung auf der Startseite.`}
       buttons={[
         { href: "#teile", content: "Los geht's" },
-        { href: "/bauen/", content: "Alle Artikel" },
+        { href: "/#trockenuebung", content: "Zur Trockenübung" },
       ]}
     />
 
     <main>
       <GuideView>
-        <MainArticle className="space-y-16 px-4 py-10 lg:space-y-24 lg:p-0">
+        <MainArticle
+          as="article"
+          className="space-y-16 px-4 py-10 lg:space-y-24 lg:p-0"
+        >
           <JsonLd
             data={pageSchema({
               ...META,

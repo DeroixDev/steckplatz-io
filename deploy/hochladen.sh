@@ -14,6 +14,9 @@ URL="https://$DOMAIN"
 
 cd "$(dirname "$0")/.."
 
+# Nicht mit Platzhaltern in Impressum oder Datenschutz online gehen
+NEXT_PUBLIC_SITE_URL="$URL" pnpm -s pruefen
+
 # Ohne Unterordner und mit der richtigen Adresse für Sitemap, Canonical und llms.txt
 # STATISTIK=0 schaltet die Reichweitenmessung ab (siehe statistik-einrichten.sh)
 NEXT_PUBLIC_SITE_URL="$URL" NEXT_PUBLIC_BASE_PATH="" \

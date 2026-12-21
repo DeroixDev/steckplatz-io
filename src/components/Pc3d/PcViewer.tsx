@@ -510,10 +510,10 @@ const PcViewer = () => {
             <p className="m-0 max-w-3xl pb-2">
               Die Passprüfung vergleicht Hüllkörper: Quader um jedes Teil, so
               groß wie seine Maße. Die Teile sind eigene Entwürfe ohne echte
-              Marken. Gebaut wird aus den Maßen, die du einstellst, deshalb
-              trägt der Vergleich, solange du die Werte aus dem Datenblatt
-              nimmst. Ob ein bestimmtes Modell passt, sagt am Ende das
-              Datenblatt von Gehäuse und Karte.
+              Logos. Gebaut wird aus den Maßen, die du einstellst oder die ein
+              gewähltes echtes Teil mitbringt, deshalb trägt der Vergleich. Ob
+              ein bestimmtes Modell passt, sagt am Ende das Datenblatt von
+              Gehäuse und Karte.
             </p>
           </details>
         </section>

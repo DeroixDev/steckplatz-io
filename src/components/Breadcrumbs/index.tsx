@@ -32,7 +32,7 @@ const Breadcrumbs = ({ path, label, ...props }: BreadcrumbsProps) => {
     <Breadcrumb {...props}>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="/" className="inline-block">
+          <BreadcrumbLink href="/" className="inline-block" prefetch={false}>
             <BrandMark className="size-5" />
             <span className="sr-only">Startseite</span>
           </BreadcrumbLink>

@@ -28,12 +28,12 @@ const Page = () => (
     <div className="px-page py-page">
       <PcViewer />
       <p className="mt-6 max-w-3xl text-sm text-body-medium">
-        Alle Gehäuse, Boards und Teile sind in echten Maßen gebaut. Es sind
-        eigene Entwürfe ohne Vorbild eines bestimmten Herstellers. Deins kann
-        anders aussehen, die wichtigen Merkmale sitzen aber an denselben
-        Stellen. Die Passprüfung rechnet mit Hüllmaßen und etwas Luft für
-        Stecker und Kabel. Bei knappen Werten zählen die Angaben im Datenblatt
-        deiner Teile.
+        Die Modelle sind eigene Entwürfe. Wählst du ein echtes Gehäuse oder
+        Teil, übernimmt der Sandkasten dessen Maße vom Hersteller, das Aussehen
+        bleibt das der Vorlage. Die wichtigen Merkmale sitzen aber an denselben
+        Stellen wie bei deinem. Die Passprüfung rechnet mit Hüllmaßen und etwas
+        Luft für Stecker und Kabel. Bei knappen Werten zählen die Angaben im
+        Datenblatt deiner Teile.
       </p>
     </div>
   </MainArticle>

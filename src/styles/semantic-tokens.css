@@ -45,7 +45,7 @@
     --accent-c: var(--teal-700);
     --accent-c-hover: var(--teal-600);
 
-    --success: var(--green-600);
+    --success: var(--green-800);
     --success-light: var(--green-100);
     --success-dark: var(--green-900);
     --success-border: var(--green-700);

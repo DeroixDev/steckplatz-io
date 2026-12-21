@@ -74,7 +74,7 @@ Mit <kbd>F10</kbd> speicherst du und startest neu. Das BIOS zeigt vorher oft ein
 "Speicherprofil ist aktiv, die angezeigte Datenrate stimmt mit der Packung überein",
 "Die SSD taucht in der Laufwerksliste auf",
 "Datum und Uhrzeit stimmen",
-"CPU-Temperatur im BIOS liegt unter 50 Grad"
+"CPU-Temperatur im BIOS pendelt sich ein und bleibt unter etwa 65 Grad"
 ]} />
 
 <Myths items={[

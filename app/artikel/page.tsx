@@ -25,7 +25,7 @@ const Page = () => (
       variant="no-divider"
     />
     <main className="px-page pb-page">
-      <MainArticle className="max-w-5xl">
+      <MainArticle as="article" className="max-w-5xl">
         <JsonLd data={pageSchema({ ...META, type: "CollectionPage" })} />
         <ArticleList finished={[...getFinishedArticles()]} />
       </MainArticle>

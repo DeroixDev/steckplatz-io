@@ -26,6 +26,7 @@ export type Ereignis =
   | "quiz-fertig"
 
 const AKTIV = process.env.NEXT_PUBLIC_STATISTIK === "1"
+
 const ZIEL = "/api/z"
 export const AUS_SCHLUESSEL = "steckplatz-statistik-aus"
 

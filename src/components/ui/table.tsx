@@ -109,7 +109,13 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>(
 
     return (
       <TableStylesContext.Provider value={tableVariantStyles}>
-        <div className="relative w-full overflow-x-auto">
+        {/* Per Tastatur erreichbar, damit sich breite Tabellen auch ohne Maus scrollen lassen */}
+        <div
+          className="relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-primary"
+          tabIndex={0}
+          role="region"
+          aria-label="Tabelle, seitlich scrollbar"
+        >
           <table
             ref={ref}
             className={cn(tableVariantStyles.table(), className)}

@@ -41,8 +41,8 @@ const BuildSimulator = () => {
 
   return (
     <Section
-      id="simulator"
-      className="flex flex-col items-center gap-10 py-12"
+      id="trockenuebung"
+      className="flex scroll-mt-24 flex-col items-center gap-10 py-12"
       aria-label={`PC in ${STEPS.length} Handgriffen bauen`}
     >
       <div className="flex flex-col items-center gap-4 text-center">
@@ -52,7 +52,9 @@ const BuildSimulator = () => {
         </SectionHeader>
         <p className="max-w-2xl text-lg text-body-medium md:text-xl">
           Zieh im Bild jedes Teil selbst an seinen Platz. Ein Zug in die
-          richtige Richtung reicht, den Rest erledigt der Schritt allein.
+          richtige Richtung reicht, den Rest erledigt die Übung allein. Das
+          Bereitlegen aus Schritt 1 der Anleitung entfällt hier, darum sind es
+          {` ${STEPS.length} `}Übungen.
         </p>
       </div>
 
@@ -95,7 +97,7 @@ const BuildSimulator = () => {
             <p className="m-0 font-mono text-xs font-bold text-copper-700 dark:text-copper-300">
               {watching !== null
                 ? "Vorführung"
-                : `Schritt ${index + 1} von ${STEPS.length}`}
+                : `Übung ${index + 1} von ${STEPS.length}`}
             </p>
             <h3 className="mt-1 text-2xl font-black md:text-3xl">
               {step.title}
@@ -112,7 +114,7 @@ const BuildSimulator = () => {
           <div className="mt-6 flex flex-wrap gap-3">
             {watching !== null ? (
               <Button className="flex-1" onClick={() => setWatching(null)}>
-                Zurück zu Schritt {index + 1} <ChevronNext />
+                Zurück zu Übung {index + 1} <ChevronNext />
               </Button>
             ) : finished && !last ? (
               <Button className="flex-1" onClick={() => setIndex(index + 1)}>

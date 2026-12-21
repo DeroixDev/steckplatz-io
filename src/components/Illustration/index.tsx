@@ -35,8 +35,10 @@ const Illustration = ({
       alt={alt}
       width={width}
       height={height}
+      // Kein fetchPriority="high": React macht daraus einen Vorladehinweis in
+      // den Seitendaten, und die werden beim Vorabladen eines Links auf jeder
+      // anderen Seite mit ausgeführt. eager reicht für das Bild oben.
       loading={priority ? "eager" : "lazy"}
-      fetchPriority={priority ? "high" : undefined}
       decoding="async"
       className={cn(cover ? "object-cover" : "object-contain", className)}
     />

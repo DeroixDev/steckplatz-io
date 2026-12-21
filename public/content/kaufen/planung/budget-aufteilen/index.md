@@ -68,7 +68,7 @@ Streich zuerst Beleuchtung und Optik, dann eine Stufe bei der CPU, dann bei der 
 </AlertContent>
 </Alert>
 
-Eine Alternative für kleine Budgets ist eine Plattform mit DDR4. Ein Kit mit 32 GB kostete Mitte Dezember 2026 rund 241 Euro statt 520 bis 680 Euro für DDR5. Wann sich das lohnt, zeigt der [Build für Full HD](/kaufen/beispiel-builds/gaming-full-hd/).
+Eine Alternative für kleine Budgets ist eine Plattform mit DDR4. Ein Kit mit 32 GB kostete laut ComputerBase am 15. Dezember 2026 rund 241 Euro statt 520 bis 680 Euro für DDR5. Die [Preisseite](/preise/) nutzt eine andere Quelle und einen anderen Stichtag, deshalb weichen die Zahlen dort leicht ab. Wann sich das lohnt, zeigt der [Build für Full HD](/kaufen/beispiel-builds/gaming-full-hd/).
 
 <Bars title="32 GB RAM, Mitte Dezember 2026" unit=" €" rows={[["DDR4-Kit", 241, "G.Skill Aegis, September 2025: 69 €"], ["DDR5-Kit, günstig", 519, "Patriot Viper Venom, September 2025: 87 €"], ["DDR5-Kit, mit Beleuchtung", 679, "G.Skill Trident Z5 Neo RGB, September 2025: 122 €"]]} note="Preise laut ComputerBase vom 15. Dezember 2026." />
 

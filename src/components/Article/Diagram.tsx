@@ -5,6 +5,8 @@ import { Pause, Play } from "lucide-react"
 
 import { cn } from "@/lib/utils/cn"
 
+import { RAM_PRICES } from "@/data/prices"
+
 import Panel, { Pick, Range, Value } from "./Panel"
 
 const A = "var(--chart-1)"
@@ -1392,6 +1394,10 @@ const Budget = () => {
   const [total, setTotal] = useState(1800)
   const rows: readonly (readonly [string, number])[] = PLANS[plan][1]
   const top = Math.max(...rows.map(([, share]) => share))
+  // Reicht der Anteil nicht für das günstigste Kit laut Preisseite, sagen wir es
+  const ramShare = rows.find(([name]) => name === "RAM")?.[1] ?? 0
+  const ramBudget = Math.round((total * ramShare) / 1000) * 10
+  const ramNow = RAM_PRICES.ranges[RAM_PRICES.ranges.length - 1]
   return (
     <Panel
       title="Dein Budget, aufgeteilt"
@@ -1437,6 +1443,14 @@ const Budget = () => {
           </li>
         ))}
       </ul>
+      {ramBudget < ramNow.low && (
+        <p className="m-0 mt-4 text-sm" role="status">
+          Für {ramBudget.toLocaleString("de-DE")} € gibt es derzeit kein Kit mit
+          32 GB DDR5, die günstigsten lagen im {ramNow.label} bei rund{" "}
+          {ramNow.low.toLocaleString("de-DE")} €. Rechne mit 16 GB oder einer
+          Plattform mit DDR4.
+        </p>
+      )}
     </Panel>
   )
 }

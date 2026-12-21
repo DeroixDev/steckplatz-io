@@ -14,7 +14,7 @@ related:
 ["Anteil am Budget", "6 bis 10 %", "hier nicht knausern"],
 ["Lebensdauer", "10 Jahre und mehr", "überlebt zwei PCs"],
 ["Wichtigste Angabe", "Leistung auf 12 Volt", "nicht nur die Gesamtzahl"],
-["Standard", "ATX 3.0 oder neuer", "für aktuelle Grafikkarten"]
+["Standard", "ATX 3.1", "mit 12V-2x6 für aktuelle Grafikkarten, ATX 3.0 geht auch"]
 ]} />
 
 Das Netzteil bringt kein einziges FPS mehr, versorgt aber jedes andere Teil. Ein gutes hält zwei bis drei PC-Generationen. Hier lohnt sich Qualität, zu viel Leistung dagegen kaum.

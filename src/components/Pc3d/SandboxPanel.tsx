@@ -28,6 +28,7 @@ import {
   RAM_KITS,
   ramLabel,
 } from "@/data/teile"
+import { zahl } from "@/data/teile/format"
 
 import { ClimateBar } from "./ClimateBar"
 import type { SceneValues } from "./usePcScene"
@@ -661,8 +662,10 @@ const SandboxPanel = ({
               >
                 Hersteller
               </a>
-              , Stand {DATENSTAND_TEXT}. Das Modell zeigt die Bauart, die Höhe
-              prüft die Liste beim Gehäuse.
+              , Stand {DATENSTAND_TEXT}.{" "}
+              {pickedCooler.typ === "luft" && pickedCooler.height
+                ? `Das Modell übernimmt die Maße: ${zahl(pickedCooler.height)} mm hoch${pickedCooler.width ? `, ${zahl(pickedCooler.width)} mm breit` : ""}${pickedCooler.depth ? `, ${zahl(pickedCooler.depth)} mm tief` : ""}. Das Aussehen bleibt das der Vorlage.`
+                : "Das Modell zeigt die Bauart, die Radiatorlänge stellst du darunter ein."}
             </span>
           )}
         </label>
@@ -911,7 +914,7 @@ const SandboxPanel = ({
           src={pickedRam?.src}
           note={
             pickedRam?.height
-              ? `Riegel ${pickedRam.height} mm hoch laut Hersteller.`
+              ? `Riegel ${zahl(pickedRam.height)} mm hoch laut Hersteller.`
               : pickedRam
                 ? "Die Bauhöhe nennt der Hersteller nicht, das Modell bleibt bei der Vorlage."
                 : undefined
@@ -944,7 +947,7 @@ const SandboxPanel = ({
           note={
             pickedPsu
               ? pickedPsu.length
-                ? `${pickedPsu.form ?? "ATX"}, ${pickedPsu.length} mm lang${pickedPsu.width && pickedPsu.height ? `, ${pickedPsu.width} x ${pickedPsu.height} mm Front` : ""} laut Hersteller.`
+                ? `${pickedPsu.form ?? "ATX"}, ${zahl(pickedPsu.length)} mm lang${pickedPsu.width && pickedPsu.height ? `, ${zahl(pickedPsu.width)} x ${zahl(pickedPsu.height)} mm Front` : ""} laut Hersteller.`
                 : "Maße nennt der Hersteller nicht, das Modell bleibt bei der Vorlage."
               : undefined
           }

@@ -1,4 +1,5 @@
 import boardDaten from "./generiert/boards.json"
+import { mitMarke } from "./format"
 import type { Belegt } from "./stand"
 
 /** Mainboards laut Hersteller */
@@ -21,4 +22,4 @@ export type Mainboard = Belegt & {
 /** Aus daten/teile, erzeugt mit `pnpm teile` */
 export const BOARDS = boardDaten as Mainboard[]
 
-export const boardLabel = (item: Mainboard) => `${item.brand} ${item.name}`
+export const boardLabel = (item: Mainboard) => mitMarke(item.brand, item.name)

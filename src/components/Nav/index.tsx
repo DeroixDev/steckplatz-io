@@ -23,6 +23,9 @@ const Nav = async () => {
         <BaseLink
           href="/"
           aria-label={t("home")}
+          // Kein Vorabladen der Startseite: deren Daten ziehen sonst die große
+          // Startillustration auf jeder Seite mit
+          prefetch={false}
           className="inline-flex shrink-0 items-center gap-2.5 no-underline"
           activeClassName=""
         >

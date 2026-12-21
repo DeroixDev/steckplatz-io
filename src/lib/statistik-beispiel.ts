@@ -60,9 +60,9 @@ export const beispielDaten = (von: string, bis: string): Auswertung => {
       ["/planer/", 0.11],
       ["/3d-pc/", 0.09],
       ["/fehlerfinder/", 0.07],
-      ["/fehler/pc-startet-nicht/", 0.05],
+      ["/fehler/startprobleme/pc-geht-nicht-an/", 0.05],
       ["/fehlercodes/", 0.04],
-      ["/kaufen/grafikkarte/", 0.035],
+      ["/kaufen/kaufberatung/grafikkarte-kaufen/", 0.035],
       ["/teile/", 0.03],
       ["/suchbild/", 0.02],
     ].map(([pfad, w]) => ({

@@ -48,10 +48,24 @@ export const compile = async (
   } satisfies Options["mdxOptions"]
 
   const { content } = await compileMDX({
-    source: escapeHeadingIds(source),
+    source: escapeHeadingIds(nachMessung(source)),
     components,
     options: { parseFrontmatter: true, blockJS: false, mdxOptions },
   })
 
   return { content, toc }
+}
+
+/**
+ * Abschnitte, die nur gelten, wenn die Seite misst. Sie werden schon vor dem
+ * Übersetzen entfernt, damit ihr Text auch nicht in den Seitendaten steckt.
+ */
+const nachMessung = (source: string) => {
+  const misst = process.env.NEXT_PUBLIC_STATISTIK === "1"
+  const [weg, bleibt] = misst
+    ? ["OhneStatistik", "NurMitStatistik"]
+    : ["NurMitStatistik", "OhneStatistik"]
+  return source
+    .replace(new RegExp(`<${weg}>[\\s\\S]*?</${weg}>`, "g"), "")
+    .replace(new RegExp(`</?${bleibt}>`, "g"), "")
 }

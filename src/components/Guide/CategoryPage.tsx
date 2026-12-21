@@ -42,7 +42,7 @@ const CategoryPage = ({ section, category }: CategoryPageProps) => {
         ]}
       />
       <main className="px-page py-page">
-        <MainArticle className="flex flex-col gap-space-4x">
+        <MainArticle as="article" className="flex flex-col gap-space-4x">
           <ol className="m-0 max-w-4xl list-none overflow-hidden rounded-base border bg-background">
             {category.articles.map((article) => {
               const href = `${base}${article.slug}/`

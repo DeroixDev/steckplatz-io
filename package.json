@@ -13,7 +13,8 @@
     "artikel": "tsx scripts/artikel.ts",
     "illustrationen": "tsx scripts/illustrationen.ts",
     "news": "tsx scripts/news/index.ts",
-    "teile": "tsx scripts/teile.ts"
+    "teile": "tsx scripts/teile.ts",
+    "pruefen": "tsx scripts/pruefen.ts"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.12",

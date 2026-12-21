@@ -48,7 +48,7 @@ const Page = () => (
     <main className="px-page pb-page">
       <div className="flex w-full justify-between gap-x-space-3x max-lg:flex-col">
         <TableOfContents items={toc} isMobile />
-        <MainArticle className="flow max-w-3xl flex-1">
+        <MainArticle as="article" className="flow max-w-3xl flex-1">
           <JsonLd
             data={pageSchema({
               ...META,

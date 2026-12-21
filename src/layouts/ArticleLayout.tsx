@@ -41,7 +41,7 @@ export const ArticleLayout = ({
         <SideNav section={section} path={href} />
 
         <main className="min-w-0 flex-1 px-4 py-8 sm:p-8 xl:p-16">
-          <MainArticle className="flow max-w-3xl">
+          <MainArticle as="article" className="flow max-w-3xl">
             <Breadcrumbs path={href} className="mb-6" />
             <Illustration
               scene={article.scene}

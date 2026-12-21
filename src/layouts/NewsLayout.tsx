@@ -32,7 +32,7 @@ export const NewsLayout = ({
 }: NewsLayoutProps) => (
   <div className="flex justify-between gap-8">
     <main className="max-w-4xl min-w-0 flex-1 px-4 py-8 md:px-8 lg:py-16">
-      <MainArticle className="flow">
+      <MainArticle as="article" className="flow">
         <Breadcrumbs path={path} label={frontmatter.title} className="mb-6" />
         <h1>{frontmatter.title}</h1>
         <div

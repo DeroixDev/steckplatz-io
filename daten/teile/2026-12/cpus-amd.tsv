@@ -22,6 +22,7 @@ r9-7950x	AMD Ryzen 9 7950X	amd	AM5	16	32	4.5	5.7	64	170		DDR5	AMD Radeon Graphic
 r9-7900x	AMD Ryzen 9 7900X	amd	AM5	12	24	4.7	5.6	64	170		DDR5	AMD Radeon Graphics	2022-09	https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7900x.html
 r9-7900	AMD Ryzen 9 7900	amd	AM5	12	24	3.7	5.4	64	65		DDR5	AMD Radeon Graphics	2023-01	https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7900.html
 r7-7800x3d	AMD Ryzen 7 7800X3D	amd	AM5	8	16	4.2	5.0	96	120		DDR5	AMD Radeon Graphics	2023-04	https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html
+r5-7500x3d	AMD Ryzen 5 7500X3D	amd	AM5	6	12	4.0	4.5	96	65		DDR5	AMD Radeon Graphics	2025-11	https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7500x3d.html
 r7-7700x3d	AMD Ryzen 7 7700X3D	amd	AM5	8	16	4.0	4.5	96	120		DDR5	AMD Radeon Graphics	2026-07	https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x3d.html
 r7-7700x	AMD Ryzen 7 7700X	amd	AM5	8	16	4.5	5.4	32	105		DDR5	AMD Radeon Graphics	2022-09	https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x.html
 r7-7700	AMD Ryzen 7 7700	amd	AM5	8	16	3.8	5.3	32	65		DDR5	AMD Radeon Graphics	2023-01	https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700.html

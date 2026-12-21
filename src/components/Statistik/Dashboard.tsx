@@ -40,6 +40,7 @@ import {
   WERKZEUGE,
   wertText,
 } from "@/lib/statistik-daten"
+import { STATISTIK_BEISPIEL } from "@/lib/statistik-modus"
 
 const ZEITRAEUME = [
   [7, "7 Tage"],
@@ -73,7 +74,7 @@ const vorZeit = (sekunden: number) => {
   return `vor ${Math.round(stunden / 24)} Tagen`
 }
 
-type Quelle = "laden" | "echt" | "beispiel" | "gesperrt"
+type Quelle = "laden" | "echt" | "beispiel" | "gesperrt" | "fehlt"
 
 const Karte = ({
   titel,
@@ -312,8 +313,11 @@ const Dashboard = () => {
       })
       .catch((fehler: Error) => {
         if (aus) return
+        if (fehler.message === "gesperrt") return setQuelle("gesperrt")
+        // Erfundene Zahlen nur in Vorschau und Entwicklung, nie öffentlich
+        if (!STATISTIK_BEISPIEL) return setQuelle("fehlt")
         setDaten(beispielDaten(von, bis))
-        setQuelle(fehler.message === "gesperrt" ? "gesperrt" : "beispiel")
+        setQuelle("beispiel")
       })
     return () => {
       aus = true
@@ -344,6 +348,15 @@ const Dashboard = () => {
     }
     return best
   }, [schritte])
+
+  if (quelle === "gesperrt" || quelle === "fehlt")
+    return (
+      <p className="py-20 text-center text-body-medium" role="status">
+        {quelle === "gesperrt"
+          ? "Die Anmeldung fehlt. Lade die Seite neu und melde dich als statistik an."
+          : "Der Sammeldienst antwortet nicht. Läuft steckplatz-statistik auf dem Server?"}
+      </p>
+    )
 
   if (!daten)
     return (
@@ -408,10 +421,9 @@ const Dashboard = () => {
             aria-hidden
           />
           <p className="m-0">
-            <strong>Beispieldaten.</strong>{" "}
-            {quelle === "gesperrt"
-              ? "Die Anmeldung für die Statistik fehlt. Lade die Seite neu und melde dich als statistik an."
-              : "Der Sammeldienst ist hier nicht erreichbar, etwa in der Vorschau oder auf GitHub Pages. Alle Zahlen auf dieser Seite sind erfunden und zeigen nur, wie das Dashboard aussieht."}
+            <strong>Beispieldaten.</strong> Diese Vorschau hat keinen
+            Sammeldienst. Alle Zahlen auf dieser Seite sind erfunden und zeigen
+            nur, wie das Dashboard aussieht.
           </p>
         </div>
       )}

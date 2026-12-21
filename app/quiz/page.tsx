@@ -24,7 +24,7 @@ const Page = () => (
       description="Vier kurze Runden. Zu jeder Antwort bekommst du eine Erklärung, auch zu den falschen."
     />
     <main className="px-page py-page">
-      <MainArticle>
+      <MainArticle as="article">
         <JsonLd data={pageSchema({ ...META, type: "WebPage" })} />
         <QuizHub />
       </MainArticle>

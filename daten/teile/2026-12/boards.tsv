@@ -1,54 +1,54 @@
 id	name	brand	socket	chipset	format	ram	ramSlots	ramMaxGb	m2	pcieX16	sata	wifi	src
-msi-mag-b650-tomahawk-wifi	MAG B650 TOMAHAWK WIFI	msi	AM5	B650	atx	DDR5	4	256	3	2	6	ja	https://www.msi.com/Motherboard/MAG-B650-TOMAHAWK-WIFI/Specification
-asus-tuf-gaming-b650-plus-wifi	TUF GAMING B650-PLUS WIFI	asus	AM5	B650	atx	DDR5	4	256	3	2	4	ja	https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650-plus-wifi/techspec/
-gigabyte-b650-aorus-elite-ax	B650 AORUS ELITE AX (Rev. 1.0/1.1)	gigabyte	AM5	B650	atx	DDR5	4	256	3	1	4	ja	https://www.gigabyte.com/Motherboard/B650-AORUS-ELITE-AX-rev-10-11/sp
-asrock-b650m-pro-rs-wifi	B650M Pro RS WiFi	asrock	AM5	B650	matx	DDR5	4	256	3	2	4	ja	https://www.asrock.com/MB/AMD/B650M%20Pro%20RS%20WiFi/index.asp
-msi-mag-b850-tomahawk-max-wifi	MAG B850 TOMAHAWK MAX WIFI	msi	AM5	B850	atx	DDR5	4	256	4	3	4	ja	https://www.msi.com/Motherboard/MAG-B850-TOMAHAWK-MAX-WIFI/Specification
-msi-mag-x870-tomahawk-wifi	MAG X870 TOMAHAWK WIFI	msi	AM5	X870	atx	DDR5	4	256	4	3	4	ja	https://www.msi.com/Motherboard/MAG-X870-TOMAHAWK-WIFI/Specification
-asus-rog-strix-x870e-e-gaming-wifi	ROG STRIX X870E-E GAMING WIFI	asus	AM5	X870E	atx	DDR5	4	256	5	3	4	ja	https://rog.asus.com/motherboards/rog-strix/rog-strix-x870e-e-gaming-wifi/spec/
-asus-rog-strix-b850-f-gaming-wifi	ROG STRIX B850-F GAMING WIFI	asus	AM5	B850	atx	DDR5	4	256	4	2	2	ja	https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-f-gaming-wifi/spec/
-gigabyte-x870-aorus-elite-wifi7-ice	X870 AORUS ELITE WIFI7 ICE (Rev. 1.0/1.1)	gigabyte	AM5	X870	atx	DDR5	4	256	4	1	4	ja	https://www.gigabyte.com/Motherboard/X870-AORUS-ELITE-WIFI7-ICE-rev-10-11/sp
-asrock-b850-steel-legend-wifi	B850 Steel Legend WiFi	asrock	AM5	B850	atx	DDR5	4	256	4	2	4	ja	https://www.asrock.com/mb/AMD/B850%20Steel%20Legend%20WiFi/index.asp
-asrock-x870-steel-legend-wifi	X870 Steel Legend WiFi	asrock	AM5	X870	atx	DDR5	4	256	3	2	4	ja	https://www.asrock.com/MB/AMD/X870%20Steel%20Legend%20WiFi/index.asp
-asus-prime-b650m-a-wifi-ii	PRIME B650M-A WIFI II	asus	AM5	B650	matx	DDR5	4	192	2	3	4	ja	https://www.asus.com/motherboards-components/motherboards/prime/prime-b650m-a-wifi-ii/techspec/
-asus-proart-x670e-creator-wifi	ProArt X670E-CREATOR WIFI	asus	AM5	X670E	atx	DDR5	4	192	4	3	4	ja	https://www.asus.com/us/motherboards-components/motherboards/proart/proart-x670e-creator-wifi/techspec/
-asrock-x870e-taichi-lite	X870E Taichi Lite	asrock	AM5	X870E	eatx	DDR5	4	256	4	2	6	ja	https://www.asrock.com/mb/AMD/X870E%20Taichi%20Lite/index.asp
-asus-rog-strix-x870-i-gaming-wifi	ROG STRIX X870-I GAMING WIFI	asus	AM5	X870	itx	DDR5	2	128	2	1		ja	https://rog.asus.com/motherboards/rog-strix/rog-strix-x870-i-gaming-wifi/
-asus-rog-strix-b650e-i-gaming-wifi	ROG STRIX B650E-I GAMING WIFI	asus	AM5	B650E	itx	DDR5	2		2	1		ja	https://rog.asus.com/motherboards/rog-strix/rog-strix-b650e-i-gaming-wifi-model/
-gigabyte-b650i-aorus-ultra-rev-14	B650I AORUS ULTRA (Rev. 1.4)	gigabyte	AM5	B650	itx	DDR5	2	128	3	1	4	ja	https://www.gigabyte.com/Motherboard/B650I-AORUS-ULTRA-rev-14/sp
-gigabyte-x870i-aorus-pro-ice-rev-10	X870I AORUS PRO ICE (Rev. 1.0)	gigabyte	AM5	X870	itx	DDR5	2	128	2	1	2	ja	https://www.gigabyte.com/Motherboard/X870I-AORUS-PRO-ICE-rev-10/sp
-msi-mpg-b650i-edge-wifi	MPG B650I EDGE WIFI	msi	AM5	B650	itx	DDR5	2	128	2	1	4	ja	https://www.msi.com/Motherboard/MPG-B650I-EDGE-WIFI/Specification
-asrock-b650i-lightning-wifi	B650I Lightning WiFi	asrock	AM5	B650	itx	DDR5	2	128	2	1	2	ja	https://pg.asrock.com/mb/AMD/B650I%20Lightning%20WiFi/index.asp
-asus-prime-a620m-e	PRIME A620M-E	asus	AM5	A620	matx	DDR5	2	96	1	1	4		https://www.asus.com/uk/motherboards-components/motherboards/prime/prime-a620m-e/techspec/
-asrock-a620m-hdv-m2	A620M-HDV/M.2	asrock	AM5	A620	matx	DDR5	2	128	2	1	2	nein	https://www.asrock.com/mb/amd/A620M-HDVM.2/index.asp
-gigabyte-a620m-gaming-x-rev-10	A620M GAMING X (Rev. 1.0)	gigabyte	AM5	A620		DDR5	4			1	4		https://www.gigabyte.com/Motherboard/A620M-GAMING-X-rev-10
-msi-mag-x670e-tomahawk-wifi	MAG X670E TOMAHAWK WIFI	msi	AM5	X670E	atx	DDR5	4	256	4	3	4	ja	https://www.msi.com/Motherboard/MAG-X670E-Tomahawk-wifi/Specification
-msi-mpg-b650-edge-wifi	MPG B650 EDGE WIFI	msi	AM5	B650	atx	DDR5	4	256	3	2	6	ja	https://www.msi.com/Motherboard/MPG-B650-EDGE-WIFI/Specification
-msi-x670e-gaming-plus-wifi	X670E GAMING PLUS WIFI	msi	AM5	X670E	atx	DDR5	4	256	4		4	ja	https://us.msi.com/Motherboard/X670E-GAMING-PLUS-WIFI/Specification
-gigabyte-b650e-aorus-master-rev-10	B650E AORUS MASTER (Rev. 1.0)	gigabyte	AM5	B650E	atx	DDR5	4	256	4	1	4	ja	https://www.gigabyte.com/Motherboard/B650E-AORUS-MASTER-rev-10/sp
-gigabyte-x670e-aorus-master-rev-1x	X670E AORUS MASTER (Rev. 1.x)	gigabyte	AM5	X670E	eatx	DDR5	4	256	4	1	6	ja	https://www.gigabyte.com/Motherboard/X670E-AORUS-MASTER-rev-1x/sp
-asrock-x670e-steel-legend	X670E Steel Legend	asrock	AM5	X670E	atx	DDR5	4	256	4	2	4	ja	https://www.asrock.com/mb/AMD/X670E%20Steel%20Legend/index.asp
-asrock-x670e-taichi	X670E Taichi	asrock	AM5	X670E	eatx	DDR5	4	256	4	2	8	ja	https://www.asrock.com/mb/AMD/X670E%20Taichi/index.asp
-msi-pro-b760m-a-wifi	PRO B760M-A WIFI	msi	LGA1700	B760	matx	DDR5	4	256	2	2	4	ja	https://www.msi.com/Motherboard/PRO-B760M-A-WIFI/Specification
-msi-mag-z790-tomahawk-max-wifi	MAG Z790 TOMAHAWK MAX WIFI	msi	LGA1700	Z790	atx	DDR5	4	256	4	2	8	ja	https://www.msi.com/Motherboard/MAG-Z790-TOMAHAWK-MAX-WIFI/Specification
-msi-mag-b760-tomahawk-wifi-ddr4	MAG B760 TOMAHAWK WIFI (DDR4)	msi	LGA1700	B760	atx	DDR4	4	128	3	2	4	ja	https://us.msi.com/Motherboard/MAG-B760-TOMAHAWK-WIFI-DDR4/Specification
-asus-rog-strix-z790-e-gaming-wifi	ROG STRIX Z790-E GAMING WIFI	asus	LGA1700	Z790	atx	DDR5	4	192	5	3	4	ja	https://rog.asus.com/us/motherboards/rog-strix/rog-strix-z790-e-gaming-wifi-model/spec/
-asus-tuf-gaming-b760m-plus-wifi	TUF GAMING B760M-PLUS WIFI	asus	LGA1700	B760	matx	DDR5	4	192	2	2	4	ja	https://www.asus.com/us/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b760m-plus-wifi/techspec/
-gigabyte-z790-aorus-elite-ax	Z790 AORUS ELITE AX (Rev. 1.0)	gigabyte	LGA1700	Z790	atx	DDR5	4	256	4	3	6	ja	https://www.gigabyte.com/us/Motherboard/Z790-AORUS-ELITE-AX-rev-10/sp
-gigabyte-b760m-aorus-elite-ax	B760M AORUS ELITE AX (Rev. 1.2/1.3)	gigabyte	LGA1700	B760	matx	DDR5	4	256	2	2	4	ja	https://www.gigabyte.com/Motherboard/B760M-AORUS-ELITE-AX-rev-12-13/sp
-asrock-z790-pro-rs-wifi	Z790 Pro RS WiFi	asrock	LGA1700	Z790	atx	DDR5	4	256	4	2	8	ja	https://www.asrock.com/mb/Intel/Z790%20Pro%20RS%20WIFI/index.asp
-asrock-b760m-pro-rs-wifi	B760M Pro RS WiFi	asrock	LGA1700	B760	matx	DDR5	4	256	3	2	4	ja	https://www.asrock.com/MB/Intel/B760M%20Pro%20RS%20WiFi/
-msi-mag-b550-tomahawk	MAG B550 TOMAHAWK	msi	AM4	B550	atx	DDR4	4	128	2	2	6		https://www.msi.com/Motherboard/MAG-B550-TOMAHAWK/Specification
-msi-mag-x570-tomahawk-wifi	MAG X570 TOMAHAWK WIFI	msi	AM4	X570	atx	DDR4	4	128	2	2	6	ja	https://www.msi.com/Motherboard/MAG-X570-TOMAHAWK-WIFi/Specification
-asus-tuf-gaming-b550-plus	TUF GAMING B550-PLUS	asus	AM4	B550	atx	DDR4	4	128	2	2	6	nein	https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus/techspec/
-asus-rog-strix-x570-e-gaming	ROG STRIX X570-E GAMING	asus	AM4	X570	atx	DDR4	4		2	3	8	ja	https://rog.asus.com/us/motherboards/rog-strix/rog-strix-x570-e-gaming-model/
-gigabyte-x570-aorus-elite-wifi	X570 AORUS ELITE WIFI (Rev. 1.x)	gigabyte	AM4	X570	atx	DDR4	4	128	2	1	6	ja	https://www.gigabyte.com/Motherboard/X570-AORUS-ELITE-WIFI-rev-1x/sp
-gigabyte-b550-aorus-pro-ax	B550 AORUS PRO AX (Rev. 1.0)	gigabyte	AM4	B550	atx	DDR4	4	128	2	1	6	ja	https://www.gigabyte.com/Motherboard/B550-AORUS-PRO-AX-rev-10/sp
-asrock-b550m-pro4	B550M Pro4	asrock	AM4	B550	matx	DDR4	4	128	2	2	6	nein	https://www.asrock.com/mb/AMD/B550M%20Pro4/
-asrock-b550-steel-legend	B550 Steel Legend	asrock	AM4	B550	atx	DDR4	4	128	2	2	6	nein	https://www.asrock.com/mb/AMD/B550%20Steel%20Legend/
-asus-rog-strix-z890-e-gaming-wifi	ROG STRIX Z890-E GAMING WIFI	asus	LGA1851	Z890		DDR5	4	256	7	2		ja	https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-e-gaming-wifi/
-asus-tuf-gaming-b860-plus-wifi	TUF GAMING B860-PLUS WIFI	asus	LGA1851	B860	atx	DDR5	4	256	3	2	4	ja	https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b860-plus-wifi/techspec/
-gigabyte-z890-aorus-elite-wifi7	Z890 AORUS ELITE WIFI7	gigabyte	LGA1851	Z890	atx	DDR5	4	256	4	1	4	ja	https://www.gigabyte.com/Motherboard/Z890-AORUS-ELITE-WIFI7/sp
-gigabyte-z890m-aorus-elite-wifi7	Z890M AORUS ELITE WIFI7 (Rev. 1.x)	gigabyte	LGA1851	Z890	matx	DDR5	4	256	3	2	4	ja	https://www.gigabyte.com/Motherboard/Z890M-AORUS-ELITE-WIFI7-rev-1x/sp
-asrock-z890-pro-rs-wifi	Z890 Pro RS WiFi	asrock	LGA1851	Z890	atx	DDR5	4	256	4	1	4	ja	https://www.asrock.com/mb/Intel/Z890%20Pro%20RS%20WiFi/index.asp
-asrock-b860m-pro-rs-wifi	B860M Pro RS WiFi	asrock	LGA1851	B860	matx	DDR5	4	256	3	1	4	ja	https://www.asrock.com/MB/Intel/B860M%20Pro%20RS%20wifi/index.asp
+msi-mag-b650-tomahawk-wifi	MAG B650 TOMAHAWK WIFI	MSI	AM5	B650	atx	DDR5	4	256	3	2	6	ja	https://www.msi.com/Motherboard/MAG-B650-TOMAHAWK-WIFI/Specification
+asus-tuf-gaming-b650-plus-wifi	TUF GAMING B650-PLUS WIFI	ASUS	AM5	B650	atx	DDR5	4	256	3	2	4	ja	https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650-plus-wifi/techspec/
+gigabyte-b650-aorus-elite-ax	B650 AORUS ELITE AX (Rev. 1.0/1.1)	Gigabyte	AM5	B650	atx	DDR5	4	256	3	1	4	ja	https://www.gigabyte.com/Motherboard/B650-AORUS-ELITE-AX-rev-10-11/sp
+asrock-b650m-pro-rs-wifi	B650M Pro RS WiFi	ASRock	AM5	B650	matx	DDR5	4	256	3	2	4	ja	https://www.asrock.com/MB/AMD/B650M%20Pro%20RS%20WiFi/index.asp
+msi-mag-b850-tomahawk-max-wifi	MAG B850 TOMAHAWK MAX WIFI	MSI	AM5	B850	atx	DDR5	4	256	4	3	4	ja	https://www.msi.com/Motherboard/MAG-B850-TOMAHAWK-MAX-WIFI/Specification
+msi-mag-x870-tomahawk-wifi	MAG X870 TOMAHAWK WIFI	MSI	AM5	X870	atx	DDR5	4	256	4	3	4	ja	https://www.msi.com/Motherboard/MAG-X870-TOMAHAWK-WIFI/Specification
+asus-rog-strix-x870e-e-gaming-wifi	ROG STRIX X870E-E GAMING WIFI	ASUS	AM5	X870E	atx	DDR5	4	256	5	3	4	ja	https://rog.asus.com/motherboards/rog-strix/rog-strix-x870e-e-gaming-wifi/spec/
+asus-rog-strix-b850-f-gaming-wifi	ROG STRIX B850-F GAMING WIFI	ASUS	AM5	B850	atx	DDR5	4	256	4	2	2	ja	https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-f-gaming-wifi/spec/
+gigabyte-x870-aorus-elite-wifi7-ice	X870 AORUS ELITE WIFI7 ICE (Rev. 1.0/1.1)	Gigabyte	AM5	X870	atx	DDR5	4	256	4	1	4	ja	https://www.gigabyte.com/Motherboard/X870-AORUS-ELITE-WIFI7-ICE-rev-10-11/sp
+asrock-b850-steel-legend-wifi	B850 Steel Legend WiFi	ASRock	AM5	B850	atx	DDR5	4	256	4	2	4	ja	https://www.asrock.com/mb/AMD/B850%20Steel%20Legend%20WiFi/index.asp
+asrock-x870-steel-legend-wifi	X870 Steel Legend WiFi	ASRock	AM5	X870	atx	DDR5	4	256	3	2	4	ja	https://www.asrock.com/MB/AMD/X870%20Steel%20Legend%20WiFi/index.asp
+asus-prime-b650m-a-wifi-ii	PRIME B650M-A WIFI II	ASUS	AM5	B650	matx	DDR5	4	192	2	3	4	ja	https://www.asus.com/motherboards-components/motherboards/prime/prime-b650m-a-wifi-ii/techspec/
+asus-proart-x670e-creator-wifi	ProArt X670E-CREATOR WIFI	ASUS	AM5	X670E	atx	DDR5	4	192	4	3	4	ja	https://www.asus.com/us/motherboards-components/motherboards/proart/proart-x670e-creator-wifi/techspec/
+asrock-x870e-taichi-lite	X870E Taichi Lite	ASRock	AM5	X870E	eatx	DDR5	4	256	4	2	6	ja	https://www.asrock.com/mb/AMD/X870E%20Taichi%20Lite/index.asp
+asus-rog-strix-x870-i-gaming-wifi	ROG STRIX X870-I GAMING WIFI	ASUS	AM5	X870	itx	DDR5	2	128	2	1		ja	https://rog.asus.com/motherboards/rog-strix/rog-strix-x870-i-gaming-wifi/
+asus-rog-strix-b650e-i-gaming-wifi	ROG STRIX B650E-I GAMING WIFI	ASUS	AM5	B650E	itx	DDR5	2		2	1		ja	https://rog.asus.com/motherboards/rog-strix/rog-strix-b650e-i-gaming-wifi-model/
+gigabyte-b650i-aorus-ultra-rev-14	B650I AORUS ULTRA (Rev. 1.4)	Gigabyte	AM5	B650	itx	DDR5	2	128	3	1	4	ja	https://www.gigabyte.com/Motherboard/B650I-AORUS-ULTRA-rev-14/sp
+gigabyte-x870i-aorus-pro-ice-rev-10	X870I AORUS PRO ICE (Rev. 1.0)	Gigabyte	AM5	X870	itx	DDR5	2	128	2	1	2	ja	https://www.gigabyte.com/Motherboard/X870I-AORUS-PRO-ICE-rev-10/sp
+msi-mpg-b650i-edge-wifi	MPG B650I EDGE WIFI	MSI	AM5	B650	itx	DDR5	2	128	2	1	4	ja	https://www.msi.com/Motherboard/MPG-B650I-EDGE-WIFI/Specification
+asrock-b650i-lightning-wifi	B650I Lightning WiFi	ASRock	AM5	B650	itx	DDR5	2	128	2	1	2	ja	https://pg.asrock.com/mb/AMD/B650I%20Lightning%20WiFi/index.asp
+asus-prime-a620m-e	PRIME A620M-E	ASUS	AM5	A620	matx	DDR5	2	96	1	1	4		https://www.asus.com/uk/motherboards-components/motherboards/prime/prime-a620m-e/techspec/
+asrock-a620m-hdv-m2	A620M-HDV/M.2	ASRock	AM5	A620	matx	DDR5	2	128	2	1	2	nein	https://www.asrock.com/mb/amd/A620M-HDVM.2/index.asp
+gigabyte-a620m-gaming-x-rev-10	A620M GAMING X (Rev. 1.0)	Gigabyte	AM5	A620		DDR5	4			1	4		https://www.gigabyte.com/Motherboard/A620M-GAMING-X-rev-10
+msi-mag-x670e-tomahawk-wifi	MAG X670E TOMAHAWK WIFI	MSI	AM5	X670E	atx	DDR5	4	256	4	3	4	ja	https://www.msi.com/Motherboard/MAG-X670E-Tomahawk-wifi/Specification
+msi-mpg-b650-edge-wifi	MPG B650 EDGE WIFI	MSI	AM5	B650	atx	DDR5	4	256	3	2	6	ja	https://www.msi.com/Motherboard/MPG-B650-EDGE-WIFI/Specification
+msi-x670e-gaming-plus-wifi	X670E GAMING PLUS WIFI	MSI	AM5	X670E	atx	DDR5	4	256	4		4	ja	https://us.msi.com/Motherboard/X670E-GAMING-PLUS-WIFI/Specification
+gigabyte-b650e-aorus-master-rev-10	B650E AORUS MASTER (Rev. 1.0)	Gigabyte	AM5	B650E	atx	DDR5	4	256	4	1	4	ja	https://www.gigabyte.com/Motherboard/B650E-AORUS-MASTER-rev-10/sp
+gigabyte-x670e-aorus-master-rev-1x	X670E AORUS MASTER (Rev. 1.x)	Gigabyte	AM5	X670E	eatx	DDR5	4	256	4	1	6	ja	https://www.gigabyte.com/Motherboard/X670E-AORUS-MASTER-rev-1x/sp
+asrock-x670e-steel-legend	X670E Steel Legend	ASRock	AM5	X670E	atx	DDR5	4	256	4	2	4	ja	https://www.asrock.com/mb/AMD/X670E%20Steel%20Legend/index.asp
+asrock-x670e-taichi	X670E Taichi	ASRock	AM5	X670E	eatx	DDR5	4	256	4	2	8	ja	https://www.asrock.com/mb/AMD/X670E%20Taichi/index.asp
+msi-pro-b760m-a-wifi	PRO B760M-A WIFI	MSI	LGA1700	B760	matx	DDR5	4	256	2	2	4	ja	https://www.msi.com/Motherboard/PRO-B760M-A-WIFI/Specification
+msi-mag-z790-tomahawk-max-wifi	MAG Z790 TOMAHAWK MAX WIFI	MSI	LGA1700	Z790	atx	DDR5	4	256	4	2	8	ja	https://www.msi.com/Motherboard/MAG-Z790-TOMAHAWK-MAX-WIFI/Specification
+msi-mag-b760-tomahawk-wifi-ddr4	MAG B760 TOMAHAWK WIFI (DDR4)	MSI	LGA1700	B760	atx	DDR4	4	128	3	2	4	ja	https://us.msi.com/Motherboard/MAG-B760-TOMAHAWK-WIFI-DDR4/Specification
+asus-rog-strix-z790-e-gaming-wifi	ROG STRIX Z790-E GAMING WIFI	ASUS	LGA1700	Z790	atx	DDR5	4	192	5	3	4	ja	https://rog.asus.com/us/motherboards/rog-strix/rog-strix-z790-e-gaming-wifi-model/spec/
+asus-tuf-gaming-b760m-plus-wifi	TUF GAMING B760M-PLUS WIFI	ASUS	LGA1700	B760	matx	DDR5	4	192	2	2	4	ja	https://www.asus.com/us/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b760m-plus-wifi/techspec/
+gigabyte-z790-aorus-elite-ax	Z790 AORUS ELITE AX (Rev. 1.0)	Gigabyte	LGA1700	Z790	atx	DDR5	4	256	4	3	6	ja	https://www.gigabyte.com/us/Motherboard/Z790-AORUS-ELITE-AX-rev-10/sp
+gigabyte-b760m-aorus-elite-ax	B760M AORUS ELITE AX (Rev. 1.2/1.3)	Gigabyte	LGA1700	B760	matx	DDR5	4	256	2	2	4	ja	https://www.gigabyte.com/Motherboard/B760M-AORUS-ELITE-AX-rev-12-13/sp
+asrock-z790-pro-rs-wifi	Z790 Pro RS WiFi	ASRock	LGA1700	Z790	atx	DDR5	4	256	4	2	8	ja	https://www.asrock.com/mb/Intel/Z790%20Pro%20RS%20WIFI/index.asp
+asrock-b760m-pro-rs-wifi	B760M Pro RS WiFi	ASRock	LGA1700	B760	matx	DDR5	4	256	3	2	4	ja	https://www.asrock.com/MB/Intel/B760M%20Pro%20RS%20WiFi/
+msi-mag-b550-tomahawk	MAG B550 TOMAHAWK	MSI	AM4	B550	atx	DDR4	4	128	2	2	6		https://www.msi.com/Motherboard/MAG-B550-TOMAHAWK/Specification
+msi-mag-x570-tomahawk-wifi	MAG X570 TOMAHAWK WIFI	MSI	AM4	X570	atx	DDR4	4	128	2	2	6	ja	https://www.msi.com/Motherboard/MAG-X570-TOMAHAWK-WIFi/Specification
+asus-tuf-gaming-b550-plus	TUF GAMING B550-PLUS	ASUS	AM4	B550	atx	DDR4	4	128	2	2	6	nein	https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus/techspec/
+asus-rog-strix-x570-e-gaming	ROG STRIX X570-E GAMING	ASUS	AM4	X570	atx	DDR4	4		2	3	8	ja	https://rog.asus.com/us/motherboards/rog-strix/rog-strix-x570-e-gaming-model/
+gigabyte-x570-aorus-elite-wifi	X570 AORUS ELITE WIFI (Rev. 1.x)	Gigabyte	AM4	X570	atx	DDR4	4	128	2	1	6	ja	https://www.gigabyte.com/Motherboard/X570-AORUS-ELITE-WIFI-rev-1x/sp
+gigabyte-b550-aorus-pro-ax	B550 AORUS PRO AX (Rev. 1.0)	Gigabyte	AM4	B550	atx	DDR4	4	128	2	1	6	ja	https://www.gigabyte.com/Motherboard/B550-AORUS-PRO-AX-rev-10/sp
+asrock-b550m-pro4	B550M Pro4	ASRock	AM4	B550	matx	DDR4	4	128	2	2	6	nein	https://www.asrock.com/mb/AMD/B550M%20Pro4/
+asrock-b550-steel-legend	B550 Steel Legend	ASRock	AM4	B550	atx	DDR4	4	128	2	2	6	nein	https://www.asrock.com/mb/AMD/B550%20Steel%20Legend/
+asus-rog-strix-z890-e-gaming-wifi	ROG STRIX Z890-E GAMING WIFI	ASUS	LGA1851	Z890		DDR5	4	256	7	2		ja	https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-e-gaming-wifi/
+asus-tuf-gaming-b860-plus-wifi	TUF GAMING B860-PLUS WIFI	ASUS	LGA1851	B860	atx	DDR5	4	256	3	2	4	ja	https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b860-plus-wifi/techspec/
+gigabyte-z890-aorus-elite-wifi7	Z890 AORUS ELITE WIFI7	Gigabyte	LGA1851	Z890	atx	DDR5	4	256	4	1	4	ja	https://www.gigabyte.com/Motherboard/Z890-AORUS-ELITE-WIFI7/sp
+gigabyte-z890m-aorus-elite-wifi7	Z890M AORUS ELITE WIFI7 (Rev. 1.x)	Gigabyte	LGA1851	Z890	matx	DDR5	4	256	3	2	4	ja	https://www.gigabyte.com/Motherboard/Z890M-AORUS-ELITE-WIFI7-rev-1x/sp
+asrock-z890-pro-rs-wifi	Z890 Pro RS WiFi	ASRock	LGA1851	Z890	atx	DDR5	4	256	4	1	4	ja	https://www.asrock.com/mb/Intel/Z890%20Pro%20RS%20WiFi/index.asp
+asrock-b860m-pro-rs-wifi	B860M Pro RS WiFi	ASRock	LGA1851	B860	matx	DDR5	4	256	3	1	4	ja	https://www.asrock.com/MB/Intel/B860M%20Pro%20RS%20wifi/index.asp

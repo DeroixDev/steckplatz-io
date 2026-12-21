@@ -28,6 +28,9 @@ const DIR = path.join(ROOT, stand)
 type Row = Record<string, string>
 const problems: string[] = []
 
+/** Marken, die sich selbst klein schreiben */
+const KLEIN_GESCHRIEBEN = new Set(["be quiet!"])
+
 const read = (file: string): Row[] => {
   const full = path.join(DIR, file)
   if (!fs.existsSync(full)) return []
@@ -44,6 +47,13 @@ const read = (file: string): Row[] => {
     const sources = (row.src ?? "").split(/\s*;\s*/).filter(Boolean)
     row.src = sources[0] ?? ""
     if (sources.length > 1) row.srcMore = sources.slice(1).join(" ")
+    // Marken so schreiben wie der Hersteller, "msi" statt "MSI" landet sonst im Planer
+    if (
+      row.brand &&
+      row.brand === row.brand.toLowerCase() &&
+      !KLEIN_GESCHRIEBEN.has(row.brand)
+    )
+      problems.push(`${row._line}: Marke "${row.brand}" nur klein geschrieben`)
     if (!/^https:\/\//.test(row.src ?? ""))
       problems.push(`${row._line}: Quelle fehlt oder ist keine https-Adresse`)
     return row

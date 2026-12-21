@@ -13,8 +13,7 @@ related:
 <Facts items={[
 ["Hauptbauteile", "8", "alle genormt und einzeln tauschbar"],
 ["Pflicht zum Starten", "5", "CPU, Board, RAM, Netzteil, Kühler"],
-["Werkzeug", "1 Schraubendreher", "mehr braucht es nicht"],
-["Lesezeit", "5 Minuten", "danach kennst du jedes Teil"]
+["Werkzeug", "1 Schraubendreher", "mehr braucht es nicht"]
 ]} />
 
 Ein Desktop-PC besteht aus acht Hauptbauteilen. Sie lassen sich einzeln kaufen, einzeln tauschen und fast alle passen nur an genau eine Stelle. Das macht den Eigenbau einfacher, als er aussieht.

@@ -23,6 +23,7 @@ const Footer = () => (
         <BaseLink
           href="/"
           aria-label={SITE_TITLE}
+          prefetch={false}
           className="inline-flex items-center gap-4 no-underline"
         >
           <BrandMark className="size-12" />
@@ -50,6 +51,7 @@ const Footer = () => (
                   href={href}
                   className={linkClasses}
                   isPartiallyActive={false}
+                  activeClassName="text-copper-300"
                 >
                   {text}
                 </BaseLink>
@@ -68,6 +70,7 @@ const Footer = () => (
               href={href}
               className={cn("w-full sm:w-auto", linkClasses)}
               isPartiallyActive={false}
+              activeClassName="text-copper-300"
             >
               {text}
             </BaseLink>

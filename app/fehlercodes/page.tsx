@@ -91,7 +91,12 @@ const Page = () => (
 
         <div>
           <h3 className="mb-3 text-xl font-bold">Zweistellige Codes</h3>
-          <div className="overflow-x-auto rounded-2xl border">
+          <div
+            className="overflow-x-auto rounded-2xl border"
+            tabIndex={0}
+            role="region"
+            aria-label="Zweistellige Codes"
+          >
             <table className="w-full text-start text-sm">
               <thead className="bg-background-highlight">
                 <tr>

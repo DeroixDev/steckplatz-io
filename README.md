@@ -217,7 +217,9 @@ Eine Garantie, in KI-Antworten genannt zu werden, gibt es nicht. Die Seite ist t
 
 ## Vor der Veröffentlichung
 
-- `public/content/impressum` und `public/content/datenschutz` sind Entwürfe mit Platzhaltern
+- `public/content/impressum` und `public/content/datenschutz` sind Entwürfe mit Platzhaltern. `pnpm pruefen` findet sie, `deploy/hochladen.sh` bricht ab, solange welche stehen. Für localhost und github.io gilt die Sperre nicht.
+- Auf einer github.io-Adresse setzt jede Seite `noindex`. Suchmaschinen sollen erst die eigene Domain aufnehmen.
+- Der Abschnitt zur Reichweitenmessung in der Datenschutzerklärung steht nur in Fassungen, die mit `NEXT_PUBLIC_STATISTIK=1` gebaut sind. `/statistik/` gibt es sonst nicht, die private Vorschau zeigt sie mit `NEXT_PUBLIC_STATISTIK_BEISPIEL=1` und erfundenen Zahlen.
 - `NEXT_PUBLIC_SITE_URL` setzen (macht `deploy/hochladen.sh` von selbst)
 
 ## Lizenz
