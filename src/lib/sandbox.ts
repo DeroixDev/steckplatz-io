@@ -3,6 +3,9 @@
  * zeigen, laden damit nicht die ganze 3D-Bibliothek.
  */
 import { GEHAEUSE, type Gehaeuse } from "@/data/teile/gehaeuse"
+import { KUEHLER } from "@/data/teile/kuehler"
+import { NETZTEILE } from "@/data/teile/netzteile"
+import { RAM_KITS } from "@/data/teile/ram"
 
 import type { CoolerId, FanTier } from "@/three/airflow"
 
@@ -189,6 +192,8 @@ export type Rig = {
   case: CaseId
   /** Echtes Gehäuse aus der Teiledatenbank: dessen Außenmaße, Bauart von `case` */
   real?: string
+  /** Weitere echte Teile: ihre Herstellermaße formen das Modell */
+  teile?: { kuehler?: string; ram?: string; netzteil?: string }
   cooler: CoolerId
   /** Länge des Radiators einer Wasserkühlung */
   radiator: 24 | 36
@@ -292,15 +297,23 @@ export const encodeRig = (rig: Rig) =>
     rig.psu,
     SLEEVE_IDS.indexOf(rig.sleeve),
     GEHAEUSE.findIndex(({ id }) => id === rig.real) + 1,
+    KUEHLER.findIndex(({ id }) => id === rig.teile?.kuehler) + 1,
+    RAM_KITS.findIndex(({ id }) => id === rig.teile?.ram) + 1,
+    NETZTEILE.findIndex(({ id }) => id === rig.teile?.netzteil) + 1,
   ].join("-")
 
 /** Liest die Kurzform wieder ein. Unsinnige Werte werden auf Grenzen gezogen. */
 export const decodeRig = (text: string): Rig | null => {
   const v = text.split("-").map(Number)
   // Ältere Links haben 17 Werte, ohne echtes Gehäuse
-  if (![17, 18].includes(v.length) || v.some((n) => !Number.isFinite(n)))
+  if (![17, 18, 21].includes(v.length) || v.some((n) => !Number.isFinite(n)))
     return null
   const real = v[17] ? GEHAEUSE[v[17] - 1]?.id : undefined
+  const teile = {
+    kuehler: v[18] ? KUEHLER[v[18] - 1]?.id : undefined,
+    ram: v[19] ? RAM_KITS[v[19] - 1]?.id : undefined,
+    netzteil: v[20] ? NETZTEILE[v[20] - 1]?.id : undefined,
+  }
   return {
     case: CASE_IDS[clamp(v[0], 0, CASE_IDS.length - 1)],
     cooler: COOLERS[clamp(v[1], 0, 2)],
@@ -323,6 +336,29 @@ export const decodeRig = (text: string): Rig | null => {
     psu: clamp(round(v[15], 1), 14, 20),
     sleeve: SLEEVE_IDS[clamp(v[16], 0, SLEEVE_IDS.length - 1)],
     ...(real && { real }),
+    ...((teile.kuehler || teile.ram || teile.netzteil) && { teile }),
+  }
+}
+
+/** Maße der echten Teile in cm, so wie das 3D-Modell sie braucht */
+export const realParts = (rig: Pick<Rig, "teile">) => {
+  const kuehler = KUEHLER.find(({ id }) => id === rig.teile?.kuehler)
+  const ram = RAM_KITS.find(({ id }) => id === rig.teile?.ram)
+  const netzteil = NETZTEILE.find(({ id }) => id === rig.teile?.netzteil)
+  const cm = (mm?: number) => (mm ? mm / 10 : undefined)
+  return {
+    kuehler: kuehler && {
+      typ: kuehler.typ,
+      height: cm(kuehler.height),
+      width: cm(kuehler.width),
+      depth: cm(kuehler.depth),
+    },
+    ram: ram && { height: cm(ram.height), rgb: !!ram.rgb },
+    netzteil: netzteil && {
+      length: cm(netzteil.length),
+      width: cm(netzteil.width),
+      height: cm(netzteil.height),
+    },
   }
 }
 
@@ -347,6 +383,11 @@ export const rigFromPlan = (plan: {
   /** Höhe und Dicke einer echten Karte in mm, sonst bleibt die Vorlage */
   gpuHeight?: number
   gpuThickness?: number
+  /** Ids aus der Teiledatenbank: Gehäuse, Kühler, RAM-Kit, Netzteil */
+  caseId?: string
+  coolerId?: string
+  ramId?: string
+  psuId?: string
 }): Rig => {
   const base = rigOf({
     case: "atx-mesh",
@@ -377,12 +418,35 @@ export const rigFromPlan = (plan: {
             slots: clamp(Math.round((plan.gpuThickness / 20.32) * 2) / 2, 2, 4),
           }),
         }
-  return {
+  const kuehler = KUEHLER.find(({ id }) => id === plan.coolerId)
+  const kit = RAM_KITS.find(({ id }) => id === plan.ramId)
+  const netzteil = NETZTEILE.find(({ id }) => id === plan.psuId)
+  const real = GEHAEUSE.find(({ id }) => id === plan.caseId)
+  const rig: Rig = {
     ...base,
     case: small ? "matx-mesh" : "atx-mesh",
     radiator: small ? 24 : 36,
     cooler: plan.coolerHeight && plan.coolerHeight < 90 ? "flach" : "turm",
     card,
-    ram: { count: plan.ramSticks === "4" ? 4 : 2, rgb: false },
+    ram: {
+      count: (kit?.riegel ?? Number(plan.ramSticks)) === 4 ? 4 : 2,
+      rgb: !!kit?.rgb,
+    },
+    ...(netzteil?.length && {
+      psu: clamp(Math.round(netzteil.length / 10), 14, 20),
+    }),
+    ...((kuehler || kit || netzteil) && {
+      teile: { kuehler: kuehler?.id, ram: kit?.id, netzteil: netzteil?.id },
+    }),
   }
+  if (kuehler?.typ === "aio")
+    Object.assign(rig, {
+      cooler: "aio",
+      radiator: (kuehler.radiator ?? 360) >= 360 ? 36 : 24,
+    })
+  if (real) {
+    rig.real = real.id
+    rig.case = kindOf(real)
+  }
+  return rig
 }

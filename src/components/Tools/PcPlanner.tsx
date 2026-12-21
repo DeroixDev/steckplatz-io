@@ -770,6 +770,10 @@ const PcPlanner = () => {
                   ...build,
                   gpuHeight: card?.height,
                   gpuThickness: card?.thickness ?? (card && card.slots * 20.32),
+                  caseId: build.caseId,
+                  coolerId: build.coolerId,
+                  ramId: build.ramId,
+                  psuId: build.psuId,
                 })
               )}`}
               variant="outline"
@@ -778,8 +782,8 @@ const PcPlanner = () => {
               <Box /> Im 3D-Sandkasten ansehen
             </ButtonLink>
             <p className="m-0 text-sm text-body-medium">
-              Übernimmt Format, Kartenlänge, Verbrauch, Kühlerhöhe und Riegel.
-              Gehäuse und Teile dort sind Beispiele mit diesen Maßen.
+              Übernimmt Format, Karte, Kühler, Riegel und Netzteil. Gewählte
+              echte Teile erscheinen dort mit ihren Herstellermaßen.
             </p>
           </div>
         </div>

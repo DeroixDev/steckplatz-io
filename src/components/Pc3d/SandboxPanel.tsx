@@ -23,6 +23,10 @@ import {
   GPU_CHIPS,
   GRAFIKKARTEN,
   KUEHLER,
+  NETZTEILE,
+  psuLabel,
+  RAM_KITS,
+  ramLabel,
 } from "@/data/teile"
 
 import { ClimateBar } from "./ClimateBar"
@@ -296,6 +300,73 @@ type Props = {
 }
 
 /** Alles, was sich im 3D-PC umbauen lässt */
+/** Auswahl eines echten Teils mit Quelle darunter */
+const RealPick = ({
+  dark,
+  label,
+  empty,
+  value,
+  groups,
+  onChange,
+  src,
+  note,
+  muted,
+}: {
+  dark: boolean
+  label: string
+  empty: string
+  value: string
+  groups: { label: string; items: [string, string][] }[]
+  onChange: (id: string) => void
+  src?: string
+  note?: string
+  muted: string
+}) => (
+  <label className="flex flex-col gap-1.5">
+    <span className="text-sm font-bold">{label}</span>
+    <select
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className={cn(
+        "h-10 w-full rounded-lg border px-3 text-sm",
+        dark ? "border-white/25 bg-black/40 text-white" : "bg-background"
+      )}
+    >
+      <option value="">{empty}</option>
+      {groups
+        .filter(({ items }) => items.length)
+        .map((group) => (
+          <optgroup key={group.label} label={group.label}>
+            {group.items.map(([id, text]) => (
+              <option key={id} value={id}>
+                {text}
+              </option>
+            ))}
+          </optgroup>
+        ))}
+    </select>
+    {(note || src) && (
+      <span className={cn("text-xs", muted)}>
+        {note}{" "}
+        {src && (
+          <>
+            Quelle:{" "}
+            <a
+              href={src}
+              target="_blank"
+              rel="noreferrer"
+              className="underline"
+            >
+              Hersteller
+            </a>
+            , Stand {DATENSTAND_TEXT}.
+          </>
+        )}
+      </span>
+    )}
+  </label>
+)
+
 const SandboxPanel = ({
   rig,
   onRig,
@@ -311,8 +382,12 @@ const SandboxPanel = ({
   const [tab, setTab] = useState<Tab>("gehaeuse")
   const [copied, setCopied] = useState<"ja" | "nein" | null>(null)
   const [realCard, setRealCard] = useState("")
-  const [realCooler, setRealCooler] = useState("")
+  const realCooler = rig.teile?.kuehler ?? ""
+  const setTeil = (key: "kuehler" | "ram" | "netzteil", id: string) =>
+    ({ teile: { ...rig.teile, [key]: id || undefined } }) satisfies Partial<Rig>
   const pickedCooler = KUEHLER.find(({ id }) => id === realCooler)
+  const pickedRam = RAM_KITS.find(({ id }) => id === rig.teile?.ram)
+  const pickedPsu = NETZTEILE.find(({ id }) => id === rig.teile?.netzteil)
   const realCase = GEHAEUSE.find(({ id }) => id === rig.real)
   /** Grenzen laut Hersteller gegen die eingestellten Teile, alles in mm */
   const makerChecks = realCase
@@ -334,7 +409,13 @@ const SandboxPanel = ({
             ]
           : []),
         ...(realCase.psuMax
-          ? [{ label: "Netzteil", space: realCase.psuMax, part: rig.psu * 10 }]
+          ? [
+              {
+                label: "Netzteil",
+                space: realCase.psuMax,
+                part: pickedPsu?.length ?? rig.psu * 10,
+              },
+            ]
           : []),
       ].map(
         ({
@@ -523,10 +604,7 @@ const SandboxPanel = ({
               label,
             ]
           )}
-          onChange={(cooler) => {
-            setRealCooler("")
-            set({ cooler })
-          }}
+          onChange={(cooler) => set({ cooler, ...setTeil("kuehler", "") })}
           note={
             pickedCooler
               ? `Bauart wie ${pickedCooler.brand} ${pickedCooler.name}`
@@ -538,17 +616,18 @@ const SandboxPanel = ({
           <select
             value={realCooler}
             onChange={(e) => {
-              setRealCooler(e.target.value)
               const next = KUEHLER.find(({ id }) => id === e.target.value)
-              if (!next) return
+              if (!next) return set(setTeil("kuehler", ""))
               if (next.typ === "aio")
                 set({
                   cooler: "aio",
                   radiator: (next.radiator ?? 360) >= 360 ? 36 : 24,
+                  ...setTeil("kuehler", next.id),
                 })
               else
                 set({
                   cooler: next.height && next.height < 90 ? "flach" : "turm",
+                  ...setTeil("kuehler", next.id),
                 })
             }}
             className={cn(
@@ -805,17 +884,84 @@ const SandboxPanel = ({
           {rig.ram.rgb &&
             " Die Lichtleiste macht die Riegel gut 1 cm höher, unter einem Radiator im Deckel kann das knapp werden."}
         </p>
-        <Choice
+        <RealPick
           dark={dark}
-          label="Länge des Netzteils"
-          value={rig.psu}
-          options={[14, 15, 16, 18, 20].map((n): [number, string] => [
-            n,
-            `${n * 10} mm`,
-          ])}
-          onChange={(psu) => set({ psu })}
-          note="Hinter den Steckern braucht es etwa 25 mm für die Kabel."
+          label="Echtes RAM-Kit"
+          empty="Keins, Vorlage"
+          value={rig.teile?.ram ?? ""}
+          groups={(["DDR5", "DDR4"] as const).map((typ) => ({
+            label: typ,
+            items: RAM_KITS.filter((item) => item.typ === typ).map(
+              (item): [string, string] => [item.id, ramLabel(item)]
+            ),
+          }))}
+          onChange={(id) => {
+            const next = RAM_KITS.find((item) => item.id === id)
+            set({
+              ...setTeil("ram", id),
+              ...(next && {
+                ram: {
+                  count: next.riegel === 4 ? 4 : 2,
+                  rgb: !!next.rgb,
+                },
+              }),
+            })
+          }}
+          src={pickedRam?.src}
+          note={
+            pickedRam?.height
+              ? `Riegel ${pickedRam.height} mm hoch laut Hersteller.`
+              : pickedRam
+                ? "Die Bauhöhe nennt der Hersteller nicht, das Modell bleibt bei der Vorlage."
+                : undefined
+          }
+          muted={muted}
         />
+        <RealPick
+          dark={dark}
+          label="Echtes Netzteil"
+          empty="Keins, Länge wählen"
+          value={rig.teile?.netzteil ?? ""}
+          groups={[
+            {
+              label: "Netzteile",
+              items: [...NETZTEILE]
+                .sort((a, b) => a.watt - b.watt)
+                .map((item): [string, string] => [item.id, psuLabel(item)]),
+            },
+          ]}
+          onChange={(id) => {
+            const next = NETZTEILE.find((item) => item.id === id)
+            set({
+              ...setTeil("netzteil", id),
+              ...(next?.length && {
+                psu: Math.min(20, Math.max(14, Math.round(next.length / 10))),
+              }),
+            })
+          }}
+          src={pickedPsu?.src}
+          note={
+            pickedPsu
+              ? pickedPsu.length
+                ? `${pickedPsu.form ?? "ATX"}, ${pickedPsu.length} mm lang${pickedPsu.width && pickedPsu.height ? `, ${pickedPsu.width} x ${pickedPsu.height} mm Front` : ""} laut Hersteller.`
+                : "Maße nennt der Hersteller nicht, das Modell bleibt bei der Vorlage."
+              : undefined
+          }
+          muted={muted}
+        />
+        {!pickedPsu && (
+          <Choice
+            dark={dark}
+            label="Länge des Netzteils"
+            value={rig.psu}
+            options={[14, 15, 16, 18, 20].map((n): [number, string] => [
+              n,
+              `${n * 10} mm`,
+            ])}
+            onChange={(psu) => set({ psu })}
+            note="Hinter den Steckern braucht es etwa 25 mm für die Kabel."
+          />
+        )}
       </>
     ),
     licht: (

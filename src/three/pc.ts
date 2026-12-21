@@ -13,6 +13,12 @@ import { board } from "./boards"
 import { type Card, cardOf, resistanceOf } from "./cards"
 import { type CaseSpec, mountOf, psuAt, tower } from "./case"
 import { specOf } from "./cases"
+
+/** Größe der Vorlagen in cm, gemessen am Modell: Tiefe, Breite, Höhe */
+const TOWER_SIZE = [11.05, 12.81, 15.6] as const
+const FLAT_SIZE = [10.12, 9.45, 7.9] as const
+/** Bauhöhe eines Riegels der Vorlage ab Sockel, cm */
+const RAM_HEIGHT = 4.36
 import { flatCooler, liquidCooler } from "./coolers"
 import { ramp, setFade } from "./fade"
 import { fan, type Rotor } from "./fans"
@@ -35,6 +41,7 @@ import {
   LIGHTING_DEFAULT,
   lightingMoves,
   radiatorOf,
+  realParts,
   type Rig,
   SLEEVES,
   ZONE_IDS,
@@ -284,6 +291,7 @@ export const createPc = (theme: Theme, first: Rig) => {
     }
     place("mainboard", plate.group, at(0, 0, 0), [0, 0, 15])
     place("cpu", chip, at(SOCKET[0], SOCKET[1], 0.5), [0, 0, 22])
+    const real = realParts(next)
     const newCooler = changed(
       "cooler",
       liquid ? [next.case, next.fans, spec.radiator.length].join() : next.cooler
@@ -296,6 +304,21 @@ export const createPc = (theme: Theme, first: Rig) => {
           ? flatCooler(m)
           : cooler(m)
     }
+    // Echter Luftkühler: das Modell nimmt Höhe, Breite und Tiefe laut Hersteller an.
+    // Achsen des Modells: x Tiefe samt Lüftern, y Breite, z Höhe ab CPU.
+    cooling.group.scale.set(1, 1, 1)
+    const air = real.kuehler?.typ === "luft" ? real.kuehler : undefined
+    if (!liquid && air?.height) {
+      const natural = next.cooler === "flach" ? FLAT_SIZE : TOWER_SIZE
+      const up = air.height / natural[2]
+      const fit = (value: number | undefined, size: number) =>
+        THREE.MathUtils.clamp(value ? value / size : up, 0.45, 2.2)
+      cooling.group.scale.set(
+        fit(air.depth, natural[0]),
+        fit(air.width, natural[1]),
+        up
+      )
+    }
     place(
       "kuehler",
       cooling.group,
@@ -305,7 +328,8 @@ export const createPc = (theme: Theme, first: Rig) => {
     )
 
     // Speicher: zwei oder vier Riegel, auf Wunsch mit Lichtleiste
-    if (changed("ram", [next.ram.count, next.ram.rgb].join())) {
+    const ramHeight = real.ram?.height
+    if (changed("ram", [next.ram.count, next.ram.rgb, ramHeight].join())) {
       drop(kit)
       kit = new THREE.Group()
       const slots = next.ram.count === 4 ? [0, 1, 2, 3] : [1, 3]
@@ -317,6 +341,8 @@ export const createPc = (theme: Theme, first: Rig) => {
           add(stick, box(0.5, 12.9, 1.1, 0.22), m.glow, 0, 0, stickTop + 0.5)
           add(stick, box(0.6, 13.1, 0.16, 0.05), m.black, 0, 0, stickTop + 1.12)
         }
+        // Echtes Kit: Riegel auf die Bauhöhe laut Hersteller strecken
+        if (ramHeight) stick.scale.z = ramHeight / RAM_HEIGHT
         kit.add(stick)
       }
     }
@@ -376,10 +402,13 @@ export const createPc = (theme: Theme, first: Rig) => {
     }
 
     // Netzteil: hinten bündig, je nach Länge weiter nach vorn
-    const psuLength = next.psu
+    // Echtes Netzteil: Länge, Breite und Höhe laut Hersteller, sonst ATX-Maß
+    const psuLength = real.netzteil?.length ?? next.psu
+    const psuWidth = real.netzteil?.width ?? 15
+    const psuHeight = real.netzteil?.height ?? 8.6
     const [, py, pz] = psuAt(spec)
     power.group.rotation.x = split ? Math.PI / 2 : 0
-    power.group.scale.set(psuLength / 15, 1, 1)
+    power.group.scale.set(psuLength / 15, psuHeight / 8.6, psuWidth / 15)
     place(
       "netzteil",
       power.group,
@@ -501,7 +530,9 @@ export const createPc = (theme: Theme, first: Rig) => {
           v(x0 + 0.9, mount[1] + SLOT_Y - D, mount[2] + 1.1),
           v(x0 + L, mount[1] + SLOT_Y + 0.65, mount[2] + 1.1 + H)
         )
-    const psuSize = split ? v(psuLength, 15, 8.6) : v(psuLength, 8.6, 15)
+    const psuSize = split
+      ? v(psuLength, psuWidth, psuHeight)
+      : v(psuLength, psuHeight, psuWidth)
     const psuBox = new THREE.Box3().setFromCenterAndSize(
       v(-hx + 0.3 + psuLength / 2, py, pz),
       psuSize
