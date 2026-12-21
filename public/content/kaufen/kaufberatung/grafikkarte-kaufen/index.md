@@ -55,7 +55,7 @@ Mit eigenen Zahlen rechnest du hier. Nimm die FPS aus einem Test in deiner Aufl�
 
 <Calc kind="fps-euro" />
 
-Beides 채ndert sich st채ndig, gerade jetzt. Die Kurve zeigt den g체nstigsten Preis je Serie bei einem H채ndler:
+Beides 채ndert sich st채ndig, gerade jetzt. Die Kurve zeigt den g체nstigsten belegten Preis je Serie, die helle Fl채che die Spanne, wo eine zweite Quelle vorliegt:
 
 <GpuPriceChart />
 
