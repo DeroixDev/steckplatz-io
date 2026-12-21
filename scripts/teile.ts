@@ -40,6 +40,10 @@ const read = (file: string): Row[] => {
     const cells = line.split("\t")
     const row: Row = { _line: `${file}:${i + 2}` }
     keys.forEach((key, k) => (row[key] = (cells[k] ?? "").trim()))
+    // Mehrere Quellen, durch " ; " getrennt: die erste ist der Link, alle bleiben erhalten
+    const sources = (row.src ?? "").split(/\s*;\s*/).filter(Boolean)
+    row.src = sources[0] ?? ""
+    if (sources.length > 1) row.srcMore = sources.slice(1).join(" ")
     if (!/^https:\/\//.test(row.src ?? ""))
       problems.push(`${row._line}: Quelle fehlt oder ist keine https-Adresse`)
     return row
@@ -124,8 +128,13 @@ const plugOf = (power: string) => {
   return `${Math.min(3, cables)}x8`
 }
 const kartenIds = new Set<string>()
+const chipName = new Map(chips.map(({ id, name }) => [id, name ?? ""]))
 const karten = unique(
   read("karten.tsv").map((r) => {
+    // Manche Hersteller nennen nur die Serie, etwa "PULSE 16G": dann den Chip davor
+    const number = chipName.get(r.chip)?.match(/[A-Z]?\d{3,4}/)?.[0]
+    if (number && !r.name.includes(number))
+      r.name = `${chipName.get(r.chip)} ${r.name}`
     // Gleiche Namen bei verschiedenen Chips bekommen den Chip in die Id
     let id = slug(
       `${r.brand} ${r.name.replace(/GeForce RTX|AMD Radeon RX|Radeon RX|Intel Arc/gi, "")}`
@@ -163,15 +172,17 @@ const karten = unique(
 })
 
 // ---------- Gehäuse
+const BOARD_ORDER = ["eatx", "atx", "matx", "itx"]
 const gehaeuse = unique(
   read("gehaeuse.tsv").map((r) =>
     clean({
       id: r.id || slug(`${r.brand} ${r.name}`),
       name: r.name,
       brand: r.brand,
-      boards: list(r.boards).map((board) =>
-        board.toLowerCase().replace("-", "")
-      ),
+      // Größtes Board zuerst, egal wie die Tabelle sortiert ist
+      boards: list(r.boards)
+        .map((board) => board.toLowerCase().replace("-", ""))
+        .sort((a, b) => BOARD_ORDER.indexOf(a) - BOARD_ORDER.indexOf(b)),
       gpuMax: num(r.gpuMax),
       gpuHinweis: r.gpuNote,
       coolerMax: num(r.coolerMax),
@@ -193,7 +204,13 @@ const gehaeuse = unique(
     })
   ),
   "gehaeuse"
-)
+).filter((item) => {
+  if (item.boards?.length && item.gpuMax) return true
+  problems.push(
+    `gehaeuse: ${item.id} ohne Boardformate oder Kartenlänge übersprungen`
+  )
+  return false
+})
 
 // ---------- Kühler
 const kuehler = unique(
@@ -268,6 +285,72 @@ const cpus = unique(
   "cpus"
 )
 
+// ---------- Mainboards
+const boards = unique(
+  read("boards.tsv").map((r) =>
+    clean({
+      id: r.id || slug(`${r.brand} ${r.name}`),
+      name: r.name,
+      brand: r.brand,
+      sockel: r.socket,
+      chipsatz: r.chipset,
+      format: r.format?.toLowerCase().replace("-", ""),
+      speicher: r.ram,
+      ramSlots: num(r.ramSlots),
+      ramMaxGb: num(r.ramMaxGb),
+      m2: num(r.m2),
+      pcieX16: num(r.pcieX16),
+      sata: num(r.sata),
+      wlan: r.wifi === "ja" || undefined,
+      src: r.src,
+    })
+  ),
+  "boards"
+)
+
+// ---------- Arbeitsspeicher
+const ram = unique(
+  read("ram.tsv").map((r) =>
+    clean({
+      id: r.id || slug(`${r.brand} ${r.name}`),
+      name: r.name,
+      brand: r.brand,
+      typ: r.type,
+      kitGb: num(r.kitGb),
+      riegel: num(r.sticks),
+      mts: num(r.speed),
+      cl: num(r.cl),
+      volt: num(r.voltage),
+      height: num(r.height),
+      rgb: r.rgb === "ja" || undefined,
+      profil: r.profile,
+      src: r.src,
+    })
+  ),
+  "ram"
+)
+
+// ---------- SSDs
+const ssds = unique(
+  read("ssds.tsv").map((r) =>
+    clean({
+      id: r.id || slug(`${r.brand} ${r.name}`),
+      name: r.name,
+      brand: r.brand,
+      gb: num(r.capacityGb),
+      form: r.form,
+      anschluss: r.interface,
+      lesen: num(r.readMb),
+      schreiben: num(r.writeMb),
+      tbw: num(r.tbw),
+      kuehlkoerper: r.heatsink === "ja" || undefined,
+      height: num(r.heightMm),
+      src: r.src,
+    })
+  ),
+  "ssds"
+)
+
 if (problems.length) {
   console.error(problems.join("\n"))
   if (problems.some((p) => p.includes("Quelle fehlt"))) process.exit(1)
@@ -283,7 +366,10 @@ write("gehaeuse", gehaeuse)
 write("kuehler", kuehler)
 write("netzteile", netzteile)
 write("cpus", cpus)
+write("boards", boards)
+write("ram", ram)
+write("ssds", ssds)
 
 console.log(
-  `Datenstand ${stand}: ${chips.length} Chips, ${karten.length} Karten, ${gehaeuse.length} Gehäuse, ${kuehler.length} Kühler, ${netzteile.length} Netzteile, ${cpus.length} CPUs`
+  `Datenstand ${stand}: ${chips.length} Chips, ${karten.length} Karten, ${gehaeuse.length} Gehäuse, ${kuehler.length} Kühler, ${netzteile.length} Netzteile, ${cpus.length} CPUs, ${boards.length} Mainboards, ${ram.length} RAM-Kits, ${ssds.length} SSDs`
 )

@@ -203,3 +203,62 @@ rx6650xt	PULSE 8G	Sapphire	240	119.85	44.75	2	176	500	1x 8-pin	https://www.sapph
 rx6600xt	PULSE 8G	Sapphire	240	119.85	44.75	2.2	170	500	1x 8-pin	https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-6600-xt-8g-gddr6
 rx6600xt	NITRO+ 8G	Sapphire	240	119.25	44.82	2.2	180	500	1x 8-pin	https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-6600-xt-8g-gddr6
 rx6600	PULSE 8G	Sapphire	193	120.05	40.05	2	140	500	1x 8-pin	https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-6600-8g-gddr6
+rtx4060ti16	GeForce RTX 4060 Ti WINDFORCE OC 16G	Gigabyte	201	120	41			500	1x 8-pin	https://www.gigabyte.com/Graphics-Card/GV-N406TWF2OC-16GD/sp
+rtx4060ti16	Dual GeForce RTX 4060 Ti 16GB GDDR6	ASUS	227.2	123.24	49.6	2.5		650	1x 8-pin	https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx4060ti-16g/techspec/
+rtx4060ti16	GeForce RTX 4060 Ti JetStream 16GB	Palit	249.9	114.9	49.7	2.5	165	650	1x 8-pin	https://www.palit.com/palit/vgapro.php?id=4967&lang=en&pn=NE6406T019T1-1061J&tab=sp
+rtx4060ti16	GeForce RTX 4060 Ti VENTUS 3X 16G	MSI	308	120	42		165	550	1x 8-pin	https://www.msi.com/Graphics-Card/GeForce-RTX-4060-Ti-VENTUS-3X-16G/Specification
+rtx4060ti8	GeForce RTX 4060 Ti WINDFORCE OC 8G	Gigabyte	201	120	41			500	1x 8-pin	https://www.gigabyte.com/Graphics-Card/GV-N406TWF2OC-8GD/sp
+rtx4060ti8	Dual GeForce RTX 4060 Ti 8GB GDDR6	ASUS	227.2	123.24	49.6	2.5		650	1x 8-pin	https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx4060ti-8g/techspec/
+rtx4060ti8	GeForce RTX 4060 Ti Dual 8GB	Palit	249.9	123.5	40.1	2	160	650	1x 8-pin	https://www.palit.com/palit/vgapro.php?id=4838&lang=en&pn=NE6406T019P1-1060D&tab=sp
+rtx4060ti8	GeForce RTX 4060 Ti VENTUS 3X 8G	MSI	308	120	43		160	550	1x 8-pin	https://www.msi.com/Graphics-Card/GeForce-RTX-4060-Ti-VENTUS-3X-8G/Specification
+rtx4060	GeForce RTX 4060 OC Low Profile 8G	Gigabyte	182	69	40			450	1x 8-pin	https://www.gigabyte.com/us/Graphics-Card/GV-N4060OC-8GL/sp
+rtx4060	GeForce RTX 4060 VENTUS 2X BLACK 8G	MSI	199	120	41			550	1x 8-pin	https://www.msi.com/Graphics-Card/GeForce-RTX-4060-VENTUS-2X-BLACK-8G/Specification
+rtx4060	Dual GeForce RTX 4060 8GB GDDR6	ASUS	227.2	123.24	49.6	2.5		550	1x 8-pin	https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx4060-8g/techspec/
+rtx4060	GeForce RTX 4060 Dual	Palit	249.9	123.5	40.2	2	115	600	1x 8-pin	https://www.palit.com/palit/vgapro.php?id=4908&lang=en&pn=NE64060019P1-1070D&tab=sp
+rtx4070ti	GeForce RTX 4070 Ti VENTUS 3X 12G OC	MSI	308	123	51		285	700	1x 16-pin	https://www.msi.com/Graphics-Card/GeForce-RTX-4070-Ti-VENTUS-3X-12G-OC/Specification
+rtx4070ti	GeForce RTX 4070 Ti GameRock Classic	Palit	313.9	137.0	65.1	3.2	285	750	1x 16-pin	https://www.palit.com/palit/vgapro.php?id=4738&lang=en&pn=NED407T019K9-1046G&tab=sp
+rtx3060-8	GeForce RTX 3060 VENTUS 2X 8G OC	MSI	235	124	42		170	550	1x 8-pin	https://www.msi.com/Graphics-Card/GeForce-RTX-3060-VENTUS-2X-8G-OC/Specification
+rtx3060-8	Dual GeForce RTX 3060 8GB GDDR6	ASUS	200	123	38	2		650	1x 8-pin	https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx3060-8g/techspec/
+rtx3060-8	GeForce RTX 3060 GAMING OC 8G (Rev. 2.0)	Gigabyte	198	121	39			550	1x 8-pin	https://www.gigabyte.com/Graphics-Card/GV-N3060GAMING-OC-8GD-rev-20/sp
+rtx3050-8	GeForce RTX 3050 VENTUS 2X 8G OC	MSI	235	124	42		130	550	1x 8-pin	https://www.msi.com/Graphics-Card/GeForce-RTX-3050-VENTUS-2X-8G-OC/Specification
+rtx3050-8	Dual GeForce RTX 3050 OC Edition 8GB	ASUS	200	123	38	2		450	1x 8-pin	https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx3050-o8g/techspec/
+rtx3050-8	GeForce RTX 3050 Dual OC 8GB	Palit	245	119	40	2	140	550	1x 8-pin	https://www.palit.com/palit/vgapro.php?id=4458&lang=en&pn=NE63050T19P1-190AD&tab=sp
+rtx3050-6	GeForce RTX 3050 WINDFORCE OC 6G	Gigabyte	191	111	36			300		https://www.gigabyte.com/us/Graphics-Card/GV-N3050WF2OC-6GD/sp
+rtx3050-6	GeForce RTX 3050 OC Low Profile 6G	Gigabyte	181	69	36			300		https://www.gigabyte.com/Graphics-Card/GV-N3050OC-6GL/sp
+rtx3060-12	GeForce RTX 3060 VENTUS 2X 12G OC	MSI	235	124	42		170	550	1x 8-pin	https://www.msi.com/Graphics-Card/GeForce-RTX-3060-VENTUS-2X-12G-OC/Specification
+rtx3060-12	GeForce RTX 3060 Dual 12G	Palit	245	119	40	2	170	550	1x 8-pin	https://www.palit.com/palit/vgapro.php?id=4089&lang=en&pn=NE63060019K9-190AD&tab=sp
+rtx3070ti	GeForce RTX 3070 Ti VENTUS 3X 8G OC	MSI	305	120	57		290	750	2x 8-pin	https://us.msi.com/Graphics-Card/GeForce-RTX-3070-Ti-VENTUS-3X-8G-OC/Specification
+rtx3070ti	GeForce RTX 3070 Ti GAMING OC 8G (Rev. 2.0)	Gigabyte	320	129	55	2.7		750	2x 8-pin	https://www.gigabyte.com/Graphics-Card/GV-N307TGAMING-OC-8GD-rev-20/sp
+rx6650xt	Radeon RX 6650 XT PULSE 8G	Sapphire	240	119.85	44.75	2	176	500	1x 8-pin	https://www.sapphiretech.com/zh-cn/consumer/pulse-radeon-rx-6650-xt-8g-gddr6
+rx6650xt	Hellhound RX 6650 XT 8GB	PowerColor	232	132	45	2		600	1x 8-pin	https://www.powercolor.com/product-detail28.htm
+rx6650xt	GAMING OC 8G	Gigabyte	282	115	50			500	1x 8-pin	https://www.gigabyte.com/Graphics-Card/GV-R665XTGAMING-OC-8GD/sp
+rx6600	Fighter RX 6600 8GB	PowerColor	200	111	39	2		500	1x 8-pin	https://www.powercolor.com/product-detail23.htm
+rx6600	Hellhound RX 6600 8GB	PowerColor	220	132	45	2		500	1x 8-pin	https://www.powercolor.com/product-detail24.htm
+rx6600	EAGLE 8G	Gigabyte	282	113	41			500	1x 8-pin	https://www.gigabyte.com/Graphics-Card/GV-R66EAGLE-8GD/sp
+rx6600xt	EAGLE 8G	Gigabyte	282	113	41			500	1x 8-pin	https://www.gigabyte.com/Graphics-Card/GV-R66XTEAGLE-8GD/sp
+rx6600xt	GAMING OC 8G	Gigabyte	282	115	50			500	1x 8-pin	https://www.gigabyte.com/Graphics-Card/GV-R66XTGAMING-OC-8GD/sp
+rx6500xt	PULSE 4G	Sapphire	194	107	40	2	130	400	1x 6-pin	https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-6500-xt-4g-gddr6
+rx6500xt	GAMING OC 4G	Gigabyte	282	114	40			400	1x 6-pin	https://www.gigabyte.com/Graphics-Card/GV-R65XTGAMING-OC-4GD/sp
+rx6400	D6 LOW PROFILE 4G	Gigabyte	182	69	36			350	keiner	https://www.gigabyte.com/Graphics-Card/GV-R64D6-4GL/sp
+rx6400	Phoenix 4G	ASUS	196	128.5	40.5	2		500	keiner	https://www.asus.com/motherboards-components/graphics-cards/phoenix/ph-rx6400-4g/techspec/
+rx6800	Red Devil RX 6800 16GB	PowerColor	332	135	62			750	2x 8-pin	https://www.powercolor.com/product-detail180.htm
+rx6800	Red Devil RX 6800 16GB Limited Edition	PowerColor	332	135	62			750	2x 8-pin	https://www.powercolor.com/product-detail181.htm
+rx6800	Fighter RX 6800 16GB	PowerColor	300	120	50			650	2x 8-pin	https://www.powercolor.com/product-detail178.htm
+rx6800xt	Red Devil RX 6800 XT 16GB Limited Edition	PowerColor	332	135	62			850	2x 8-pin	https://www.powercolor.com/product-detail194.htm
+rx6800xt	TUF Gaming RX6800XT-O16G	ASUS	320	140.2	57.8	2.9		750	2x 8-pin	https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rx6800xt-o16g-gaming/techspec/
+rx6900xt	MERC 319 RX 6900 XT	XFX	340	139	57	3		850	2x 8-pin	https://www.xfxforce.com/shop/xfx-amd-radeon-tm-rx-6900xt-16gb-gddr6-merc-319
+rx6900xt	Red Devil RX 6900 XT 16GB	PowerColor	332	135	62			900	3x 8-pin	https://www.powercolor.com/product-detail175.htm
+rx7600xt	DUAL RX7600XT-O16G	ASUS	227.2	123.24	49.6	2.5		600	1x 8-pin	https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rx7600xt-o16g/techspec/
+rx7600xt	Challenger 16GB OC	ASRock	267	130	41			650	2x 8-pin	https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%207600%20XT%20Challenger%2016GB%20OC/index.asp
+rx7800xt	TUF Gaming RX7800XT-O16G	ASUS	319.8	150.9	59.2	2.96		750	2x 8-pin	https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rx7800xt-o16g-gaming/techspec/
+rx7800xt	NITRO+ 16G	Sapphire	320	134.85	61.57	3	288	700	2x 8-pin	https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-7800-xt-16g-gddr6
+rx7900gre	Red Devil RX 7900 GRE 16GB	PowerColor	345	135	52	2.5		800	2x 8-pin	https://www.powercolor.com/product-detail183.htm
+rx7900gre	Radeon RX 7900 GRE	XFX	335	130	52	2.5		700	2x 8-pin	https://www.xfxforce.com/shop/xfx-radeon-tm-rx-7900-gre
+rx9060	PULSE RX 9060 OC 8G	Sapphire	200	109.25	40.6	2	136	450	1x 8-pin	https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9060-8g-gddr6
+rx9060	GAMING OC 8G	Gigabyte	281	118	40			450	1x 8-pin	https://www.gigabyte.com/Graphics-Card/GV-R9060GAMING-OC-8GD/sp
+rx9060	Challenger 8GB	ASRock	249	132	41			500	1x 8-pin	https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209060%20Challenger%208GB/index.asp
+arca580	Challenger 8GB OC	ASRock	271	132	48	2.4		650	2x 8-pin	https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20A580%20Challenger%208GB%20OC/
+arca580	ORC OC Edition 8G (SA580C-8GOC)	Sparkle	222	101	40.9	2.2	185	600	2x 8-pin	https://www.sparkle.com.tw/files/20240202123056421.pdf
+arca380	ELF 6G (SA380E-6G)	Sparkle	152.6	100	35.7	2	75	350		https://www.sparkle.com.tw/files/20240202124124576.pdf
+arca380	Challenger ITX 6GB OC	ASRock	190	124	39	2		500	1x 8-pin	https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20A380%20Challenger%20ITX%206GB%20OC/index.gr.asp
+arcb570	Eclipse OC 10GB (SB570GB-10GOC)	Sparkle	242	105	44	2.2	170	600	1x 8-pin	https://www.sparkle.com.tw/files/20250821145959612.pdf

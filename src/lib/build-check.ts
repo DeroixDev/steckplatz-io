@@ -57,6 +57,11 @@ export type Build = {
   /** Länge des Radiators einer Wasserkühlung und größter Platz im Gehäuse */
   coolerRadiator?: number | null
   caseRadiator?: number | null
+  boardId?: string
+  ramId?: string
+  /** Bauhöhe der RAM-Riegel und Freiraum unter dem Kühler laut Hersteller, mm */
+  ramHeight?: number | null
+  coolerRamFree?: number | null
 }
 
 export const EMPTY_BUILD: Build = {
@@ -449,6 +454,34 @@ export const checkBuild = (build: Build): Check[] => {
             href: "/kaufen/kaufberatung/kuehler-kaufen/",
           }
     )
+  if (build.ramHeight && build.coolerRamFree) {
+    // Zu hoher RAM ist selten ein Ausschluss: Der vordere Lüfter lässt sich meist
+    // höher setzen, dann wächst die Gesamthöhe des Kühlers
+    const ramCheck = clearance(
+      "ram-hoehe",
+      "RAM unter dem Kühler",
+      Math.round(build.ramHeight),
+      build.coolerRamFree,
+      3,
+      {
+        part: "Der RAM",
+        space: "Freiraum unter dem Kühler",
+        missing: "",
+        tight:
+          "Der Lüfter muss eventuell etwas höher sitzen, dann wächst die Gesamthöhe.",
+      },
+      "/kaufen/kaufberatung/kuehler-kaufen/"
+    )
+    checks.push(
+      ramCheck.state === "fehler"
+        ? {
+            ...ramCheck,
+            state: "achtung",
+            text: `${ramCheck.text} Meist lässt sich der vordere Lüfter höher setzen. Dann wird der Kühler höher, prüf die Kühlerhöhe im Gehäuse noch einmal.`,
+          }
+        : ramCheck
+    )
+  }
   if (build.coolerRadiator && build.caseRadiator !== undefined)
     checks.push(
       !build.caseRadiator || build.coolerRadiator > build.caseRadiator

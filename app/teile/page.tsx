@@ -7,6 +7,7 @@ import { getMetadata } from "@/lib/utils/metadata"
 import { pageSchema } from "@/lib/utils/schema"
 
 import {
+  BOARDS,
   CPUS,
   DATENSTAND,
   DATENSTAND_TEXT,
@@ -15,7 +16,9 @@ import {
   GRAFIKKARTEN,
   KUEHLER,
   NETZTEILE,
+  RAM_KITS,
   shortName,
+  SSDS,
 } from "@/data/teile"
 
 const META = {
@@ -81,6 +84,30 @@ const Page = () => (
         wächst: neue Teile kommen mit dem nächsten Datenstand dazu.
       </p>
 
+      <nav aria-label="Kategorien" className="flex flex-wrap gap-2">
+        {[
+          ["grafikkarten", "Grafikkarten", GRAFIKKARTEN.length],
+          ["gehaeuse", "Gehäuse", GEHAEUSE.length],
+          ["kuehler", "Kühler", KUEHLER.length],
+          ["netzteile", "Netzteile", NETZTEILE.length],
+          ["prozessoren", "Prozessoren", CPUS.length],
+          ["mainboards", "Mainboards", BOARDS.length],
+          ["ram", "Arbeitsspeicher", RAM_KITS.length],
+          ["ssds", "SSDs", SSDS.length],
+          ["chips", "Grafikchips", GPU_CHIPS.length],
+        ]
+          .filter(([, , count]) => count)
+          .map(([id, label, count]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="rounded-full border px-3 py-1.5 text-sm font-bold no-underline hover:border-primary"
+            >
+              {label} <span className="text-body-medium">{count}</span>
+            </a>
+          ))}
+      </nav>
+
       <section className="space-y-4">
         <h2 className="text-2xl font-black" id="grafikkarten">
           Grafikkarten ({GRAFIKKARTEN.length})
@@ -106,8 +133,7 @@ const Page = () => (
                 <tr key={card.id} className="border-t" id={card.id}>
                   <td className={td}>{chip.name.replace("GeForce ", "")}</td>
                   <td className={td}>
-                    {card.brand}{" "}
-                    {shortName(card)}
+                    {card.brand} {shortName(card)}
                   </td>
                   <td className={num}>{card.length}</td>
                   <td className={num}>{card.height}</td>
@@ -297,6 +323,130 @@ const Page = () => (
                 <td className={num}>{item.tdp ?? ""}</td>
                 <td className={num}>{item.maxWatt ?? ""}</td>
                 <td className={td}>{item.grafik ?? "keine"}</td>
+                <td className={td}>
+                  <Quelle href={item.src} />
+                </td>
+              </tr>
+            ))}
+          </Table>
+        </section>
+      )}
+
+      {BOARDS.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-2xl font-black" id="mainboards">
+            Mainboards ({BOARDS.length})
+          </h2>
+          <Table
+            caption="Mainboards laut Hersteller"
+            head={[
+              "Modell",
+              "Sockel",
+              "Chipsatz",
+              "Format",
+              "RAM",
+              "Slots",
+              "M.2",
+              "SATA",
+              "WLAN",
+              "",
+            ]}
+          >
+            {BOARDS.map((item) => (
+              <tr key={item.id} className="border-t" id={item.id}>
+                <td className={td}>
+                  {item.brand} {item.name}
+                </td>
+                <td className={td}>{item.sockel}</td>
+                <td className={td}>{item.chipsatz ?? ""}</td>
+                <td className={td}>
+                  {item.format === "matx"
+                    ? "mATX"
+                    : item.format === "eatx"
+                      ? "E-ATX"
+                      : (item.format?.toUpperCase() ?? "")}
+                </td>
+                <td className={td}>{item.speicher ?? ""}</td>
+                <td className={num}>{item.ramSlots ?? ""}</td>
+                <td className={num}>{item.m2 ?? ""}</td>
+                <td className={num}>{item.sata ?? ""}</td>
+                <td className={td}>{item.wlan ? "ja" : ""}</td>
+                <td className={td}>
+                  <Quelle href={item.src} />
+                </td>
+              </tr>
+            ))}
+          </Table>
+        </section>
+      )}
+
+      {RAM_KITS.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-2xl font-black" id="ram">
+            Arbeitsspeicher ({RAM_KITS.length})
+          </h2>
+          <Table
+            caption="RAM-Kits laut Hersteller"
+            head={["Kit", "Typ", "GB", "MT/s", "CL", "Höhe mm", "RGB", ""]}
+          >
+            {RAM_KITS.map((item) => (
+              <tr key={item.id} className="border-t" id={item.id}>
+                <td className={td}>
+                  {item.brand} {item.name}
+                </td>
+                <td className={td}>{item.typ}</td>
+                <td className={num}>
+                  {item.kitGb ?? ""}
+                  {item.riegel && item.kitGb
+                    ? ` (${item.riegel}x${item.kitGb / item.riegel})`
+                    : ""}
+                </td>
+                <td className={num}>{item.mts ?? ""}</td>
+                <td className={num}>{item.cl ?? ""}</td>
+                <td className={num}>{item.height ?? ""}</td>
+                <td className={td}>{item.rgb ? "ja" : ""}</td>
+                <td className={td}>
+                  <Quelle href={item.src} />
+                </td>
+              </tr>
+            ))}
+          </Table>
+        </section>
+      )}
+
+      {SSDS.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-2xl font-black" id="ssds">
+            SSDs ({SSDS.length})
+          </h2>
+          <Table
+            caption="SSDs laut Hersteller"
+            head={[
+              "Modell",
+              "GB",
+              "Bauform",
+              "Anschluss",
+              "Lesen MB/s",
+              "Schreiben MB/s",
+              "TBW",
+              "",
+            ]}
+          >
+            {SSDS.map((item) => (
+              <tr key={item.id} className="border-t" id={item.id}>
+                <td className={td}>
+                  {item.brand} {item.name}
+                </td>
+                <td className={num}>{item.gb ?? ""}</td>
+                <td className={td}>{item.form ?? ""}</td>
+                <td className={td}>{item.anschluss ?? ""}</td>
+                <td className={num}>
+                  {item.lesen?.toLocaleString("de-DE") ?? ""}
+                </td>
+                <td className={num}>
+                  {item.schreiben?.toLocaleString("de-DE") ?? ""}
+                </td>
+                <td className={num}>{item.tbw ?? ""}</td>
                 <td className={td}>
                   <Quelle href={item.src} />
                 </td>

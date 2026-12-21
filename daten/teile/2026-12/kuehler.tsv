@@ -26,3 +26,7 @@ corsair-icue-h150i-elite-lcd-xt	iCUE H150i ELITE LCD XT	Corsair	aio				3	120	360
 nzxt-kraken-elite-360	Kraken Elite 360	NZXT	aio	65			3	120	360	27		AM5,AM4,LGA1700,LGA1851,LGA1200		https://nzxt.com/de-intl/products/kraken-360-elite-aio
 be-quiet-light-loop-360	Light Loop 360	be quiet!	aio				3	120	360	27		AM5,AM4,LGA1700,LGA1851,LGA1200		https://www.bequiet.com/en/watercooler/5184
 lian-li-galahad-ii-lcd-360	Galahad II LCD 360	Lian Li	aio					120	360	30		AM5,AM4,LGA1700,LGA1851,LGA1200		https://lian-li.com/product/galahad-ii-lcd/
+noctua-nh-u14s	NH-U14S	Noctua	luft	165	150	111	1	140				AM5,AM4,LGA1700,LGA1851,LGA1954,LGA1156,LGA1155,LGA1150,LGA1151,LGA1200		https://www.noctua.at/en/products/nh-u14s/specifications
+id-cooling-se-224-xts	SE-224-XTS	ID-Cooling	luft	151	75	120		120				AM5,AM4,LGA1851,LGA1700,LGA1200,LGA1151,LGA1150,LGA1155,LGA1156	220	https://www.idcooling.com/product/detail?id=318&name=SE-224-XTS
+arctic-liquid-freezer-iii-pro-360	Liquid Freezer III Pro 360	Arctic	aio				3		360	38		AM5,AM4,LGA1700,LGA1851		https://www.arctic.de/media/e3/d9/86/1741780098/Spec_Sheet_Liquid_Freezer_III_Pro_360_EN.pdf
+corsair-nautilus-360-rs	NAUTILUS 360 RS	Corsair	aio				3		360			AM5,AM4,LGA1700,LGA1851		https://www.corsair.com/us/en/p/cpu-coolers/cw-9060089-ww/nautilus-360-rs-liquid-cpu-cooler-cw-9060089-ww

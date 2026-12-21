@@ -18,6 +18,8 @@ import { LinkWithArrow } from "@/components/ui/Link"
 import { cn } from "@/lib/utils/cn"
 
 import {
+  boardLabel,
+  BOARDS,
   cardLabel,
   caseLabel,
   coolerLabel,
@@ -30,6 +32,8 @@ import {
   KUEHLER,
   NETZTEILE,
   psuLabel,
+  RAM_KITS,
+  ramLabel,
 } from "@/data/teile"
 
 import { useStored } from "@/hooks/useStored"
@@ -51,6 +55,8 @@ const CASE_KEYS: (keyof Build)[] = ["caseFormat", "caseGpu", "caseCooler"]
 const CPU_KEYS: (keyof Build)[] = ["cpuSocket", "cpuWatts", "igpu"]
 const COOLER_KEYS: (keyof Build)[] = ["coolerHeight"]
 const PSU_KEYS: (keyof Build)[] = ["psuWatts", "psu8pin", "psu12v"]
+const BOARD_KEYS: (keyof Build)[] = ["boardSocket", "boardRam", "boardFormat"]
+const RAM_KEYS: (keyof Build)[] = ["ramType", "ramSticks"]
 
 /** Prozessoren nach Sockel, Sockel in der Reihenfolge des Planers */
 const CPU_GROUPS = Object.keys(SOCKETS)
@@ -293,6 +299,8 @@ const PcPlanner = () => {
         coolerRadiator: null,
       }),
       ...(PSU_KEYS.includes(key) && { psuId: "", psuLength: null }),
+      ...(BOARD_KEYS.includes(key) && { boardId: "" }),
+      ...(RAM_KEYS.includes(key) && { ramId: "", ramHeight: null }),
     })
 
   const card = GRAFIKKARTEN.find(({ id }) => id === build.gpuId)
@@ -348,6 +356,45 @@ const PcPlanner = () => {
       coolerHeight: next.height ?? null,
       coolerSockets: next.sockets ?? [],
       coolerRadiator: next.typ === "aio" ? (next.radiator ?? null) : null,
+      coolerRamFree: next.ramFrei ?? null,
+    })
+  }
+
+  const board = BOARDS.find(({ id }) => id === build.boardId)
+  const ramKit = RAM_KITS.find(({ id }) => id === build.ramId)
+
+  const pickBoard = (id: string) => {
+    const next = BOARDS.find((entry) => entry.id === id)
+    if (!next) return setBuild({ ...EMPTY_BUILD, ...build, boardId: "" })
+    const format = next.format === "eatx" ? "atx" : next.format
+    setBuild({
+      ...EMPTY_BUILD,
+      ...build,
+      boardId: next.id,
+      boardSocket:
+        next.sockel in SOCKETS ? (next.sockel as Build["boardSocket"]) : "",
+      boardRam:
+        next.speicher === "DDR4" || next.speicher === "DDR5"
+          ? next.speicher
+          : "",
+      boardFormat: format ?? "",
+    })
+  }
+
+  const pickRam = (id: string) => {
+    const next = RAM_KITS.find((entry) => entry.id === id)
+    if (!next)
+      return setBuild({ ...EMPTY_BUILD, ...build, ramId: "", ramHeight: null })
+    const sticks = String(next.riegel ?? "")
+    setBuild({
+      ...EMPTY_BUILD,
+      ...build,
+      ramId: next.id,
+      ramType: next.typ,
+      ramSticks: ["1", "2", "4"].includes(sticks)
+        ? (sticks as Build["ramSticks"])
+        : build.ramSticks,
+      ramHeight: next.height ?? null,
     })
   }
 
@@ -472,6 +519,51 @@ const PcPlanner = () => {
                           {cpuLabel(entry)}
                         </option>
                       ))}
+                    </optgroup>
+                  ))}
+                </Picker>
+              )}
+              {title === "Mainboard" && BOARDS.length > 0 && (
+                <Picker
+                  id={`${base}-board`}
+                  label="Echtes Mainboard wählen"
+                  value={build.boardId ?? ""}
+                  onChange={pickBoard}
+                  source={board?.src}
+                >
+                  {Object.keys(SOCKETS).map((socket) => {
+                    const list = BOARDS.filter(
+                      (entry) => entry.sockel === socket
+                    )
+                    return list.length ? (
+                      <optgroup key={socket} label={socket}>
+                        {list.map((entry) => (
+                          <option key={entry.id} value={entry.id}>
+                            {boardLabel(entry)}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ) : null
+                  })}
+                </Picker>
+              )}
+              {title === "Arbeitsspeicher" && RAM_KITS.length > 0 && (
+                <Picker
+                  id={`${base}-ram`}
+                  label="Echtes RAM-Kit wählen"
+                  value={build.ramId ?? ""}
+                  onChange={pickRam}
+                  source={ramKit?.src}
+                >
+                  {(["DDR5", "DDR4"] as const).map((typ) => (
+                    <optgroup key={typ} label={typ}>
+                      {RAM_KITS.filter((entry) => entry.typ === typ).map(
+                        (entry) => (
+                          <option key={entry.id} value={entry.id}>
+                            {ramLabel(entry)}
+                          </option>
+                        )
+                      )}
                     </optgroup>
                   ))}
                 </Picker>

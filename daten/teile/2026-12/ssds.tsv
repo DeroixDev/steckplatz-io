@@ -1,0 +1,17 @@
+id	name	brand	capacityGb	form	interface	readMb	writeMb	tbw	heatsink	heightMm	src
+samsung-990-pro-2tb	990 PRO	Samsung	2000	M.2 2280	PCIe 4.0 x4	7450	6900	1200			https://www.samsung.com/au/memory-storage/nvme-ssd/990-pro-2tb-nvme-pcie-gen-4-mz-v9p2t0bw/
+samsung-990-evo-plus-2tb	990 EVO Plus	Samsung	2000	M.2 2280	PCIe 4.0 x4	7250	6300	1200		2.38	https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_evo_plus_datasheet_rev.1.0.pdf
+samsung-9100-pro-2tb	9100 PRO	Samsung	2000	M.2 2280	PCIe 5.0 x4	14700	13400		nein	2.38	https://download.semiconductor.samsung.com/resources/brochure/9100_PRO_Series_Brochure.pdf
+samsung-9100-pro-2tb-hs	9100 PRO with Heatsink	Samsung	2000	M.2 2280	PCIe 5.0 x4	14700	13400		ja	8.88	https://download.semiconductor.samsung.com/resources/brochure/9100_PRO_Series_Brochure.pdf
+samsung-870-evo-2tb	870 EVO	Samsung	2000	2,5 Zoll	SATA	560	530	1200		6.8	https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509.pdf
+wd-black-sn850x-2tb	WD_BLACK SN850X	WD	2000	M.2 2280	PCIe 4.0 x4	7300	6600	1200	nein	2.38	https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn850x-nvme-ssd.pdf
+wd-black-sn850x-2tb-hs	WD_BLACK SN850X with Heatsink	WD	2000	M.2 2280	PCIe 4.0 x4	7300	6600	1200	ja	8.90	https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn850x-nvme-ssd.pdf
+wd-black-sn7100-2tb	WD_BLACK SN7100	WD	2000	M.2 2280	PCIe 4.0 x4	7250	6900	1200		2.38	https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn7100-nvme-ssd.pdf
+wd-blue-sn5000-2tb	WD Blue SN5000	WD	2000	M.2 2280	PCIe 4.0 x4	5150	4850	900		2.38	https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-nvme-ssd/data-sheet-wd-blue-sn5000-nvme-ssd.pdf
+kingston-kc3000-2tb	KC3000	Kingston	2000	M.2 2280	PCIe 4.0 x4	7000	7000	1600			https://www.kingston.com/datasheets/KC3000_en.pdf
+kingston-fury-renegade-2tb	FURY Renegade	Kingston	2000	M.2 2280	PCIe 4.0 x4	7300	7000	2000	ja	10.5	https://www.kingston.com/datasheets/sfyr_us.pdf
+kingston-nv3-2tb	NV3	Kingston	2000	M.2 2280	PCIe 4.0 x4	6000	5000	640			https://www.kingston.com/en/company/press/article/74018
+lexar-nm790-2tb-hs	NM790 with Heatsink	Lexar	2000	M.2 2280	PCIe 4.0 x4	7400	6500	1500	ja	9.7	https://resources.lexar.com/download/1173/documents/8221/lexar-productsheet-ssd-nm790-with-heatsink-en-final.pdf
+corsair-mp600-pro-2tb	MP600 PRO	Corsair	2000	M.2 2280	PCIe 4.0 x4	7000		1400	ja		https://www.corsair.com/uk/en/p/data-storage/cssd-f2000gbmp600pro/mp600-pro-2tb-m-2-nvme-pcie-gen-4-x4-ssd-cssd-f2000gbmp600pro
+seagate-firecuda-530-2tb	FireCuda 530	Seagate	2000	M.2 2280	PCIe 4.0 x4	7300	6900	2550		3.58	https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/firecuda-530-ssd/firecuda-530-ssd-DS2059-5-2310-AMER-en_US.pdf
+crucial-mx500-2tb	MX500	Crucial	2000	2,5 Zoll	SATA	560	510	700		7	https://content.crucial.com/content/dam/crucial/ssd-products/mx500/flyer/crucial-mx500-ssd-productflyer-en.pdf

@@ -32,3 +32,12 @@ phanteks-nv7	NV7	Phanteks	532	253	586	eatx,atx,matx,itx	450		185		255			360	360	
 phanteks-xt-pro	XT Pro	Phanteks				eatx,atx,matx,itx	415		184		270		240	360				https://phanteks.com/product/xt-pro-black/
 cooler-master-nr200p	MasterBox NR200P	Cooler Master	360	185	274	itx	330		155		130	SFX						https://www.coolermaster.com/en-global/products/masterbox-nr200p.html
 jonsbo-d41-mesh	D41 MESH	Jonsbo	452	205	407	atx,matx	400	Spanne 330-400 mm laut Hersteller	168			ATX		360		360		https://www.jonsbo.com/en/products/D41MESHBlack.html
+montech-air-903-max	Air 903 Max	Montech	478	230	493	eatx,atx,matx,itx	400		180		240	ATX	360	360				https://www.montechpc.com/air-903-max
+hyte-y60	Y60	HYTE	456	285	462	eatx,atx,matx,itx	375		160		235	ATX		360	280			https://hyte.com/store/y60
+hyte-y70	Y70	HYTE				itx,matx,atx,eatx	422	Touch-Variante laut Hersteller 390 mm	180		235			360	360			https://hyte.com/store/y70/cs-hyte-y70-b ; https://support.hyte.com/hc/en-us/articles/27763636224532-Meet-The-Y70 ; https://hyte.com/y70touch
+lian-li-o11-air-mini	O11 Air Mini	Lian Li	400	288	384	eatx,atx,matx,itx	362		170		200	ATX	280	280	240	280		https://lian-li.com/product/o11-air-mini/
+lian-li-o11-dynamic-mini-v2	O11 Dynamic Mini V2	Lian Li	423.6	273.3	391.95	atx,matx,itx	400		160		200	ATX		360	240			https://lian-li.com/product/o11-dynamic-mini-v2/
+corsair-2500x	2500X	Corsair	469	304	376		400		180		225		0	360	240	360	ja	https://www.corsair.com/us/en/p/pc-cases/cc-9011265-ww/2500x-mid-tower-dual-chamber-pc-case-black-cc-9011265-ww
+corsair-6500x	6500X	Corsair	481	328	496	eatx,atx,matx,itx	400		190		225		0	360	360	360	ja	https://www.corsair.com/us/en/p/pc-cases/cc-9011258-ww/6500x-mid-tower-dual-chamber-pc-case-white-cc-9011258-ww
+fractal-meshify-c	Meshify C	Fractal Design	409	212	453	atx,matx,itx	315		170		175	ATX	360	240				https://www.fractal-design.com/products/cases/meshify/meshify-c/
+be-quiet-pure-base-501	Pure Base 501	be quiet!	450	231	449	atx,matx,itx			178				360	240				https://www.bequiet.com/en-row/products/pure-base-501-airflow-black
