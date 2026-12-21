@@ -159,7 +159,29 @@ Einrichten:
 
 Feeds und Stichwörter stehen in `scripts/news/feeds.ts`. `pnpm news --auswahl` zeigt ohne API-Schlüssel, welche Meldungen ausgewählt würden.
 
-Die Preisreihen in `src/data/prices.ts` werden von Hand gepflegt, jeder Wert mit Quelle.
+## Preise
+
+Die Preisreihen in `src/data/prices.ts` werden von Hand gepflegt, jeder Wert mit Quelle und Datum. Am 1. jedes Monats legt `.github/workflows/preise.yml` ein Issue „Preise prüfen <Monat Jahr>“ mit Checkliste an, per Hand auch unter Actions.
+
+Neuer Messpunkt für die Grafikkarten: hinten an `GPU_MEASUREMENTS` einen Eintrag anhängen, je Quelle Titel, Adresse, das Datum, das die Quelle selbst nennt, und die Werte je Serie:
+
+```ts
+{
+  date: "2027-01-08",
+  sources: [
+    caseking("2027-01-08", [0, 0, 0, 0]),
+    {
+      ...COMPUTERBASE_PL,
+      date: "2027-01-10",
+      values: { "RTX 5080": 0, "RTX 5070 Ti": 0, "RTX 5070": 0, "RTX 5060": 0 },
+    },
+  ],
+},
+```
+
+Statt der Nullen gehören die Werte von der Seite der Quelle hinein, bei Caseking in der Reihenfolge von `GPU_SERIES`. Regeln: mindestens zwei unabhängige Quellen, eine davon Fachredaktion (ComputerBase, PC Games Hardware, GameStar, heise, Golem, Notebookcheck) oder Preisvergleich (Geizhals, idealo). Nur Werte, die auf der Seite stehen, nichts schätzen oder mitteln. Die Quelle darf ein paar Tage neben dem Messpunkt liegen, ihr eigenes Datum steht dann in `date` der Quelle. Fehlt einer Quelle eine Serie, lässt du sie in `values` weg. Eine neue Quelle bekommt oben eine Konstante wie `COMPUTERBASE_PL`. Die Linie im Diagramm folgt dem niedrigsten Wert, die helle Markierung reicht bis zum höchsten.
+
+`pnpm pruefen` meldet Quellen ohne Datum als Fehler. Als Hinweis meldet es Quellen, die mehr als sieben Tage neben ihrem Messpunkt liegen, und ab dem 1. Januar 2027 jeden Messpunkt ab diesem Tag mit nur einer Quelle.
 
 ## Teiledatenbank
 
@@ -229,7 +251,7 @@ Eine Garantie, in KI-Antworten genannt zu werden, gibt es nicht. Die Seite ist t
 
 | Befehl         | Was es prüft                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm pruefen` | Bricht ab bei Platzhaltern wie TODO oder XXX in Artikeln, unfertigen Rechtstexten auf der eigenen Domain, Links und `related` ohne Ziel oder Anker in `out/`, `updated` in der Zukunft, falschen Summen und Preisen ohne Quelle in Teilelisten, Beispiel-Builds mit offenem Punkt im Planer. Meldet als Hinweis: Quellen von der Sperrliste in `scripts/pruefen.ts`, Wörter über 18 Zeichen ohne Trennstelle in Titeln, Prozent neben Preis ohne Zeitraum. Mit `PRUEFEN_STRENG=1` werden auch die Hinweise zu Fehlern |
+| `pnpm pruefen` | Bricht ab bei Platzhaltern wie TODO oder XXX in Artikeln, unfertigen Rechtstexten auf der eigenen Domain, Links und `related` ohne Ziel oder Anker in `out/`, `updated` in der Zukunft, falschen Summen und Preisen ohne Quelle in Teilelisten, Beispiel-Builds mit offenem Punkt im Planer. Meldet als Hinweis: Quellen von der Sperrliste in `scripts/pruefen.ts`, Messpunkte der Preisreihen ab 2027 mit nur einer Quelle, Wörter über 18 Zeichen ohne Trennstelle in Titeln, Prozent neben Preis ohne Zeitraum. Mit `PRUEFEN_STRENG=1` werden auch die Hinweise zu Fehlern |
 | `pnpm a11y`    | axe-core mit WCAG 2 A und AA auf 15 Seiten, bei 390 und 1280 px, hell und dunkel. Einzelne Seiten: `pnpm a11y /planer/`                                                                                                                                                                                                                                                                                                                                                                                               |
 | `pnpm gewicht` | Skripte beim ersten Laden, roh und mit gzip, mit den Grenzen aus dem Gutachten (Start 330 KB, Fehlerfinder 220 KB, Artikel 300 KB). Einzelne Seiten: `pnpm gewicht /kaufen/`                                                                                                                                                                                                                                                                                                                                          |
 
@@ -241,7 +263,7 @@ npm install --prefix ~/.pruefwerkzeug playwright@1 axe-core@4
 NODE_PATH=~/.pruefwerkzeug/node_modules pnpm a11y
 ```
 
-Seitengewicht: Bausteine mit viel Code (Schaubilder, Rechner, 3D, Quiz, Preisdiagramm) lädt ein Artikel erst, wenn er sie nutzt (`src/components/MdComponents/lazy.tsx`, `src/components/Guide/lazy.tsx`). recharts kommt nur mit dem Diagramm selbst, das Handymenü erst beim ersten Antippen. Client-Komponenten holen ihre Texte aus `src/i18n/t.ts` statt aus next-intl, das spart die Formatierungsbibliothek auf jeder Seite. Auf dem Server bleibt next-intl.
+Seitengewicht: Bausteine mit viel Code (Schaubilder, Rechner, 3D, Quiz, Preisdiagramm) lädt ein Artikel erst, wenn er sie nutzt (`src/components/MdComponents/lazy.tsx`, `src/components/Guide/lazy.tsx`). Das Preisdiagramm zeichnet ohne Bibliothek mit SVG und ist schon im HTML fertig, recharts braucht nur noch die Statistik. Das Handymenü kommt erst beim ersten Antippen. Client-Komponenten holen ihre Texte aus `src/i18n/t.ts` statt aus next-intl, das spart die Formatierungsbibliothek auf jeder Seite. Auf dem Server bleibt next-intl.
 
 ## Vor der Veröffentlichung
 

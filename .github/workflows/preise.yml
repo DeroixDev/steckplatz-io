@@ -1,0 +1,89 @@
+name: Preise prüfen
+
+# Einmal im Monat eine Erinnerung als Issue: Messpunkte der Preisreihen mit
+# zwei Quellen nachtragen und pruefen_bis der Beispiel-Builds neu setzen.
+# Gibt es das Issue für den Monat schon, passiert nichts.
+on:
+  schedule:
+    - cron: "0 7 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  erinnern:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require("node:fs")
+            const path = require("node:path")
+
+            const monat = new Intl.DateTimeFormat("de-DE", {
+              month: "long",
+              year: "numeric",
+              timeZone: "Europe/Berlin",
+            }).format(new Date())
+            const title = `Preise prüfen ${monat}`
+
+            // Schon angelegt, offen oder geschlossen? Dann nichts tun.
+            const vorhanden = await github.paginate(
+              github.rest.issues.listForRepo,
+              { ...context.repo, state: "all", per_page: 100 }
+            )
+            if (vorhanden.some((issue) => issue.title === title)) {
+              core.info(`Issue „${title}“ gibt es schon.`)
+              return
+            }
+
+            // Reihen aus src/data/prices.ts, damit neue Reihen von selbst dazukommen
+            const preise = fs.readFileSync("src/data/prices.ts", "utf8")
+            const reihen = [
+              ...(preise.match(/GPU_SERIES = \[([^\]]*)\]/)?.[1] ?? "")
+                .matchAll(/"([^"]+)"/g),
+            ].map(([, name]) => name)
+
+            const ordner = "public/content/kaufen/beispiel-builds"
+            const builds = fs
+              .readdirSync(ordner)
+              .filter((name) => fs.existsSync(path.join(ordner, name, "index.md")))
+              .map((name) => {
+                const text = fs.readFileSync(path.join(ordner, name, "index.md"), "utf8")
+                const bis = text.match(/^pruefen_bis:\s*"?([\d-]+)"?/m)?.[1]
+                return `- [ ] \`${name}\`: Preise mit Quelle und Datum, \`pruefen_bis\` neu setzen${bis ? ` (steht auf ${bis})` : ""}`
+              })
+
+            const body = [
+              "Monatliche Pflege der Preise. Anleitung: README, Abschnitt Preise.",
+              "",
+              "### Grafikkarten (`src/data/prices.ts`, `GPU_MEASUREMENTS`)",
+              "",
+              "Neuer Messpunkt mit zwei unabhängigen Quellen, eine davon Fachredaktion oder Preisvergleich. Nur Werte, die auf der Seite selbst stehen, mit dem Datum der Quelle.",
+              "",
+              ...reihen.map((name) => `- [ ] ${name}: zwei Quellen eingetragen`),
+              "",
+              "### Arbeitsspeicher (`RAM_PRICES`)",
+              "",
+              "- [ ] Neue Spanne aus derselben Reihe von ComputerBase nachgetragen",
+              "",
+              "### Beispiel-Builds",
+              "",
+              ...builds,
+              "",
+              "### Zum Schluss",
+              "",
+              "- [ ] `pnpm build` und `pnpm pruefen` ohne Hinweis zu den Preisquellen",
+              "- [ ] Artikel, die eine geänderte Zahl nennen, angepasst und `updated` gesetzt",
+            ].join("\n")
+
+            const { data } = await github.rest.issues.create({
+              ...context.repo,
+              title,
+              body,
+            })
+            core.info(`Angelegt: ${data.html_url}`)

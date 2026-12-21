@@ -11,6 +11,7 @@
  * - `related` und Links im Text, die auf keine Seite oder keinen Anker zeigen
  *   (braucht den Ordner out/, also erst bauen)
  * - `updated` in der Zukunft oder vor `published`, `pruefen_bis` kein Datum
+ * - Messpunkte der Preisreihen in `src/data/prices.ts` ohne Datum je Quelle
  * - Teilelisten der Beispiel-Builds: Preis ohne Quelle, Summe auf der fertigen
  *   Seite ungleich der Addition, Teile, die im Planer einen offenen Punkt
  *   oder einen Fehler ergeben
@@ -20,6 +21,8 @@
  * - Wörter in Titeln und Überschriften über 18 Zeichen ohne Trennstelle
  * - Prozentangaben neben einem Preis ohne Zeitraum im selben Satz
  * - Artikel ohne `published` (setzt `pnpm daten`), abgelaufenes `pruefen_bis`
+ * - Messpunkte der Preisreihen ab 1. Januar 2027 mit nur einer Quelle, Quellen
+ *   mehr als sieben Tage neben ihrem Messpunkt
  * - Artikel, deren Titel, Beschreibung oder Text im Arbeitsstand oder im
  *   letzten Commit geändert wurde, ohne dass `updated` mitgezogen ist
  *   (braucht Git, sonst übersprungen)
@@ -28,6 +31,7 @@ import matter from "gray-matter"
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 
+import { GPU_MEASUREMENTS } from "../src/data/prices"
 import { checkBuild } from "../src/lib/build-check"
 import {
   buildFromParts,
@@ -35,6 +39,7 @@ import {
   unknownParts,
 } from "../src/lib/planer-link"
 
+import { preisquellenPruefen } from "./lib/preisquellen"
 import { git, hatGit, heuteBerlin, inhalt, isoTag } from "./lib/versionen"
 
 /** Quellen ohne erkennbare Redaktion oder fachfremd, siehe Gutachten B01 */
@@ -333,6 +338,14 @@ for (const datei of ["src/data/prices.ts"]) {
       stelle = roh.indexOf(quelle, stelle + 1)
     }
   }
+}
+
+// ---------- Quellen der Preisreihen
+
+{
+  const preise = preisquellenPruefen(GPU_MEASUREMENTS, heute)
+  fehler.push(...preise.fehler)
+  hinweise.push(...preise.hinweise)
 }
 
 // ---------- Links gegen die gebaute Seite
