@@ -69,13 +69,13 @@ Die Rechnung ist kurz: Watt mal Stunden, geteilt durch 1.000, ergibt Kilowattstu
 
 <Calc kind="strom" />
 
-Durchgerechnet mit dem Durchschnittspreis für Haushalte, den der Branchenverband BDEW im Herbst 2026 genannt hat, 37,3 Cent je Kilowattstunde, und den Richtwerten von oben:
+Mit den Richtwerten von oben und 37,3 Cent je Kilowattstunde, dem Durchschnitt für Haushalte laut Branchenverband BDEW im Herbst 2026, ergibt sich:
 
 <Bars title="Was ein Jahr kostet" unit=" €" note="Rechenbeispiele mit 37,3 Cent je kWh. Dein Tarif und deine Teile ergeben andere Zahlen, die Größenordnung bleibt." rows={[
-["Spielen, 3 Stunden am Tag bei 390 W", 159, "rund 427 kWh im Jahr"],
-["Büro und Video, 8 Stunden am Tag bei 80 W", 87, "rund 234 kWh im Jahr"],
-["Leerlauf über Nacht, 8 Stunden bei 65 W", 71, "rund 190 kWh im Jahr"],
-["Standby rund um die Uhr bei 2 W", 7, "rund 18 kWh im Jahr"]
+["Spielen, 3 Stunden am Tag bei 390 W", 159, "rund 427 kWh im Jahr"],
+["Büro und Video, 8 Stunden am Tag bei 80 W", 87, "rund 234 kWh im Jahr"],
+["Leerlauf über Nacht, 8 Stunden bei 65 W", 71, "rund 190 kWh im Jahr"],
+["Standby rund um die Uhr bei 2 W", 7, "rund 18 kWh im Jahr"]
 ]} />
 
 Zwei Dinge fallen auf. Ein PC, den du nachts einfach laufen lässt, kostet fast so viel wie ein ganzer Arbeitstag am Schreibtisch, ohne dass er etwas tut. Und der Standby ist im Vergleich kaum der Rede wert. Spar also dort, wo viele Stunden zusammenkommen.

@@ -61,7 +61,7 @@ Der Chipsatz gibt aber nur die Obergrenze vor. Was davon wirklich als Buchse auf
 
 Welche Chipsätze es gibt und was die Buchstaben bedeuten, steht unter [Sockel und Chipsatz](/grundlagen/kompatibilitaet/sockel-und-chipsatz/).
 
-## Spannungsversorgung verstehen {#spannungsversorgung-verstehen}
+## Wie die CPU ihren Strom bekommt {#spannungsversorgung-verstehen}
 
 Das Netzteil liefert 12 Volt. Die CPU braucht etwas über 1 Volt, dafür bei 140 Watt weit über 100 Ampere. Diese Umwandlung übernehmen die <GlossaryTooltip termKey="vrm">Spannungswandler</GlossaryTooltip>, kurz VRM. Dabei entsteht Wärme, deshalb sitzen Kühlkörper darauf.
 

@@ -36,7 +36,7 @@ Wie viel Leistung dein PC braucht, rechnest du hier aus. Die Skala darunter zeig
 
 Beim Umwandeln geht etwas als Wärme verloren. Das Siegel <GlossaryTooltip termKey="80-plus">80 PLUS</GlossaryTooltip> sagt, wie wenig: bei halber Last an 230 Volt mindestens 88 Prozent für Bronze, 92 für Gold und 96 für Titanium. Zwischen Bronze und Gold liegen bei 400 Watt Last rund 20 Watt, bei zwei Stunden am Tag etwa 5 Euro im Jahr. Gold lohnt sich trotzdem oft, weil diese Geräte meist auch leiser und besser gebaut sind. Das Siegel selbst prüft weder Verarbeitung noch Schutzschaltungen.
 
-## ATX 3 und der neue Grafikkartenstecker {#atx-3-und-der-neue-grafikkartenstecker}
+## ATX 3 und der neue Stecker für die Grafikkarte {#atx-3-und-der-neue-grafikkartenstecker}
 
 Grafikkarten ziehen für Bruchteile einer Sekunde deutlich mehr Strom als im Schnitt. Netzteile nach ATX 3.0 oder neuer müssen solche Spitzen bis zum Doppelten ihrer Nennleistung kurz aushalten. Ältere Modelle schalten in solchen Momenten manchmal ab, obwohl die Wattzahl rechnerisch reicht.
 
