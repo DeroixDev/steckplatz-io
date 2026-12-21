@@ -9,6 +9,8 @@ related:
 sources:
   - title: "ASUS: Fehlersuche mit den Q-LEDs des Mainboards"
     url: "https://www.asus.com/us/support/FAQ/1042678"
+  - title: "ASUS: Fehlersuche bei kein Strom, kein Start, kein Bild"
+    url: "https://www.asus.com/us/support/FAQ/1042632/"
 ---
 
 Ein PC besteht aus vielen möglichen Fehlerquellen. Das Minimalsystem dreht die Suche um: Du nimmst alles weg, was zum Starten nicht nötig ist, und fügst danach ein Teil nach dem anderen hinzu. Tritt der Fehler wieder auf, war es das letzte Teil.

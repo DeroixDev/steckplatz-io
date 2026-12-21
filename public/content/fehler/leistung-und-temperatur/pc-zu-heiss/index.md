@@ -1,11 +1,14 @@
 ---
 title: "PC wird zu heiß"
 description: "Welche Temperaturen normal sind und was hilft."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/komponenten/kuehlung/
   - /bauen/optimieren/undervolting/
   - /bauen/optimieren/reinigen-und-warten/
+sources:
+  - title: "AMD: Ryzen 7 9700X, technische Daten mit maximaler Betriebstemperatur"
+    url: "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700X.html"
 ---
 
 Heiß ist nicht gleich zu heiß. Moderne Chips takten bewusst so hoch, wie Temperatur und Leistung es erlauben. Ein Problem hast du erst, wenn sie dauerhaft an ihrer Grenze hängen und langsamer werden. Das heißt <GlossaryTooltip termKey="thermal-throttling">Thermal Throttling</GlossaryTooltip>.
