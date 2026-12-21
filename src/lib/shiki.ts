@@ -6,8 +6,8 @@ import {
 } from "shiki"
 
 const THEMES = {
-  light: "vitesse-light",
-  dark: "vitesse-dark",
+  light: "github-light-high-contrast",
+  dark: "github-dark-high-contrast",
 } as const satisfies Record<string, BundledTheme>
 
 const LANGS = [
@@ -77,5 +77,10 @@ export const highlight = async (
     lang: resolveLang(lang),
     themes: THEMES,
     defaultColor: false,
+    // Kommentare im hellen Thema sind auf der getönten Codefläche zu blass
+    // (4,1:1). Eine Stufe dunkler erreicht 4,5:1.
+    colorReplacements: {
+      [THEMES.light]: { "#66707b": "#535b65" },
+    },
   })
 }

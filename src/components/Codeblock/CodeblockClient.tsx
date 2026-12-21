@@ -92,7 +92,7 @@ const CodeblockClient = ({
             </CopyToClipboard>
           )}
           {showLanguageLabel && (
-            <span className="px-1" aria-hidden="true">
+            <span className="px-1 text-body-medium" aria-hidden="true">
               {languageLabel}
             </span>
           )}

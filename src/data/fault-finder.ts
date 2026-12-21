@@ -555,7 +555,7 @@ export const FAULT_TREE: Record<string, FaultNode> = {
     "Windows startet nicht sauber",
     "Kommt ein Bild und Windows bricht beim Laden ab, ist die Hardware meist in Ordnung. Ein Update, ein Treiber oder das Laufwerk hängen.",
     [
-      "Nach drei Abbrüchen startet die Windows-Reparatur von selbst: Starthilfe oder Systemwiederherstellung wählen",
+      "Nach zwei fehlgeschlagenen Starts in Folge startet die Windows-Reparatur von selbst: Starthilfe oder Systemwiederherstellung wählen",
       "Im abgesicherten Modus zuletzt installierte Treiber und Updates entfernen",
       "SMART-Werte der SSD prüfen, sobald Windows wieder läuft",
     ],
