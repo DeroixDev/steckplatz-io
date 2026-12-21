@@ -1,16 +1,14 @@
 ---
 title: "Wie viel VRAM ist genug?"
 description: "Woran du zu wenig Grafikspeicher erkennst."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/kaufberatung/grafikkarte-kaufen/
   - /fehler/leistung-und-temperatur/ruckler/
   - /grundlagen/leistung/aufloesung-und-upscaling/
 sources:
-  - title: "Gaming-Insider: Grafikkarten-Kaufberatung 2026"
-    url: "https://www.gaming-insider.de/beste-grafikkarte-fuer-gaming-2026-kaufberatung-nach-budget-und-aufloesung/"
-  - title: "SetupKing: Die besten Grafikkarten fürs Gaming 2026"
-    url: "https://www.setupking.de/blog/beste-grafikkarte-gaming"
+  - title: "Tom's Hardware: RTX 5060 Ti 8GB struggles due to lack of VRAM"
+    url: "https://www.tomshardware.com/pc-components/gpus/nvidia-rtx-5060-ti-8gb-struggles-due-to-lack-of-vram-and-not-just-at-4k-ultra"
 ---
 
 ## Was im VRAM liegt {#was-im-vram-liegt}

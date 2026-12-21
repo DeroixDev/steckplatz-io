@@ -1,7 +1,7 @@
 ---
 title: "Grafikkarte kaufen"
 description: "Leistung, VRAM, Kühler und Preis gegeneinander abwägen."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/leistung/vram/
   - /kaufen/kaufberatung/netzteil-kaufen/
@@ -11,8 +11,6 @@ sources:
     url: "https://www.computerbase.de/artikel/grafikkarten/grafikkarten-preis-leistungs-verhaeltnis.87048/"
   - title: "Caseking: Preisentwicklung RTX 5000 und RX 9000"
     url: "https://www.caseking.de/blog/rx-9000-und-rtx-5000-preisentwicklung"
-  - title: "SetupKing: Die besten Grafikkarten fürs Gaming 2026"
-    url: "https://www.setupking.de/blog/beste-grafikkarte-gaming"
 ---
 
 Die Grafikkarte ist das teuerste Teil und das, bei dem sich Vergleichen am meisten lohnt. Geh in drei Schritten vor: Klasse nach Auflösung festlegen, Preis pro FPS ausrechnen, dann erst das genaue Modell wählen.
