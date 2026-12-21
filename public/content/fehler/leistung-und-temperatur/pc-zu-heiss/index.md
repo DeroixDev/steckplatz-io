@@ -9,6 +9,10 @@ related:
 sources:
   - title: "AMD: Ryzen 7 9700X, technische Daten mit maximaler Betriebstemperatur"
     url: "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700X.html"
+  - title: "TechSpot: Boardhersteller müssen Intels Standardeinstellungen übernehmen (Mai 2024)"
+    url: "https://www.techspot.com/news/102917-motherboard-makers-must-implement-new-intel-defaults-may.html"
+  - title: "Club386: Precision Boost Overdrive und Eco-Modus gemessen (März 2026)"
+    url: "https://www.club386.com/amd-precision-boost-overdrive-pbo-guide/"
 ---
 
 Das Overlay zeigt 90 Grad und mehr, die Lüfter drehen hörbar auf, und nach ein paar Minuten im Spiel sinkt die Bildrate. Oder der PC geht unter Last sogar aus. Ob das ein Problem ist, hängt weniger von der Zahl ab als davon, was danach passiert. Moderne Chips takten bewusst so hoch, wie Temperatur und Leistung es erlauben. Zu heiß sind sie erst, wenn sie dauerhaft an ihrer Grenze hängen und deshalb langsamer werden. Das heißt <GlossaryTooltip termKey="thermal-throttling">Thermal Throttling</GlossaryTooltip>.
@@ -54,6 +58,12 @@ Entscheidend ist, wie schnell die Temperatur steigt.
 Den richtigen Einbau zeigt [CPU-Kühler und Wärmeleitpaste](/bauen/zusammenbau/cpu-kuehler-montieren/).
 
 **Langsamer Anstieg über Minuten:** Die Wärme kommt zum Kühler, aber nicht weg. Dann ist er verstaubt, zu klein für den Prozessor, oder er bekommt nur warme Luft. Bleiben die Lüfter auch bei 85 Grad leise, ist die Lüfterkurve zu zahm. Hebe sie im BIOS an, siehe [Lüfterkurven einstellen](/bauen/optimieren/luefterkurven/).
+
+### Das BIOS heizt mit {#leistungsgrenzen}
+
+Ein Prozessor wird so heiß, wie viel Leistung er umsetzen darf, und diese Grenze legt das Board fest, nicht der Prozessor allein. Viele Boards für Intels Sockel LGA1700 wurden mit sehr großzügigen Vorgaben ausgeliefert. Laut TechSpot stand die kurzfristige Grenze PL2 bei manchen auf 4.096 Watt, also praktisch offen, und Schutzfunktionen waren abgeschaltet. Intel verlangt seit Mai 2024, dass die Boards ab Werk ein Profil namens Intel Default Settings nutzen, das die Grenzen auf die Vorgaben von Intel zurückholt.
+
+Wird ein Intel-Prozessor schon unter kurzer Last sehr heiß, sieh deshalb im BIOS nach, welches Profil für die Leistungsgrenzen aktiv ist, und stell es auf die Vorgabe von Intel. Ein BIOS-Update kann das Profil ebenfalls ändern. Bei AMD lassen sich die Grenzen über Precision Boost Overdrive anheben oder senken. Wie viel das ausmacht, hat Club386 an einem Ryzen 5 7600X gemessen: Im Eco-Modus mit 65 Watt sank die Leistungsaufnahme unter Volllast von 138 auf 88 Watt und die Temperatur von 95 auf 67 Grad. Die Leistung im Cinebench mit allen Kernen fiel dabei um etwa 7 Prozent. Mehr dazu unter [Undervolting](/bauen/optimieren/undervolting/).
 
 ## Grafikkarte zu heiß {#grafikkarte-zu-heiss}
 

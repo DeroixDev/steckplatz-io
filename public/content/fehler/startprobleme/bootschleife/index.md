@@ -91,4 +91,10 @@ Das ist kein Defekt. Der 48-stellige Schlüssel liegt meist in deinem Microsoft-
 </AlertContent>
 </Alert>
 
+### Windows startet, läuft kurz und beginnt von vorn {#kurz-nach-dem-start}
+
+Kommst du bis zum Desktop, und nach ein, zwei Minuten startet der PC neu, steckt fast immer ein Bluescreen dahinter, den du nicht siehst, weil Windows sofort neu startet. Schalte den automatischen Neustart ab, wie unter [Bluescreen verstehen](/fehler/abstuerze/bluescreen/#stoppcode-notieren) beschrieben. Beim nächsten Mal bleibt der Stoppcode stehen, und die Suche hat eine Richtung. Kommst du dafür nicht lange genug in Windows, geh über den abgesicherten Modus.
+
+Auch das zählt Windows übrigens mit: Zwei unerwartete Abschaltungen oder Neustarts innerhalb von zwei Minuten nach dem Start in Folge öffnen ebenfalls die Wiederherstellungsumgebung.
+
 Hilft nichts davon und der PC startet nicht einmal den Installationsstick, baust du ihn auf das Nötigste zurück: [Minimalsystem aufbauen](/fehler/diagnose/minimalsystem/).
