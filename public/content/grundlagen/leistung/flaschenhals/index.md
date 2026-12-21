@@ -1,7 +1,7 @@
 ---
 title: "Flaschenhals: Mythos und Realität"
 description: "Warum jeder PC ein Limit hat und wann es dich stören sollte."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/optimieren/aufruesten/
   - /grundlagen/leistung/benchmarks-lesen/
@@ -73,6 +73,4 @@ Rechner, die "12 Prozent Bottleneck" ausspucken, kennen weder dein Spiel noch de
 
 Besser: zwei Tests heranziehen. Einen CPU-Test in niedriger Auflösung und einen Grafikkartentest in deiner Auflösung. Die kleinere FPS-Zahl ist ungefähr das, was du bekommst. Wie du solche Tests liest, steht unter [Benchmarks richtig lesen](/grundlagen/leistung/benchmarks-lesen/). Und ob sich der Tausch lohnt, klärt [Aufrüsten statt neu kaufen](/bauen/optimieren/aufruesten/).
 
-<Rule text="Ein Flaschenhals ist kein Fehler. Er ist nur dann ein Problem, wenn er unter der Bildrate liegt, die du haben willst." />
-
-Wie sich das auf die Auswahl der Teile auswirkt, steht unter [Budget aufteilen](/kaufen/planung/budget-aufteilen/).
+Ein Flaschenhals ist also kein Fehler. Er ist nur dann ein Problem, wenn er unter der Bildrate liegt, die du haben willst. Wie sich das auf die Auswahl der Teile auswirkt, steht unter [Budget aufteilen](/kaufen/planung/budget-aufteilen/).
