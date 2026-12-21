@@ -5,7 +5,7 @@ import { Section, SectionHeader } from "@/components/ui/section"
 import { formatDate } from "@/lib/utils/date"
 import { formatEuro, numberToPercent } from "@/lib/utils/numbers"
 
-import { GPU_PRICES, RAM_PRICES } from "@/data/prices"
+import { GPU_PRICES, lowest, RAM_PRICES } from "@/data/prices"
 
 const PricePanel = () => {
   const ram = RAM_PRICES.ranges[RAM_PRICES.ranges.length - 1]
@@ -22,10 +22,10 @@ const PricePanel = () => {
     {
       // Zeitraum immer dazu, sonst widerspricht die Zahl Meldungen mit anderem Stichtag
       label: `${gpu.name}, seit ${formatDate(first.date, { day: undefined, year: undefined })}`,
-      value: numberToPercent(last.value / first.value - 1, {
+      value: numberToPercent(lowest(last) / lowest(first) - 1, {
         signDisplay: "always",
       }),
-      text: `Von ${formatEuro(first.value)} im ${formatDate(first.date, { day: undefined })} auf ${formatEuro(last.value)}.`,
+      text: `Von ${formatEuro(lowest(first))} im ${formatDate(first.date, { day: undefined })} auf ${formatEuro(lowest(last))}.`,
     },
     {
       label: "Entspannung",

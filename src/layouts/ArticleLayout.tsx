@@ -3,6 +3,7 @@ import { Construction, Gauge, Route, Timer } from "lucide-react"
 import type { ChildOnlyProp, Frontmatter, ToCItem } from "@/lib/types"
 
 import { Related, Sources } from "@/components/Article/blocks"
+import { FehlerMelden } from "@/components/Article/FehlerMelden"
 import { PruefHinweis } from "@/components/Article/PruefHinweis"
 import Breadcrumbs from "@/components/Breadcrumbs"
 import DocsNav from "@/components/DocsNav"
@@ -138,6 +139,7 @@ export const ArticleLayout = ({
             {!!frontmatter.sources?.length && (
               <Sources sources={frontmatter.sources} />
             )}
+            <FehlerMelden title={frontmatter.title} href={href} />
             {!!frontmatter.related?.length && (
               <Related links={frontmatter.related} />
             )}

@@ -16,7 +16,10 @@ cd "$(dirname "$0")/.."
 
 # Ohne Unterordner und mit der richtigen Adresse für Sitemap, Canonical und llms.txt
 # STATISTIK=0 schaltet die Reichweitenmessung ab (siehe statistik-einrichten.sh)
+# REPO und KONTAKT_MAIL füllen die Zeile „Fehler gefunden?“ unter jedem Artikel
 NEXT_PUBLIC_SITE_URL="$URL" NEXT_PUBLIC_BASE_PATH="" \
+  NEXT_PUBLIC_REPO_URL="${REPO:-https://github.com/DeroixDev/steckplatz-io}" \
+  NEXT_PUBLIC_KONTAKT_MAIL="${KONTAKT_MAIL:-}" \
   NEXT_PUBLIC_STATISTIK="${STATISTIK:-1}" pnpm build
 
 # Erst nach dem Build: prüft Rechtstexte, Links gegen out/ und die Builds.
