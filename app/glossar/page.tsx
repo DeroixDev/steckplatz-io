@@ -1,3 +1,4 @@
+import GlossarSuche from "@/components/Glossary/GlossarSuche"
 import PageHero from "@/components/Hero/PageHero"
 import IdAnchor from "@/components/IdAnchor"
 import JsonLd from "@/components/JsonLd"
@@ -14,8 +15,7 @@ import { GLOSSARY, type GlossaryTerm } from "@/data/glossary"
 const META = {
   path: "/glossar/",
   title: "Glossar",
-  description:
-    "PC-Begriffe kurz und verständlich erklärt, von 80 PLUS bis Wärmeleitpaste.",
+  description: `${GLOSSARY.length} PC-Begriffe kurz und verständlich erklärt, von 80 PLUS bis Wi-Fi 7.`,
 }
 
 export const metadata = getMetadata(META)
@@ -63,8 +63,9 @@ const Page = () => (
               },
             })}
           />
+          <GlossarSuche total={GLOSSARY.length} />
           {[...groups].map(([letter, entries]) => (
-            <section key={letter}>
+            <section key={letter} data-glossar-buchstabe>
               <h2
                 id={`buchstabe-${letter.toLowerCase()}`}
                 data-group
@@ -73,7 +74,7 @@ const Page = () => (
                 {letter}
               </h2>
               {entries.map(({ id, term, definition, href }) => (
-                <div key={id} className="mb-10 space-y-2">
+                <div key={id} className="mb-10 space-y-2" data-glossar>
                   <h3
                     id={id}
                     data-group
