@@ -12,7 +12,7 @@ Das Teil, das den größten Sprung bringt, ist das, an dem dein PC gerade hängt
 
 <Example title="Mehr RAM gegen niedrige FPS">
 
-Ein Spiele-PC mit 16 GB bekommt 32 GB, weil die Bildrate zu niedrig ist. Es ändert sich nichts. Der Speicher war vorher zu 70 Prozent belegt, die Grafikkarte stand bei 99 Prozent.
+Ein Spiele-PC mit 16 GB bekommt 32 GB, weil die Bildrate zu niedrig ist. Es ändert sich nichts. Der Speicher war vorher gar nicht voll, die Grafikkarte dagegen lief schon am Anschlag.
 
 Das Geld hätte in die Grafikkarte gehört. Zehn Minuten mit einem Überwachungsprogramm im Spiel hätten gezeigt, welches Teil am Anschlag ist.
 

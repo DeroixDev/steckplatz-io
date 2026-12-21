@@ -42,9 +42,9 @@ Bringt deine SSD einen eigenen Kühlkörper mit, nimm entweder diesen oder den d
 
 <Example title="Heiß trotz Kühlkörper">
 
-Eine schnelle SSD erreicht beim Kopieren großer Dateien über 80 Grad und wird plötzlich sehr langsam. Der Kühlkörper des Boards ist montiert.
+Eine schnelle SSD wird beim Kopieren großer Dateien sehr heiß und plötzlich sehr langsam. Der Kühlkörper des Boards ist montiert.
 
-Unter dem Kühlkörper klebte noch die Schutzfolie auf dem Wärmepad. Sie isolierte die SSD vom Kühler. Nach dem Abziehen blieb das Laufwerk unter 60 Grad. Die Folie ist leicht zu übersehen, weil sie exakt die Form des Pads hat.
+Unter dem Kühlkörper klebte noch die Schutzfolie auf dem Wärmepad. Sie isolierte die SSD vom Kühler. Nach dem Abziehen blieb das Laufwerk deutlich kühler und hielt sein Tempo. Die Folie ist leicht zu übersehen, weil sie exakt die Form des Pads hat.
 
 </Example>
 

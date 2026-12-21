@@ -156,7 +156,7 @@ export const BUILD_PHASES: BuildPhase[] = [
       {
         id: "waermeleitpaste",
         title: "Wärmeleitpaste auftragen",
-        text: "Ein erbsengroßer Klecks in die Mitte reicht. Der Anpressdruck verteilt ihn. Die Paste füllt nur winzige Unebenheiten zwischen CPU und Kühler.",
+        text: "Ein erbsengroßer Klecks in die Mitte reicht. Der Anpressdruck verteilt ihn. Die Paste füllt nur winzige Unebenheiten zwischen CPU und Kühler. Legt dein Kühlerhersteller ein anderes Muster nahe, etwa Noctua fünf Punkte für AM5 und LGA1851, nimm seins.",
         legend: ["Etwa erbsengroß, mittig", "Spritze senkrecht ansetzen"],
         tip: "Ist auf dem Kühler schon Paste aufgetragen, brauchst du keine zusätzliche.",
         href: `${Z}/cpu-kuehler-montieren/`,
