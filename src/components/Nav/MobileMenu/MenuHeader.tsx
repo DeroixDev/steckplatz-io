@@ -1,5 +1,3 @@
-import { useTranslations } from "next-intl"
-
 import { Wordmark } from "@/components/Brand"
 import { ChevronPrev } from "@/components/Chevron"
 import { Button } from "@/components/ui/buttons/Button"
@@ -8,6 +6,8 @@ import { SheetClose, SheetTitle } from "@/components/ui/sheet"
 import { cn } from "@/lib/utils/cn"
 
 import { SITE_TITLE } from "@/lib/constants"
+
+import { useTranslations } from "@/i18n/t"
 
 const titleClasses = "p-0 text-md text-body-medium uppercase"
 

@@ -1,7 +1,6 @@
 "use client"
 
 import { Moon, Sun } from "lucide-react"
-import { useTranslations } from "next-intl"
 
 import { useThemeToggle } from "../useThemeToggle"
 
@@ -9,6 +8,7 @@ import FooterButton from "./FooterButton"
 import FooterItemText from "./FooterItemText"
 
 import useColorModeValue from "@/hooks/useColorModeValue"
+import { useTranslations } from "@/i18n/t"
 
 const ThemeToggleFooterButton = () => {
   const t = useTranslations("common")

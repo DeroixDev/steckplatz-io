@@ -5,7 +5,17 @@ import { cn } from "@/lib/utils/cn"
 
 const TooltipProvider = TooltipPrimitive.Provider
 
-const Tooltip = TooltipPrimitive.Root
+/**
+ * Jeder Tooltip bringt seinen eigenen Provider mit. So muss die Seite Radix
+ * Tooltip nicht im Layout laden, sondern nur dort, wo es einen gibt.
+ */
+const Tooltip = (
+  props: React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Root>
+) => (
+  <TooltipPrimitive.Provider>
+    <TooltipPrimitive.Root {...props} />
+  </TooltipPrimitive.Provider>
+)
 
 const TooltipTrigger = TooltipPrimitive.Trigger
 

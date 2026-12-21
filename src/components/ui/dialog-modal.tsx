@@ -1,6 +1,5 @@
 import * as React from "react"
 import { X } from "lucide-react"
-import { useTranslations } from "next-intl"
 import { tv, type VariantProps } from "tailwind-variants"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 
@@ -8,6 +7,8 @@ import { cn } from "@/lib/utils/cn"
 
 import { Button } from "./buttons/Button"
 import { Center, Flex } from "./flex"
+
+import { useTranslations } from "@/i18n/t"
 
 const dialogVariant = tv({
   slots: {

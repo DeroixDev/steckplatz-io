@@ -1,7 +1,6 @@
 "use client"
 
 import { BaseHTMLAttributes } from "react"
-import { motion } from "motion/react"
 import {
   Content,
   Item,
@@ -71,13 +70,11 @@ const Menu = (props: NavMenuProps) => {
                   <Button variant="ghost" className={triggerClasses(isCurrent)}>
                     {/* Aktiver Bereich: Leiste an der Unterkante der Kopfzeile */}
                     {(isOpen || (isCurrent && !value)) && (
-                      <motion.div
-                        layoutId="active-section-highlight"
+                      <div
                         className={cn(
-                          "absolute inset-x-3 -bottom-px z-0 h-[3px] rounded-t-sm lg:inset-x-4",
+                          "absolute inset-x-3 -bottom-px z-0 h-[3px] animate-in rounded-t-sm fade-in-0 lg:inset-x-4",
                           isOpen ? "bg-copper-500" : "bg-primary"
                         )}
-                        transition={{ duration: 0.2 }}
                       />
                     )}
                     <span

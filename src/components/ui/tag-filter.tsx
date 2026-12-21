@@ -2,12 +2,13 @@
 
 import { useState } from "react"
 import { ChevronDown, ChevronUp } from "lucide-react"
-import { useTranslations } from "next-intl"
 
 import { TagButton } from "@/components/ui/tag"
 
 import { cn } from "@/lib/utils/cn"
 import { numberFormat } from "@/lib/utils/numbers"
+
+import { useTranslations } from "@/i18n/t"
 
 export interface TagFilterProps {
   /**

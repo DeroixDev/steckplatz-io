@@ -1,8 +1,8 @@
 import { Moon, Sun } from "lucide-react"
-import { useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
 
 import useColorModeValue from "@/hooks/useColorModeValue"
+import { useTranslations } from "@/i18n/t"
 
 export const useThemeToggle = () => {
   const t = useTranslations("common")

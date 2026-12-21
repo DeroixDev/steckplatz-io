@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils/cn"
 
 import { BUILD_STEPS } from "@/data/build-steps"
 
-import StepScene from "./StepScene"
+import { StepScene } from "./lazy"
 
 type FigureProps = {
   alt?: string

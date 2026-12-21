@@ -1,13 +1,14 @@
 "use client"
 import { useState } from "react"
 import { Check, ChevronDown, ChevronUp, Copy } from "lucide-react"
-import { useTranslations } from "next-intl"
 
 import CopyToClipboard from "@/components/CopyToClipboard"
 
 import { cn } from "@/lib/utils/cn"
 
 import { LINES_BEFORE_COLLAPSABLE } from "@/lib/constants"
+
+import { useTranslations } from "@/i18n/t"
 
 type CodeblockClientProps = {
   html: string

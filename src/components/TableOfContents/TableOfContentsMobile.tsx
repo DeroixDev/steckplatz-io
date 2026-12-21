@@ -2,7 +2,6 @@
 
 import { cva, type VariantProps } from "class-variance-authority"
 import { ChevronDown } from "lucide-react"
-import { useTranslations } from "next-intl"
 
 import type { ToCItem } from "@/lib/types"
 
@@ -14,6 +13,8 @@ import {
 } from "../ui/dropdown-menu"
 
 import ItemsListMobile from "./ItemsListMobile"
+
+import { useTranslations } from "@/i18n/t"
 
 const variants = cva("flex w-full justify-between lg:hidden", {
   variants: {
