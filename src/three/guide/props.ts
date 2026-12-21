@@ -536,6 +536,126 @@ export const panelPlug = (
   return g
 }
 
+/**
+ * Stecker für die USB-Buchsen vorn am Gehäuse, 2 × 10 Pins. Ursprung über der
+ * Mitte der Stiftleiste, das dicke Kabel läuft nach rechts in die Durchführung.
+ */
+export const frontUsbPlug = (m: Materials) => {
+  const g = new THREE.Group()
+  add(g, box(0.95, 2.95, 1.05, 0.06), m.black, 0, 0, 0.6)
+  // Nase an der Längsseite, sie passt nur in einer Richtung in den Kragen
+  add(g, box(0.16, 0.9, 0.7, 0.03), m.black, -0.55, 0, 0.45)
+  decal(
+    g,
+    2.4,
+    0.5,
+    label("USB 3", "#ffffff", 0.8),
+    [0, 0, 1.135],
+    [0, 0, Math.PI / 2],
+    { density: 260 }
+  )
+  add(
+    g,
+    tube(
+      [
+        [0, 0, 1.1],
+        [0.1, 0, 1.6],
+        [0.9, -0.2, 2],
+        [2.6, -0.4, 1.9],
+        [4, -0.8, 1],
+        [4.4, -1.4, -0.6],
+        [4.5, -2, -2.2],
+      ],
+      0.24,
+      90
+    ),
+    m.cable
+  )
+  return g
+}
+
+/**
+ * Stecker für die Audiobuchsen vorn, 2 × 5 Pins mit einer Lücke. Die Litzen
+ * laufen unter der Boardkante zur Front.
+ */
+export const frontAudioPlug = (m: Materials) => {
+  const g = new THREE.Group()
+  add(g, box(1.37, 0.62, 1.25, 0.05), m.black, 0, 0, 0.66)
+  decal(
+    g,
+    1.25,
+    0.24,
+    label("HD AUDIO", "#ffffff", 0.82),
+    [0, -0.316, 0.75],
+    [Math.PI / 2, 0, 0],
+    { density: 260 }
+  )
+  const colors = ["#c8201f", "#e9efef", "#2a2f31", "#2563c9"].map(
+    (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.8 })
+  )
+  for (const [i, color] of colors.entries()) {
+    const x = (i - 1.5) * 0.26
+    add(
+      g,
+      tube(
+        [
+          [x, 0, 1.25],
+          [x, -0.1, 1.9],
+          [x + 0.3, -0.9, 2.3],
+          [x + 2, -1.6, 1.9],
+          [x + 8, -1.7, 1.4],
+          [x + 14, -1.6, 1.2],
+          [x + 15.5, -1.7, -0.4],
+          [x + 15.8, -1.8, -2.6],
+        ],
+        0.06,
+        60
+      ),
+      color
+    )
+  }
+  return g
+}
+
+/**
+ * Kabel vor dem vorderen Kühlerlüfter, Ursprung in der Mitte des Kühlers.
+ * `loose` hängt als Schlaufe vor den Blättern, `neat` liegt oben am Rahmen.
+ */
+export const strayLead = (m: Materials) => {
+  const lead = (points: P3[]) => {
+    const g = new THREE.Group()
+    for (const [i, dy] of [-0.09, 0.09].entries())
+      add(
+        g,
+        tube(
+          points.map(([x, y, z]): P3 => [x, y + dy, z]),
+          0.075,
+          120
+        ),
+        i ? m.cableAccent : m.cable
+      )
+    return g
+  }
+  const x = 5.3
+  const loose = lead([
+    [x, 6.6, 15.4],
+    [x, 5.4, 13],
+    [x + 0.1, 3.2, 9.8],
+    [x + 0.15, 0.4, 7.6],
+    [x + 0.1, -2.8, 9.4],
+    [x, -5.2, 13],
+    [x, -6.6, 15.4],
+  ])
+  const neat = lead([
+    [x, 6.6, 15.4],
+    [x, 3.2, 15.55],
+    [x, 0, 15.6],
+    [x, -3.2, 15.55],
+    [x, -6.6, 15.4],
+  ])
+  return { loose, neat }
+}
+
 /** Pfeil für den Luftstrom, zeigt nach -x */
 export const airArrow = (s: Workshop, warm: boolean) => {
   const shape = shapeOf([

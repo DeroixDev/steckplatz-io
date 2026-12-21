@@ -24,6 +24,7 @@ import BuildStepCard from "@/components/Guide/BuildStepCard"
 import Figure from "@/components/Guide/Figure"
 import IdAnchor from "@/components/IdAnchor"
 import MarkdownImage from "@/components/Image/MarkdownImage"
+import QuizBlock from "@/components/Quiz/QuizBlock"
 import { NurMitStatistik, OhneStatistik } from "@/components/Statistik/Bedingt"
 import StatistikSchalter from "@/components/Statistik/Schalter"
 import * as AlertComponents from "@/components/ui/alert"
@@ -39,7 +40,7 @@ import { Tag } from "@/components/ui/tag"
 
 import { cn } from "@/lib/utils/cn"
 
-import { Calc, Diagram, GpuPriceChart, Model3d, Quiz } from "./lazy"
+import { Calc, Diagram, GpuPriceChart, Model3d } from "./lazy"
 
 type HeadingProps = HTMLAttributes<HTMLHeadingElement>
 
@@ -106,7 +107,7 @@ const MdComponents = {
   Myths,
   PartsList,
   Path,
-  Quiz,
+  Quiz: QuizBlock,
   Rule,
   Scale,
   Tabs,

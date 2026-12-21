@@ -18,12 +18,18 @@ import { LEVEL_LABEL, LEVEL_STATUS } from "@/data/guide"
 import { getQuiz, QUIZZES } from "@/data/quizzes"
 
 import QuizWidget from "./QuizWidget"
+import { QUESTIONS_PER_ROUND } from "./round"
 import { useQuizStats } from "./useQuizStats"
 
 const MAX_POINTS = QUIZZES.reduce((sum, quiz) => sum + quiz.questions.length, 0)
+const ALL_IDS = new Set(
+  QUIZZES.flatMap(({ questions }) => questions.map(({ id }) => id))
+)
 
 const QuizHub = () => {
-  const { stats, save } = useQuizStats()
+  const { stats, solved, save } = useQuizStats()
+  // Jede Frage zählt einmal, sobald sie in einer Runde richtig beantwortet wurde
+  const score = solved.filter((id) => ALL_IDS.has(id)).length
   const [open, setOpen] = useState<string | null>(null)
   const perfect = Object.values(stats.completed).filter(([done]) => done).length
 
@@ -36,7 +42,7 @@ const QuizHub = () => {
             <Trophy className="size-5" aria-hidden />
           </span>
           <p className="text-3xl font-bold tabular-nums">
-            {stats.score}
+            {score}
             <span className="text-body-medium">/{MAX_POINTS}</span>
           </p>
         </div>
@@ -44,16 +50,15 @@ const QuizHub = () => {
           <div
             className="h-full bg-primary-action transition-[width] duration-500 motion-reduce:transition-none"
             style={{
-              width: numberToPercent(stats.score / MAX_POINTS).replace(
-                /\s/g,
-                ""
-              ),
+              width: numberToPercent(score / MAX_POINTS).replace(/\s/g, ""),
             }}
           />
         </div>
         <p className="text-sm text-body-medium">
-          {perfect} von {QUIZZES.length} Runden fehlerfrei. Dein Stand bleibt
-          nur in diesem Browser gespeichert.
+          Fragen richtig beantwortet. Jede Runde zieht {QUESTIONS_PER_ROUND}{" "}
+          zufällige, die offenen zuerst. {perfect} von {QUIZZES.length} Themen
+          schon einmal fehlerfrei. Dein Stand bleibt nur in diesem Browser
+          gespeichert.
         </p>
       </div>
 
@@ -77,8 +82,13 @@ const QuizHub = () => {
                 </h3>
                 <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-body-medium">
                   <Tag status={LEVEL_STATUS[level]}>{LEVEL_LABEL[level]}</Tag>
-                  {questions.length} Fragen
-                  {best && ` · Bestwert ${best[1]} von ${questions.length}`}
+                  {
+                    solved.filter((key) =>
+                      questions.some(({ id: q }) => q === key)
+                    ).length
+                  }{" "}
+                  von {questions.length} Fragen gelöst
+                  {best && ` · Bestwert ${best[1]} von ${QUESTIONS_PER_ROUND}`}
                 </div>
               </div>
               <Button
@@ -107,9 +117,11 @@ const QuizHub = () => {
           {open && (
             <div className="pt-10">
               <QuizWidget
-                id={open}
+                quiz={getQuiz(open)!}
                 standalone={false}
-                onDone={(correct, total) => save(open, correct, total)}
+                onDone={(correct, total, ids) =>
+                  save(open, correct, total, ids)
+                }
               />
             </div>
           )}

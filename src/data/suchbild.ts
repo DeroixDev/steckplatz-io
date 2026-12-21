@@ -1,5 +1,5 @@
 /**
- * Das Suchbild: drei Runden mit je drei Einbaufehlern. Die Ids gehören zu
+ * Das Suchbild: sechs Runden mit je drei Einbaufehlern. Die Ids gehören zu
  * SEARCH_FAULTS in src/three/guide/steps.ts, dort steht, wie der Fehler im
  * 3D-Modell aussieht und wie er sich behebt.
  */
@@ -103,6 +103,90 @@ export const SEARCH_ROUNDS_TEXT: SearchRound[] = [
         hint: "Ganz unten an der Rückwand.",
         text: "Das Netzteil hält nur durch die vier Schrauben an der Rückwand. Ohne sie liegt es lose und zerrt beim Tragen an allen Kabeln.",
         href: `${Z}/netzteil-einbauen/`,
+      },
+    ],
+  },
+  {
+    title: "Kühlung",
+    intro:
+      "Der PC läuft, wird aber schnell heiß, und es klackert. Drei Dinge an der Kühlung stimmen nicht.",
+    faults: [
+      {
+        id: "kuehler-richtung",
+        title: "Kühler bläst zur Front",
+        hint: "Vergleich die beiden Lüfter am CPU-Kühler. Sehen sie von hier gleich aus?",
+        text: "Ein Turmkühler bläst nach hinten zum Hecklüfter, so kommt die warme Luft auf kurzem Weg hinaus. Andersherum bläst er sie nach vorn, mitten in die frische Luft der Frontlüfter. Die Richtung zeigt der Rahmen: Auf der Seite mit den Streben kommt die Luft heraus.",
+        href: `${Z}/cpu-kuehler-montieren/`,
+      },
+      {
+        id: "cpu-luefter",
+        title: "CPU-Lüfter nicht angeschlossen",
+        hint: "Oben am Mainboard, rechts neben dem Kühler, die Buchse CPU_FAN.",
+        text: "Der Stecker des Kühlerlüfters gehört auf CPU_FAN. Ohne Signal dort halten viele Boards schon beim Start an.",
+        href: `${Z}/cpu-kuehler-montieren/`,
+      },
+      {
+        id: "kabel-im-luefter",
+        title: "Kabel im Lüfter",
+        hint: "Schau vor die Lüfter des CPU-Kühlers.",
+        text: "Eine Schlaufe hängt vor den Blättern und streift sie im Betrieb. Kein Kabel darf einen Lüfter berühren. Dreh zum Schluss jeden Lüfter kurz mit dem Finger an, solange der PC vom Strom getrennt ist.",
+        href: `${Z}/kabelmanagement/`,
+      },
+    ],
+  },
+  {
+    title: "Kabel",
+    intro:
+      "Der PC ist von der anderen Seite zu sehen. Mal startet er gar nicht, mal geht er unter Last aus. Drei Kabel sind schuld.",
+    faults: [
+      {
+        id: "gpu-halb",
+        title: "Stecker der Grafikkarte nicht eingerastet",
+        hint: "Oben auf der Grafikkarte, am breiten Stromstecker.",
+        text: "Der 12V-2x6 steht ein Stück heraus. Über ihn laufen bis zu 600 Watt, deshalb muss er vollständig einrasten und darf direkt am Stecker nicht scharf abknicken. Sitzt er nicht ganz, schaltet die Karte ab.",
+        href: "/kaufen/kaufberatung/netzteil-kaufen/",
+      },
+      {
+        id: "eps-halb",
+        title: "CPU-Stecker nicht eingerastet",
+        hint: "Oben links am Mainboard, über dem Kühler.",
+        text: "Der achtpolige Stecker für den Prozessor steht ein Stück heraus, die Rastnase hat nicht gegriffen. Er muss hörbar einrasten. Fehlt der Kontakt, startet der Prozessor nicht, und auf dem Board leuchtet die CPU-LED.",
+        href: "/fehler/diagnose/debug-leds-und-pieptoene/",
+      },
+      {
+        id: "netzkabel",
+        title: "Netzkabel nicht ganz drin",
+        hint: "Hinten unten am Netzteil.",
+        text: "Das Netzkabel ist ein Stück aus dem Netzteil gerutscht. Dann bleibt der PC tot, keine LED, kein Lüfter. Drück es fest ein, und der Schalter daneben muss auf I stehen.",
+        href: "/fehler/startprobleme/pc-geht-nicht-an/",
+      },
+    ],
+  },
+  {
+    title: "Frontpanel",
+    intro:
+      "Der Knopf vorn startet den PC nicht, und die Buchsen vorn bleiben stumm. Drei Stecker an der Unterkante des Boards stimmen nicht.",
+    faults: [
+      {
+        id: "taster",
+        title: "Einschalter auf den Reset-Pins",
+        hint: "Unten rechts an F_PANEL. Lies die Aufschrift auf den Steckern und unter der Leiste.",
+        text: "PWR_SW und RESET sind vertauscht. Der Einschalter tut dann nichts, dafür startet der Reset-Knopf den PC. Kaputt geht dabei nichts, die beiden Stecker gehören nur umgesetzt.",
+        href: `${Z}/frontpanel-anschliessen/`,
+      },
+      {
+        id: "usb-front",
+        title: "USB vorn nicht angeschlossen",
+        hint: "Am rechten Rand des Boards, unter dem breiten Stromstecker.",
+        text: "Der breite USB-Stecker der Gehäusefront fehlt, die Buchsen vorn bleiben tot. Er passt nur in einer Richtung. Setz ihn gerade auf, seine Pins verbiegen leicht.",
+        href: `${Z}/frontpanel-anschliessen/`,
+      },
+      {
+        id: "audio-front",
+        title: "Audio vorn nicht angeschlossen",
+        hint: "Ganz links an der Unterkante des Boards.",
+        text: "Der Stecker für Kopfhörer und Mikrofon vorn fehlt, die Front bleibt stumm. Auf dem Board heißt die Leiste je nach Hersteller AAFP, HD_AUDIO oder JAUD1.",
+        href: `${Z}/frontpanel-anschliessen/`,
       },
     ],
   },

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { Check, Trophy, X } from "lucide-react"
 import * as RadioGroup from "@radix-ui/react-radio-group"
 
-import type { QuizAnswer } from "@/lib/types"
+import type { Question, Quiz, QuizAnswer } from "@/lib/types"
 
 import { Button } from "@/components/ui/buttons/Button"
 import { BaseLink } from "@/components/ui/Link"
@@ -13,11 +13,11 @@ import { cn } from "@/lib/utils/cn"
 import { numberToPercent } from "@/lib/utils/numbers"
 
 import { getArticle } from "@/data/guide"
-import { getQuiz } from "@/data/quizzes"
 
 import { PASSING_QUIZ_SCORE } from "@/lib/constants"
 
-import { useQuizStats } from "./useQuizStats"
+import { QUESTIONS_PER_ROUND } from "./round"
+import { readQuizStats, useQuizStats } from "./useQuizStats"
 
 import { zaehle } from "@/lib/statistik"
 
@@ -30,33 +30,48 @@ const shuffle = <T,>(list: T[]): T[] => {
   return copy
 }
 
-type QuizWidgetProps = {
-  /** Kennung aus `src/data/quizzes.ts` */
-  id: string
-  /** Freistehend im Artikel oder im Dialog der Quizseite */
-  standalone?: boolean
-  onDone?: (correct: number, total: number) => void
+/** Zieht eine Runde, Fragen ohne richtige Antwort zuerst */
+const drawRound = (questions: Question[], solved: string[]) => {
+  const open = questions.filter(({ id }) => !solved.includes(id))
+  const done = questions.filter(({ id }) => solved.includes(id))
+  return [...shuffle(open), ...shuffle(done)].slice(0, QUESTIONS_PER_ROUND)
 }
 
-const QuizWidget = ({ id, standalone = true, onDone }: QuizWidgetProps) => {
-  const quiz = getQuiz(id)
-  if (!quiz) throw new Error(`Unbekanntes Quiz: ${id}`)
+type QuizWidgetProps = {
+  /** Ein Thema aus `src/data/quizzes.ts`, im Artikel über QuizBlock */
+  quiz: Quiz
+  /** Freistehend im Artikel oder im Dialog der Quizseite */
+  standalone?: boolean
+  onDone?: (correct: number, total: number, solved: string[]) => void
+}
+
+const QuizWidget = ({ quiz, standalone = true, onDone }: QuizWidgetProps) => {
+  const { id } = quiz
 
   const { save } = useQuizStats()
+  // Auf dem Server und beim ersten Zeichnen die ersten Fragen, gezogen wird
+  // erst im Browser, sonst weichen Server und Client voneinander ab
+  const [round, setRound] = useState<Question[]>(() =>
+    quiz.questions.slice(0, QUESTIONS_PER_ROUND)
+  )
   const [index, setIndex] = useState(0)
-  const [order, setOrder] = useState<QuizAnswer[]>(quiz.questions[0].answers)
+  const [order, setOrder] = useState<QuizAnswer[]>(round[0].answers)
   const [choice, setChoice] = useState("")
   const [isChecked, setIsChecked] = useState(false)
   const [results, setResults] = useState<boolean[]>([])
   // Fragen, bei denen mindestens einmal falsch geantwortet wurde
   const [missed, setMissed] = useState<string[]>([])
 
-  const total = quiz.questions.length
+  const total = round.length
   const isDone = results.length === total
-  const question = quiz.questions[Math.min(index, total - 1)]
+  const question = round[Math.min(index, total - 1)]
   const isCorrect = choice === question.correctAnswerId
   const correct = results.filter(Boolean).length
 
+  useEffect(
+    () => setRound(drawRound(quiz.questions, readQuizStats().solved ?? [])),
+    [quiz]
+  )
   // Erst im Browser mischen, sonst weichen Server und Client voneinander ab
   useEffect(() => setOrder(shuffle(question.answers)), [question])
 
@@ -68,9 +83,10 @@ const QuizWidget = ({ id, standalone = true, onDone }: QuizWidgetProps) => {
     setIndex(index + 1)
     if (updated.length < total) return
     const points = updated.filter(Boolean).length
+    const solved = round.filter((_, i) => updated[i]).map(({ id: key }) => key)
     zaehle("quiz-fertig", `${id}:${points}/${total}`)
-    if (onDone) onDone(points, total)
-    else save(id, points, total)
+    if (onDone) onDone(points, total, solved)
+    else save(id, points, total, solved)
   }
 
   const check = () => {
@@ -80,7 +96,7 @@ const QuizWidget = ({ id, standalone = true, onDone }: QuizWidgetProps) => {
   }
 
   // Zu jeder falsch beantworteten Frage der Artikel, der sie erklärt
-  const toRead = quiz.questions
+  const toRead = round
     .filter(({ id: key }) => missed.includes(key))
     .map(({ id: key, prompt, href }) => ({
       key,
@@ -90,6 +106,8 @@ const QuizWidget = ({ id, standalone = true, onDone }: QuizWidgetProps) => {
     }))
 
   const restart = () => {
+    // Neue Runde mit neuen Fragen, der Stand ist gerade gespeichert
+    setRound(drawRound(quiz.questions, readQuizStats().solved ?? []))
     setIndex(0)
     setResults([])
     setMissed([])
@@ -151,7 +169,7 @@ const QuizWidget = ({ id, standalone = true, onDone }: QuizWidgetProps) => {
             </div>
           )}
           <Button variant="outline" onClick={restart}>
-            Noch einmal
+            Neue Runde
           </Button>
         </div>
       ) : (
@@ -171,7 +189,7 @@ const QuizWidget = ({ id, standalone = true, onDone }: QuizWidgetProps) => {
           </p>
 
           <div className="flex justify-center gap-1" aria-hidden>
-            {quiz.questions.map(({ id: key }, i) => (
+            {round.map(({ id: key }, i) => (
               <span
                 key={key}
                 className={cn(

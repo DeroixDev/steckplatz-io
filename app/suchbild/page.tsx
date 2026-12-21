@@ -9,11 +9,13 @@ import { pageSchema } from "@/lib/utils/schema"
 
 import { SEARCH_ROUNDS_TEXT } from "@/data/suchbild"
 
+const RUNDEN = SEARCH_ROUNDS_TEXT.length
+const FEHLER = SEARCH_ROUNDS_TEXT.reduce((sum, r) => sum + r.faults.length, 0)
+
 const META = {
   path: "/suchbild/",
   title: "Finde den Fehler",
-  description:
-    "Ein fertig gebauter PC in 3D mit versteckten Einbaufehlern: lose Stecker, falsche RAM-Slots, fehlende Schrauben. Findest du alle neun?",
+  description: `Ein fertig gebauter PC in 3D mit versteckten Einbaufehlern: lose Stecker, falsche RAM-Slots, Folie auf dem Wärmepad, Kabel im Lüfter. Findest du alle ${FEHLER}?`,
 }
 
 export const metadata = getMetadata(META)
@@ -24,7 +26,7 @@ const Page = () => (
     <PageHero
       breadcrumbs={{ path: "/suchbild/" }}
       title="Finde den Fehler"
-      description="In diesem PC stecken Fehler, die beim ersten Bau wirklich passieren. Drei Runden, je drei Fehler. Tippe sie an, und das Modell zeigt, wie es richtig aussieht."
+      description={`In diesem PC stecken Fehler, die beim ersten Bau wirklich passieren. ${RUNDEN} Runden, je drei Fehler. Tippe sie an, und das Modell zeigt, wie es richtig aussieht.`}
       variant="no-divider"
       className="[&>div]:pb-0!"
     />
@@ -33,8 +35,8 @@ const Page = () => (
       <section className="max-w-3xl space-y-4">
         <h2 className="text-2xl font-black">Alle Fehler zum Nachlesen</h2>
         <p className="text-body-medium">
-          Ohne Spiel und ohne 3D: Was in den drei Runden versteckt ist und was
-          es anrichtet. Den ganzen Bau Schritt für Schritt zeigt die{" "}
+          Ohne Spiel und ohne 3D: Was in den {RUNDEN} Runden versteckt ist und
+          was es anrichtet. Den ganzen Bau Schritt für Schritt zeigt die{" "}
           <InlineLink href="/bauanleitung/">Bauanleitung in 3D</InlineLink>.
         </p>
         <details className="rounded-2xl border p-5">
