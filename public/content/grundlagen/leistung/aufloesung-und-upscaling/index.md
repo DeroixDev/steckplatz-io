@@ -8,6 +8,10 @@ related:
   - /kaufen/kaufberatung/monitor-kaufen/
   - /grundlagen/leistung/vram/
 sources:
+  - title: "Nvidia: DLSS 4.5 mit zweiter Transformer-Generation"
+    url: "https://www.nvidia.com/en-au/geforce/news/dlss-4-5-rtx-path-tracing-game-announcements-gdc-2026/"
+  - title: "AMD: FSR Upscaling 4.1 für weitere Grafikkarten"
+    url: "https://newsroom.amd.com/news/amd-fsr-upscaling-4-1-boosts-frames-image-quality/"
   - title: "wccftech: DLSS, FSR und XeSS im Vergleich"
     url: "https://wccftech.com/roundup/nvidia-dlss-vs-amd-fsr-vs-intel-xess-everything-you-need-to-know/"
   - title: "Windows Forum: XeSS 3 mit vierfacher Frame Generation"
@@ -44,7 +48,7 @@ Alle drei Grafikhersteller haben eine Lösung. Stand Dezember 2026:
 | Technik | Läuft am besten auf | Einordnung |
 | --- | --- | --- |
 | DLSS 4.5 | GeForce RTX, alle Generationen | In Vergleichen meist die schärfste Darstellung |
-| FSR 4.1 | Radeon RX 9000, später auch auf ältere Karten erweitert | Großer Sprung gegenüber FSR 3, liegt nahe an DLSS |
+| FSR 4.1 | Radeon RX 9000, inzwischen auch RX 7000 und RX 6000 | Großer Sprung gegenüber FSR 3, liegt nahe an DLSS |
 | XeSS 3 | Intel Arc, mit Abstrichen auf allen Karten | Guter Ersatz, wenn die anderen nicht gehen |
 
 Wie viel Ausgangsmaterial der Upscaler bekommt, hängt von der Stufe und deiner Auflösung ab:
