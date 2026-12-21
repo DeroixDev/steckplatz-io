@@ -74,16 +74,21 @@ export const ArticleLayout = ({
                   {minutes} Min. Lesezeit
                 </span>
               )}
-              {published && (
-                <span>
-                  Veröffentlicht am{" "}
-                  <time dateTime={published}>{formatDate(published)}</time>
-                </span>
-              )}
-              {updated && updated !== published && (
-                <span>
-                  Aktualisiert am{" "}
-                  <time dateTime={updated}>{formatDate(updated)}</time>
+              {/* Beide Daten brechen gemeinsam um, nicht einzeln */}
+              {(published || updated) && (
+                <span className="flex flex-wrap gap-x-5 gap-y-2">
+                  {published && (
+                    <span>
+                      Veröffentlicht am{" "}
+                      <time dateTime={published}>{formatDate(published)}</time>
+                    </span>
+                  )}
+                  {updated && updated !== published && (
+                    <span>
+                      Aktualisiert am{" "}
+                      <time dateTime={updated}>{formatDate(updated)}</time>
+                    </span>
+                  )}
                 </span>
               )}
             </div>
