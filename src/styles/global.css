@@ -40,3 +40,89 @@
   }
 }
 @custom-variant hover-link (&:hover, &:where(.group\/link:hover *));
+
+/* Druck: A4 mit schmalem Rand. Die Bauanleitung druckt ihre eigene Fassung
+   (PrintSteps), alles andere bleibt dort weg. */
+@page {
+  size: A4;
+  margin: 11mm 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .druckansicht {
+    font-size: 8.2pt;
+    line-height: 1.3;
+    columns: 2;
+    column-gap: 6mm;
+    color: #000;
+  }
+  .druckansicht .druck-kopf {
+    column-span: all;
+    margin-bottom: 3mm;
+    padding-bottom: 2mm;
+    border-bottom: 0.4mm solid #000;
+  }
+  .druckansicht h1 {
+    font-size: 15pt;
+    font-weight: 900;
+    margin: 0;
+  }
+  .druckansicht .druck-kopf p {
+    margin: 1mm 0 0;
+    font-size: 8pt;
+  }
+  .druckansicht .druck-teil {
+    display: contents;
+  }
+  .druckansicht h2 {
+    font-size: 9.5pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 1.5mm;
+    padding-top: 1mm;
+    break-after: avoid;
+  }
+  .druckansicht .druck-schritt {
+    display: grid;
+    grid-template-columns: 50mm 1fr;
+    gap: 2.5mm;
+    align-items: start;
+    margin: 0 0 2.6mm;
+    break-inside: avoid;
+  }
+  .druckansicht img {
+    width: 50mm;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 0.2mm solid #888;
+    border-radius: 1mm;
+  }
+  .druckansicht h3 {
+    font-size: 9pt;
+    font-weight: 800;
+    margin: 0 0 0.6mm;
+  }
+  .druckansicht p {
+    margin: 0;
+  }
+  .druckansicht ol {
+    margin: 0.8mm 0 0;
+    padding-inline-start: 3.6mm;
+    list-style: decimal;
+  }
+  .druckansicht li {
+    margin: 0;
+  }
+  .druckansicht .druck-warnung {
+    margin-top: 0.8mm;
+    font-weight: 600;
+  }
+}

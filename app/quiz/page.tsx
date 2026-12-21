@@ -6,11 +6,14 @@ import QuizHub from "@/components/Quiz/QuizHub"
 import { getMetadata } from "@/lib/utils/metadata"
 import { pageSchema } from "@/lib/utils/schema"
 
+import { QUIZZES } from "@/data/quizzes"
+
+const FRAGEN = QUIZZES.reduce((sum, quiz) => sum + quiz.questions.length, 0)
+
 const META = {
   path: "/quiz/",
   title: "Quiz",
-  description:
-    "Teste dein PC-Wissen in vier kurzen Runden, jede Antwort wird erklärt.",
+  description: `Teste dein PC-Wissen mit ${FRAGEN} Fragen in kurzen Runden, jede Antwort wird erklärt.`,
 }
 
 export const metadata = getMetadata(META)
@@ -21,7 +24,7 @@ const Page = () => (
       scene="grundlagen"
       breadcrumbs={{ path: "/quiz/" }}
       title="Quiz"
-      description="Vier kurze Runden. Zu jeder Antwort bekommst du eine Erklärung, auch zu den falschen."
+      description={`${FRAGEN} Fragen zu Grundlagen, Zusammenbau, Kauf und Fehlersuche. Jede Runde zieht fünf davon, und zu jeder Antwort bekommst du eine Erklärung, auch zu den falschen.`}
     />
     <main className="px-page py-page">
       <MainArticle as="article">

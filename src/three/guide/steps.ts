@@ -990,6 +990,70 @@ export const SEARCH_FAULTS: Record<string, SearchFault> = {
       w.psuScrews.forEach((item) => (item.position.x -= (1 - k) * 3))
     },
   },
+  // ---------- Runde 4: Kühlung
+  "kuehler-richtung": {
+    items: (w) => [w.cooler],
+    // Um die Achse über dem Sockel gedreht: Er bläst zur Front statt nach hinten
+    set: (w, k) => void w.cooler.rotateZ((1 - k) * Math.PI),
+  },
+  "cpu-luefter": {
+    items: (w) => [w.leads[0]],
+    set: (w, k) => {
+      w.leads[0].position.z += (1 - k) * 3.2
+      w.leads[0].position.x += (1 - k) * 1.2
+      w.leads[0].position.y += (1 - k) * 0.8
+    },
+  },
+  "kabel-im-luefter": {
+    items: (w) => [w.strayLoose],
+    set: (w, k) => {
+      w.strayLoose.visible = w.strayNeat.visible = true
+      w.fade(w.strayLoose, Math.max(1 - k, 0.004))
+      w.fade(w.strayNeat, Math.max(k, 0.004))
+    },
+  },
+  // ---------- Runde 5: Kabel
+  "gpu-halb": {
+    items: (w) => [w.cablePlugs.gpu],
+    set: (w, k) => w.cable("gpu", { grow: 1, feed: 1, plug: lerp(0.6, 1, k) }),
+  },
+  "eps-halb": {
+    items: (w) => [w.cablePlugs.eps],
+    set: (w, k) => w.cable("eps", { grow: 1, feed: 1, plug: lerp(0.6, 1, k) }),
+  },
+  netzkabel: {
+    // Nur der Stecker zählt, das lange Kabel würde die Trefferkugel verziehen
+    items: (w) => w.cord.children.slice(0, 2),
+    set: (w, k) => {
+      w.cord.position.x -= (1 - k) * 3.4
+    },
+  },
+  // ---------- Runde 6: Frontpanel
+  taster: {
+    items: (w) => [w.plugs.power, w.plugs.reset],
+    set: (w, k) => {
+      // Vertauscht sitzt der Einschalter eine Reihe tiefer auf Reset
+      const lift = Math.sin(k * Math.PI) * 1.6
+      w.plugs.power.position.y -= (1 - k) * 0.254
+      w.plugs.reset.position.y += (1 - k) * 0.254
+      w.plugs.power.position.z += lift
+      w.plugs.reset.position.z += lift
+    },
+  },
+  "usb-front": {
+    items: (w) => [w.frontUsb],
+    set: (w, k) => {
+      appear(w, k, [w.frontUsb])
+      w.frontUsb.position.z += (1 - k) * 2.5
+    },
+  },
+  "audio-front": {
+    items: (w) => [w.frontAudio],
+    set: (w, k) => {
+      appear(w, k, [w.frontAudio])
+      w.frontAudio.position.z += (1 - k) * 2.5
+    },
+  },
 }
 
 /** Welche Fehler in welcher Runde stecken */
@@ -997,19 +1061,32 @@ export const SEARCH_ROUNDS = [
   ["eps", "gpu-strom", "ram"],
   ["atx", "kartenschrauben", "frontpanel"],
   ["blende", "monitor", "netzteil-schrauben"],
+  ["kuehler-richtung", "cpu-luefter", "kabel-im-luefter"],
+  ["gpu-halb", "eps-halb", "netzkabel"],
+  ["taster", "usb-front", "audio-front"],
 ]
 
-const searchRound = (round: number, camera: CameraKey): Motion => ({
+/**
+ * `turn` dreht das Gehäuse auf der Platte. Ab 90 Grad schaut man auf die
+ * Rückseite, dann stehen Glas, Schreibtisch und Kabel davor.
+ */
+const searchRound = (
+  round: number,
+  camera: CameraKey,
+  turn = -0.3,
+  extra: (w: World) => THREE.Object3D[] = () => []
+): Motion => ({
   duration: 0.01,
   poster: 0.01,
   camera: [camera],
   marks: [],
   run: (w) => {
-    const back = round === 2
-    w.base.rotation.y = back ? deg(104) : -0.3
+    const back = turn > deg(90)
+    w.base.rotation.y = turn
     built(w, 6, false)
     if (back) show(w.glass, w.desk, w.video, w.cord)
     else w.cover.visible = false
+    show(...extra(w))
     clear(w)
     for (const id of SEARCH_ROUNDS[round]) {
       const k = fixed(w, id)
@@ -1029,11 +1106,18 @@ const searchRound = (round: number, camera: CameraKey): Motion => ({
 /** Offene Seite, schräg von vorn: alles im Innenraum ist zu sehen */
 const INSIDE: CameraKey = [0, 4, 8, 118, "welt", [CASE_AT[0] + 2, 30, -10]]
 const BACK: CameraKey = [0, 0, 16, 118, "welt", [CASE_AT[0], 23, 2]]
+/** Schräg von hinten: Innenraum und Netzteilbuchse zugleich */
+const SLANT: CameraKey = [0, 0, 8, 120, "welt", [CASE_AT[0] - 2, 28, -8]]
+/** Näher an der unteren Boardkante mit den Stiftleisten */
+const LOW: CameraKey = [0, 6, 3, 80, "welt", [CASE_AT[0] + 3, 23, -8]]
 
 Object.assign(MOTIONS, {
   "suchbild-1": searchRound(0, INSIDE),
   "suchbild-2": searchRound(1, INSIDE),
-  "suchbild-3": searchRound(2, BACK),
+  "suchbild-3": searchRound(2, BACK, deg(104)),
+  "suchbild-4": searchRound(3, INSIDE),
+  "suchbild-5": searchRound(4, SLANT, deg(32), (w) => [w.cord]),
+  "suchbild-6": searchRound(5, LOW),
 })
 
 /** Schritte, in denen Luft strömt: Lüfter laufen ab dieser Sekunde */

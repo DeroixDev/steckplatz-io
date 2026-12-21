@@ -34,6 +34,8 @@ import {
   createWorkshopMaterials,
   driver,
   fanLead,
+  frontAudioPlug,
+  frontUsbPlug,
   keyboard,
   LEADS,
   monitor,
@@ -41,6 +43,7 @@ import {
   panelPlug,
   powerCord,
   strapSet,
+  strayLead,
   syringe,
   videoPlug,
 } from "./props"
@@ -252,6 +255,15 @@ export const createWorld = (m: Materials) => {
       [20.127, -29.2, 0.36]
     ),
   }
+  // Vorn am Gehäuse: USB und Audio, nur im Suchbild zu sehen
+  const frontUsb = actor(rig, frontUsbPlug(m), [21.727, -16.043, 0.36])
+  const frontAudio = actor(rig, frontAudioPlug(m), [2.308, -29.327, 0.36])
+  // Ein Kabel, das im Suchbild vor dem vorderen Kühlerlüfter hängt. Es sitzt
+  // am Board statt am Kühler, so bleibt es vorn, auch wenn der Kühler im
+  // Suchbild verdreht ist.
+  const stray = strayLead(m)
+  const strayLoose = actor(rig, stray.loose, [SX, SY, 0.93])
+  const strayNeat = actor(rig, stray.neat, [SX, SY, 0.93])
   // Je drei Bahnen: kühl hinein, warm hinaus
   const arrows = [false, true].map((warm) =>
     Array.from({ length: 9 }, () => actor(rig, airArrow(s, warm), [SX, SY, 10]))
@@ -852,6 +864,10 @@ export const createWorld = (m: Materials) => {
     leads,
     hints,
     plugs,
+    frontUsb,
+    frontAudio,
+    strayLoose,
+    strayNeat,
     arrows,
     glass,
     cover,

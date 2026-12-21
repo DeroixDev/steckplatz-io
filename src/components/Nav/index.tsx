@@ -17,7 +17,7 @@ const Nav = async () => {
   return (
     <>
       <nav
-        className="sticky top-0 z-sticky flex h-19 w-full max-w-screen-2xl items-center justify-between border-b bg-background p-4 before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:bg-[linear-gradient(90deg,var(--color-brand-600)_0_70%,var(--color-copper-500)_70%)] lg:items-stretch lg:justify-normal xl:px-8"
+        className="sticky top-0 z-sticky flex h-19 w-full print:hidden max-w-screen-2xl items-center justify-between border-b bg-background p-4 before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:bg-[linear-gradient(90deg,var(--color-brand-600)_0_70%,var(--color-copper-500)_70%)] lg:items-stretch lg:justify-normal xl:px-8"
         aria-label={t("nav-primary")}
       >
         <BaseLink
