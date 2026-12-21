@@ -79,6 +79,11 @@ type StepStageProps = {
   found?: string[]
   /** Ohne Leiste mit Abspielen, Regler und Vollbild */
   bare?: boolean
+  /**
+   * Geschrumpfte Ansicht am Handy: In der Leiste stehen nur Abspielen und die
+   * Schrittzahl. Ein Tipp auf die Zahl oder das Bild vergrößert wieder.
+   */
+  compact?: { label: string; onExpand: () => void }
 }
 
 const round =
@@ -106,6 +111,7 @@ const StepStage = ({
   onTap,
   found,
   bare = false,
+  compact,
 }: StepStageProps) => {
   const box = useRef<HTMLDivElement>(null)
   const bar = useRef<HTMLInputElement>(null)
@@ -276,6 +282,8 @@ const StepStage = ({
           "relative aspect-4/3 w-full overflow-hidden bg-[radial-gradient(circle_at_50%_20%,#3d8a82,#123f3b)] select-none md:aspect-16/10",
           className
         )}
+        // Geschrumpft vergrößert schon das Antippen des Bildes
+        onPointerDownCapture={compact?.onExpand}
       >
         <div
           ref={box}
@@ -470,7 +478,12 @@ const StepStage = ({
         )}
       </div>
       {state !== "fehler" && !practice && !bare && (
-        <div className="flex items-center gap-2 border-b px-3 py-2 md:gap-3 md:px-5">
+        <div
+          className={cn(
+            "flex items-center gap-2 border-b px-3 md:gap-3 md:px-5",
+            compact ? "py-1" : "py-2"
+          )}
+        >
           <button
             type="button"
             aria-label={play}
@@ -504,9 +517,19 @@ const StepStage = ({
             onPointerUp={() => (held.current = false)}
             onPointerCancel={() => (held.current = false)}
             onBlur={() => (held.current = false)}
-            className="step-bar"
+            className={cn("step-bar", compact && "hidden")}
           />
-          {onStep && (
+          {compact && (
+            <button
+              type="button"
+              onClick={compact.onExpand}
+              aria-label={`${compact.label}, Ansicht vergrößern`}
+              className="flex min-h-10 flex-1 cursor-pointer items-center rounded-full px-2 text-sm font-bold text-body-medium tabular-nums hover:text-primary focus-visible:outline-4 focus-visible:outline-primary-hover"
+            >
+              {compact.label}
+            </button>
+          )}
+          {onStep && !compact && (
             <>
               <button
                 type="button"
@@ -536,7 +559,7 @@ const StepStage = ({
             aria-label={onClose ? "Vollbild schließen" : "Vollbild öffnen"}
             title={onClose ? "Vollbild schließen" : "Vollbild öffnen"}
             onClick={onClose ?? (() => setFull(true))}
-            className={round}
+            className={cn(round, compact && "hidden")}
           >
             {onClose ? (
               <Minimize className="size-5" />
