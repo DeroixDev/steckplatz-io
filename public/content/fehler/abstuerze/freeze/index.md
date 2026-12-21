@@ -11,77 +11,74 @@ sources:
     url: "https://learn.microsoft.com/windows-hardware/drivers/display/timeout-detection-and-recovery"
   - title: "PassMark: MemTest86, Laufzeit und Zahl der Durchgänge"
     url: "https://memtest86.com/tech_execution-time.html"
+  - title: "Microsoft: Bug Check 0x116, VIDEO_TDR_FAILURE"
+    url: "https://learn.microsoft.com/en-us/WINDOWS-HARDWARE/DRIVERS/debugger/bug-check-0x116---video-tdr-failure"
+  - title: "Microsoft: Tastenkombinationen in Windows"
+    url: "https://support.microsoft.com/de-de/windows/tastenkombinationen-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
 ---
 
-Beim Einfrieren verrät der PC nichts: kein Code, kein Neustart, keine Meldung. Dafür ist die **Art** des Einfrierens ein guter Hinweis.
+Das Bild steht still. Kein Bluescreen, kein Neustart, keine Meldung, und später findet sich auch kaum eine Spur. Ein Einfrieren ist der Fehler, der am wenigsten verrät. Umso wichtiger ist, was du in dem Moment selbst beobachtest, in dem es passiert. Probier, bevor du ausschaltest, diese vier Dinge:
 
-<Facts items={[
-["Erste Frage", "Bewegt sich die Maus?", "trennt Software von Hardware"],
-["Häufigster Verdacht", "Laufwerk", "bei Hängern mit Ton"],
-["Im Leerlauf", "Spannung prüfen", "Undervolting, Energiesparen"],
-["Spuren", "Kaum welche", "deshalb Protokoll führen"]
-]} />
+1. **Maus bewegen.** Wandert der Zeiger, läuft Windows noch.
+2. **Num-Taste drücken.** Schaltet die Leuchte an der Tastatur um, reagiert das System noch auf Eingaben.
+3. **Auf den Ton hören.** Läuft Musik oder der Sprachchat weiter, oder hängt der Ton in einer kurzen Schleife?
+4. **Zwei Minuten warten.** Blinkt die Laufwerksanzeige am Gehäuse, arbeitet der PC noch. Tut sich gar nichts, hältst du den Einschalter fünf Sekunden gedrückt. Der Hardware schadet das nicht. Geöffnete Dateien können beschädigt werden, Windows prüft beim nächsten Start das Dateisystem.
 
-## Art des Einfrierens {#art-des-einfrierens}
+Das Ergebnis führt in einen von vier Abschnitten.
 
-Probier in dem Moment vier Dinge: Maus bewegen, <kbd>Num</kbd> drücken und auf die LED achten, <kbd>Strg</kbd> + <kbd>Alt</kbd> + <kbd>Entf</kbd>, auf den Ton hören.
+## Maus geht, Programme reagieren nicht {#laufwerk-als-ursache}
 
-<Decide question="Was passiert noch?" options={[
-["Maus geht, Programme reagieren nicht", "Ein Programm oder das Laufwerk", "Nach 30 bis 60 Sekunden läuft es oft weiter. Im Task-Manager auf 100 Prozent Datenträger achten."],
-["Bild steht, Ton läuft weiter", "Grafikkarte oder Treiber", "Mit Windows + Strg + Umschalt + B startest du den Grafiktreiber neu. Hilft das, ist er der Verdächtige.", "/fehler/abstuerze/grafikfehler/", "Grafikfehler und Artefakte"],
-["Ton hängt in einer Schleife, alles tot", "Hardware: RAM, CPU, Board", "Der klassische harte Stillstand. Tuning zurücksetzen und RAM testen."],
-["Kurze Aussetzer, dann geht es weiter", "Laufwerk oder Energiesparen", "Typisch für SSDs mit Firmwareproblem oder eine Festplatte, die erst anläuft."]
-]} />
+Antwortet das Laufwerk nicht, wartet Windows. Alles, was schon im Arbeitsspeicher liegt, läuft weiter, also auch der Mauszeiger. Der Rest steht, oft für zehn Sekunden bis zu einer Minute, danach geht es weiter, als wäre nichts gewesen. Im Task-Manager steht der Datenträger dabei oft auf 100 Prozent.
 
-<Causes items={[
-["Laufwerk antwortet nicht", "oft", "Der Mauszeiger bewegt sich, Programme reagieren nicht. Nach Sekunden bis Minuten geht es weiter.", "Zustand der SSD auslesen, Kabel bei SATA tauschen, Daten sichern."],
-["Zu wenig Spannung im Leerlauf", "manchmal", "Einfrieren beim Surfen oder Nichtstun, unter Last läuft alles.", "Undervolting zurücknehmen, BIOS auf Standardwerte."],
-["Instabiler Arbeitsspeicher", "manchmal", "Komplett eingefroren, Bild steht, Ton hängt in einer Schleife.", "Speicherprofil aus, Speichertest."],
-["Grafiktreiber hängt", "manchmal", "Das Bild friert ein, wird kurz schwarz und kommt zurück.", "Treiber sauber neu installieren."],
-["Überhitzung", "selten", "Einfrieren nach längerer Last, Gehäuse sehr warm.", "Temperaturen auslesen und reinigen."]
-]} />
-
-## Laufwerk als Ursache {#laufwerk-als-ursache}
-
-Antwortet die SSD nicht, wartet Windows. Alles, was schon im RAM liegt, läuft weiter, der Rest steht.
-
-<Flow steps={[
-["Ereignisanzeige öffnen", "Nach den Quellen disk, stornvme oder storahci mit Nummer 11, 51, 129 oder 153 suchen."],
-["SMART-Werte lesen", "CrystalDiskInfo. Bei Fehlern sofort Daten sichern."],
+<Flow title="So grenzt du das Laufwerk ein" steps={[
+["Ereignisanzeige öffnen", "Unter Windows-Protokolle, System nach den Quellen disk, stornvme oder storahci mit den Nummern 11, 51, 129 oder 153 suchen. Stehen sie zur Uhrzeit des Hängers, ist das Laufwerk verdächtig."],
+["SMART-Werte lesen", "Mit CrystalDiskInfo. Bei Fehlern sofort die Daten sichern, bevor du weitersuchst."],
 ["Firmware aktualisieren", "Mit dem Programm des SSD-Herstellers."],
-["Anderer Slot oder anderes Kabel", "M.2-Slot wechseln, bei SATA das Kabel tauschen."],
-["Verbindungszustand abschalten", "Energieoptionen, PCI Express, Verbindungszustand-Energieverwaltung auf 'Aus'. Nur als Test."]
+["Anderer Slot oder anderes Kabel", "M.2-Slot wechseln, bei SATA das Datenkabel tauschen."],
+["Verbindungszustand abschalten", "Energieoptionen, PCI Express, Verbindungszustand-Energieverwaltung auf Aus. Nur als Test: Verschwindet der Hänger, kommt das Laufwerk mit dem Stromsparen nicht zurecht."]
 ]} />
+
+Prüf dabei alle Laufwerke im PC, nicht nur das mit Windows.
 
 <Example title="Die Festplatte, die niemand mehr nutzte">
 
 Ein Rechner hängt mehrmals täglich für zehn bis zwanzig Sekunden. Die SSD mit Windows ist neu und fehlerfrei. Im Gehäuse steckt aber noch eine alte Festplatte aus dem Vorgänger, auf der nur noch ein paar Fotos liegen.
 
-Diese Platte hatte hunderte beschädigte Sektoren. Jedes Mal, wenn Windows sie beim Indizieren oder Aufwecken ansprach, wartete das ganze System. Nach dem Abziehen des Datenkabels war der Fehler weg. Prüf alle Laufwerke, nicht nur das wichtigste.
+Diese Platte hatte hunderte beschädigte Sektoren. Jedes Mal, wenn Windows sie beim Indizieren oder Aufwecken ansprach, wartete das ganze System. Nach dem Abziehen des Datenkabels war der Hänger weg.
 
 </Example>
 
-## Speicher und Spannung {#speicher-und-spannung}
+## Bild steht, Ton läuft weiter {#grafik}
 
-Friert der PC vor allem **im Leerlauf** ein, denkt kaum jemand an die Spannung. Genau dort fällt sie aber am tiefsten. Ein zu ehrgeiziger Curve Optimizer übersteht jeden Stresstest und hängt sich dann beim Lesen einer E-Mail auf.
+Dann arbeitet der Rest des PCs noch, nur die Grafik hängt. Die Windows-Taste mit Strg, Umschalt und B startet den Grafiktreiber neu. Microsoft beschreibt die Kombination für einen leeren oder schwarzen Bildschirm. Kommt das Bild damit zurück, ist der Grafiktreiber der Hauptverdächtige.
 
-<Checklist id="freeze" title="Nacheinander ausschließen" items={[
+Windows hat dafür auch einen eigenen Mechanismus. Antwortet die Grafikkarte länger als zwei Sekunden nicht, setzt es den Treiber zurück. Du siehst dann ein kurzes Flackern und die Meldung, der Anzeigetreiber habe nicht mehr reagiert und sei wiederhergestellt worden. Misslingt das Zurücksetzen, folgt ein Bluescreen mit VIDEO_TDR_FAILURE. Dasselbe passiert ab Werk, wenn sich mehr als fünf solche Hänger innerhalb einer Minute häufen. Der nächste Schritt ist derselbe: Treiber sauber neu installieren, Übertaktung und Undervolting der Grafikkarte zurücknehmen und den Stromstecker der Karte prüfen. Alles dazu unter [Grafikfehler und Artefakte](/fehler/abstuerze/grafikfehler/).
+
+## Alles tot, Ton hängt in einer Schleife {#speicher-und-spannung}
+
+Der klassische harte Stillstand: Maus, Tastatur, Ton, nichts reagiert mehr, nur der Einschalter hilft. Hier hat sich der Prozessor oder der Speicher verschluckt, und Windows kann nicht einmal mehr einen Bluescreen zeigen.
+
+Bei selbst gebauten PCs ist Tuning der Hauptverdächtige, und zwar in einer Form, an die kaum jemand denkt. Friert der PC vor allem **im Leerlauf** ein, beim Surfen oder über Nacht, liegt es oft an zu wenig Spannung. Im Leerlauf sinkt sie am tiefsten. Ein zu ehrgeiziger Curve Optimizer oder ein zu starkes Undervolting übersteht jeden Stresstest und hängt sich dann beim Lesen einer E-Mail auf.
+
+<Checklist id="freeze" title="Nacheinander ausschließen, jeweils einen Tag testen" items={[
 "Undervolting und Curve Optimizer auf null",
-"Speicherprofil aus, einen Tag testen",
-"MemTest86, die vier Durchgänge ab Werk ohne Fehler",
+"Speicherprofil aus",
+"MemTest86 mit den vier Durchgängen ab Werk, ohne Fehler",
 "BIOS aktuell",
 "Temperaturen im Leerlauf und unter Last unauffällig",
-"Alle USB-Geräte außer Maus und Tastatur ab",
-"Neuestes Programm oder Treiber wieder entfernt"
+"Alle USB-Geräte außer Maus und Tastatur abgezogen",
+"Zuletzt installiertes Programm oder zuletzt installierten Treiber entfernt"
 ]} />
 
-Bleibt es dabei, hilft nur noch Ausschließen mit dem [Minimalsystem](/fehler/diagnose/minimalsystem/). Wie du die Einträge im Protokoll liest, steht unter [Protokolle auswerten](/fehler/diagnose/protokolle-auswerten/).
+Der Punkt mit den USB-Geräten ist ernst gemeint. Defekte Hubs, Sticks oder Kartenleser können Windows blockieren.
 
-## Häufige Fragen {#haeufige-fragen}
+## Kurze Aussetzer, dann geht es weiter {#aussetzer}
 
-<Faq items={[
-["Wie lange soll ich warten, bevor ich hart ausschalte?", "Zwei Minuten. Blinkt die Laufwerksanzeige noch, arbeitet der PC. Tut sich nichts, den Einschalter fünf Sekunden halten."],
-["Schadet das harte Ausschalten?", "Der Hardware nicht. Geöffnete Dateien können beschädigt werden, Windows prüft beim nächsten Start das Dateisystem."],
-["Das Einfrieren tritt nur nach dem Aufwachen aus dem Standby auf.", "Das ist fast immer ein Treiber, meist Grafik oder Chipsatz. Aktualisier beide und teste, ob es ohne Schnellstart besser wird."],
-["Kann ein USB-Gerät den PC einfrieren?", "Ja. Defekte Hubs, Sticks oder Kartenleser können Windows blockieren. Zieh testweise alles ab bis auf Maus und Tastatur."]
-]} />
+Ein bis zwei Sekunden Stillstand, mal im Spiel, mal am Desktop, dann läuft alles normal. Das ist meist kein Einfrieren, sondern eines dieser beiden:
+
+- **Ein Laufwerk wacht auf.** Eine Festplatte, die sich schlafen gelegt hat, braucht einige Sekunden zum Anlaufen. Windows wartet so lange. Gleicher Weg wie oben beim Laufwerk.
+- **Ein Ruckler im Spiel.** Hängt es nur in Spielen und nur kurz, lies [Ruckler trotz hoher FPS](/fehler/leistung-und-temperatur/ruckler/).
+
+Friert der PC nur nach dem Aufwachen aus dem Standby ein, ist es fast immer ein Treiber, meist Grafik oder Chipsatz. Aktualisier beide und teste, ob es ohne den Schnellstart von Windows besser wird.
+
+Bleibt der Fehler nach allem, hilft nur noch Ausschließen mit dem [Minimalsystem](/fehler/diagnose/minimalsystem/). Wie du die Einträge zur Uhrzeit des Hängers findest, steht unter [Protokolle auswerten](/fehler/diagnose/protokolle-auswerten/).

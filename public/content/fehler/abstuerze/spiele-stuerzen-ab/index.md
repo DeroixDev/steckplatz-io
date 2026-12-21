@@ -9,63 +9,44 @@ related:
 sources:
   - title: "Microsoft: Timeout Detection and Recovery für Grafiktreiber"
     url: "https://learn.microsoft.com/windows-hardware/drivers/display/timeout-detection-and-recovery"
+  - title: "Intel: Zusätzliche Garantie für Core-Prozessoren der 13. und 14. Generation (August 2024)"
+    url: "https://community.intel.com/t/additional-warranty-updates-on-intel-core-13th-14th-gen-desktop-processors/125708/1"
+  - title: "Tom's Hardware: Intel bestätigt Schäden durch zu hohe Spannung (August 2024)"
+    url: "https://www.tomshardware.com/pc-components/cpus/intel-announces-an-extra-two-years-of-warranty-for-its-chips-amid-crashing-and-instability-issues-longer-warranty-applies-to-13th-and-14th-gen-core-processors"
 ---
 
-## Einzelfall oder Muster {#einzelfall-oder-muster}
+Stürzt ein einzelnes Spiel ab, liegt es fast immer am Spiel selbst: an beschädigten Dateien, alten Einstellungen, einer Mod oder einem Overlay. Stürzen alle anspruchsvollen Spiele ab, liegt es am PC. Spiel deshalb als Erstes ein zweites, forderndes Spiel eine Weile. Die Antwort teilt die Suche in zwei Hälften.
 
-<Facts items={[
-["Erste Frage", "Eines oder alle?", "teilt die Suche in zwei Hälften"],
-["Nur ein Spiel", "Dateien und Einstellungen", "meist Software"],
-["Alle Spiele", "Hardware und Treiber", "Stabilität prüfen"],
-["Schnellster Test", "Ohne Overlays", "und ohne Übertaktung"]
-]} />
+## Nur ein Spiel {#einzelfall-oder-muster}
 
-Spiel ein zweites, anspruchsvolles Spiel. Die Antwort teilt die Suche in zwei Hälften:
+Hardware zu tauschen wäre hier verfrüht. Arbeite diese Liste von oben nach unten ab:
 
-<Decide question="Welche Spiele stürzen ab?" options={[
-["Nur eines", "Fast immer das Spiel selbst", "Dateien prüfen, Einstellungen zurücksetzen, nach bekannten Problemen suchen. Hardware tauschen wäre verfrüht."],
-["Alle anspruchsvollen", "Grafikkarte, RAM oder Strom", "Tuning zurücksetzen, dann gezielt testen.", "/fehler/abstuerze/absturz-unter-last/", "Abstürze unter Last"],
-["Alle, auch kleine", "Treiber, Overlays, Windows", "Grafiktreiber sauber neu installieren und Hintergrundprogramme beenden.", "/fehler/abstuerze/grafikfehler/#treiber-sauber-neu-installieren", "Treiber neu installieren"],
-["Erst nach 30 Minuten und länger", "Wärme oder voller Speicher", "Temperatur und VRAM-Belegung im Overlay beobachten.", "/grundlagen/leistung/vram/", "Wie viel VRAM ist genug?"]
-]} />
+1. **Mods entfernen.** Alle. Nach einem Spielupdate sind veraltete Mods der häufigste Absturzgrund überhaupt.
+2. **Dateien prüfen lassen.** Das geht im Launcher schneller als eine Neuinstallation, siehe Tabelle.
+3. **Overlays beenden.** Discord, Steam, Nvidia App, AMD Software, Xbox Game Bar, MSI Afterburner, dazu Aufnahme- und Beleuchtungsprogramme.
+4. **Einstellungsordner des Spiels löschen,** meist unter `Dokumente` oder `%LOCALAPPDATA%`. Vorher die Spielstände sichern.
+5. **DirectX-Modus wechseln.** Viele Spiele bieten DirectX 11, 12 oder Vulkan an.
+6. **Im Forum des Spiels** nach der genauen Fehlermeldung suchen. Bekannte Fehler nach einem Patch stehen dort zuerst.
 
-Sieh auf den Status von Windows: Läuft es nach dem Absturz normal weiter? Dann ist Software wahrscheinlicher. Gibt es einen [Bluescreen](/fehler/abstuerze/bluescreen/) oder geht der PC aus, ist es eher Hardware.
-
-<Causes items={[
-["Beschädigte Spieldateien oder Einstellungen", "oft", "Nur ein Spiel betroffen, oft nach einem Update. Absturz an derselben Stelle.", "Dateien über den Launcher prüfen, Einstellungsordner löschen."],
-["Grafiktreiber", "oft", "Mehrere Spiele, Meldung über einen zurückgesetzten Treiber oder ein kurz schwarzes Bild.", "Treiber sauber neu installieren, eventuell die Vorversion."],
-["Instabiles Speicherprofil", "oft", "Absturz ohne Meldung direkt auf den Desktop, in aufwendigen Spielen häufiger.", "Profil testweise ausschalten."],
-["Voller Grafikspeicher", "manchmal", "Absturz nach längerem Spielen oder beim Laden großer Gebiete.", "Texturqualität eine Stufe senken."],
-["Overlay oder Zusatzprogramm", "manchmal", "Absturz beim Start oder beim Einblenden einer Anzeige.", "Alle Overlays, Aufnahme- und Beleuchtungsprogramme beenden."]
-]} />
-
-## Dateien prüfen {#dateien-pruefen}
-
-| Plattform | Weg |
+| Plattform | Dateien prüfen |
 | --- | --- |
 | Steam | Rechtsklick, Eigenschaften, Installierte Dateien, Auf Fehler überprüfen |
 | Epic Games | Drei Punkte neben dem Spiel, Verwalten, Überprüfen |
 | Battle.net | Zahnrad, Scan und Reparatur |
 | GOG Galaxy | Symbol mit Reglern, Verwalten, Überprüfen und reparieren |
 
-Findet die Prüfung **jedes Mal** neue defekte Dateien, liegt es nicht am Spiel. Dann liefern SSD oder RAM falsche Daten.
+Findet die Prüfung **jedes Mal** neue defekte Dateien, liegt es nicht am Spiel. Dann liefern SSD oder Arbeitsspeicher falsche Daten, und die Suche gehört in den nächsten Abschnitt.
 
-Hilft das nicht, lösch den Ordner mit den Einstellungen des Spiels, meist unter `Dokumente` oder `%LOCALAPPDATA%`. Vorher Spielstände sichern.
+## Alle Spiele {#alle-spiele}
 
-## Overlays und Übertaktung {#overlays-und-uebertaktung}
+Dann kommt es darauf an, wie der Absturz aussieht.
 
-<Flow title="Aufräumen in sinnvoller Reihenfolge" steps={[
-["Overlays aus", "Discord, Steam, Nvidia App, AMD Software, Xbox Game Bar, MSI Afterburner."],
-["Mods entfernen", "Alle. Nach einem Spielupdate sind sie der Hauptverdächtige."],
-["Tuning zurücksetzen", "Grafikkarte, CPU und Speicherprofil. Manche Spiele sind empfindlicher als jeder Benchmark."],
-["DirectX-Modus wechseln", "Viele Spiele bieten DirectX 11, 12 oder Vulkan an."],
-["Shader-Cache leeren", "In der Grafiktreiber-Software. Der nächste Start dauert länger."],
-["Grafiktreiber wechseln", "Nicht nur neuer, auch einmal eine ältere Version versuchen."]
-]} />
+- **Das Spiel schließt sich ohne Meldung,** besonders in aufwendigen Spielen: oft ein knapp instabiles Speicherprofil oder Tuning am Prozessor. Profil und Undervolting testweise ausschalten.
+- **Eine Meldung nennt den Grafiktreiber, DirectX oder ein „entferntes Gerät“:** Windows hat den Grafiktreiber neu gestartet, weil die Karte nicht mehr antwortete. Weiter bei [Treiber sauber neu installieren](/fehler/abstuerze/grafikfehler/#treiber-sauber-neu-installieren) und mit zurückgenommener Übertaktung der Karte.
+- **Der ganze PC geht aus oder zeigt einen Bluescreen:** Das ist kein Spielproblem mehr. Weiter bei [Abstürze unter Last](/fehler/abstuerze/absturz-unter-last/).
+- **Erst nach einer halben Stunde oder länger:** Wärme oder voller Grafikspeicher. Temperatur und Belegung im Overlay beobachten und die Texturen eine Stufe senken, siehe [Wie viel VRAM ist genug?](/grundlagen/leistung/vram/).
 
-<Checklist id="spiele" title="Schnell geprüft" items={["Genug freier Platz auf dem Laufwerk, mindestens 15 Prozent", "Windows aktuell", "Virenschutz hat keine Spieldateien in Quarantäne", "Spiel nicht im Kompatibilitätsmodus", "Forum des Spiels nach der Fehlermeldung durchsucht"]} />
-
-Ein Hinweis zu Core-i-Prozessoren der 13. und 14. Generation: Manche Modelle konnten durch zu hohe Spannungen dauerhaft Schaden nehmen und lassen dann Spiele mit Meldungen wie "Out of video memory" abstürzen. Spiel unbedingt das aktuelle [BIOS](/bauen/erster-start/bios-update/) ein. Ist die CPU bereits instabil, hat Intel dafür die Garantie verlängert.
+Hinweise zum fehlerhaften Modul findest du im Zuverlässigkeitsverlauf von Windows. Er nennt zu jedem Absturz das Programm und oft die beteiligte Datei.
 
 <Example title="Abstürze beim ersten Start jedes Spiels">
 
@@ -75,13 +56,6 @@ Das Zusammenstellen der Shader lastet alle Kerne und den Speicher kurz voll aus,
 
 </Example>
 
-<Rule text="Stürzt ein Spiel ab, liegt es am Spiel. Stürzen alle ab, liegt es am PC." by="Faustregel" />
+### Core i der 13. und 14. Generation {#intel-13-14}
 
-## Häufige Fragen {#haeufige-fragen}
-
-<Faq items={[
-["Das Spiel schließt sich ohne jede Meldung. Wo finde ich Hinweise?", "Im Zuverlässigkeitsverlauf von Windows steht zu jedem Absturz das Programm und oft das fehlerhafte Modul."],
-["Hilft es, das Spiel neu zu installieren?", "Selten mehr als die Dateiprüfung im Launcher, die viel schneller geht."],
-["Kann die Auslagerungsdatei schuld sein?", "Ja, wenn sie abgeschaltet oder sehr klein eingestellt wurde. Lass Windows die Größe selbst verwalten."],
-["Mods sind installiert. Zählt das?", "Sehr. Teste zuerst ohne jede Mod. Nach Spielupdates sind veraltete Mods der häufigste Absturzgrund überhaupt."]
-]} />
+Bei diesen Prozessoren ab 65 Watt kann eine zu hohe Spannung dauerhaften Schaden anrichten. Das typische Zeichen sind Abstürze und Bluescreens beim Spielen. Ein aktuelles [BIOS](/bauen/erster-start/bios-update/) mit dem Microcode-Update von Intel schützt gesunde Prozessoren, repariert aber keine, die schon instabil sind. Für diese hat Intel die Garantie um zwei Jahre verlängert, bei Boxed-Prozessoren über den Intel-Support, bei Tray-Prozessoren über den Händler.
