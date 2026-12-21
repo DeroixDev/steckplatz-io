@@ -353,6 +353,16 @@ export const BANNERS = {
     p(plugBig([4, 2], [1.7, 0.9], 2.6), 8, -2),
     p(powerStrip(), 44, 10),
   ]),
+  "grundlagen-netzteil-im-detail": banner(
+    "grundlagen",
+    (p) => [
+      p(psu(), -34, 0),
+      p(meter("200", "%", "Spitze"), -2, 2),
+      p(multimeter(), 22, 6),
+      p(plugBig([12, 2], [5.1, 1], 2.4), 44, 4),
+    ],
+    { pitch: 32 }
+  ),
   "grundlagen-gehaeuse": banner(
     "grundlagen",
     (p) => [

@@ -204,6 +204,20 @@ export const GUIDE: GuideSection[] = [
             ]
           ),
           a(
+            "netzteil-im-detail",
+            "Netzteil im Detail",
+            "Schutzschaltungen, Lastspitzen, ATX 3.1 und was Tests messen, das die Packung nicht sagt.",
+            V,
+            [
+              "Was im Netzteil passiert",
+              "Lastspitzen und ATX 3",
+              "Der Stecker 12V-2x6",
+              "Schutzschaltungen",
+              "Wirkungsgrad richtig lesen",
+              "Was ein guter Test misst",
+            ]
+          ),
+          a(
             "gehaeuse",
             "Gehäuse",
             "Größen, Luftführung und worauf es beim Einbau ankommt.",

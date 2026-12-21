@@ -9,6 +9,8 @@ related:
 sources:
   - title: "Corsair: ATX 3.0 und ATX 3.1 im Vergleich"
     url: "https://corsair.com/explorer/diy-builder/power-supply-units/atx-30-vs-atx-31-whats-the-difference"
+  - title: "Tom's Hardware: Was die Stufen von 80 PLUS bedeuten"
+    url: "https://www.tomshardware.com/news/what-80-plus-levels-mean,36721.html"
 ---
 
 <Model3d part="netzteil" caption="Modulares ATX-Netzteil. Vorne die Anschlüsse für die Kabel, hinten Schalter und Kaltgerätebuchse." />
@@ -61,7 +63,7 @@ Sie schalten ab, bevor etwas kaputtgeht:
 | SCP | Kurzschluss |
 | OTP | Überhitzung |
 
-Fehlen im Datenblatt mehrere davon, such ein anderes Modell. Geht dein PC unter Last schlagartig aus, hat oft genau so ein Schutz ausgelöst. Mehr dazu unter [Abstürze unter Last](/fehler/abstuerze/absturz-unter-last/).
+Fehlen im Datenblatt mehrere davon, such ein anderes Modell. Geht dein PC unter Last schlagartig aus, hat oft genau so ein Schutz ausgelöst. Mehr dazu unter [Abstürze unter Last](/fehler/abstuerze/absturz-unter-last/). Wie die Schutzschaltungen auslösen, was Lastspitzen mit ATX 3.1 zu tun haben und was gute Tests messen, steht in der Vertiefung [Netzteil im Detail](/grundlagen/komponenten/netzteil-im-detail/).
 
 <Alert variant="error">
 <AlertContent>
