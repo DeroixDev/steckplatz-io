@@ -22,7 +22,7 @@ sources:
 
 Kaum. Früher blieben 20 bis 30 Prozent Reserve liegen. Heute takten Prozessoren und Grafikkarten von allein so hoch, wie Temperatur und Leistung es erlauben. Die Hersteller nutzen den Spielraum selbst aus.
 
-<Bars title="Was von Hand noch drin ist" unit=" %" max={10} rows={[["Speicherprofil einschalten", 8, "Streng genommen Übertakten, gehört zum Pflichtprogramm"], ["RAM-Timings von Hand", 4, "Viele Stunden Arbeit"], ["Grafikkarte", 5, "20 bis 25 Prozent mehr Verbrauch"], ["CPU auf allen Kernen", 3, "In Spielen oft sogar langsamer"]]} note="Grobe Größenordnung in Spielen am jeweiligen Limit." />
+<Matrix cols={["Wirkung in Spielen", "Aufwand"]} rows={[["Speicherprofil einschalten", "am deutlichsten, je nach Spiel", "ein Klick im BIOS"], ["RAM-Timings von Hand", "gering", "viele Stunden Testen"], ["Grafikkarte übertakten", "gering", "mehr Verbrauch und Wärme"], ["CPU auf allen Kernen", "gering bis keine", "in Spielen oft sogar langsamer"]]} />
 
 Wenn du nur eins davon machst, dann das Speicherprofil. Wie das geht, steht unter [BIOS-Grundeinstellungen](/bauen/erster-start/bios-grundeinstellungen/#speicherprofil-aktivieren). Für alle anderen Ziele ist [Undervolting](/bauen/optimieren/undervolting/) heute der bessere Weg: gleiche Leistung, weniger Lärm.
 
