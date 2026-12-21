@@ -33,9 +33,7 @@ Daraus folgt eine einfache Regel: Schreib auf, was du brauchst, und kauf das gü
 "Status-LEDs oder Anzeige für die Fehlersuche"
 ]} />
 
-Die letzten beiden Punkte kosten kaum etwas und sparen im Ernstfall einen halben Tag. Ein Board, das ein halbes Jahr im Lager lag, kennt einen gerade erschienenen Prozessor oft noch nicht. Mit BIOS Flashback steckst du einen USB-Stick mit der neuen Version in die markierte Buchse, drückst eine Taste und bist in zehn Minuten fertig, ganz ohne CPU. Ohne die Funktion brauchst du einen älteren Prozessor zum Ausleihen. Wie das Update geht, steht unter [BIOS-Update](/bauen/erster-start/bios-update/).
-
-Zwei RAM-Slots statt vier sind übrigens kein Nachteil, solange du bei zwei Riegeln bleibst. Mit DDR5 laufen zwei Riegel ohnehin stabiler als vier.
+Die letzten beiden Punkte kosten kaum etwas und sparen im Ernstfall einen halben Tag. Ein Board aus dem Lager kennt einen gerade erschienenen Prozessor oft noch nicht. Mit BIOS Flashback spielst du das Update per USB-Stick ein, ganz ohne CPU, siehe [BIOS-Update](/bauen/erster-start/bios-update/).
 
 ## Chipsatz wählen {#chipsatz-waehlen}
 
@@ -47,7 +45,7 @@ Zwei RAM-Slots statt vier sind übrigens kein Nachteil, solange du bei zwei Rieg
 
 B850 ist im Kern ein aufgefrischtes B650, beide nutzen denselben Chip. Der Unterschied: Bei B850 ist PCIe 5.0 für einen M.2-Slot Pflicht, bei B650 war es freiwillig. AMD lässt B650 auslaufen, Restbestände werden noch abverkauft. Ist ein B650-Board deutlich billiger und hat alles auf deiner Liste, nimm es.
 
-Prüf zum Schluss die [CPU-Supportliste](/grundlagen/kompatibilitaet/sockel-und-chipsatz/#cpu-supportliste-pruefen) und wirf einen Blick auf die Support-Seite des Boards. Wie viele BIOS-Versionen sind erschienen, und wie alt ist die letzte? Ein Board, das regelmäßig gepflegt wird, verrät mehr über den Hersteller als das Logo.
+Prüf zum Schluss die [CPU-Supportliste](/grundlagen/kompatibilitaet/sockel-und-chipsatz/#cpu-supportliste-pruefen). Wie viele BIOS-Versionen dort erschienen sind, verrät mehr über die Pflege des Boards als das Logo.
 
 ## Was du dir sparen kannst {#teure-extras-ohne-nutzen}
 
@@ -56,6 +54,6 @@ Prüf zum Schluss die [CPU-Supportliste](/grundlagen/kompatibilitaet/sockel-und-
 ["Aufpreis fürs Datenblatt", [], ["18 Spannungsphasen für eine CPU mit 100 Watt", "PCIe 5.0 für die Grafikkarte, heute wenige Prozent oder gar nichts", "Höchster RAM-Takt jenseits von 8.000", "10-Gigabit-LAN ohne passenden Router", "„Gaming“-Soundchip bei USB-Headset", "Panzerung und Beleuchtung ohne Fenster im Gehäuse"]]
 ]} />
 
-Für Lautsprecher und normale Kopfhörer reicht der Soundchip jedes Boards. Für hochohmige Kopfhörer oder Aufnahmen ist ein externes Gerät am USB-Anschluss die bessere Lösung als ein teureres Board. Und 2,5-Gigabit-LAN lohnt sich nur mit passendem Router oder Netzwerkspeicher, siehe [WLAN und Netzwerk](/kaufen/kaufberatung/wlan-und-netzwerk/).
+Für hochohmige Kopfhörer oder Aufnahmen ist ein externes Gerät am USB-Anschluss die bessere Lösung als ein teureres Board. Schnelles LAN lohnt sich nur mit passendem Router oder Netzwerkspeicher, siehe [WLAN und Netzwerk](/kaufen/kaufberatung/wlan-und-netzwerk/).
 
 Wie viel du fürs Board überhaupt einplanen solltest, zeigt [Budget sinnvoll aufteilen](/kaufen/planung/budget-aufteilen/).

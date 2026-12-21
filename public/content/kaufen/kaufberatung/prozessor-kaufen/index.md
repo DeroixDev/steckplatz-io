@@ -76,10 +76,12 @@ Zwischen den Generationen ist der Abstand größer. In Baldur's Gate 3 lag der 9
 
 Ein Prozessor kommt nie allein. Der Preis, der zählt, ist das Paket aus Prozessor, passendem Board und Speicher. Wie stark das den Vergleich kippt, zeigen die GameStar-Builds vom 16. November 2026:
 
-| Paket | Prozessor | Board | Speicher | Zusammen |
-| --- | --- | --- | --- | --- |
-| AM4, Full HD | Ryzen 7 5700X, 201 € | B550, 74 € | 16 GB DDR4, 143 € | 418 € |
-| AM5, WQHD | Ryzen 5 7500X3D, 229 € | B850, 172 € | 32 GB DDR5, 499 € | 900 € |
+| | AM4, Full HD | AM5, WQHD |
+| --- | --- | --- |
+| Prozessor | Ryzen 7 5700X, 201 € | Ryzen 5 7500X3D, 229 € |
+| Board | B550, 74 € | B850, 172 € |
+| Speicher | 16 GB DDR4, 143 € | 32 GB DDR5, 499 € |
+| **Zusammen** | **418 €** | **900 €** |
 
 Der Prozessor ist bei beiden fast gleich teuer, das Paket kostet mehr als das Doppelte. Ein Teil davon ist die größere Speichermenge, der Rest der Aufpreis für DDR5. Wer von einem alten PC mit DDR4 kommt, fährt deshalb Ende 2026 oft besser mit einem stärkeren Prozessor für den vorhandenen Sockel als mit einem Plattformwechsel. Wann sich welcher Weg lohnt, steht unter [Budget sinnvoll aufteilen](/kaufen/planung/budget-aufteilen/#ddr4-oder-ddr5).
 

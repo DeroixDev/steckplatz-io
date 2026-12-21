@@ -30,9 +30,7 @@ Gute und schlechte SSDs trennen sich erst, wenn sie lange am Stück schreiben m�
 | Verzeichnis der Daten | eigener DRAM-Chip | leiht sich etwas RAM vom PC (HMB) |
 | TBW bei 1 TB | um 600 TB | um 200 bis 400 TB |
 
-Für Systemplatte und Spiele genügt TLC ohne eigenen DRAM. Im Test von TechSpot waren auch SSDs ohne DRAM dabei, und das Fazit gilt für alle NVMe-Modelle dort. Ein Modell mit DRAM lohnt sich, wenn du oft große Videodateien kopierst. QLC ist in Ordnung als Spielelager, das selten beschrieben wird. Nennt ein Hersteller den Zelltyp nicht, such einen Test oder nimm ein anderes Modell.
-
-PCIe 5.0 kauft man für Videoschnitt mit sehr großen Dateien, die zwischen zwei solchen SSDs wandern. Die Laufwerke werden heiß und brauchen einen guten Kühlkörper.
+Für Systemplatte und Spiele genügt TLC ohne eigenen DRAM. Im Test von TechSpot waren auch solche SSDs dabei, das Fazit gilt für sie genauso. DRAM und PCIe 5.0 lohnen sich, wenn du oft sehr große Videodateien kopierst. QLC ist in Ordnung als Spielelager, das selten beschrieben wird. Nennt ein Hersteller den Zelltyp nicht, nimm ein anderes Modell.
 
 ## Kapazität und Preis pro TB {#kapazitaet-und-preis-pro-tb}
 
@@ -46,4 +44,4 @@ Unter 1 TB solltest du nicht gehen. Windows und Programme brauchen selten mehr a
 
 <Checklist id="ssd-kauf" title="Kurz vor dem Kauf" items={["Länge 2280 passt in den Slot", "NVMe und nicht SATA im Datenblatt", "TLC bestätigt", "Mit oder ohne Kühlkörper, passend zum Board: Hat das Board einen, nimm eine ohne", "Fünf Jahre Garantie"]} />
 
-Der vierte Punkt wird oft übersehen. Zwei Kühlkörper übereinander passen nicht, und den ab Werk verklebten solltest du nicht abreißen. Eine alte SATA-SSD kannst du als Zweitlaufwerk weiter nutzen, Windows kommt auf die neue NVMe. Wie der Einbau geht, zeigt [M.2-SSD einbauen](/bauen/zusammenbau/m2-ssd-einbauen/).
+Zwei Kühlkörper übereinander passen nicht, und den ab Werk verklebten solltest du nicht abreißen. Eine alte SATA-SSD kannst du als Zweitlaufwerk weiter nutzen, Windows kommt auf die neue NVMe. Wie der Einbau geht, zeigt [M.2-SSD einbauen](/bauen/zusammenbau/m2-ssd-einbauen/).

@@ -21,9 +21,9 @@ Bevor du Prozente verteilst, beantworte eine einzige Frage: DDR4 oder DDR5? Ende
 
 ## Wohin das Geld bei einem echten PC fließt {#aufteilung-nach-einsatzzweck}
 
-So sieht das an einem konkreten Beispiel aus. GameStar hat im November einen Spiele-PC für WQHD zusammengestellt, den das Magazin als Preis-Leistungs-Tipp führt:
+So sieht das an einem konkreten Beispiel aus. GameStar hat im November einen Spiele-PC für WQHD zusammengestellt, den das Magazin als Preis-Leistungs-Tipp führt. Zusammen kostet er 2.332 Euro:
 
-<Bars title="WQHD-PC laut GameStar, Stand November 2026, zusammen 2.332 €" unit=" €" focus="Arbeitsspeicher" rows={[["Grafikkarte", 999, "Radeon RX 9070 XT, 43 % der Summe"], ["Arbeitsspeicher", 499, "32 GB DDR5-6000, 21 %"], ["SSD", 258, "2 TB, PCIe 4.0, 11 %"], ["Prozessor", 229, "Ryzen 5 7500X3D, 10 %"], ["Mainboard", 172, "B850, 7 %"], ["Netzteil", 73, "650 W, 3 %"], ["Gehäuse", 66, "3 %"], ["CPU-Kühler", 36, "2 %"]]} note="Einzelpreise laut GameStar vom 16.11.2026, Anteile selbst ausgerechnet." />
+<Bars title="WQHD-PC laut GameStar, Stand November 2026" unit=" €" focus="Arbeitsspeicher" rows={[["Grafikkarte", 999, "Radeon RX 9070 XT, 43 % der Summe"], ["Arbeitsspeicher", 499, "32 GB DDR5-6000, 21 %"], ["SSD", 258, "2 TB, PCIe 4.0, 11 %"], ["Prozessor", 229, "Ryzen 5 7500X3D, 10 %"], ["Mainboard", 172, "B850, 7 %"], ["Netzteil", 73, "650 W, 3 %"], ["Gehäuse", 66, "3 %"], ["CPU-Kühler", 36, "2 %"]]} note="Einzelpreise laut GameStar vom 16.11.2026, Anteile selbst ausgerechnet." />
 
 Zwei Dinge fallen auf. Der Arbeitsspeicher ist der zweitgrößte Posten und kostet mehr als doppelt so viel wie der Prozessor. Und Netzteil, Gehäuse und Kühler zusammen machen nicht einmal ein Zehntel aus. Dort zu knausern spart kaum etwas.
 

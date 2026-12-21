@@ -32,7 +32,7 @@ Entscheidend ist die Leistungsaufnahme unter Last, also <GlossaryTooltip termKey
 | bis 220 W | 12 und 16 Kerne | Doppelturm oder AiO mit 280 mm |
 | über 220 W | Spitzenmodelle ohne Limit | AiO mit 360 mm |
 
-Mehr Kühler als nötig schadet nicht, bringt aber auch nichts, außer dass die Lüfter noch etwas langsamer drehen. Ein Doppelturm über einem Sechskerner ist Optik.
+Mehr Kühler als nötig schadet nicht, aber ein Doppelturm über einem Sechskerner ist Optik.
 
 ## Luft oder AiO {#luft-oder-aio}
 
@@ -47,16 +47,7 @@ Im Zweifel nimm Luft. Eine AiO ergibt Sinn bei einer CPU mit über 200 Watt unte
 
 ## Lautstärke lesen {#lautstaerke-lesen}
 
-Die Kühlleistung guter Modelle liegt näher beieinander, als die Preise vermuten lassen. Der eigentliche Unterschied ist, wie laut sie dabei sind. Gute Tests messen deshalb die Temperatur bei gleicher Lautstärke, und genau diesen Wert suchst du.
-
-<Scale title="Lautstärke am Sitzplatz einordnen" unit=" dB(A)" min={15} max={55} note="Richtwerte. Messungen verschiedener Tester sind nicht direkt vergleichbar, weil Abstand und Raum abweichen." zones={[
-[25, "in einem ruhigen Zimmer kaum wahrnehmbar", "good"],
-[33, "leises Rauschen, mit Ton im Spiel nicht zu hören", "ok"],
-[40, "deutlich hörbar", "warn"],
-[55, "störend, auch mit Kopfhörern", "bad"]
-]} />
-
-Zehn Dezibel mehr empfindet man etwa als doppelt so laut. Zwischen 30 und 40 liegt also keine Kleinigkeit. Läuft ein neuer Kühler trotzdem laut, liegt es fast immer an der [Lüfterkurve](/bauen/optimieren/luefterkurven/), nicht am Kühler.
+Die Kühlleistung guter Modelle liegt näher beieinander, als die Preise vermuten lassen. Der eigentliche Unterschied ist, wie laut sie dabei sind. Gute Tests messen deshalb die Temperatur bei gleicher Lautstärke, und genau diesen Wert suchst du. Achte dabei auf die Dezibel: Zehn mehr empfindet man etwa als doppelt so laut. Zwischen 30 und 40 dB(A) liegt also keine Kleinigkeit. Läuft ein neuer Kühler trotzdem laut, liegt es fast immer an der [Lüfterkurve](/bauen/optimieren/luefterkurven/), nicht am Kühler.
 
 ## Passt er? {#hoehe-und-ram-freiheit}
 
