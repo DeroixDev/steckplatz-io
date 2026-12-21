@@ -1,11 +1,16 @@
 ---
 title: "PC friert ein"
 description: "Alles steht, nur der Reset hilft."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /fehler/abstuerze/bluescreen/
   - /fehler/startprobleme/laufwerk-nicht-erkannt/
   - /bauen/optimieren/undervolting/
+sources:
+  - title: "Microsoft: Timeout Detection and Recovery für Grafiktreiber"
+    url: "https://learn.microsoft.com/windows-hardware/drivers/display/timeout-detection-and-recovery"
+  - title: "PassMark: MemTest86, Laufzeit und Zahl der Durchgänge"
+    url: "https://memtest86.com/tech_execution-time.html"
 ---
 
 Beim Einfrieren verrät der PC nichts: kein Code, kein Neustart, keine Meldung. Dafür ist die **Art** des Einfrierens ein guter Hinweis.
@@ -63,7 +68,7 @@ Friert der PC vor allem **im Leerlauf** ein, denkt kaum jemand an die Spannung. 
 <Checklist id="freeze" title="Nacheinander ausschließen" items={[
 "Undervolting und Curve Optimizer auf null",
 "Speicherprofil aus, einen Tag testen",
-"MemTest86, ein voller Durchlauf ohne Fehler",
+"MemTest86, die vier Durchgänge ab Werk ohne Fehler",
 "BIOS aktuell",
 "Temperaturen im Leerlauf und unter Last unauffällig",
 "Alle USB-Geräte außer Maus und Tastatur ab",

@@ -1,16 +1,16 @@
 ---
 title: "Linux installieren"
 description: "Distribution wählen, installieren, Grafiktreiber einrichten."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/erster-start/windows-installieren/
   - /bauen/erster-start/treiber-und-updates/
   - /kaufen/kaufberatung/grafikkarte-kaufen/
 sources:
-  - title: "Gaming PC Guru: Linux-Distributionen im Vergleich, Oktober 2026"
-    url: "https://gamingpcguru.com/linux-distro-best-for-gaming/"
-  - title: "The Linux Laptop: Linux fürs Gaming, November 2026"
-    url: "https://thelinuxlaptop.com/best-linux-distros-for-gaming/"
+  - title: "Ubuntu: Ankündigung von Ubuntu 26.04 LTS"
+    url: "https://lists.ubuntu.com/archives/ubuntu-announce/2026-April/000323.html"
+  - title: "Ubuntu Desktop: NVIDIA-Treiber installieren"
+    url: "https://ubuntu.com/desktop/docs/en/latest/how-to/graphics/install-nvidia-drivers/"
 ---
 
 Linux läuft auf fast jedem selbst gebauten PC ohne Gebastel. Du kannst es vorher ausprobieren, ohne etwas zu installieren: Die meisten Systeme starten direkt vom USB-Stick.
@@ -26,7 +26,7 @@ Linux läuft auf fast jedem selbst gebauten PC ohne Gebastel. Du kannst es vorhe
 
 <Decide question="Was ist dir am wichtigsten?" options={[
 ["Es soll sich wie Windows anfühlen", "Linux Mint", "Übersichtlich, ruhig, mit langer Unterstützung. Der sanfteste Umstieg."],
-["Viele Anleitungen im Netz", "Ubuntu 26.04 LTS", "Die größte Gemeinschaft. Fünf Jahre Updates, aktueller Kernel und Grafiktreiber."],
+["Viele Anleitungen im Netz", "Ubuntu 26.04 LTS", "Die größte Gemeinschaft. Fünf Jahre Wartungsupdates für die Desktop-Fassung."],
 ["Vor allem spielen", "Bazzite", "Steam und Grafiktreiber sind eingebaut. Geht ein Update schief, startest du einfach die vorige Version."],
 ["Immer das Neueste", "Fedora oder CachyOS", "Frische Treiber für neue Hardware, dafür öfter große Updates."]
 ]} />
@@ -66,18 +66,18 @@ Willst du Windows behalten, nimm am besten eine **zweite SSD**. Beide Systeme bl
 
 **AMD und Intel:** nichts zu tun. Die Treiber stecken im Kernel und in Mesa.
 
-**Nvidia:** Du brauchst den Treiber des Herstellers. Unter Ubuntu und Mint geht das über "Zusätzliche Treiber" oder die Treiberverwaltung. Im Terminal:
+**Nvidia:** Du brauchst den Treiber des Herstellers. Unter Ubuntu und Mint geht das über "Zusätzliche Treiber" oder die Treiberverwaltung. Ubuntu empfiehlt ausdrücklich die Pakete der Distribution. Im Terminal:
 
 ```bash
-ubuntu-drivers devices      # zeigt passende Treiber an
+sudo ubuntu-drivers list    # zeigt passende Treiber an
 sudo ubuntu-drivers install
 sudo reboot
 nvidia-smi                  # zeigt Karte und Treiberversion
 ```
 
-Bazzite und einige andere bieten ein eigenes Abbild für Nvidia an, dort ist der Treiber schon enthalten. Lade Treiber nicht von der Nvidia-Seite herunter. Das umgeht die Paketverwaltung und bricht beim nächsten Kernel-Update.
+Bazzite und einige andere bieten ein eigenes Abbild für Nvidia an, dort ist der Treiber schon enthalten. Lade Treiber nicht von der Nvidia-Seite herunter. Das umgeht die Paketverwaltung, kann die Pakete der Distribution überschreiben und Ärger mit Secure Boot machen.
 
-Startet das System nach dem Treiber mit schwarzem Bild und ist Secure Boot an, fehlt meist die Freigabe des Treibers. Ubuntu fragt dafür beim Einrichten nach einem Kennwort, das du beim nächsten Start einmal eingibst. Mehr zu Secure Boot unter [BIOS-Grundeinstellungen](/bauen/erster-start/bios-grundeinstellungen/). Welche Karte sich unter Linux am wenigsten bemerkbar macht, hilft dir [Grafikkarte kaufen](/kaufen/kaufberatung/grafikkarte-kaufen/) einzugrenzen: Radeon ist dort der bequemste Weg.
+Die Werkzeuge von Ubuntu installieren vorgefertigte, signierte Treiber, die mit eingeschaltetem Secure Boot laufen. Probleme mit Secure Boot entstehen fast immer mit Treibern aus anderen Quellen. Mehr zu Secure Boot unter [BIOS-Grundeinstellungen](/bauen/erster-start/bios-grundeinstellungen/). Welche Karte sich unter Linux am wenigsten bemerkbar macht, hilft dir [Grafikkarte kaufen](/kaufen/kaufberatung/grafikkarte-kaufen/) einzugrenzen: Radeon ist dort der bequemste Weg.
 
 <Myths items={[
 ["Linux ist nur etwas für Leute, die gern Befehle tippen", "falsch", "Aktuelle Distributionen lassen sich komplett mit der Maus bedienen. Die Kommandozeile ist ein Angebot, kein Zwang."],

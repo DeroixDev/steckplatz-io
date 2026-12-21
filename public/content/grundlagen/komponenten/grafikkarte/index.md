@@ -1,11 +1,14 @@
 ---
 title: "Grafikkarte (GPU)"
 description: "Was die GPU berechnet und welche Werte ihre Leistung bestimmen."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/kaufberatung/grafikkarte-kaufen/
   - /grundlagen/leistung/vram/
   - /bauen/zusammenbau/grafikkarte-einbauen/
+sources:
+  - title: "Gamers Nexus: RTX 5090 an PCIe 5.0, 4.0 und 3.0 im Vergleich"
+    url: "https://gamersnexus.net/index%2Ephp/gpus/nvidia-rtx-5090-pcie-50-vs-40-vs-30-x16-scaling-benchmarks"
 ---
 
 <Model3d swap="card" caption="Vier Karten im selben PC: kurz und schlicht bis lang und schwer. Tausch sie durch und achte auf den Platz." />

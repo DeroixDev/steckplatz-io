@@ -1,11 +1,14 @@
 ---
 title: "Monitor läuft nur mit 60 Hz"
 description: "Kabel, Anschluss und Windows-Einstellung."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/kaufberatung/monitor-kaufen/
   - /grundlagen/kompatibilitaet/stecker-und-anschluesse/
   - /grundlagen/leistung/fps-und-frametimes/
+sources:
+  - title: "Microsoft: Bildwiederholfrequenz in Windows ändern"
+    url: "https://support.microsoft.com/de-DE/Windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows"
 ---
 
 Ein neuer Monitor mit 165 Hz läuft nach dem Anschließen fast immer mit 60. Windows nimmt den sicheren Wert. Dreißig Sekunden, dann ist es erledigt.

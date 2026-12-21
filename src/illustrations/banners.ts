@@ -353,6 +353,16 @@ export const BANNERS = {
     p(plugBig([4, 2], [1.7, 0.9], 2.6), 8, -2),
     p(powerStrip(), 44, 10),
   ]),
+  "grundlagen-netzteil-im-detail": banner(
+    "grundlagen",
+    (p) => [
+      p(psu(), -34, 0),
+      p(meter("200", "%", "Spitze"), -2, 2),
+      p(multimeter(), 22, 6),
+      p(plugBig([12, 2], [5.1, 1], 2.4), 44, 4),
+    ],
+    { pitch: 32 }
+  ),
   "grundlagen-gehaeuse": banner(
     "grundlagen",
     (p) => [
@@ -433,6 +443,15 @@ export const BANNERS = {
     p(desk(S.fps), 24, -4),
     p(gamepad(), -2, 20),
   ]),
+  "grundlagen-frametimes-messen": banner(
+    "grundlagen",
+    (p) => [
+      p(desk(S.frametimes), -24, -4),
+      p(tag("1 % Low"), 18, 8),
+      p(magnifier(), 36, 14),
+    ],
+    { pitch: 30 }
+  ),
   "grundlagen-aufloesung-und-upscaling": banner("grundlagen", (p) => [
     p(desk(S.aufloesung), -16, -4),
     p(card(), 30, 6),
@@ -696,6 +715,75 @@ export const BANNERS = {
     ],
     { pitch: 22 }
   ),
+  "kaufen-luefter-kaufen": banner(
+    "kaufen",
+    (p) => [
+      p(carton("cooler", "LÜFTER", [26, 14, 16]), -40, -4),
+      p(big(fan(), 2.2), -8, 2),
+      p(big(fan(C.white), 2.2), 18, 2),
+      p(tag("140 mm"), 40, 10),
+    ],
+    { pitch: 30 }
+  ),
+  "kaufen-tastatur-maus-headset": banner(
+    "kaufen",
+    (p) => [
+      p(keyboard(), -26, 0),
+      p(mouse(), 12, 4),
+      p(headphones(), 34, 2),
+      p(tag("1000 Hz"), 14, 16),
+    ],
+    { pitch: 34 }
+  ),
+  "kaufen-wlan-und-netzwerk": banner(
+    "kaufen",
+    (p) => [
+      p(desk(S.tempo), -28, -4),
+      p(router(), 14, 2),
+      p(lanCable(), 36, 6),
+      p(tag("2,5 Gbit"), 40, 16),
+    ],
+    { pitch: 30 }
+  ),
+  "kaufen-windows-lizenz": banner(
+    "kaufen",
+    (p) => [
+      p(desk(S.installation), -26, -4),
+      p(usbStick(), 14, 6),
+      p(
+        sheet(15, 20, (s) => {
+          s.t(1.2, 2.2, "Lizenz", 1.8, INK)
+          s.t(1.2, 5.6, "Windows 11 Home", 1.4, SOFT)
+          s.t(1.2, 8, "mit Rechnung", 1.3, SOFT)
+          s.r(1.2, 11, 12.6, 4.6, "#d2ebe5")
+          s.t(2, 13.3, "Konto verknüpft", 1.5, "#1f7f6d")
+        }),
+        34,
+        8
+      ),
+    ],
+    { pitch: 32 }
+  ),
+  "kaufen-lokale-ki": banner(
+    "kaufen",
+    (p) => [
+      p(desk(S.vram), -28, -4),
+      p(card(), 12, 4),
+      p(tag("VRAM"), 40, 14),
+      p(meter("16", "GB", "Modell"), 44, -4),
+    ],
+    { pitch: 30 }
+  ),
+  "kaufen-streaming": banner(
+    "kaufen",
+    (p) => [
+      p(desk(S.spielHud), -28, -4),
+      p(headphones(), 12, 4),
+      p(tag("LIVE", C.red), 16, 16),
+      p(meter("6", "Mbit/s", "Upload"), 40, 0),
+    ],
+    { pitch: 30 }
+  ),
   "kaufen-richtiger-kaufzeitpunkt": banner("kaufen", (p) => [
     p(desk(S.preiswelle), -26, -4),
     p(calendar("NOVEMBER", "27", "Aktionswoche"), 16, 4),
@@ -737,6 +825,26 @@ export const BANNERS = {
       p(magnifier(), 46, 14),
     ],
     { pitch: 34 }
+  ),
+  "kaufen-gebrauchte-grafikkarte-pruefen": banner(
+    "kaufen",
+    (p) => [
+      p(desk(S.stresstest), -28, -4),
+      p(card(), 12, 4),
+      p(
+        sheet(15, 20, (s) => {
+          s.t(1.2, 2.2, "Prüfliste", 1.8, INK)
+          s.t(1.2, 5.6, "Stecker ohne Spuren", 1.3, SOFT)
+          s.t(1.2, 8, "20 min unter Last", 1.3, SOFT)
+          s.r(1.2, 11, 12.6, 4.6, "#d2ebe5")
+          s.t(2, 13.3, "Käuferschutz", 1.5, "#1f7f6d")
+        }),
+        36,
+        6
+      ),
+      p(magnifier(), 48, 14),
+    ],
+    { pitch: 32 }
   ),
   "kaufen-garantie-und-widerruf": banner(
     "kaufen",
@@ -1175,6 +1283,16 @@ export const BANNERS = {
       p(aio(), 44, 0),
     ],
     { pitch: 28 }
+  ),
+  "bauen-speicher-timings": banner(
+    "bauen",
+    (p) => [
+      p(desk(S.biosExpo), -28, -4),
+      p(kit("DDR5 16 GB"), 10, 2),
+      p(tag("CL30"), 30, 12),
+      p(usbStick("MEMTEST"), 40, 0),
+    ],
+    { pitch: 30 }
   ),
   "bauen-reinigen-und-warten": banner(
     "bauen",

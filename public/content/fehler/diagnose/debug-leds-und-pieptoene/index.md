@@ -1,11 +1,14 @@
 ---
 title: "Debug-LEDs, Codes und Pieptöne"
 description: "Was dir das Mainboard vor dem ersten Bild sagt."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /fehler/startprobleme/kein-bild/
   - /fehler/diagnose/minimalsystem/
   - /fehler/startprobleme/ram-nicht-vollstaendig/
+sources:
+  - title: "ASUS: Fehlersuche mit den Q-LEDs des Mainboards"
+    url: "https://www.asus.com/us/support/FAQ/1042678"
 ---
 
 Bevor ein Bild erscheint, prüft das Mainboard nacheinander CPU, Speicher, Grafik und Laufwerk. Das heißt <GlossaryTooltip termKey="post">POST</GlossaryTooltip>. Bleibt es an einer Stelle hängen, zeigt es dir, wo.

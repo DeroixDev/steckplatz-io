@@ -1,11 +1,14 @@
 ---
 title: "Ruckler trotz hoher FPS"
 description: "Frametimes, Hintergrundlast und VRAM als übliche Verdächtige."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/leistung/fps-und-frametimes/
   - /grundlagen/leistung/vram/
   - /fehler/leistung-und-temperatur/weniger-leistung-als-erwartet/
+sources:
+  - title: "Epic Games: Shader-Ruckler und wie Unreal Engine sie vermeidet"
+    url: "https://www.unrealengine.com/en-US/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem"
 ---
 
 Die Anzeige sagt 110 FPS, und trotzdem hakt es. Dann kommen die Bilder ungleichmäßig. Der Durchschnitt verschweigt das, die Bildzeiten nicht.

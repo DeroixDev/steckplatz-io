@@ -1,11 +1,14 @@
 ---
 title: "Gehäuse kaufen"
 description: "Airflow, Platz und Verarbeitung vor Optik."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/komponenten/gehaeuse/
   - /bauen/zusammenbau/gehaeuse-vorbereiten/
   - /fehler/leistung-und-temperatur/pc-zu-laut/
+sources:
+  - title: "Gamers Nexus: Airflow- gegen Silent-Gehäuse bei gleicher Lautstärke"
+    url: "https://www.gamersnexus.net/guides/3391-airflow-vs-silent-cases-noise-normalized-thermals-silent-base-601"
 ---
 
 ## Maße abgleichen {#masse-abgleichen}

@@ -1,11 +1,14 @@
 ---
 title: "Daten retten"
 description: "Erst sichern, dann reparieren."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /fehler/startprobleme/laufwerk-nicht-erkannt/
   - /fehler/diagnose/diagnose-tools/
   - /grundlagen/komponenten/ssd-und-hdd/
+sources:
+  - title: "GNU ddrescue: Datenrettungswerkzeug"
+    url: "https://www.gnu.org/software/ddrescue/ddrescue.html"
 ---
 
 <Alert variant="error">

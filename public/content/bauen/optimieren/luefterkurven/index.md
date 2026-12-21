@@ -1,11 +1,14 @@
 ---
 title: "Lüfterkurven einstellen"
 description: "Leise im Alltag, kühl unter Last."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /fehler/leistung-und-temperatur/pc-zu-laut/
   - /bauen/optimieren/undervolting/
   - /grundlagen/komponenten/kuehlung/
+sources:
+  - title: "Noctua: PWM-Spezifikation für Lüfter"
+    url: "https://cdn.noctua.at/preview/media/Noctua_PWM_specifications_white_paper.pdf"
 ---
 
 Ab Werk reagieren viele Lüfter hektisch: Die CPU wird für zwei Sekunden warm, und der PC heult auf. Mit einer eigenen Kurve ist das in zehn Minuten behoben, kostenlos und ohne Risiko.

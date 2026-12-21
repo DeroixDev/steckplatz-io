@@ -1,11 +1,14 @@
 ---
 title: "Abstürze unter Last"
 description: "Der PC geht beim Spielen oder Rendern aus."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/kaufberatung/netzteil-kaufen/
   - /fehler/leistung-und-temperatur/pc-zu-heiss/
   - /bauen/erster-start/stabilitaetstest/
+sources:
+  - title: "Microsoft: Fehlerprüfung 0x124 WHEA_UNCORRECTABLE_ERROR"
+    url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x124---whea-uncorrectable-error"
 ---
 
 Am Desktop läuft alles, beim Spielen geht der PC aus. Unter Last steigen genau zwei Dinge: Temperatur und Stromverbrauch. Eins von beiden ist fast immer schuld.

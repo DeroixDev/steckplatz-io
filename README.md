@@ -45,6 +45,8 @@ Menü, Footer, Übersichten, Suche und Sitemap entstehen aus `guide.ts`. Dort wi
 
 Ans Ende gehören `related` (drei Adressen, werden zu Karten) und, wo Fakten aus dem Netz stammen, `sources` mit Titel und Adresse. Beides steht im Kopf der Datei.
 
+**Vertiefungen** sind die zweite Artikelart. Sie tragen in `guide.ts` das Niveau `V` (`vertiefung`), erscheinen in Listen mit eigener Markierung und im Filter auf `/artikel/` als „Vertiefung“. Eine Vertiefung hat 1.500 bis 2.500 Wörter, mindestens drei Quellen und wird von ihrem Grundartikel aus im Fließtext verlinkt. Sie wiederholt den Grundartikel nicht, sondern setzt dort an, wo er aufhört.
+
 ### Bausteine für Artikel
 
 Sie liegen in `src/components/Article` und funktionieren in jedem Artikel ohne Import. Faustregel: mindestens vier je Artikel.
@@ -76,7 +78,7 @@ Seit Dezember 2026 gibt es zwölf weitere in `src/components/Article/more.tsx`. 
 | `<Tiers pick="Mitte" items={[["Mitte", "für wen", ["Punkt"]]]} />`                              | Klassen nebeneinander, ohne Preise                              |
 | `<Causes items={[["Ursache", "oft", "Erkennungszeichen", "Abhilfe"]]} />`                       | Ursachen nach Häufigkeit: `oft`, `manchmal`, `selten`           |
 
-Als Richtwert hat jeder Artikel 500 bis 900 Wörter und vier bis sieben Bausteine, die sich von denen der Nachbarartikel unterscheiden.
+Als Richtwert hat jeder Artikel 500 bis 900 Wörter und vier bis sieben Bausteine, die sich von denen der Nachbarartikel unterscheiden. Vertiefungen sind länger, siehe oben.
 
 ### Illustrationen und Banner
 

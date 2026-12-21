@@ -1,11 +1,14 @@
 ---
 title: "Systematisch vorgehen"
 description: "Beobachten, eingrenzen, testen, notieren."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /fehler/diagnose/minimalsystem/
   - /fehler/diagnose/protokolle-auswerten/
   - /fehler/diagnose/diagnose-tools/
+sources:
+  - title: "ASUS: Fehlersuche bei kein Strom, kein Start, kein Bild"
+    url: "https://www.asus.com/us/support/FAQ/1042632/"
 ---
 
 Die meisten kaputten PCs sind nicht kaputt. Ein Kabel sitzt locker, ein Treiber spinnt, eine Einstellung stimmt nicht. Teuer wird es erst, wenn man auf Verdacht Teile tauscht. Mit etwas Methode findest du die Ursache fast immer selbst.

@@ -1,11 +1,14 @@
 ---
 title: "PC ist zu laut"
 description: "Geräuschquelle finden: Lüfter, Pumpe, Spulen."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/optimieren/luefterkurven/
   - /bauen/optimieren/reinigen-und-warten/
   - /bauen/optimieren/undervolting/
+sources:
+  - title: "Bayerisches Landesamt für Umwelt: Lärm, hören, messen und bewerten"
+    url: "https://www.lfu.bayern.de/buerger/doc/uw_34_laerm_messen_bewerten.pdf"
 ---
 
 ## Quelle finden {#quelle-finden}

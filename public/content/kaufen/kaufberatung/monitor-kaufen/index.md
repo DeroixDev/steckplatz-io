@@ -1,11 +1,14 @@
 ---
 title: "Monitor kaufen"
 description: "Panel, Auflösung, Hertz und Sync passend zum PC."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/leistung/fps-und-frametimes/
   - /fehler/anschluesse-und-netzwerk/monitor-hertz/
   - /kaufen/planung/bedarf-klaeren/
+sources:
+  - title: "VESA: Anforderungen der DisplayHDR-Stufen"
+    url: "https://displayhdr.org/?p=3181"
 ---
 
 Der Monitor ist das Teil, das du acht Stunden am Tag ansiehst und das mehrere PCs überlebt. Trotzdem landet er oft am Ende der Liste. Setz ihn an den Anfang.
@@ -54,7 +57,7 @@ Von 60 auf 144 Hz ist der Unterschied sofort zu sehen, schon beim Bewegen der Ma
 <AlertContent>
 <AlertTitle>Was im Datenblatt gern täuscht</AlertTitle>
 
-"1 ms" wird unter unrealistischen Bedingungen gemessen. "HDR" bedeutet unterhalb von DisplayHDR 600 fast nichts. Beides klärt nur ein Test mit Messungen.
+"1 ms" wird unter unrealistischen Bedingungen gemessen. "HDR" bedeutet bei DisplayHDR 400 wenig, denn diese Stufe verlangt kein Local Dimming. Erst ab DisplayHDR 500 schreibt die Norm es vor. Beides klärt am Ende nur ein Test mit Messungen.
 
 </AlertContent>
 </Alert>

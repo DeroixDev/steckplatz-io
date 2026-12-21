@@ -1,11 +1,14 @@
 ---
 title: "WLAN oder LAN langsam"
 description: "Antennen, Treiber, Kabelkategorie und Router."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/erster-start/treiber-und-updates/
   - /kaufen/kaufberatung/mainboard-kaufen/
   - /fehler/anschluesse-und-netzwerk/usb-probleme/
+sources:
+  - title: "Wi-Fi Alliance: Einführung von Wi-Fi CERTIFIED 7"
+    url: "https://wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-7"
 ---
 
 Erst messen, dann basteln. "Langsam" kann am PC liegen, am Router, an der Leitung oder an der Seite, die du gerade öffnest.

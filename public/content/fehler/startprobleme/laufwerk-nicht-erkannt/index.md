@@ -1,11 +1,14 @@
 ---
 title: "SSD wird nicht erkannt"
 description: "Im BIOS oder in Windows fehlt das Laufwerk."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/zusammenbau/m2-ssd-einbauen/
   - /grundlagen/kompatibilitaet/pcie-lanes/
   - /fehler/reparatur/daten-retten/
+sources:
+  - title: "Microsoft: Neue Datenträger initialisieren"
+    url: "https://learn.microsoft.com/windows-server/storage/disk-management/initialize-new-disks"
 ---
 
 Die erste Frage entscheidet über alles Weitere: Fehlt die SSD schon im BIOS oder erst in Windows? Im ersten Fall ist es ein Problem mit Einbau oder Anschluss. Im zweiten fehlt fast immer nur die Einrichtung.

@@ -1,11 +1,14 @@
 ---
 title: "PCIe: Generationen und Lanes"
 description: "Wann x8 statt x16 egal ist und wann ein Slot andere abschaltet."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/komponenten/mainboard/
   - /grundlagen/komponenten/ssd-und-hdd/
   - /fehler/leistung-und-temperatur/weniger-leistung-als-erwartet/
+sources:
+  - title: "Gamers Nexus: RTX 5090 an PCIe 5.0, 4.0 und 3.0 im Vergleich"
+    url: "https://gamersnexus.net/index%2Ephp/gpus/nvidia-rtx-5090-pcie-50-vs-40-vs-30-x16-scaling-benchmarks"
 ---
 
 PCIe ist die Verbindung für Grafikkarte und schnelle SSDs. Sie besteht aus einzelnen Leitungen, den <GlossaryTooltip termKey="lane">Lanes</GlossaryTooltip>. Zwei Zahlen beschreiben sie: die Generation, also wie schnell eine Lane ist, und wie viele Lanes es sind.

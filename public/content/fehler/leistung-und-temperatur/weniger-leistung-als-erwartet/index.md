@@ -1,11 +1,14 @@
 ---
 title: "Weniger Leistung als erwartet"
 description: "Speicherprofil, Anbindung und Energieplan prüfen."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/kompatibilitaet/ram-kompatibilitaet/
   - /grundlagen/kompatibilitaet/pcie-lanes/
   - /grundlagen/leistung/benchmarks-lesen/
+sources:
+  - title: "ComputerBase: 3DMark Steel Nomad im Test"
+    url: "https://www.computerbase.de/2024-05/3dmark-steel-nomad-test/"
 ---
 
 Dein neuer PC bringt 80 FPS, im Test sind es 120. Oft liegt es an einer Einstellung, die fünf Sekunden kostet. Manchmal ist auch die Erwartung falsch. Kläre das zuerst.
@@ -20,7 +23,7 @@ Dein neuer PC bringt 80 FPS, im Test sind es 120. Oft liegt es an einer Einstell
 ## Vergleichswert finden {#vergleichswert-finden}
 
 <Flow steps={[
-["3DMark Steel Nomad laufen lassen", "Kostenlos bei Steam. Er vergleicht dich mit PCs, die dieselbe Grafikkarte und CPU haben."],
+["3DMark Steel Nomad laufen lassen", "Auch ohne bezahlte Lizenz nutzbar. Dein Ergebnis vergleichst du mit PCs, die dieselbe Grafikkarte haben, etwa in der Community-Liste von ComputerBase."],
 ["Abweichung ablesen", "Bis 5 Prozent darunter ist normale Streuung. Ab 10 Prozent lohnt die Suche."],
 ["Cinebench für die CPU", "Den Wert mit einem Test deiner CPU vergleichen."],
 ["Spiel vergleichen", "Gleiche Auflösung, gleiche Details, Upscaling gleich, gleiche Szene."]

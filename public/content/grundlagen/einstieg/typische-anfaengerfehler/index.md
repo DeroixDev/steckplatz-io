@@ -1,11 +1,14 @@
 ---
 title: "Typische Anfängerfehler"
 description: "Die häufigsten Denkfehler bei Planung, Kauf und Zusammenbau."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/planung/teileliste-erstellen/
   - /bauen/erster-start/erstes-einschalten/
   - /fehler/startprobleme/kein-bild/
+sources:
+  - title: "Intel: Prozessornummern und Endungen erklärt"
+    url: "https://www.intel.com/content/www/us/en/processors/processor-numbers.html"
 ---
 
 Die meisten Pannen beim ersten PC sind harmlos und in fünf Minuten behoben. Einige wenige kosten richtig Geld. Hier stehen beide, mit dem Trick, wie du sie vermeidest.

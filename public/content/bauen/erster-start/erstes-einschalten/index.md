@@ -1,11 +1,14 @@
 ---
 title: "Das erste Einschalten"
 description: "Checkliste vor dem Knopfdruck und was danach normal ist."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/erster-start/bios-grundeinstellungen/
   - /fehler/diagnose/debug-leds-und-pieptoene/
   - /fehler/startprobleme/kein-bild/
+sources:
+  - title: "ASUS: Fehlersuche bei kein Strom, kein Start, kein Bild"
+    url: "https://www.asus.com/us/support/FAQ/1042632/"
 ---
 
 Der Moment, auf den alles hinauslief. Nimm dir vorher zwei Minuten für die Checkliste, denn die meisten gescheiterten Erststarts liegen an einem vergessenen Stecker.

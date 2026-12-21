@@ -1,11 +1,14 @@
 ---
 title: "Teileliste erstellen und prüfen"
 description: "Von der leeren Liste zur geprüften Konfiguration."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/kompatibilitaet/formfaktoren-und-masse/
   - /kaufen/preise-und-deals/preisvergleich-nutzen/
   - /bauen/vorbereitung/bauplan/
+sources:
+  - title: "Intel: Prozessornummern und Endungen erklärt"
+    url: "https://www.intel.com/content/www/us/en/processors/processor-numbers.html"
 ---
 
 ## Reihenfolge der Auswahl {#reihenfolge-der-auswahl}

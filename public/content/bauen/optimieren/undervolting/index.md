@@ -1,11 +1,14 @@
 ---
 title: "Undervolting"
 description: "Weniger Spannung, weniger Wärme, fast gleiche Leistung."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/optimieren/luefterkurven/
   - /grundlagen/leistung/tdp-und-verbrauch/
   - /bauen/erster-start/stabilitaetstest/
+sources:
+  - title: "AMD: EXPO und Hinweis zur Garantie beim Übertakten"
+    url: "https://www.amd.com/en/products/processors/technologies/expo.html"
 ---
 
 ## Warum es funktioniert {#warum-es-funktioniert}
@@ -29,7 +32,7 @@ Das Ergebnis: weniger Wärme, langsamere Lüfter, geringere Stromrechnung. Oft w
 ["Weniger Spannung schadet dem Chip", "falsch", "Es ist umgekehrt: Weniger Spannung und weniger Wärme schonen ihn. Im schlimmsten Fall rechnet er falsch und der PC stürzt ab."],
 ["Undervolting kostet Leistung", "teils", "Richtig gemacht nicht. Oft steigt sie sogar, weil der Chip nicht mehr an sein Temperaturlimit stößt. Ein reines Leistungslimit kostet dagegen ein paar Prozent."],
 ["Jede Karte verträgt dieselben Werte", "falsch", "Jeder Chip ist ein Einzelstück. Werte aus Foren sind ein Startpunkt, deine Grenze findest du nur durch Testen."],
-["Die Garantie ist danach weg", "teils", "Einstellungen in den Programmen der Hersteller sind unkritisch und hinterlassen keine Spuren. Lies trotzdem die Bedingungen deines Herstellers."]
+["Die Garantie ist danach weg", "teils", "Bei AMD formal ja: Auch Undervolting außerhalb der Spezifikation lässt die Garantie erlöschen, selbst wenn du dafür Software von AMD nutzt. Andere Hersteller handhaben es unterschiedlich. Lies die Bedingungen, bevor du anfängst."]
 ]} />
 
 ## GPU undervolten {#gpu-undervolten}

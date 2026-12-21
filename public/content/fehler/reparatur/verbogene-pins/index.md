@@ -1,11 +1,14 @@
 ---
 title: "Verbogene Pins"
 description: "Was sich retten lässt und wann du aufhören solltest."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/zusammenbau/cpu-einsetzen/
   - /bauen/vorbereitung/teile-pruefen/
   - /fehler/reparatur/rma/
+sources:
+  - title: "Intel: Physische Schäden an Desktop-Prozessoren durch äußere Einwirkung"
+    url: "https://www.intel.com/content/www/us/en/support/processors/000007223.html"
 ---
 
 Ein Moment Unachtsamkeit, und im gleichmäßigen Muster des Sockels ist eine Lücke. Atme durch. Ein einzelner schiefer Kontakt ist oft zu retten. Schlimm wird es meist erst durch hektisches Biegen.

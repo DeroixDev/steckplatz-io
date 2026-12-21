@@ -1,11 +1,14 @@
 ---
 title: "Netzteil kaufen"
 description: "Die richtige Wattzahl und Qualität ohne Angstzuschlag."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/komponenten/netzteil/
   - /grundlagen/leistung/tdp-und-verbrauch/
   - /bauen/zusammenbau/netzteil-einbauen/
+sources:
+  - title: "Corsair: ATX 3.0 und ATX 3.1 im Vergleich"
+    url: "https://corsair.com/explorer/diy-builder/power-supply-units/atx-30-vs-atx-31-whats-the-difference"
 ---
 
 <Figure scene="netzteil" alt="Netzteil mit Lüfter, Typenschild und modularen Anschlüssen" />
@@ -66,7 +69,7 @@ Die dünnen Leitungen der Laufwerksstränge sind für solche Ströme nicht gebau
 
 ## Die passenden Stecker {#die-passenden-stecker}
 
-Zähl vor dem Kauf nach: Wie viele 8-Pin-Stecker braucht deine Grafikkarte, oder verlangt sie einen <GlossaryTooltip termKey="12v-2x6">12V-2x6</GlossaryTooltip>-Anschluss? Ein Netzteil mit passendem Kabel ist sauberer als ein Adapter. Manche Mainboards haben außerdem zwei CPU-Anschlüsse, meist genügt einer.
+Zähl vor dem Kauf nach: Wie viele 8-Pin-Stecker braucht deine Grafikkarte, oder verlangt sie einen <GlossaryTooltip termKey="12v-2x6">12V-2x6</GlossaryTooltip>-Anschluss? Ein Netzteil mit passendem Kabel ist sauberer als ein Adapter. Der 12V-2x6 aus ATX 3.1 ist die überarbeitete Form des älteren 12VHPWR: Die Kontakte für Strom und Masse sind länger, die beiden Fühlerkontakte kürzer. Sitzt der Stecker nicht ganz, schaltet die Karte ab, statt weiter bis zu 600 Watt über eine halbe Verbindung zu ziehen. Manche Mainboards haben außerdem zwei CPU-Anschlüsse, meist genügt einer.
 
 <Checklist id="netzteil-kauf" title="Vor dem Bestellen" items={[
 "Leistung passt zur Rechnung, mit 20 bis 30 Prozent Reserve",

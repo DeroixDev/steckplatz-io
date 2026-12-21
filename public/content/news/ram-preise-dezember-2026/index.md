@@ -7,11 +7,11 @@ scene: news-arbeitsspeicher
 sources:
   - title: "Notebookcheck: DDR5-Chippreise sinken seit fünf Wochen in Folge"
     url: "https://www.notebookcheck.com/DDR5-Chippreise-sinken-seit-fuenf-Wochen-in-Folge-doch-die-Hoffnung-auf-eine-Entspannung-bleibt-gering.1474291.0.html"
-  - title: "drohnen.de: RAM-Preise Dezember 2026"
-    url: "https://www.drohnen.de/104981/ram-preise-dezember-2026/"
+  - title: "ComputerBase: Speicherpreise im Check, Dezember 2026"
+    url: "https://www.computerbase.de/news/storage/speicherpreise-im-check-zum-jahresende-gibt-es-neue-hoechststaende.100831/"
 ---
 
-Ein DDR5-Chip mit 16 Gbit kostete am 9. Dezember auf dem Spotmarkt gut 56 US-Dollar, nach fünf Wochen mit sinkenden Preisen. Im Laden sieht es anders aus: Ein Kit mit 32 GB DDR5-6000 lag Anfang Dezember bei etwa 525 bis 620 Euro. Im Sommer 2025 waren es rund 90 bis 100 Euro.
+Ein DDR5-Chip mit 16 Gbit kostete am 9. Dezember auf dem Spotmarkt gut 56 US-Dollar, nach fünf Wochen mit sinkenden Preisen. Im Laden sieht es anders aus: Neun beliebte Kits mit 32 GB DDR5 kosteten am 15. Dezember 519 bis 679 Euro. Mitte September 2025 waren es 84 bis 136 Euro.
 
 ## Warum die Kits trotzdem teuer bleiben {#warum}
 

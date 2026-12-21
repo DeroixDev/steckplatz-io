@@ -1,11 +1,14 @@
 ---
 title: "CPU-Kühler und Wärmeleitpaste"
 description: "Halterung, Paste und gleichmäßiger Anpressdruck."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/kaufberatung/kuehler-kaufen/
   - /bauen/optimieren/luefterkurven/
   - /fehler/leistung-und-temperatur/pc-zu-heiss/
+sources:
+  - title: "Noctua: AMD AM5, alles was du wissen musst"
+    url: "https://noctua.at/de/am5"
 ---
 
 Der Kühler soll die Wärme der CPU möglichst ohne Umweg aufnehmen. Dafür braucht es drei Dinge: eine feste Halterung, eine dünne Schicht Paste und gleichmäßigen Druck. Die Bilder zeigen einen Turmkühler. Für eine Wasserkühlung gelten Halterung, Paste und Reihenfolge genauso.

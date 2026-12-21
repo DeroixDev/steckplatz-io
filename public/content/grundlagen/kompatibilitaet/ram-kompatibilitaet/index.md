@@ -1,11 +1,14 @@
 ---
 title: "RAM-Kompatibilität, XMP und EXPO"
 description: "DDR-Generation, QVL und Speicherprofile ohne Rätselraten."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/kaufberatung/ram-kaufen/
   - /bauen/erster-start/bios-grundeinstellungen/
   - /fehler/startprobleme/ram-nicht-vollstaendig/
+sources:
+  - title: "AMD: Ryzen 7 9700X, technische Daten mit Speichertakt je Bestückung"
+    url: "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700X.html"
 ---
 
 RAM ist das Teil, bei dem "passt" und "läuft" am weitesten auseinanderliegen. Mechanisch verhindert eine Kerbe das Schlimmste. Ob der Speicher seine beworbene Geschwindigkeit schafft, hängt von CPU, Board und Zahl der Riegel ab.

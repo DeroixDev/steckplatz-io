@@ -1,11 +1,14 @@
 ---
 title: "Diagnose-Tools"
 description: "Bewährte Programme für RAM, SSD, Temperatur und Last."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/erster-start/stabilitaetstest/
   - /fehler/diagnose/protokolle-auswerten/
   - /fehler/diagnose/systematisch-vorgehen/
+sources:
+  - title: "PassMark: MemTest86, Laufzeit und Zahl der Durchgänge"
+    url: "https://memtest86.com/tech_execution-time.html"
 ---
 
 Acht kostenlose Programme decken praktisch alles ab. Lade sie direkt beim Hersteller und nicht über Downloadportale, dort hängt oft Werbung dran.
@@ -42,7 +45,7 @@ Acht kostenlose Programme decken praktisch alles ab. Lade sie direkt beim Herste
 
 ## RAM testen {#ram-testen}
 
-Der Windows-eigene Test übersieht viel. Nimm **MemTest86** oder **Memtest86+**. Beide starten vom USB-Stick, noch vor Windows. Ein kompletter Durchlauf dauert je nach Menge ein bis drei Stunden.
+Der Windows-eigene Test übersieht viel. Nimm **MemTest86** oder **Memtest86+**. Beide starten vom USB-Stick, noch vor Windows. Ab Werk macht MemTest86 vier Durchgänge. Das dauert je nach Prozessor und Menge etwa zwei Stunden, bei viel RAM und langsamer CPU auch eine Nacht. Ein Durchgang findet Fehler, die immer auftreten. Gelegentliche Fehler zeigen sich oft erst bei längeren Läufen.
 
 Die Auswertung ist einfach: **Null Fehler** ist das einzige gute Ergebnis. Taucht einer auf, teste ohne Speicherprofil und danach jeden Riegel einzeln, wie unter [RAM wird nicht vollständig erkannt](/fehler/startprobleme/ram-nicht-vollstaendig/) beschrieben.
 

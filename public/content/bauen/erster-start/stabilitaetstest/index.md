@@ -1,11 +1,14 @@
 ---
 title: "Stabilität und Temperaturen testen"
 description: "Last erzeugen, Werte lesen, Probleme früh finden."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /fehler/leistung-und-temperatur/pc-zu-heiss/
   - /fehler/abstuerze/absturz-unter-last/
   - /fehler/diagnose/diagnose-tools/
+sources:
+  - title: "PassMark: MemTest86, Laufzeit und Zahl der Durchgänge"
+    url: "https://memtest86.com/tech_execution-time.html"
 ---
 
 Ein PC, der am Desktop läuft, ist noch nicht stabil. Fehler zeigen sich unter Last, und zwar lieber heute in einem Test als in drei Wochen mitten im Spiel. Plan dafür einen Abend ein, das meiste läuft von allein.
@@ -21,7 +24,7 @@ Ein PC, der am Desktop läuft, ist noch nicht stabil. Fehler zeigen sich unter L
 
 | Teil | Programm | Dauer | Zeigt |
 | --- | --- | --- | --- |
-| RAM | MemTest86 vom USB-Stick | 1 Durchlauf, 1 bis 3 Stunden | Speicherfehler, falsches Profil |
+| RAM | MemTest86 vom USB-Stick | 4 Durchgänge ab Werk, etwa 2 Stunden | Speicherfehler, falsches Profil |
 | CPU | Cinebench 2024, 10 Minuten Schleife | 10 Min. | Kühlung, grobe Instabilität |
 | CPU, gründlich | OCCT oder Prime95 | 30 bis 60 Min. | Auch seltene Rechenfehler |
 | Grafikkarte | 3DMark Steel Nomad, Schleife | 20 Min. | Abstürze, Bildfehler |

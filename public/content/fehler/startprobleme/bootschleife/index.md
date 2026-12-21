@@ -1,11 +1,14 @@
 ---
 title: "Bootschleife"
 description: "Der PC startet immer wieder neu."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /fehler/startprobleme/kein-bild/
   - /grundlagen/kompatibilitaet/ram-kompatibilitaet/
   - /fehler/abstuerze/bluescreen/
+sources:
+  - title: "Microsoft: Technische Referenz zur Windows-Wiederherstellungsumgebung"
+    url: "https://learn.microsoft.com/en-au/windows-hardware/manufacture/desktop/windows-recovery-environment--windows-re--technical-reference?view=windows-11"
 ---
 
 Der PC geht an, läuft ein paar Sekunden oder bis zum Windows-Logo und startet von vorn. Alles hängt davon ab, **wie weit** er kommt.
@@ -22,7 +25,7 @@ Der PC geht an, läuft ein paar Sekunden oder bis zum Windows-Logo und startet v
 <Decide question="Was siehst du, bevor er neu startet?" options={[
 ["Gar nichts, Bildschirm bleibt schwarz", "Hardware oder Speicher", "Nach einem Umbau erst zehn Minuten warten, das kann Memory Training sein. Danach RAM, CPU-Strom und Kühler prüfen.", "/fehler/diagnose/debug-leds-und-pieptoene/", "Status-LEDs lesen"],
 ["Logo des Mainboards, dann Neustart", "Einstellung oder Laufwerk", "Ins BIOS gehen. Bleibt er dort minutenlang stabil, ist die Hardware wahrscheinlich in Ordnung."],
-["Windows-Logo oder Bluescreen", "Windows oder Treiber", "Nach drei Fehlstarts erscheint die Reparaturumgebung von selbst."],
+["Windows-Logo oder Bluescreen", "Windows oder Treiber", "Nach zwei fehlgeschlagenen Starts in Folge erscheint die Reparaturumgebung von selbst."],
 ["Er geht nach wenigen Sekunden aus und wieder an", "Kurzschluss oder Schutzschaltung", "Alles abziehen, was nicht nötig ist, und auf lose Schrauben unter dem Board achten.", "/fehler/startprobleme/pc-geht-nicht-an/#kurzschluss-suchen", "Kurzschluss suchen"]
 ]} />
 

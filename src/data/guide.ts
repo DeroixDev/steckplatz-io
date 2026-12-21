@@ -9,7 +9,12 @@ import type { SceneName } from "@/components/Illustration"
  * vorhandene. Ob ein Artikel als fertig gilt, steht nur im Markdown
  * (`incomplete: true`).
  */
-export type Level = "einsteiger" | "fortgeschritten" | "profi"
+/**
+ * `vertiefung` ist eine eigene Artikelart: 1.500 bis 2.500 Wörter für Leser,
+ * die nach dem Grundartikel weiter wollen. Jede Vertiefung wird von ihrem
+ * Grundartikel aus im Text verlinkt.
+ */
+export type Level = "einsteiger" | "fortgeschritten" | "profi" | "vertiefung"
 
 export type GuideArticle = {
   slug: string
@@ -50,6 +55,7 @@ const a = (
 const E = "einsteiger"
 const F = "fortgeschritten"
 const P = "profi"
+const V = "vertiefung"
 
 export const GUIDE: GuideSection[] = [
   {
@@ -198,6 +204,20 @@ export const GUIDE: GuideSection[] = [
             ]
           ),
           a(
+            "netzteil-im-detail",
+            "Netzteil im Detail",
+            "Schutzschaltungen, Lastspitzen, ATX 3.1 und was Tests messen, das die Packung nicht sagt.",
+            V,
+            [
+              "Was im Netzteil passiert",
+              "Lastspitzen und ATX 3",
+              "Der Stecker 12V-2x6",
+              "Schutzschaltungen",
+              "Wirkungsgrad richtig lesen",
+              "Was ein guter Test misst",
+            ]
+          ),
+          a(
             "gehaeuse",
             "Gehäuse",
             "Größen, Luftführung und worauf es beim Einbau ankommt.",
@@ -306,6 +326,20 @@ export const GUIDE: GuideSection[] = [
             ]
           ),
           a(
+            "frametimes-messen",
+            "Frametimes selbst messen und auswerten",
+            "Werkzeuge, saubere Messläufe und was 1%-Lows wirklich bedeuten.",
+            V,
+            [
+              "Was ein Messprogramm sieht",
+              "Werkzeuge",
+              "Eine saubere Messung",
+              "Kennzahlen richtig lesen",
+              "Die Kurve deuten",
+              "Zwei Messungen vergleichen",
+            ]
+          ),
+          a(
             "aufloesung-und-upscaling",
             "Auflösung, Upscaling und Frame Generation",
             "Was DLSS, FSR und XeSS tun und was sie kosten.",
@@ -403,6 +437,35 @@ export const GUIDE: GuideSection[] = [
             F,
             ["Sockel mit Zukunft", "Netzteilreserve", "Freie Steckplätze"]
           ),
+          a(
+            "windows-lizenz",
+            "Windows-Lizenz",
+            "Welche Lizenz du brauchst, was Billig-Keys riskieren und wie der Umzug klappt.",
+            E,
+            ["Home oder Pro", "Lizenz mitnehmen", "Billige Keys"]
+          ),
+          a(
+            "lokale-ki",
+            "PC für lokale KI",
+            "Sprachmodelle auf dem eigenen Rechner: warum der Grafikspeicher alles entscheidet.",
+            F,
+            [
+              "Was ein Modell im Speicher braucht",
+              "Grafikspeicher zuerst",
+              "Was der Rest beiträgt",
+            ]
+          ),
+          a(
+            "streaming",
+            "PC zum Streamen",
+            "Spielen und senden auf einem Rechner: Encoder, Bitrate und was der PC dafür braucht.",
+            F,
+            [
+              "Wer kodiert das Bild",
+              "Bitrate und Upload",
+              "Was der PC zusätzlich braucht",
+            ]
+          ),
         ],
       },
       {
@@ -494,6 +557,31 @@ export const GUIDE: GuideSection[] = [
             E,
             ["Auflösung und Größe", "Paneltypen", "Bildrate und Sync"]
           ),
+          a(
+            "luefter-kaufen",
+            "Gehäuselüfter kaufen",
+            "Größe, Anschluss und Bauart: welche Lüfter wohin gehören.",
+            E,
+            [
+              "Druck oder Durchsatz",
+              "Anschluss und Steuerung",
+              "Wie viele und wohin",
+            ]
+          ),
+          a(
+            "tastatur-maus-headset",
+            "Tastatur, Maus und Headset",
+            "Worauf es bei Eingabegeräten ankommt und welche Zahlen nur Werbung sind.",
+            E,
+            ["Tastatur", "Maus", "Headset und Mikrofon"]
+          ),
+          a(
+            "wlan-und-netzwerk",
+            "WLAN und Netzwerk",
+            "Wi-Fi 7, 2,5-Gbit-LAN und wann das Kabel gewinnt.",
+            E,
+            ["Kabel oder Funk", "WLAN-Standards", "Schnelles LAN"]
+          ),
         ],
       },
       {
@@ -546,6 +634,13 @@ export const GUIDE: GuideSection[] = [
               "Prüfung vor Ort",
               "Betrug erkennen",
             ]
+          ),
+          a(
+            "gebrauchte-grafikkarte-pruefen",
+            "Gebrauchte Grafikkarte prüfen",
+            "Die Prüfliste für Abholung, Versand und die ersten Tage danach.",
+            E,
+            ["Vor dem Treffen", "Prüfung vor Ort", "Nach dem Kauf"]
           ),
           a(
             "garantie-und-widerruf",
@@ -894,6 +989,20 @@ export const GUIDE: GuideSection[] = [
             "Was heute noch drin ist und welche Risiken bleiben.",
             P,
             ["Lohnt es sich noch?", "RAM, GPU und CPU", "Risiken und Garantie"]
+          ),
+          a(
+            "speicher-timings",
+            "Speicher-Timings von Hand einstellen und prüfen",
+            "Was die Zahlen bedeuten, in welcher Reihenfolge du vorgehst und wie du Stabilität wirklich nachweist.",
+            V,
+            [
+              "Was Timings sind",
+              "Takt gegen Latenz",
+              "Bevor du anfängst",
+              "Schritt für Schritt",
+              "Stabilität nachweisen",
+              "Wann du aufhören solltest",
+            ]
           ),
           a(
             "reinigen-und-warten",
@@ -1270,10 +1379,12 @@ export const LEVEL_LABEL: Record<Level, string> = {
   einsteiger: "Einsteiger",
   fortgeschritten: "Fortgeschritten",
   profi: "Profi",
+  vertiefung: "Vertiefung",
 }
 
 export const LEVEL_STATUS = {
   einsteiger: "tag-green",
   fortgeschritten: "tag-yellow",
   profi: "tag-red",
+  vertiefung: "primary",
 } as const

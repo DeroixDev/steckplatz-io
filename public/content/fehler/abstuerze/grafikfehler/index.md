@@ -1,11 +1,14 @@
 ---
 title: "Grafikfehler und Artefakte"
 description: "Streifen, Punkte, Flackern oder Treiberabstürze."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /fehler/abstuerze/absturz-unter-last/
   - /fehler/reparatur/rma/
   - /bauen/optimieren/undervolting/
+sources:
+  - title: "Wagnardsoft: Anleitung zu Display Driver Uninstaller"
+    url: "https://www.wagnardsoft.com/content/ddu-guide-tutorial"
 ---
 
 <Figure scene="gpu" alt="Grafikkarte mit drei Lüftern" />

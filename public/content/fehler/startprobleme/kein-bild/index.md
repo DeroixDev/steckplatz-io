@@ -1,11 +1,14 @@
 ---
 title: "PC läuft, aber kein Bild"
 description: "Lüfter drehen, Monitor bleibt schwarz."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /fehler/diagnose/debug-leds-und-pieptoene/
   - /bauen/zusammenbau/ram-einbauen/
   - /fehler/startprobleme/bootschleife/
+sources:
+  - title: "ASUS: Fehlersuche mit den Q-LEDs des Mainboards"
+    url: "https://www.asus.com/us/support/FAQ/1042678"
 ---
 
 Lüfter und Lichter laufen, aber der Monitor meldet kein Signal. In den meisten Fällen ist nichts defekt. Geh die Punkte der Reihe nach durch, sie sind nach Wahrscheinlichkeit und Aufwand sortiert.

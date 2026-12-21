@@ -1,7 +1,7 @@
 ---
 title: "Arbeitsspeicher kaufen"
 description: "Kapazität, Takt und Timing nach Preis pro Nutzen."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/komponenten/arbeitsspeicher/
   - /grundlagen/kompatibilitaet/ram-kompatibilitaet/
@@ -13,7 +13,7 @@ sources:
 
 RAM ist Ende 2026 das Teil mit dem schlechtesten Gegenwert. Die Preise liegen im Schnitt beim Mehrfachen von Herbst 2025. Umso wichtiger ist es, genau das Richtige zu kaufen und nichts darüber hinaus.
 
-<Bars title="32 GB DDR5, zwei Riegel" unit=" €" rows={[["September 2025, günstigstes Kit", 84], ["Dezember 2026, günstigstes Kit", 519], ["Dezember 2026, mit Beleuchtung", 679]]} note="Auswertung von ComputerBase, 15. Dezember 2026. Elf beobachtete DDR5-Kits." />
+<Bars title="32 GB DDR5, zwei Riegel" unit=" €" rows={[["September 2025, günstigstes Kit", 84], ["Dezember 2026, günstigstes Kit", 519], ["Dezember 2026, mit Beleuchtung", 679]]} note="Auswertung von ComputerBase, 15. Dezember 2026. Neun beobachtete Kits mit 32 GB DDR5." />
 
 ## Wie viel Kapazität? {#wie-viel-kapazitaet}
 

@@ -1,11 +1,14 @@
 ---
 title: "PC geht nicht an"
 description: "Keine LED, kein Lüfter, kein Geräusch."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /fehler/startprobleme/kein-bild/
   - /bauen/zusammenbau/frontpanel-anschliessen/
   - /fehler/diagnose/minimalsystem/
+sources:
+  - title: "ASUS: Fehlersuche bei kein Strom, kein Start, kein Bild"
+    url: "https://www.asus.com/us/support/FAQ/1042632/"
 ---
 
 Kein Lüfter, kein Licht, kein Geräusch. Das klingt nach Totalschaden, ist aber oft der einfachste Fall: Irgendwo auf dem Weg von der Steckdose zum Board fehlt der Strom. Geh diesen Weg der Reihe nach ab.

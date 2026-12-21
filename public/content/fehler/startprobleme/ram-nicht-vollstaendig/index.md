@@ -1,11 +1,14 @@
 ---
 title: "RAM wird nicht vollständig erkannt"
 description: "Es fehlt die Hälfte oder der Takt stimmt nicht."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/zusammenbau/ram-einbauen/
   - /grundlagen/kompatibilitaet/ram-kompatibilitaet/
   - /fehler/diagnose/debug-leds-und-pieptoene/
+sources:
+  - title: "AMD: Größe des UMA-Framebuffers für integrierte Grafik einstellen"
+    url: "https://www.amd.com/en/resources/support-articles/faqs/PA-280.html"
 ---
 
 Windows zeigt 16 statt 32 GB, oder der RAM läuft mit 4.800 statt 6.000. Das sind zwei verschiedene Fälle, und der zweite ist meist gar kein Fehler.
