@@ -49,15 +49,15 @@ Ans Ende gehören `related` (drei Adressen, werden zu Karten) und, wo Fakten aus
 
 Sie liegen in `src/components/Article` und funktionieren in jedem Artikel ohne Import. Faustregel: mindestens vier je Artikel.
 
-| Baustein                                                                 | Wofür                                                                                                   |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| `<Model3d swap="case" air caption="…" />`                                | 3D-Modell, lädt erst auf Klick. `part` zeigt ein Teil, `swap` lässt tauschen, `air` zeigt den Luftstrom |
-| `<Diagram name="limit" />`                                               | interaktive Schaubilder, Namen stehen unten in `Diagram.tsx`                                            |
-| `<Calc kind="strom" />`                                                  | Rechner: strom, netzteil, fps-euro, tb-preis, ppi, kabel, latenz                                        |
-| `<Decide question="…" options={[…]} />`                                  | eine Frage, eine Antwort, ein Link                                                                      |
-| `<Checklist id="…" items={[…]} />`                                       | zum Abhaken, der Stand bleibt im Browser                                                                |
-| `<Flow steps={[…]} />`, `<Bars rows={[…]} />`, `<Compare sides={[…]} />` | Ablauf, Balken, Gegenüberstellung                                                                       |
-| `<PartsList rows={[…]} note="…" />`                                      | Teileliste mit Preisen. Ohne belegten Preis `null` eintragen                                            |
+| Baustein                                                                 | Wofür                                                                                                                                                                                |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `<Model3d swap="case" air caption="…" />`                                | 3D-Modell, lädt erst auf Klick. `part` zeigt ein Teil, `swap` lässt tauschen, `air` zeigt den Luftstrom                                                                              |
+| `<Diagram name="limit" />`                                               | interaktive Schaubilder, Namen stehen unten in `Diagram.tsx`                                                                                                                         |
+| `<Calc kind="strom" />`                                                  | Rechner: strom, netzteil, fps-euro, tb-preis, ppi, kabel, latenz                                                                                                                     |
+| `<Decide question="…" options={[…]} />`                                  | eine Frage, eine Antwort, ein Link                                                                                                                                                   |
+| `<Checklist id="…" items={[…]} />`                                       | zum Abhaken, der Stand bleibt im Browser                                                                                                                                             |
+| `<Flow steps={[…]} />`, `<Bars rows={[…]} />`, `<Compare sides={[…]} />` | Ablauf, Balken, Gegenüberstellung                                                                                                                                                    |
+| `<PartsList rows={[…]} prices={{…}} plan={{…}} note="…" />`              | Teileliste mit Preisen. Je Zeile Preis und Kürzel der Preisquelle, ohne belegten Preis `null`. `prices` nennt Quelle, Adresse und Datum, `plan` die Teile-Ids für „Im Planer öffnen“ |
 
 Seit Dezember 2026 gibt es zwölf weitere in `src/components/Article/more.tsx`. Sie sorgen dafür, dass nicht jeder Artikel gleich aufgebaut ist:
 
@@ -76,6 +76,10 @@ Seit Dezember 2026 gibt es zwölf weitere in `src/components/Article/more.tsx`. 
 | `<Tiers pick="Mitte" items={[["Mitte", "für wen", ["Punkt"]]]} />`                              | Klassen nebeneinander, ohne Preise                              |
 | `<Causes items={[["Ursache", "oft", "Erkennungszeichen", "Abhilfe"]]} />`                       | Ursachen nach Häufigkeit: `oft`, `manchmal`, `selten`           |
 
+Beispiel-Builds: Jede Zeile der Teileliste nennt ein Teil aus der Teiledatenbank. Ein Preis steht nur dort, wo eine Quelle genau dieses Teil mit Datum nennt, sonst `null`. Preise, die beim Bauen der Seite älter als sechs Wochen sind, markiert die Liste. Die Summe rechnet sie selbst. `plan` mit `cpu`, `board`, `ram`, `grafik` (Id oder `keine`), `kuehler`, `gehaeuse` und `netzteil` wird zum Link `/planer/?cpu=…`. Der Planer übernimmt die Teile über `src/lib/planer-link.ts` und nimmt die Parameter danach aus der Adresse. `pnpm pruefen` meldet einen Build, bei dem der Planer einen offenen Punkt oder einen Fehler findet.
+
+Lernpfad: Am Artikelende steht groß „Weiter:“ mit dem nächsten Artikel, nach der letzten Kategorie eines Bereichs der Einstieg in den nächsten (`src/components/DocsNav`). War das Textende im Bild, gilt der Artikel als gelesen. Der Stand liegt unter dem Schlüssel `gelesen` im lokalen Speicher (`src/hooks/useReadState.ts`), Bereichs- und Kategorieseiten zeigen „3 von 5 gelesen“ und Haken. Jede Quizfrage in `src/data/quizzes.ts` hat mit `href` den Artikel, den die Auswertung bei falscher Antwort verlinkt.
+
 Als Richtwert hat jeder Artikel 500 bis 900 Wörter und vier bis sieben Bausteine, die sich von denen der Nachbarartikel unterscheiden.
 
 ### Illustrationen und Banner
@@ -93,6 +97,8 @@ Jede Kategorie und jeder Artikel hat ein eigenes Banner. Alle Bilder entstehen a
 pnpm illustrationen           # alle
 pnpm illustrationen kaufen-   # nur Namen, die so beginnen
 ```
+
+Im dunklen Design dämpft `src/components/Illustration/index.tsx` jedes Bild mit einem Filter (Helligkeit 50 Prozent, etwas mehr Kontrast). Das ist die Übergangslösung aus dem Gutachten, eine zweite Palette in `engine.ts` gibt es noch nicht.
 
 Für einen neuen Artikel kommt in `banners.ts` ein Eintrag `<bereich>-<artikel>` dazu. Fehlt er, bricht das Skript mit dem Namen ab.
 
@@ -159,7 +165,7 @@ Echte Teile mit Herstellerwerten liegen als Tabellen in `daten/teile/<Datenstand
 
 `pnpm teile` liest den neuesten Stand und schreibt `src/data/teile/generiert/*.json`. Ohne Quelle bricht das Skript ab, doppelte Ids und unbekannte Chips meldet es. Die JSON-Dateien werden eingecheckt. Planer, 3D-Sandkasten und `/teile/` lesen nur von dort.
 
-Neuer Stand: Ordner kopieren, ändern, `pnpm teile`. Werte stammen nur von Herstellerseiten oder deren Datenblättern.
+Neuer Stand: Ordner kopieren, ändern, `pnpm teile`. Werte stammen nur von Herstellerseiten oder deren Datenblättern. Danach `npx prettier --write src/data/teile/generiert/*.json`, sonst ändert sich jede Datei im Diff komplett.
 
 ## Eigener Server (Oracle Cloud)
 
@@ -214,6 +220,26 @@ Was die Seite dafür mitbringt:
 Nach dem Start: die Domain in der [Google Search Console](https://search.google.com/search-console) und den [Bing Webmaster Tools](https://www.bing.com/webmasters) bestätigen und dort `https://deine-domain.de/sitemap.xml` einreichen. Bing speist auch Copilot und andere KI-Suchen. Mit einem selbst gewählten `INDEXNOW_KEY` meldet `hochladen.sh` neue Seiten zusätzlich sofort per IndexNow.
 
 Eine Garantie, in KI-Antworten genannt zu werden, gibt es nicht. Die Seite ist technisch so offen und lesbar wie möglich, der Rest hängt an Inhalten, Links von anderen Seiten und Zeit.
+
+## Prüfungen
+
+`.github/workflows/check.yml` läuft bei jedem Pull Request: Typen, Lint, Build, dann `pnpm pruefen` und `pnpm a11y`.
+
+| Befehl         | Was es prüft                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm pruefen` | Bricht ab bei Platzhaltern wie TODO oder XXX in Artikeln, unfertigen Rechtstexten auf der eigenen Domain, Links und `related` ohne Ziel oder Anker in `out/`, `updated` in der Zukunft, falschen Summen und Preisen ohne Quelle in Teilelisten, Beispiel-Builds mit offenem Punkt im Planer. Meldet als Hinweis: Quellen von der Sperrliste in `scripts/pruefen.ts`, Wörter über 18 Zeichen ohne Trennstelle in Titeln, Prozent neben Preis ohne Zeitraum. Mit `PRUEFEN_STRENG=1` werden auch die Hinweise zu Fehlern |
+| `pnpm a11y`    | axe-core mit WCAG 2 A und AA auf 15 Seiten, bei 390 und 1280 px, hell und dunkel. Einzelne Seiten: `pnpm a11y /planer/`                                                                                                                                                                                                                                                                                                                                                                                               |
+| `pnpm gewicht` | Skripte beim ersten Laden, roh und mit gzip, mit den Grenzen aus dem Gutachten (Start 330 KB, Fehlerfinder 220 KB, Artikel 300 KB). Einzelne Seiten: `pnpm gewicht /kaufen/`                                                                                                                                                                                                                                                                                                                                          |
+
+Alle drei brauchen vorher `pnpm build`. `pnpm a11y` und `pnpm gewicht` liefern `out/` selbst auf Port 3301 aus (oder nutzen einen Server, der dort schon läuft) und brauchen Playwright mit Chromium, `pnpm a11y` dazu axe-core. Beide stehen absichtlich nicht in `package.json`. Lokal einmalig:
+
+```bash
+npm install --prefix ~/.pruefwerkzeug playwright@1 axe-core@4
+~/.pruefwerkzeug/node_modules/.bin/playwright install chromium
+NODE_PATH=~/.pruefwerkzeug/node_modules pnpm a11y
+```
+
+Seitengewicht: Bausteine mit viel Code (Schaubilder, Rechner, 3D, Quiz, Preisdiagramm) lädt ein Artikel erst, wenn er sie nutzt (`src/components/MdComponents/lazy.tsx`, `src/components/Guide/lazy.tsx`). recharts kommt nur mit dem Diagramm selbst, das Handymenü erst beim ersten Antippen. Client-Komponenten holen ihre Texte aus `src/i18n/t.ts` statt aus next-intl, das spart die Formatierungsbibliothek auf jeder Seite. Auf dem Server bleibt next-intl.
 
 ## Vor der Veröffentlichung
 

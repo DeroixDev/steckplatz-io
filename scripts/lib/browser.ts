@@ -29,7 +29,9 @@ export type Browser = {
 }
 
 export const starteBrowser = async (): Promise<Browser> => {
-  let playwright: { chromium: { launch: () => Promise<Browser> } }
+  let playwright: {
+    chromium: { launch: (optionen: { args: string[] }) => Promise<Browser> }
+  }
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     playwright = require("playwright")
@@ -38,5 +40,12 @@ export const starteBrowser = async (): Promise<Browser> => {
       "Playwright fehlt. Einmalig: npm i -g playwright && npx playwright install chromium, dann mit NODE_PATH=$(npm root -g) starten."
     )
   }
-  return playwright.chromium.launch()
+  // WebGL per Software, sonst bleiben die 3D-Seiten ohne Grafikkarte leer
+  return playwright.chromium.launch({
+    args: [
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--ignore-gpu-blocklist",
+    ],
+  })
 }

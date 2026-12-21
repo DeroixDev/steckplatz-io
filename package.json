@@ -14,7 +14,9 @@
     "illustrationen": "tsx scripts/illustrationen.ts",
     "news": "tsx scripts/news/index.ts",
     "teile": "tsx scripts/teile.ts",
-    "pruefen": "tsx scripts/pruefen.ts"
+    "pruefen": "tsx scripts/pruefen.ts",
+    "a11y": "tsx scripts/a11y.ts",
+    "gewicht": "tsx scripts/gewicht.ts"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.12",
