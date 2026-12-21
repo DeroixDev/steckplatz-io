@@ -11,9 +11,21 @@ sources:
     url: "https://www.gamersnexus.net/guides/3391-airflow-vs-silent-cases-noise-normalized-thermals-silent-base-601"
 ---
 
-## Maße abgleichen {#masse-abgleichen}
+Nimm ein Gehäuse mit Gitterfront, in das deine Teile mit etwas Luft passen und in dem vorn mindestens zwei Lüfter mitgeliefert werden. Damit ist fast jeder Spiele-PC richtig versorgt. Alles andere ist Geschmack, und dafür darfst du gern bezahlen, solange die Front Luft durchlässt.
 
-Zuerst die Zahlen, dann die Optik. Leg dir diese Werte deiner Teile bereit:
+## Warum die Front alles entscheidet {#frontgitter-und-luefter}
+
+Gamers Nexus hat 2018 ein Gehäuse mit Gitterfront gegen ein gedämmtes Silent-Gehäuse antreten lassen, und zwar bei gleicher Lautstärke. Bei knapp 33 dB(A) lag der Prozessor im Gittergehäuse 61 Grad über Raumtemperatur, im gedämmten 73 Grad. Ohne die geschlossene Frontklappe kam das Silent-Gehäuse fast an das offene heran.
+
+Das klingt paradox, ist aber logisch: Eine geschlossene Front bremst die Luft. Die Lüfter müssen schneller drehen, um dieselbe Menge zu bewegen, und genau das macht den PC laut. Die Dämmung schluckt danach nur einen Teil dieses Mehrlärms. Bei einem sparsamen Büro-PC geht die Rechnung auf, bei einem Spiele-PC selten.
+
+Schalt hier die Lüfter ein und wechsle zwischen Mesh, Silent und Panorama:
+
+<Model3d swap="case" air caption="Gleiche Teile, anderes Gehäuse. Achte auf die Luftmenge und darauf, wo sie hereinkommt." />
+
+Panorama-Gehäuse mit Glas über Eck holen die Luft von unten und von der Seite. Sie sehen gut aus und kühlen ordentlich, brauchen aber viele Lüfter, die oft extra kosten. Rechne die Lüfter deshalb immer mit. Ein Gehäuse für 70 Euro mit drei guten Lüftern ist billiger als eines für 60 Euro mit einem einzigen, und im ungünstigsten Fall liegt gar keiner bei. Welche Lüfter du nachkaufst, steht unter [Gehäuselüfter kaufen](/kaufen/kaufberatung/luefter-kaufen/).
+
+## Maße abgleichen {#masse-abgleichen}
 
 | Dein Teil | Muss kleiner sein als |
 | --- | --- |
@@ -22,28 +34,9 @@ Zuerst die Zahlen, dann die Optik. Leg dir diese Werte deiner Teile bereit:
 | Höhe des CPU-Kühlers | Maximale Kühlerhöhe |
 | Länge des Netzteils, plus etwa 5 cm für Kabel | Platz in der Netzteilkammer |
 
-Der [PC-Planer](/planer/) nimmt dir den Vergleich für Karte und Kühler ab. Mehr zu den Maßen steht unter [Formfaktoren und Einbaumaße](/grundlagen/kompatibilitaet/formfaktoren-und-masse/).
+Der [PC-Planer](/planer/) vergleicht Karte und Kühler mit den Herstellermaßen, die Werte der gängigen Gehäuse stehen in der [Teileübersicht](/teile/). Mehr dazu unter [Formfaktoren und Einbaumaße](/grundlagen/kompatibilitaet/formfaktoren-und-masse/).
 
-## Frontgitter und Lüfter {#frontgitter-und-luefter}
-
-Nichts beeinflusst die Temperaturen so stark wie die Front. Schalt die Lüfter ein und wechsle zwischen Mesh, Silent und Panorama:
-
-<Model3d swap="case" air caption="Gleiche Teile, anderes Gehäuse. Achte auf die Luftmenge und darauf, wo sie hereinkommt." />
-
-- **Mesh:** offenes Gitter vorn, kühl und unkompliziert. Die sichere Wahl.
-- **Panorama:** Glas über Eck, Luft von unten und der Seite. Sieht gut aus und kühlt Grafikkarten ordentlich, braucht aber viele Lüfter, die extra kosten.
-- **Silent:** gedämmt und geschlossen. Schluckt Geräusche, lässt die Lüfter aber schneller drehen. Lohnt sich nur bei sparsamen PCs.
-
-Rechne die Lüfter mit. Ein Gehäuse für 70 Euro mit drei guten Lüftern ist billiger als eines für 60 Euro mit einem einzigen.
-
-<Matrix title="Bauarten im Vergleich" corner="Bauart" cols={["Kühlung", "Leise unter Last", "Einfacher Bau", "Wenig Staub"]} rows={[
-["Tower mit Gitterfront", "ja", "ja", "ja", "teils"],
-["Panorama mit zwei Glasseiten", "teils", "teils", "ja", "teils"],
-["Gedämmter Tower", "teils", "teils", "ja", "ja"],
-["Kompaktgehäuse", "teils", "nein", "nein", "teils"]
-]} note="Tendenzen. Einzelne Modelle weichen in beide Richtungen ab, deshalb zählt am Ende ein Test." />
-
-## Details, die beim Bauen helfen {#details-die-beim-bauen-helfen}
+## Was dir beim Bauen hilft {#details-die-beim-bauen-helfen}
 
 <Checklist id="gehaeuse-kauf" title="Darüber freust du dich beim Einbau" items={[
 "Staubfilter vorn und unten, ohne Werkzeug herausnehmbar",
@@ -51,26 +44,9 @@ Rechne die Lüfter mit. Ein Gehäuse für 70 Euro mit drei guten Lüftern ist bi
 "Durchführungen mit Gummilippen neben dem Board",
 "Ausschnitt hinter dem CPU-Sockel für die Kühlerhalterung",
 "Seitenteile mit Scharnier oder Rändelschrauben",
-"Wiederverwendbare Slotblenden zum Schrauben, nicht zum Herausbrechen",
-"USB-C vorn, passend zum Anschluss auf dem Board",
-"Frontpanel-Stecker als ein Block statt einzeln"
+"USB-C vorn, passend zum Anschluss auf dem Board"
 ]} />
 
-Videos vom Einbau verraten mehr als Produktfotos. Achte darauf, ob die Person flucht, wenn sie die Kabel verlegt.
+Videos vom Einbau verraten mehr als Produktfotos. Achte darauf, ob die Person flucht, wenn sie die Kabel verlegt. Glas statt Blech am Seitenteil ändert an den Temperaturen fast nichts, solange die Front offen ist. Es zeigt nur jeden Kabelsalat.
 
-<Example title="Der Karton ohne Lüfter">
-
-Ein günstiges Gehäuse sieht auf den Fotos gut aus und hat eine Gitterfront. Nach dem Zusammenbau werden CPU und Grafikkarte sehr heiß. Im Gehäuse sitzt ein einziger Lüfter hinten.
-
-Die Front war für drei Lüfter vorbereitet, geliefert wurde keiner. Mit zwei nachgekauften Lüftern lagen die Temperaturen im normalen Bereich. Lies den Lieferumfang und rechne fehlende Lüfter auf den Preis.
-
-</Example>
-
-## Häufige Fragen {#haeufige-fragen}
-
-<Faq items={[
-["Glas oder geschlossenes Seitenteil?", "Glas ändert an den Temperaturen fast nichts, solange die Front offen ist. Es ist schwerer und zeigt jeden Kabelsalat. Entscheide nach Geschmack."],
-["Wie viele Lüfter sollten dabei sein?", "Zwei vorn und einer hinten sind eine gute Grundausstattung. Alles darüber bringt wenig."],
-["Sind die mitgelieferten Lüfter gut genug?", "Bei Markengehäusen meist ja. Bei sehr günstigen Modellen sind sie oft laut und nur über drei Pins angeschlossen."],
-["Kann ich mein altes Gehäuse behalten?", "Wenn Board, Karte und Kühler hineinpassen und die Front Luft durchlässt, spricht nichts dagegen. Neue Staubfilter und Lüfter wirken oft Wunder."]
-]} />
+Ein altes Gehäuse kannst du behalten, wenn Board, Karte und Kühler hineinpassen und die Front Luft durchlässt. Neue Staubfilter und Lüfter wirken dort oft mehr als ein Neukauf.

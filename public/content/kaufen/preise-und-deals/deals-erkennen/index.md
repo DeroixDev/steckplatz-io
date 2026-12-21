@@ -15,20 +15,22 @@ Ein Rabatt ist die Differenz zwischen zwei Zahlen. Eine davon hat sich jemand au
 
 ## Streichpreis gegenprüfen {#streichpreis-gegenpruefen}
 
-<Bars title="RAM-Kit, beworben mit 40 Prozent Rabatt" unit=" €" focus="Echter Vergleichswert" note="Rechenbeispiel. Gespart sind hier 6 Euro, nicht 220." rows={[["Unverbindliche Preisempfehlung", 549], ["Aktionspreis", 329], ["Echter Vergleichswert", 335, "Günstigster Preis der letzten vier Wochen bei anderen Händlern"]]} />
+<Bars title="RAM-Kit mit 40 Prozent Rabatt, verglichen mit den letzten vier Wochen" unit=" €" focus="Echter Vergleichswert" note="Rechenbeispiel. Gespart sind hier 6 Euro, nicht 220." rows={[["Unverbindliche Preisempfehlung", 549], ["Aktionspreis", 329], ["Echter Vergleichswert", 335, "Günstigster Preis der letzten vier Wochen bei anderen Händlern"]]} />
 
-Die unverbindliche Preisempfehlung stammt oft vom Verkaufsstart. Händler in der EU müssen bei einer Preissenkung den niedrigsten Preis der letzten 30 Tage angeben. Er steht meist klein darunter und ist der einzig brauchbare Vergleich auf der Seite.
+Wer mit einem Preisnachlass wirbt, muss den niedrigsten Preis der letzten 30 Tage vor der Aktion angeben. Nach einem Urteil des Europäischen Gerichtshofs muss sich ein beworbener Rabatt sogar auf genau diesen Preis beziehen, schreibt die Verbraucherzentrale Hamburg. Er steht meist klein unter dem Angebot und ist der brauchbarste Vergleich auf der Seite.
+
+Anders ist es beim Vergleich mit der unverbindlichen Preisempfehlung. Ob und wie die Regel dort gilt, ist laut Verbraucherzentrale noch nicht abschließend geklärt. Die UVP stammt außerdem oft vom Verkaufsstart und hat mit dem heutigen Marktpreis wenig zu tun. Ein großes Prozentzeichen neben „statt UVP“ sagt dir deshalb fast nichts.
 
 <Flow title="Prüfung in einer Minute" steps={[
 ["Genaue Modellnummer kopieren", "Nicht den Namen. Ein Buchstabe kann ein anderes Produkt sein."],
 ["In den Preisvergleich einfügen", "Niedrigsten lagernden Preis ansehen."],
 ["Verlauf auf sechs Monate stellen", "War es schon einmal so günstig?"],
-["Entscheiden", "Mindestens 10 Prozent unter dem üblichen Preis ist ein guter Deal. Darunter ist es ein normaler Tag."]
+["Entscheiden", "Meine Grenze: mindestens 10 Prozent unter dem üblichen Preis der letzten Monate. Darunter ist es ein normaler Tag."]
 ]} />
 
-<Example title="Minus 35 Prozent, plus 20 Euro">
+<Example title="Minus 35 Prozent und doch teurer als vor drei Monaten">
 
-Ein Netzteil wird in einer Aktionswoche mit 35 Prozent Rabatt beworben. Der Preisverlauf zeigt: Zwei Wochen vorher wurde der Preis angehoben, der Aktionspreis liegt zwanzig Euro über dem Stand vom Sommer.
+Ein Netzteil wird in einer Aktionswoche mit 35 Prozent Rabatt gegenüber der UVP beworben. Der Preisverlauf zeigt: Der Aktionspreis liegt zwanzig Euro über dem Stand vom Sommer.
 
 Der Rabatt war rechnerisch korrekt und trotzdem kein Angebot. Vergleich nie mit dem durchgestrichenen Preis, sondern mit dem tiefsten Preis der letzten drei Monate.
 
@@ -59,24 +61,18 @@ Bundles aus CPU, Board und RAM sehen praktisch aus. Such dir jedes Teil einzeln 
 "Der Countdown auf der Seite ist mir egal"
 ]} />
 
-Countdown, "nur noch 3 Stück" und "17 Leute sehen sich das gerade an" haben eine einzige Aufgabe: Du sollst nicht vergleichen. Ein guter Preis hält die eine Minute aus. Und wenn es doch ein Fehlkauf war, hilft dir das [Widerrufsrecht](/kaufen/preise-und-deals/garantie-und-widerruf/#widerruf-bei-onlinekauf). Ob du gerade überhaupt kaufen solltest, klärt [Der richtige Kaufzeitpunkt](/kaufen/preise-und-deals/richtiger-kaufzeitpunkt/).
+Countdown, „nur noch 3 Stück“ und „17 Leute sehen sich das gerade an“ haben eine einzige Aufgabe: Du sollst nicht vergleichen. Ein guter Preis hält die eine Minute aus. Und wenn es doch ein Fehlkauf war, hilft dir das [Widerrufsrecht](/kaufen/preise-und-deals/garantie-und-widerruf/#widerruf-bei-onlinekauf). Ob du gerade überhaupt kaufen solltest, klärt [Der richtige Kaufzeitpunkt](/kaufen/preise-und-deals/richtiger-kaufzeitpunkt/).
 
-<Quiz id="kaufen" />
 
 ## Weitere Angebotsformen {#weitere-angebotsformen}
 
 <Tabs tabs={[
-["Rückläufer", ["Auch B-Ware oder Outlet genannt: geöffnete oder zurückgegebene Ware", "Oft 10 bis 20 Prozent günstiger", "Gewährleistung gilt beim Händler wie bei Neuware, sofern nichts anderes vereinbart wurde", "Herstellergarantie vorher klären, manche schließen Rückläufer aus"]],
+["Rückläufer", ["Auch B-Ware oder Outlet genannt: geöffnete oder zurückgegebene Ware", "Gewährleistung gilt beim Händler wie bei Neuware, sofern nichts anderes vereinbart wurde", "Herstellergarantie vorher klären, manche schließen Rückläufer aus"]],
 ["Cashback", ["Du zahlst den vollen Preis und bekommst später Geld vom Hersteller zurück", "Erfordert Registrierung, Rechnung und oft ein Foto der Seriennummer", "Fristen sind kurz, wer sie verpasst, bekommt nichts", "Rechne nur damit, wenn du den Papierkram wirklich erledigst"]],
 ["Spielebeigabe", ["Ein Gutscheincode für ein Spiel liegt bei", "Nur dann ein Vorteil, wenn du das Spiel ohnehin gekauft hättest", "Codes sind an Fristen und oft an die Hardware gebunden"]],
 ["Gutscheincode", ["Gilt oft nur ab einem Mindestbestellwert oder für bestimmte Marken", "Preisvergleiche zeigen ihn nicht immer an", "Vor dem Bestellen kurz nach aktuellen Codes des Händlers suchen"]]
 ]} />
 
-<Rule text="Ein gutes Angebot erkennst du daran, dass du das Teil auch ohne Rabattschild gekauft hättest." />
+Zum Schluss eine kleine Probe, ob du Lockangebote inzwischen erkennst:
 
-<Myths items={[
-["Ein hoher Rabatt bedeutet einen guten Preis", "falsch", "Er sagt nur etwas über den Ausgangswert. Entscheidend ist, was das Teil in den letzten Monaten tatsächlich gekostet hat."],
-["Wenn der Countdown läuft, muss ich schnell sein", "falsch", "Künstliche Verknappung ist ein Verkaufstrick. Echte Bestpreise kommen bei Hardware meist wieder."],
-["Auslaufmodelle sind immer Ladenhüter", "falsch", "Bei Gehäusen, Netzteilen, Kühlern und Monitoren ändert sich über Generationen wenig. Hier sind Vorgänger oft die klügste Wahl."],
-["Im Bundle spart man immer", "teils", "Manchmal steckt ein Teil darin, das du allein nie gekauft hättest. Rechne die Einzelpreise nach."]
-]} />
+<Quiz id="kaufen" />

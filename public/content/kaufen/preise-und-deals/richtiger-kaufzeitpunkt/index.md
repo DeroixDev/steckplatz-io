@@ -1,7 +1,7 @@
 ---
 title: "Der richtige Kaufzeitpunkt"
 description: "Wann Warten Geld spart und wann es nur Nerven kostet."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/preise-und-deals/preisvergleich-nutzen/
   - /kaufen/preise-und-deals/deals-erkennen/
@@ -15,7 +15,7 @@ sources:
     url: "https://www.heise.de/news/Durststrecke-Neue-Desktop-Prozessoren-kommen-erst-2027-11316246.html"
 ---
 
-Die ehrliche Antwort zuerst: Der richtige Zeitpunkt ist der, an dem du den PC brauchst. Wer wartet, spart manchmal Geld und verliert immer Zeit. Trotzdem gibt es Momente, in denen sich ein paar Wochen Geduld lohnen, und andere, in denen sie nur kosten.
+Der richtige Zeitpunkt ist der, an dem du den PC brauchst. Wer wartet, spart manchmal Geld und verliert immer Zeit, in der der Rechner nicht läuft. Es gibt Momente, in denen ein paar Wochen Geduld etwas bringen. Ende 2026 sind sie seltener als sonst.
 
 <Decide question="Wie dringend ist es?" options={[
 ["Mein PC ist kaputt", "Jetzt kaufen", "Warten kostet dich Nutzung. Spar lieber bei der Ausstattung oder nimm einzelne Teile gebraucht.", "/kaufen/preise-und-deals/gebraucht-kaufen/", "Gebraucht kaufen"],
@@ -23,27 +23,22 @@ Die ehrliche Antwort zuerst: Der richtige Zeitpunkt ist der, an dem du den PC br
 ["Ich will einfach etwas Neues", "Preisalarm stellen", "Du hast Zeit, also nutze sie. Leg Wunschpreise fest und lass den Preisvergleich für dich arbeiten.", "/kaufen/preise-und-deals/preisvergleich-nutzen/", "Preisvergleiche nutzen"]
 ]} />
 
-## Typische Preiszyklen {#typische-preiszyklen}
+## Warum das alte Muster gerade nicht gilt {#typische-preiszyklen}
 
-Normalerweise fallen Hardwarepreise nach dem Start langsam ab. Seit Ende 2025 gilt das nicht mehr. Speicherchips sind knapp, und das zieht RAM, SSDs und Grafikkarten gemeinsam nach oben:
+Normalerweise fallen Hardwarepreise nach dem Start einer Generation langsam ab, und wer ein paar Monate wartet, zahlt weniger. Seit Ende 2025 läuft es andersherum. Speicherchips sind knapp, und das zieht Arbeitsspeicher, SSDs und Grafikkarten gemeinsam nach oben. Das günstigste Kit mit 32 GB DDR5 kostete laut ComputerBase im September 2025 84 Euro und am 15. Dezember 2026 519 Euro. Bei den Grafikkarten zeigt die Kurve dasselbe Bild:
 
 <GpuPriceChart />
 
+Wer im Frühjahr 2026 auf fallende Preise gewartet hat, zahlt heute deutlich mehr. Das ist die wichtigste Lehre aus diesem Jahr: Warten ist eine Wette, und sie geht nur auf, wenn der Markt normal läuft. Marktforscher erwarten bei Speicher derzeit frühestens Ende 2027 Entspannung. Auf so lange Sicht lagen Prognosen allerdings oft daneben, in beide Richtungen. Die aktuellen Zahlen und Prognosen sammelt die Seite [Preisentwicklung](/preise/).
+
+In einem normalen Jahr sieht der Kalender so aus:
+
 | Zeitraum | Was üblich ist | Lohnt Warten? |
 | --- | --- | --- |
-| November, Black Friday | Einzelne gute Preise, viel Lärm | Wenn du ohnehin im Herbst kaufst |
+| November, Aktionswochen | Einzelne gute Preise, viel Lärm | Wenn du ohnehin im Herbst kaufst |
 | Dezember vor Weihnachten | Preise steigen leicht, Lieferzeiten auch | Nein |
-| Januar, Februar | Ruhig, dafür Vorstellungen auf der CES | Manchmal |
+| Januar, Februar | Ruhig, dafür Neuvorstellungen auf der CES | Manchmal |
 | Sommer | Wenig Nachfrage | In normalen Jahren ja |
-
-<Timeline title="Das Hardwarejahr im Überblick" note="Übliches Muster der letzten Jahre. Engpässe können es jederzeit überlagern." items={[
-["Januar", "Messe und Ankündigungen", "Zur CES in Las Vegas zeigen die Hersteller, was im ersten Halbjahr kommt. Kaufen kann man davon meist noch nichts."],
-["Frühjahr", "Neue Modelle kommen an", "Angekündigte Teile erreichen den Handel, oft zunächst knapp und über der Preisempfehlung."],
-["Frühsommer", "Zweite Messe", "Zur Computex folgen Boards, Gehäuse und Kühler. Im Sommer ist die Nachfrage niedrig, die Preise sind oft ruhig."],
-["Herbst", "Große Neuvorstellungen", "Neue Prozessoren und Grafikkarten starten gern vor dem Weihnachtsgeschäft. Vorgänger werden abverkauft."],
-["Ende November", "Aktionswochen", "Viele echte Angebote, aber auch viele aufgeblasene Streichpreise. Ein Preisalarm trennt beides."],
-["Dezember", "Lager leeren sich", "Beliebte Modelle werden knapp, Lieferzeiten länger."]
-]} />
 
 ## Vor und nach Neuvorstellungen {#vor-und-nach-neuvorstellungen}
 
@@ -54,30 +49,24 @@ Normalerweise fallen Hardwarepreise nach dem Start langsam ab. Seit Ende 2025 gi
 ["Nach einem halben Jahr", "Die alte Generation ist ausverkauft und das, was übrig ist, wieder teuer."]
 ]} />
 
+Die Falle liegt im ersten Schritt. Wer auf den Nachfolger wartet, findet ihn zum Start oft kaum lieferbar und über der Preisempfehlung, während der Vorgänger schon ausverkauft ist. Warten lohnt sich, wenn der Termin nah und sicher ist und du so lange gut mit dem alten Rechner auskommst.
+
 Für 2027 werden neue Desktop-Prozessoren von AMD und Intel erwartet. Genaue Termine gibt es nicht. Auf ein Gerücht zu warten ist keine Strategie.
-
-<Example title="Drei Monate gewartet, mehr bezahlt">
-
-Jemand verschiebt den Kauf einer Grafikkarte, weil der Nachfolger angekündigt ist. Der Nachfolger kommt, ist in den ersten Wochen kaum lieferbar und kostet deutlich mehr als die Preisempfehlung. Das alte Modell ist inzwischen ausverkauft.
-
-Warten lohnt sich, wenn der Termin nah und sicher ist und du so lange gut mit dem alten Rechner auskommst. Als Strategie ohne Enddatum kostet es vor allem Zeit, in der du nicht spielst.
-
-</Example>
 
 ## Kaufen trotz hoher Preise {#kaufen-trotz-hoher-preise}
 
-- **Plattform wählen, die weiterlebt.** Auf <GlossaryTooltip termKey="am5">AM5</GlossaryTooltip> kannst du klein anfangen und später nur die CPU tauschen.
-- **RAM-Menge passend, nicht größer.** 2 x 16 GB statt 2 x 32 GB spart gerade mehrere hundert Euro.
-- **Grafikkarte zuletzt.** Hat deine CPU eine Grafikeinheit oder besitzt du eine alte Karte, kannst du überbrücken.
-- **Komplett-PC gegenrechnen.** Hersteller haben Speicher teils günstiger eingekauft.
+Musst du jetzt kaufen, gibt es vier Stellschrauben, die viel ausmachen:
 
-Aktuelle Meldungen und Prognosen sammelt die Seite [Preisentwicklung](/preise/). Marktforscher erwarten bei Speicher derzeit frühestens Ende 2027 Entspannung. Auf so lange Sicht lagen Prognosen allerdings oft daneben. Wie du ein Angebot prüfst, steht unter [Echte Deals und falsche Rabatte](/kaufen/preise-und-deals/deals-erkennen/).
+- **Speichermenge passend, nicht größer.** 2 × 16 GB statt 2 × 32 GB spart gerade mehrere hundert Euro.
+- **Plattform bewusst wählen.** Auf <GlossaryTooltip termKey="am5">AM5</GlossaryTooltip> kannst du klein anfangen und später nur die CPU tauschen. Für Full HD mit knappem Budget ist DDR4 die günstigere Wahl, siehe [Budget sinnvoll aufteilen](/kaufen/planung/budget-aufteilen/#ddr4-oder-ddr5).
+- **Grafikkarte zuletzt.** Hat deine CPU eine Grafikeinheit oder besitzt du eine alte Karte, kannst du überbrücken und die Karte kaufen, wenn ein Preis im Verlauf auffällig niedrig ist.
+- **Komplett-PC gegenrechnen.** Hersteller haben Speicher teils günstiger eingekauft. Rechne die Einzelteile gegen.
 
 <Myths items={[
-["Hardware wird mit der Zeit immer billiger", "teils", "Über Jahre ja. Über Monate können Engpässe bei Speicherchips die Preise deutlich steigen lassen, so wie seit Ende 2025."],
 ["In der Aktionswoche im November ist alles am günstigsten", "falsch", "Manche Teile sind es, andere waren im Sommer billiger. Der Preisverlauf zeigt es in zehn Sekunden."],
-["Kurz vor einer neuen Generation kauft man nie", "teils", "Ein stark reduzierter Vorgänger ist oft das beste Angebot des Jahres. Entscheidend ist der Preis, nicht das Alter."],
-["Wer wartet, bekommt immer mehr fürs Geld", "teils", "Stimmt, gilt aber endlos. Irgendwann musst du kaufen, um etwas davon zu haben."]
+["Kurz vor einer neuen Generation kauft man nie", "teils", "Ein stark reduzierter Vorgänger ist oft das beste Angebot des Jahres. Entscheidend ist der Preis, nicht das Alter."]
 ]} />
+
+Wie du ein einzelnes Angebot prüfst, steht unter [Echte Deals und falsche Rabatte](/kaufen/preise-und-deals/deals-erkennen/).
 
 <Rule text="Kauf, wenn du den PC brauchst und der Preis im Verlauf nicht auffällig hoch ist. Beides zusammen ist der richtige Zeitpunkt." />
