@@ -70,6 +70,8 @@ export type QuizStatus = "neutral" | "success" | "error"
 export type QuizAnswer = { id: string; label: string; explanation: string }
 export type Question = {
   id: string
+  /** Artikel, der die Antwort erklärt */
+  href: string
   prompt: string
   answers: QuizAnswer[]
   correctAnswerId: string

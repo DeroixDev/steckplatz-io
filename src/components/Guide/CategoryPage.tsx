@@ -1,4 +1,5 @@
 import PageHero from "@/components/Hero/PageHero"
+import { ReadCount } from "@/components/Lesestand"
 import MainArticle from "@/components/MainArticle"
 import {
   Card,
@@ -43,22 +44,28 @@ const CategoryPage = ({ section, category }: CategoryPageProps) => {
       />
       <main className="px-page py-page">
         <MainArticle as="article" className="flex flex-col gap-space-4x">
-          <ol className="m-0 max-w-4xl list-none overflow-hidden rounded-base border bg-background">
-            {category.articles.map((article) => {
-              const href = `${base}${article.slug}/`
-              return (
-                <ArticleRow
-                  key={href}
-                  article={{
-                    ...article,
-                    href,
-                    scene: articleScene(section.key, article.slug),
-                  }}
-                  isFinished={finished.has(href)}
-                />
-              )
-            })}
-          </ol>
+          <div className="flex max-w-4xl flex-col gap-3">
+            <ReadCount
+              hrefs={category.articles.map(({ slug }) => `${base}${slug}/`)}
+              className="text-base"
+            />
+            <ol className="m-0 max-w-4xl list-none overflow-hidden rounded-base border bg-background">
+              {category.articles.map((article) => {
+                const href = `${base}${article.slug}/`
+                return (
+                  <ArticleRow
+                    key={href}
+                    article={{
+                      ...article,
+                      href,
+                      scene: articleScene(section.key, article.slug),
+                    }}
+                    isFinished={finished.has(href)}
+                  />
+                )
+              })}
+            </ol>
+          </div>
 
           <section className="space-y-6">
             <h2>Mehr aus: {section.title}</h2>
