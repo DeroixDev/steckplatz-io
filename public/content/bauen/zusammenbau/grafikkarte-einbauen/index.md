@@ -13,7 +13,7 @@ sources:
     url: "https://www.corsair.com/explorer/diy-builder/power-supply-units/is-bending-a-12v-2x6-cable-bad/"
 ---
 
-Der Stecker sitzt, die Karte läuft, wochenlang. Dann riecht es nach heißem Plastik, und an der Buchse der Grafikkarte sind zwei Kontakte angeschmolzen. Der Stecker war nie ganz drin, es fehlte ein Millimeter. Die Karte einzusetzen ist leicht. Der Teil dieses Schritts, der Aufmerksamkeit verdient, ist das Stromkabel.
+Durch den kleinen 12V-2x6-Stecker einer starken Grafikkarte dürfen bis zu 600 Watt fließen, verteilt auf sechs kleine Kontaktpaare. Sitzt der Stecker einen Millimeter zu locker, wird aus einem Kontakt eine Heizung. Die Karte einzusetzen ist leicht. Der Teil dieses Schritts, der Aufmerksamkeit verdient, ist das Stromkabel.
 
 Schalt vorher das Netzteil aus und zieh das Netzkabel.
 
@@ -37,7 +37,7 @@ Für später: Beim Ausbauen drückst du zuerst die Raste am Slotende herunter un
 
 <BuildStep id="grafikkarte-strom" />
 
-Beim <GlossaryTooltip termKey="12v-2x6">12V-2x6</GlossaryTooltip> laufen bei starken Karten mehrere Hundert Watt über sechs kleine Kontaktpaare, bis zu 600 Watt sind erlaubt. Jeder Kontakt trägt also einen beachtlichen Strom. Haben einige davon schlechten Kontakt, müssen die übrigen ihren Anteil mittragen und werden heiß. Genau das passiert bei einem Stecker, der nicht ganz drin ist oder direkt hinter der Buchse seitlich weggebogen wird.
+Warum der Sitz beim <GlossaryTooltip termKey="12v-2x6">12V-2x6</GlossaryTooltip> so wichtig ist, zeigt eine kurze Rechnung: 600 Watt bei 12 Volt sind 50 Ampere, verteilt auf sechs Kontakte also gut 8 Ampere pro Kontakt. Haben einige davon schlechten Kontakt, müssen die übrigen ihren Anteil mittragen und werden heiß. Genau das passiert bei einem Stecker, der nicht ganz drin ist oder direkt hinter der Buchse seitlich weggebogen wird.
 
 Seit ATX 3.1 sind die kleinen Signalkontakte im Stecker kürzer als die Stromkontakte. Rutscht der Stecker ein Stück heraus, verlieren sie zuerst den Kontakt, und die Karte kann abschalten. Das ist eine Absicherung, keine Erlaubnis zur Nachlässigkeit.
 

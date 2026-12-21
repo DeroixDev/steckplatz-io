@@ -13,7 +13,7 @@ sources:
     url: "https://www.corsair.com/explorer/diy-builder/power-supply-units/are-psu-cables-universal/"
 ---
 
-Das neue Netzteil soll ins alte Gehäuse, und die modularen Kabel des alten liegen schon sauber verlegt hinter dem Board. Die Buchsen am neuen sehen genauso aus, die Stecker passen. Also bleiben die Kabel drin? Das ist der teuerste Fehler, den du beim Netzteil machen kannst.
+Der teuerste Fehler beim Netzteil sieht völlig harmlos aus. Ein neues Netzteil kommt ins alte Gehäuse, die modularen Kabel des alten liegen schon sauber verlegt hinter dem Board, und die Stecker passen in die Buchsen des neuen. Also bleiben sie drin. Beim ersten Einschalten kann dann Spannung an Pins liegen, an denen sie nichts zu suchen hat.
 
 Der Grund: Auf der Seite der Bauteile ist jeder Stecker genormt, jeder Pin hat überall dieselbe Belegung. Auf der Seite des Netzteils legt jeder Hersteller selbst fest, welche Ader wohin geht. Ein Stecker, der passt, sagt also nichts darüber, ob an seinen Pins das Richtige anliegt. Corsair warnt, dass das für dich und deine Bauteile gefährlich werden kann. Selbst innerhalb einer Marke ist Verlass nicht: Corsair führt eigene Kabeltypen, die nicht untereinander passen.
 

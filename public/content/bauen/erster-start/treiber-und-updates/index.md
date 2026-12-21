@@ -8,7 +8,7 @@ related:
   - /bauen/erster-start/bios-update/
 ---
 
-Ein frisch installiertes Windows hat nach ein paar Runden Windows Update fast alle Treiber, die es braucht. Selbst kümmern musst du dich um zwei: Chipsatz und Grafik. Alles Weitere nur, wenn etwas nicht läuft.
+Der erste Desktop ist da, und im Geräte-Manager stehen drei gelbe Dreiecke. Der Reflex ist, ein Programm zu suchen, das alle Treiber auf einmal aktualisiert. Lass es. Ein paar Runden Windows Update erledigen das meiste, selbst kümmern musst du dich um zwei Treiber: Chipsatz und Grafik. Alles Weitere nur, wenn etwas nicht läuft.
 
 ## Reihenfolge {#reihenfolge}
 
