@@ -1,11 +1,14 @@
 ---
 title: "Gebraucht kaufen"
 description: "Welche Teile sich gebraucht lohnen und wie du sie prüfst."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/preise-und-deals/garantie-und-widerruf/
   - /bauen/erster-start/stabilitaetstest/
   - /bauen/optimieren/aufruesten/
+sources:
+  - title: "Verbraucherzentrale: Der Kauf aus zweiter Hand"
+    url: "https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/der-kauf-aus-zweiter-hand-5120"
 ---
 
 Bei den aktuellen Neupreisen lohnt der Gebrauchtmarkt mehr als seit Jahren. Das Risiko lässt sich mit ein paar Regeln ziemlich klein halten.

@@ -1,11 +1,14 @@
 ---
 title: "Echte Deals und falsche Rabatte"
 description: "Streichpreise prüfen und Aktionsdruck ignorieren."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/preise-und-deals/richtiger-kaufzeitpunkt/
   - /kaufen/preise-und-deals/preisvergleich-nutzen/
   - /kaufen/kaufberatung/grafikkarte-kaufen/
+sources:
+  - title: "Verbraucherzentrale Hamburg: Preisangaben und der niedrigste Preis der letzten 30 Tage"
+    url: "https://www.vzhh.de/themen/lebensmittel-ernaehrung/einkaufsfalle-supermarkt/auf-die-preise-fertig-los"
 ---
 
 Ein Rabatt ist die Differenz zwischen zwei Zahlen. Eine davon hat sich jemand ausgedacht. Deshalb vergleichst du nie mit dem Streichpreis, sondern immer mit dem Preis von gestern bei allen anderen.

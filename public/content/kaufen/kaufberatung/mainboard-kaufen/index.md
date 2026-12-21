@@ -1,11 +1,16 @@
 ---
 title: "Mainboard kaufen"
 description: "Genug Anschlüsse, ordentliche Spannungswandler, kein Aufpreis für Deko."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/komponenten/mainboard/
   - /grundlagen/kompatibilitaet/sockel-und-chipsatz/
   - /grundlagen/kompatibilitaet/ram-kompatibilitaet/
+sources:
+  - title: "AMD: Chipsätze für Sockel AM5"
+    url: "https://www.amd.com/en/products/processors/chipsets/am5.html"
+  - title: "Tom's Hardware: AMD lässt B650 zugunsten von B850 auslaufen"
+    url: "https://www.tomshardware.com/pc-components/chipsets/amd-discontinues-b650-chipset-to-transition-to-the-newer-b850-chipset-affordable-am5-motherboards-just-got-a-bit-pricier"
 ---
 
 Beim Mainboard wird am meisten Geld für Dinge ausgegeben, die man nie benutzt. Mach deshalb eine Liste mit dem, was du wirklich brauchst, und kauf das günstigste Board, das alles abhakt.
@@ -43,7 +48,7 @@ Die letzten beiden Punkte kosten kaum etwas und sparen im Ernstfall einen halben
 | Gaming und Alltag | B650 oder B850 | B860 |
 | Viele SSDs, USB4, Übertakten | X870 oder X870E | Z890 |
 
-B850 ist im Kern ein aufgefrischtes B650. Ist ein B650-Board deutlich billiger und hat alles auf deiner Liste, nimm es. Gute B850-Boards mit WLAN lagen im November 2026 bei rund 170 Euro.
+B850 ist im Kern ein aufgefrischtes B650, beide nutzen denselben Chip. Der Unterschied: Bei B850 ist PCIe 5.0 für einen M.2-Slot Pflicht, bei B650 war es freiwillig. AMD lässt B650 auslaufen, Restbestände werden noch abverkauft. Ist ein B650-Board deutlich billiger und hat alles auf deiner Liste, nimm es.
 
 ## BIOS-Pflege und Hersteller {#bios-pflege-und-hersteller}
 

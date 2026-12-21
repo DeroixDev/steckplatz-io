@@ -1,11 +1,14 @@
 ---
 title: "Bedarf klären"
 description: "Die Fragen, die vor jeder Einkaufsliste stehen."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/planung/budget-aufteilen/
   - /kaufen/kaufberatung/monitor-kaufen/
   - /kaufen/planung/teileliste-erstellen/
+sources:
+  - title: "AMD: Ryzen 7 9700X, technische Daten"
+    url: "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700X.html"
 ---
 
 Bevor du Teile vergleichst, beantworte vier Fragen. Sie dauern zehn Minuten und sparen dir leicht ein paar hundert Euro, weil du danach weißt, was du **nicht** brauchst.

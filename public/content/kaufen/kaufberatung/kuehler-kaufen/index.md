@@ -1,11 +1,16 @@
 ---
 title: "CPU-Kühler kaufen"
 description: "Wann ein günstiger Turmkühler reicht und wann eine AiO Sinn ergibt."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/komponenten/kuehlung/
   - /bauen/zusammenbau/cpu-kuehler-montieren/
   - /bauen/optimieren/luefterkurven/
+sources:
+  - title: "Noctua: AMD AM5, alles was du wissen musst"
+    url: "https://noctua.at/de/am5"
+  - title: "Bayerisches Landesamt für Umwelt: Lärm, hören, messen und bewerten"
+    url: "https://www.lfu.bayern.de/buerger/doc/uw_34_laerm_messen_bewerten.pdf"
 ---
 
 ## Kühlleistung nach CPU {#kuehlleistung-nach-cpu}
@@ -56,7 +61,7 @@ Zehn Dezibel mehr empfindet man etwa als doppelt so laut. Zwischen 30 und 40 lie
 
 - **Höhe:** Datenblatt des Kühlers gegen die maximale Kühlerhöhe des Gehäuses.
 - **RAM:** Viele Türme ragen über die ersten Slots. Der vordere Lüfter lässt sich nach oben schieben, dann wächst aber die Gesamthöhe.
-- **Sockel:** Befestigung für deinen Sockel muss beiliegen. Bei älteren Kühlern gibt es oft ein kostenloses Nachrüstset.
+- **Sockel:** Befestigung für deinen Sockel muss beiliegen. Bei älteren Kühlern gibt es oft ein Nachrüstset. Noctua etwa verschickt es gegen Kaufbeleg kostenlos.
 - **Backplate:** Bei <GlossaryTooltip termKey="am5">AM5</GlossaryTooltip> wird die vorhandene Platte auf der Rückseite weiterbenutzt. Nicht abschrauben und wegwerfen.
 
 Der Einbau mit Paste und Anpressdruck steht unter [CPU-Kühler und Wärmeleitpaste](/bauen/zusammenbau/cpu-kuehler-montieren/). Läuft der neue Kühler zu laut, liegt es fast immer an der [Lüfterkurve](/bauen/optimieren/luefterkurven/).

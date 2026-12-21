@@ -1,11 +1,14 @@
 ---
 title: "Preisvergleiche richtig nutzen"
 description: "Filter, Preisalarm und Preisverlauf als Werkzeug."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/preise-und-deals/deals-erkennen/
   - /kaufen/planung/teileliste-erstellen/
   - /kaufen/preise-und-deals/garantie-und-widerruf/
+sources:
+  - title: "Verbraucherzentrale: So erkennst du Fakeshops"
+    url: "https://www.verbraucherzentrale.de/wissen/digitale-welt/onlinehandel/so-erkennen-sie-fakeshops-im-internet-13166"
 ---
 
 Ein Preisvergleich ist viel mehr als eine Liste mit Preisen. Richtig benutzt ist er Datenblatt, Filter und Frühwarnsystem in einem. In Deutschland sind Geizhals und idealo die bekanntesten, für PC-Teile hat Geizhals die genaueren Filter.
