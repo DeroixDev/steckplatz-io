@@ -442,11 +442,7 @@ export const GUIDE: GuideSection[] = [
             "Windows-Lizenz",
             "Welche Lizenz du brauchst, was Billig-Keys riskieren und wie der Umzug klappt.",
             E,
-            [
-              "Home oder Pro",
-              "Lizenz mitnehmen",
-              "Billige Keys",
-            ]
+            ["Home oder Pro", "Lizenz mitnehmen", "Billige Keys"]
           ),
           a(
             "lokale-ki",
@@ -644,11 +640,7 @@ export const GUIDE: GuideSection[] = [
             "Gebrauchte Grafikkarte prüfen",
             "Die Prüfliste für Abholung, Versand und die ersten Tage danach.",
             E,
-            [
-              "Vor dem Treffen",
-              "Prüfung vor Ort",
-              "Nach dem Kauf",
-            ]
+            ["Vor dem Treffen", "Prüfung vor Ort", "Nach dem Kauf"]
           ),
           a(
             "garantie-und-widerruf",
