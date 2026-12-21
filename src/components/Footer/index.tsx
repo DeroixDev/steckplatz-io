@@ -1,3 +1,5 @@
+import { ChevronDown } from "lucide-react"
+
 import { BrandMark, Wordmark } from "@/components/Brand"
 import Github from "@/components/icons/github.svg"
 import { BaseLink } from "@/components/ui/Link"
@@ -37,7 +39,42 @@ const Footer = () => (
       <GoToTopButton label="Nach oben" />
     </div>
 
-    <div className="grid auto-cols-auto justify-between gap-4 pb-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
+    {/* Am Handy klappt jede Gruppe auf, sonst ist die Fußzeile drei Bildschirme lang */}
+    <div className="divide-y divide-white/10 border-y border-white/10 sm:hidden">
+      {FOOTER_SECTIONS.map(({ title, links }) => (
+        <details key={title} className="group">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 text-sm font-bold text-white [&::-webkit-details-marker]:hidden">
+            <span className="flex items-center gap-2">
+              <span
+                aria-hidden
+                className="h-3 w-1 rounded-full bg-copper-500"
+              />
+              {title}
+            </span>
+            <ChevronDown
+              className="size-4 transition-transform group-open:rotate-180"
+              aria-hidden
+            />
+          </summary>
+          <List className="m-0 mb-3 list-none text-sm">
+            {links.map(({ href, text }) => (
+              <ListItem key={href} className="mb-2">
+                <BaseLink
+                  href={href}
+                  className={linkClasses}
+                  isPartiallyActive={false}
+                  activeClassName="text-copper-300"
+                >
+                  {text}
+                </BaseLink>
+              </ListItem>
+            ))}
+          </List>
+        </details>
+      ))}
+    </div>
+
+    <div className="grid auto-cols-auto justify-between gap-4 pb-6 max-sm:hidden sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
       {FOOTER_SECTIONS.map(({ title, links }) => (
         <div key={title}>
           <h3 className="my-5 flex items-center gap-2 text-sm text-white">

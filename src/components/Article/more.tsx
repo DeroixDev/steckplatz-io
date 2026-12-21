@@ -32,7 +32,13 @@ type FactsProps = {
 export const Facts = ({ items }: FactsProps) => (
   <dl
     data-flow="skip"
-    className="my-8 grid grid-cols-2 gap-3 md:grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))]"
+    className={cn(
+      "my-8 grid grid-cols-2 gap-3",
+      // Vier Kacheln nie im Dreierraster, sonst steht eine allein
+      items.length === 4
+        ? "lg:grid-cols-4"
+        : "md:grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))]"
+    )}
   >
     {items.map(([label, value, extra]) => (
       <div

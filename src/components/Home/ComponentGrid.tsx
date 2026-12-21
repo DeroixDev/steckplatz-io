@@ -52,13 +52,14 @@ const SMALL: {
   },
 ]
 
+// Am Handy eine wischbare Reihe statt acht gestapelter Kacheln
 const tile =
-  "group relative flex overflow-hidden rounded-3xl no-underline transition-shadow hover:shadow-xl focus-visible:outline-4 focus-visible:outline-primary-hover"
+  "group relative flex overflow-hidden rounded-3xl no-underline transition-shadow hover:shadow-xl focus-visible:outline-4 focus-visible:outline-primary-hover max-sm:w-[78%] max-sm:shrink-0 max-sm:snap-start"
 
 const ComponentGrid = () => (
-  <Section className="rounded-none bg-background-highlight py-20 lg:py-24">
+  <Section className="rounded-none bg-background-highlight py-20 max-sm:py-12 lg:py-24">
     <div className="mx-auto max-w-7xl px-4">
-      <div className="mb-16 flex flex-col items-center gap-4 text-center">
+      <div className="mb-16 flex flex-col items-center gap-4 text-center max-sm:mb-8">
         <SectionHeader className="mt-0 mb-0">Acht Teile, ein PC</SectionHeader>
         <p className="max-w-xl text-lg text-body-medium">
           Jedes hat genau eine Hauptaufgabe. Wenn du die kennst, ergibt der Rest
@@ -66,12 +67,12 @@ const ComponentGrid = () => (
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+      <div className="grid gap-6 max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:[scrollbar-width:none] max-sm:gap-3 max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-2 lg:grid-cols-12 lg:gap-8">
         <BaseLink
           href={`${K}/grafikkarte/`}
           className={cn(
             tile,
-            "min-h-80 flex-col bg-linear-to-b from-brand-700 to-brand-500 p-8 text-white hover:text-white lg:col-span-7"
+            "min-h-80 flex-col bg-linear-to-b from-brand-700 to-brand-500 p-8 text-white hover:text-white max-sm:min-h-0 lg:col-span-7"
           )}
         >
           <span className="text-4xl font-black lg:text-5xl">Grafikkarte</span>
@@ -81,7 +82,7 @@ const ComponentGrid = () => (
           </span>
           <PartImage
             name="grafikkarte"
-            className="mt-6 -mb-2 h-52 w-full transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none lg:h-72"
+            className="mt-6 -mb-2 h-52 w-full transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none max-sm:h-36 lg:h-72"
           />
         </BaseLink>
 
@@ -89,7 +90,7 @@ const ComponentGrid = () => (
           href={`${K}/prozessor/`}
           className={cn(
             tile,
-            "min-h-80 flex-col border bg-background p-8 text-body hover:text-body lg:col-span-5 dark:bg-linear-to-b dark:from-brand-900 dark:to-brand-700"
+            "min-h-80 flex-col border bg-background p-8 text-body hover:text-body max-sm:min-h-0 lg:col-span-5 dark:bg-linear-to-b dark:from-brand-900 dark:to-brand-700"
           )}
         >
           <span className="text-4xl font-black lg:text-5xl">Prozessor</span>
@@ -99,7 +100,7 @@ const ComponentGrid = () => (
           </span>
           <PartImage
             name="cpu"
-            className="mt-6 h-52 w-full transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none lg:mt-auto lg:h-60"
+            className="mt-6 h-52 w-full transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none max-sm:h-36 lg:mt-auto lg:h-60"
           />
         </BaseLink>
 
@@ -116,7 +117,7 @@ const ComponentGrid = () => (
             <span className="mt-3 text-body-medium">{text}</span>
             <PartImage
               name={image}
-              className="mt-auto h-56 w-full pt-6 transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
+              className="mt-auto h-56 w-full pt-6 transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none max-sm:h-36"
             />
           </BaseLink>
         ))}

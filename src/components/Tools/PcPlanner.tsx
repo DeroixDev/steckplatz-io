@@ -14,6 +14,7 @@ import {
 
 import { Button, ButtonLink } from "@/components/ui/buttons/Button"
 import { LinkWithArrow } from "@/components/ui/Link"
+import PartPicker from "@/components/ui/part-picker"
 
 import { cn } from "@/lib/utils/cn"
 
@@ -233,23 +234,24 @@ const Picker = ({
   children: ReactNode
 }) => (
   <div className="flex flex-col gap-1.5 rounded-xl bg-background-highlight p-3">
-    <label htmlFor={id} className="text-sm font-bold">
+    <span id={`${id}-label`} className="text-sm font-bold">
       {label}
-    </label>
-    <select
+    </span>
+    <PartPicker
       id={id}
+      title={label}
       value={value}
-      onChange={(e) => {
-        onChange(e.target.value)
+      onChange={(next) => {
+        onChange(next)
         // Nur welche Teileart, nicht welches Teil
-        if (e.target.value)
+        if (next)
           zaehle("planer-teil", label.split(" ").slice(-2, -1)[0] ?? label)
       }}
-      className="h-11 w-full rounded-lg border bg-background px-3 text-base focus-visible:outline-3 focus-visible:outline-primary-hover"
+      className="min-h-11 text-base"
     >
       <option value="">Eigene Werte eintragen</option>
       {children}
-    </select>
+    </PartPicker>
     {note && <span className="text-xs text-body-medium">{note}</span>}
     <span className="text-xs text-body-medium">
       {source ? (

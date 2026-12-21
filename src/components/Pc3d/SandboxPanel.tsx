@@ -11,6 +11,8 @@ import {
   X,
 } from "lucide-react"
 
+import PartPicker from "@/components/ui/part-picker"
+
 import { cn } from "@/lib/utils/cn"
 
 import { BUILD_GROUPS, FIRST_BUILD } from "@/data/builds-3d"
@@ -326,13 +328,11 @@ const RealPick = ({
 }) => (
   <label className="flex flex-col gap-1.5">
     <span className="text-sm font-bold">{label}</span>
-    <select
+    <PartPicker
+      title={label}
       value={value}
-      onChange={(e) => onChange(e.target.value)}
-      className={cn(
-        "h-10 w-full rounded-lg border px-3 text-sm",
-        dark ? "border-white/25 bg-black/40 text-white" : "bg-background"
-      )}
+      onChange={(v) => onChange(v)}
+      dark={dark}
     >
       <option value="">{empty}</option>
       {groups
@@ -346,7 +346,7 @@ const RealPick = ({
             ))}
           </optgroup>
         ))}
-    </select>
+    </PartPicker>
     {(note || src) && (
       <span className={cn("text-xs", muted)}>
         {note}{" "}
@@ -505,10 +505,11 @@ const SandboxPanel = ({
         />
         <label className="flex flex-col gap-1.5">
           <span className="text-sm font-bold">Echtes Gehäuse</span>
-          <select
+          <PartPicker
+            title="Echtes Gehäuse"
             value={rig.real ?? ""}
-            onChange={(e) => {
-              const next = GEHAEUSE.find(({ id }) => id === e.target.value)
+            onChange={(v) => {
+              const next = GEHAEUSE.find(({ id }) => id === v)
               if (!next) return set({ real: undefined })
               const kind = kindOf(next)
               const spot = radiatorSpot({ case: kind, real: next.id })
@@ -518,10 +519,7 @@ const SandboxPanel = ({
                 radiator: Math.min(rig.radiator, spot.length) as 24 | 36,
               })
             }}
-            className={cn(
-              "h-10 w-full rounded-lg border px-3 text-sm",
-              dark ? "border-white/25 bg-black/40 text-white" : "bg-background"
-            )}
+            dark={dark}
           >
             <option value="">Keins, nur die Vorlage</option>
             {GEHAEUSE.map((item) => (
@@ -529,7 +527,7 @@ const SandboxPanel = ({
                 {caseLabel(item)}
               </option>
             ))}
-          </select>
+          </PartPicker>
           {realCase && (
             <>
               <span className={cn("text-xs", muted)}>
@@ -615,10 +613,11 @@ const SandboxPanel = ({
         />
         <label className="flex flex-col gap-1.5">
           <span className="text-sm font-bold">Echter Kühler</span>
-          <select
+          <PartPicker
+            title="Echter Kühler"
             value={realCooler}
-            onChange={(e) => {
-              const next = KUEHLER.find(({ id }) => id === e.target.value)
+            onChange={(v) => {
+              const next = KUEHLER.find(({ id }) => id === v)
               if (!next) return set(setTeil("kuehler", ""))
               if (next.typ === "aio")
                 set({
@@ -632,10 +631,7 @@ const SandboxPanel = ({
                   ...setTeil("kuehler", next.id),
                 })
             }}
-            className={cn(
-              "h-10 w-full rounded-lg border px-3 text-sm",
-              dark ? "border-white/25 bg-black/40 text-white" : "bg-background"
-            )}
+            dark={dark}
           >
             <option value="">Keiner, nur die Vorlage</option>
             {(["luft", "aio"] as const).map((typ) => (
@@ -650,7 +646,7 @@ const SandboxPanel = ({
                 ))}
               </optgroup>
             ))}
-          </select>
+          </PartPicker>
           {pickedCooler && (
             <span className={cn("text-xs", muted)}>
               Daten laut{" "}
@@ -692,13 +688,11 @@ const SandboxPanel = ({
       <>
         <label className="flex flex-col gap-1.5">
           <span className="text-sm font-bold">Echte Karte</span>
-          <select
+          <PartPicker
+            title="Echte Karte"
             value={realCard}
-            onChange={(e) => applyCard(e.target.value)}
-            className={cn(
-              "h-10 w-full rounded-lg border px-3 text-sm",
-              dark ? "border-white/25 bg-black/40 text-white" : "bg-background"
-            )}
+            onChange={(v) => applyCard(v)}
+            dark={dark}
           >
             <option value="">Keine, eigene Maße</option>
             {GPU_CHIPS.map((chip) => {
@@ -715,7 +709,7 @@ const SandboxPanel = ({
                 </optgroup>
               ) : null
             })}
-          </select>
+          </PartPicker>
           <span className={cn("text-xs", muted)}>
             {picked ? (
               <>

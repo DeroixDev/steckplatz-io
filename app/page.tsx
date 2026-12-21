@@ -126,7 +126,8 @@ const Page = () => {
             </Section>
           )}
 
-          <Section className="rounded-t-4xl bg-radial-primary px-0 pt-20 pb-8 md:px-8">
+          {/* Am Handy weg: Die Kopfzeile bietet dieselben drei Wege */}
+          <Section className="rounded-t-4xl bg-radial-primary px-0 pt-20 pb-8 max-sm:hidden md:px-8">
             <SectionHeader className="mt-0 mb-12 text-center">
               Such dir deinen Einstieg
             </SectionHeader>

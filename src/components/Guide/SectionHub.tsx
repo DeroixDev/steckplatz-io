@@ -1,3 +1,5 @@
+import { ChevronDown } from "lucide-react"
+
 import HubHero from "@/components/Hero/HubHero"
 import Illustration from "@/components/Illustration"
 import MainArticle from "@/components/MainArticle"
@@ -13,6 +15,8 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Grid } from "@/components/ui/grid"
+
+import { cn } from "@/lib/utils/cn"
 
 import {
   articleScene,
@@ -70,6 +74,32 @@ const SPOTLIGHT: Record<
 }
 
 const SectionHub = ({ section }: { section: GuideSection }) => {
+  const artikelListe = (
+    category: GuideSection["categories"][number],
+    klasse: string
+  ) => (
+    <ul
+      className={cn(
+        "m-0 list-none overflow-hidden rounded-base border bg-background md:col-span-2",
+        klasse
+      )}
+    >
+      {category.articles.map((article) => {
+        const href = `${categoryHref(section.key, category.slug)}${article.slug}/`
+        return (
+          <ArticleRow
+            key={href}
+            article={{
+              ...article,
+              href,
+              scene: articleScene(section.key, article.slug),
+            }}
+            isFinished={finished.has(href)}
+          />
+        )
+      })}
+    </ul>
+  )
   const finished = getFinishedArticles()
   const spotlight = SPOTLIGHT[section.key]
   const others = GUIDE.filter(({ key }) => key !== section.key)
@@ -156,22 +186,18 @@ const SectionHub = ({ section }: { section: GuideSection }) => {
                 <h2>{category.title}</h2>
                 <p className="text-body-medium">{category.description}</p>
               </div>
-              <ul className="m-0 list-none overflow-hidden rounded-base border bg-background md:col-span-2">
-                {category.articles.map((article) => {
-                  const href = `${categoryHref(section.key, category.slug)}${article.slug}/`
-                  return (
-                    <ArticleRow
-                      key={href}
-                      article={{
-                        ...article,
-                        href,
-                        scene: articleScene(section.key, article.slug),
-                      }}
-                      isFinished={finished.has(href)}
-                    />
-                  )
-                })}
-              </ul>
+              {/* Am Handy eingeklappt, sonst wird die Seite zwölf Bildschirme lang */}
+              <details className="group md:hidden">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-base border bg-background px-4 font-bold [&::-webkit-details-marker]:hidden">
+                  {category.articles.length} Artikel anzeigen
+                  <ChevronDown
+                    className="size-5 transition-transform group-open:rotate-180"
+                    aria-hidden
+                  />
+                </summary>
+                {artikelListe(category, "mt-2")}
+              </details>
+              {artikelListe(category, "max-md:hidden")}
             </section>
           ))}
 
