@@ -81,9 +81,9 @@ Wie die Luft strömen sollte und wo welcher Lüfter hingehört, steht unter [Geh
 
 <Example title="Der Schreibtisch war schuld">
 
-Ein Rechner steht in einem Fach unter dem Schreibtisch, hinten und oben nur wenige Zentimeter Luft. Im Spiel erreicht die Grafikkarte 88 Grad, obwohl das Gehäuse eine offene Front hat.
+Ein Rechner steht in einem Fach unter dem Schreibtisch, hinten und oben nur wenige Zentimeter Luft. Im Spiel wird die Grafikkarte auffällig heiß, obwohl das Gehäuse eine offene Front hat.
 
-Die warme Abluft staute sich im Fach und wurde vorn wieder angesaugt. Der PC heizte sich selbst. Aus dem Fach herausgezogen, lagen die Werte fünfzehn Grad niedriger. Auch das beste Gehäuse braucht rundherum Platz.
+Die warme Abluft staute sich im Fach und wurde vorn wieder angesaugt. Der PC heizte sich selbst. Aus dem Fach herausgezogen, lagen die Werte deutlich niedriger. Auch das beste Gehäuse braucht rundherum Platz.
 
 </Example>
 

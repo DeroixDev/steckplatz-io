@@ -59,7 +59,7 @@ Wie weit sich eine Lizenz von einem Fertig-PC übertragen lässt, hängt von ihr
 
 ## Billige Keys {#billige-keys}
 
-Im Netz gibt es Keys für einen Bruchteil des Ladenpreises. Die Verbraucherzentrale Rheinland-Pfalz hat solche Angebote getestet: Die Preise lagen 68 bis 95 Prozent unter der Preisempfehlung des Herstellers. Bei drei von sechs Testkäufen kam nach der Zahlung kein Key an.
+Im Netz gibt es Keys für einen Bruchteil des Ladenpreises. Die Verbraucherzentrale Rheinland-Pfalz hat solche Angebote 2018 getestet: Die Preise lagen damals 68 bis 95 Prozent unter der Preisempfehlung des Herstellers. Bei drei von sechs Testkäufen kam nach der Zahlung kein Key an.
 
 Grundsätzlich ist der Handel mit gebrauchten Lizenzen in der EU erlaubt. Das Problem ist ein anderes: Als Käufer kannst du fast nie erkennen, ob ein Key rechtmäßig weiterverkauft wird. Wer nur einen Schlüssel kauft, hat damit noch kein Nutzungsrecht an der Software.
 

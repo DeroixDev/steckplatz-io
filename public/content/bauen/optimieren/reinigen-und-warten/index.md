@@ -63,7 +63,7 @@ Bei einer AiO-Wasserkühlung bläst du den Radiator aus wie jeden Kühler. Der K
 
 ## Paste erneuern {#paste-erneuern}
 
-Nur, wenn die Temperatur bei gleicher Last um mehr als etwa 8 bis 10 Grad gestiegen ist und Staub nicht die Ursache war. Gute Paste hält viele Jahre.
+Nur, wenn die Temperatur bei gleicher Last deutlich höher liegt als früher und Staub nicht die Ursache war. Gute Paste hält viele Jahre.
 
 1. PC zehn Minuten unter Last warm laufen lassen, dann ausschalten. Warme Paste löst sich leichter.
 2. Kühler lösen und **leicht drehen**, bevor du ihn abhebst. Bei AM4 reißt sonst die CPU mit aus dem Sockel.

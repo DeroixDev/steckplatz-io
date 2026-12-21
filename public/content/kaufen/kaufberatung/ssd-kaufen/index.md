@@ -7,6 +7,10 @@ related:
   - /bauen/zusammenbau/m2-ssd-einbauen/
   - /grundlagen/kompatibilitaet/pcie-lanes/
 sources:
+  - title: "Samsung: 990 PRO 2 TB, technische Daten"
+    url: "https://www.samsung.com/au/memory-storage/nvme-ssd/990-pro-2tb-nvme-pcie-gen-4-mz-v9p2t0bw/"
+  - title: "Kingston: Datenblatt NV3"
+    url: "https://kingston.com/datasheets/SNV3S_es.pdf"
   - title: "ComputerBase: Speicherpreise im Check, Dezember 2026"
     url: "https://www.computerbase.de/news/storage/speicherpreise-im-check-zum-jahresende-gibt-es-neue-hoechststaende.100831/"
   - title: "TechSpot: Beste SSD für Spiele, PCIe 5.0 gegen 4.0, 3.0, SATA und Festplatte, August 2025"
@@ -28,7 +32,7 @@ Gute und schlechte SSDs trennen sich erst, wenn sie lange am Stück schreiben m�
 | Zellen | TLC, 3 Bit je Zelle | QLC, 4 Bit je Zelle |
 | Dauerhaftes Schreiben | oft über 1.000 MB/s | fällt teils unter Festplattenniveau |
 | Verzeichnis der Daten | eigener DRAM-Chip | leiht sich etwas RAM vom PC (HMB) |
-| TBW bei 1 TB | um 600 TB | um 200 bis 400 TB |
+| TBW, Beispiel | Samsung 990 PRO 2 TB: 1.200 TB | Kingston NV3 1 TB: 320 TB |
 
 Für Systemplatte und Spiele genügt TLC ohne eigenen DRAM. Im Test von TechSpot waren auch solche SSDs dabei, das Fazit gilt für sie genauso. DRAM und PCIe 5.0 lohnen sich, wenn du oft sehr große Videodateien kopierst. QLC ist in Ordnung als Spielelager, das selten beschrieben wird. Nennt ein Hersteller den Zelltyp nicht, nimm ein anderes Modell.
 
