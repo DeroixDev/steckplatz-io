@@ -1,11 +1,14 @@
 ---
 title: "Formfaktoren und Einbaumaße"
 description: "ATX, Micro-ATX, Mini-ITX und die drei Maße, die fast jeder vergisst."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/kaufberatung/gehaeuse-kaufen/
   - /bauen/zusammenbau/gehaeuse-vorbereiten/
   - /kaufen/beispiel-builds/mini-itx/
+sources:
+  - title: "MSI: ATX, Micro-ATX und Mini-ITX im Vergleich"
+    url: "https://www.msi.com/blog/atx-vs-micro-atx-vs-mini-itx-which-motherboard-size-should-you-choose"
 ---
 
 ## Mainboard-Formate {#mainboard-formate}

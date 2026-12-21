@@ -1,11 +1,14 @@
 ---
 title: "Arbeitsspeicher (RAM)"
 description: "Kapazität, Takt, Latenz und Dual Channel verständlich gemacht."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/kaufberatung/ram-kaufen/
   - /grundlagen/kompatibilitaet/ram-kompatibilitaet/
   - /bauen/zusammenbau/ram-einbauen/
+sources:
+  - title: "AMD: Ryzen 7 9700X, technische Daten mit Speicheranbindung"
+    url: "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700X.html"
 ---
 
 <Model3d part="ram" caption="Zwei Riegel DDR5 mit Kühlblech. Die Kerbe unten sitzt nicht in der Mitte, deshalb passt jeder Riegel nur in eine Richtung." />
