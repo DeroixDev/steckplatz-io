@@ -13,14 +13,6 @@ import Eyebrow from "@/components/ui/eyebrow"
 import { Grid } from "@/components/ui/grid"
 import InlineLink, { LinkWithArrow } from "@/components/ui/Link"
 import { Section } from "@/components/ui/section"
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
 
 import { formatDate } from "@/lib/utils/date"
 import { getMetadata } from "@/lib/utils/metadata"
@@ -63,42 +55,12 @@ const Page = () => (
           <h2>Grafikkarten</h2>
           <p className="text-body-medium">
             {GPU_PRICES.note} Letzter Messpunkt:{" "}
-            {formatDate(GPU_PRICES.updated)}.
+            {formatDate(GPU_PRICES.updated)}. Jeder Wert nennt seine Quelle. Wo
+            zwei unabhängige Quellen vorliegen, zeigt das Diagramm die Spanne
+            zwischen ihnen.
           </p>
         </div>
-        <GpuPriceChart />
-        <div className="overflow-x-auto">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Datum</TableHead>
-                {GPU_PRICES.series.map(({ name }) => (
-                  <TableHead key={name}>{name}</TableHead>
-                ))}
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {GPU_PRICES.series[0].points.map(({ date }, i) => (
-                <TableRow key={date}>
-                  <TableCell className="whitespace-nowrap">
-                    {formatDate(date, { month: "short" })}
-                  </TableCell>
-                  {GPU_PRICES.series.map(({ name, points }) => (
-                    <TableCell key={name} className="tabular-nums">
-                      {formatEuro(points[i].value)}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
-        <p className="text-sm text-body-medium">
-          Quelle:{" "}
-          <InlineLink href={GPU_PRICES.source.url}>
-            {GPU_PRICES.source.title}
-          </InlineLink>
-        </p>
+        <GpuPriceChart tableOpen />
       </Section>
 
       <Section id="arbeitsspeicher" className="space-y-6">
