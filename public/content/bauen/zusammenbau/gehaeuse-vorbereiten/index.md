@@ -1,39 +1,26 @@
 ---
 title: "Gehäuse vorbereiten"
 description: "Abstandshalter, Anschlussblende und Lüfterposition."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/zusammenbau/mainboard-einbauen/
   - /grundlagen/komponenten/gehaeuse/
   - /grundlagen/kompatibilitaet/formfaktoren-und-masse/
 ---
 
-Zehn Minuten Vorbereitung ersparen dir hier viel Fummelei. Du schaffst Platz, setzt die Abstandshalter und legst fest, wie die Luft durchs Gehäuse strömt.
-
-<Facts items={[
-["Dauer", "10 Minuten", "spart später das Doppelte"],
-["Werkzeug", "PH2, eventuell Steckschlüssel", "für Abstandshalter"],
-["Schwierigkeit", "Leicht", "nur genau hinsehen"],
-["Wichtigster Punkt", "Abstandshalter", "richtige Zahl, richtige Stelle"]
-]} />
+Das Gehäuse kommt mit neun vormontierten Abstandshaltern für ATX, eingebaut wird ein kleineres Micro-ATX-Board. Der PC geht kurz an und sofort wieder aus. Ein überzähliger Abstandshalter drückt von unten gegen Lötstellen und schließt sie kurz, das Netzteil schaltet zum Schutz ab. Dieser Fehler entsteht in den zehn Minuten, um die es hier geht, und er lässt sich in genau diesen zehn Minuten vermeiden.
 
 ## Seitenteile und Laufwerkskäfige {#seitenteile-und-laufwerkskaefige}
 
 Nimm beide Seitenteile ab, auch das hinter dem Mainboard. Glas löst du im Stehen, hältst es mit einer Hand fest und legst es flach auf eine weiche Unterlage. Auf Fliesen kann schon ein kleiner Stoß gegen die Kante die ganze Scheibe zerspringen lassen.
 
-Danach räumst du auf:
-
-- Zubehörkarton herausnehmen, er steckt oft in einem Laufwerkskäfig.
-- Käfige ausbauen, die du nicht brauchst. Das schafft Platz für Netzteil und Kabel.
-- Vorhandene Kabel locker zur Seite legen.
+Dann räumst du aus: Zubehörkarton heraus, er steckt oft in einem Laufwerkskäfig. Käfige, die du nicht brauchst, ausbauen, das schafft Platz für Netzteil und Kabel. Die Kabel der Front legst du locker zur Seite, damit sie nicht unter dem Board landen.
 
 ## Abstandshalter setzen {#abstandshalter-setzen}
 
 <BuildStep id="gehaeuse-vorbereiten" />
 
-Die <GlossaryTooltip termKey="abstandshalter">Abstandshalter</GlossaryTooltip> halten die Lötstellen auf der Rückseite des Boards vom Blech fern. Meist sind sie für <GlossaryTooltip termKey="atx">ATX</GlossaryTooltip> schon montiert. Bei kleineren Boards musst du einige umsetzen.
-
-So gehst du sicher: Halt das Board kurz über das Gehäuse und merk dir, wo Löcher sind. Jedes Loch bekommt einen Abstandshalter, und wo kein Loch ist, darf keiner stehen.
+Die <GlossaryTooltip termKey="abstandshalter">Abstandshalter</GlossaryTooltip> halten die Lötstellen auf der Rückseite des Boards vom Blech fern. Bei <GlossaryTooltip termKey="atx">ATX</GlossaryTooltip> sind sie meist schon richtig montiert, bei kleineren Boards musst du umsetzen oder herausdrehen. Die Regel ist einfach: Jedes Loch im Board bekommt einen, und wo kein Loch ist, steht keiner. Halt das Board dafür kurz über das Gehäuse, oder leg es daneben und zähl die Löcher.
 
 | Boardformat | Schrauben | Hinweis |
 | --- | --- | --- |
@@ -41,33 +28,22 @@ So gehst du sicher: Halt das Board kurz über das Gehäuse und merk dir, wo Löc
 | Micro-ATX | 6 bis 8 | die rechte Reihe sitzt weiter innen |
 | Mini-ITX | 4 | nur an den Ecken |
 
-<Example title="Ein Abstandshalter zu viel">
-
-Ein Gehäuse wird mit neun vormontierten Abstandshaltern für ATX geliefert. Eingebaut wird ein Micro-ATX-Board. Der PC geht kurz an und sofort wieder aus.
-
-Ein überzähliger Abstandshalter drückte von unten gegen Lötstellen des kleineren Boards und schloss sie kurz. Das Netzteil schaltete zum Schutz ab. Nach dem Herausdrehen lief der Rechner. Jeder Abstandshalter braucht ein Loch im Board über sich.
-
-</Example>
+Manche Gehäuse haben in der Mitte einen festen Zapfen ohne Gewinde. Er ist eine Führung, auf die das mittlere Loch des Boards gesetzt wird, und braucht keine Schraube.
 
 ## Anschlussblende einsetzen {#anschlussblende-einsetzen}
 
 <BuildStep id="io-blende" />
 
-Biegen sich kleine Metallfedern in die Öffnungen für die Buchsen, drück sie leicht nach außen. Sonst landet später eine davon in einem USB-Anschluss.
+Biegen sich kleine Metallfedern in die Öffnungen für die Buchsen, drück sie leicht nach außen. Sonst rutscht später eine davon in einen USB-Anschluss statt darüber.
 
 ## Lüfter ausrichten {#luefter-ausrichten}
 
-Bei den meisten Gehäusen funktioniert: vorne und unten hinein, hinten und oben hinaus. Das unterstützt den natürlichen Auftrieb warmer Luft und passt zur Richtung des CPU-Kühlers.
-
-Wie beim CPU-Lüfter gilt: Auf der Seite mit den Streben kommt die Luft heraus. Bläst vorne etwas mehr hinein als hinten heraus, entsteht leichter Überdruck. Dann strömt Luft vor allem durch die Filter ein und weniger Staub durch die Ritzen.
-
-Für den Anfang reichen zwei Lüfter vorne und einer hinten. Mehr senkt die Temperatur meist nur noch um wenige Grad.
+Vorne und unten hinein, hinten und oben hinaus. Das passt zum Auftrieb warmer Luft und zur Richtung des CPU-Kühlers. Die Luft kommt auf der Seite mit den Streben aus dem Lüfter. Bläst vorn etwas mehr hinein als hinten heraus, entsteht leichter Überdruck, und die Luft kommt vor allem durch die Filter statt durch die Ritzen. Für den Anfang reichen zwei Lüfter vorn und einer hinten.
 
 <Checklist id="gehaeuse-bereit" title="Bereit für das Mainboard, wenn" items={[
 "Beide Seitenteile sind ab und sicher abgelegt",
 "Zubehörkarton und Schraubenbeutel sind herausgenommen",
 "Unter jedem Loch des Boards sitzt ein Abstandshalter, nirgends sonst",
 "Die Anschlussblende ist eingerastet, falls sie nicht fest am Board sitzt",
-"Kabel der Front hängen lose zur Seite und liegen nicht unter dem Board",
 "Alle Lüfter zeigen in die geplante Richtung"
 ]} />

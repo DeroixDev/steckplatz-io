@@ -11,20 +11,11 @@ sources:
     url: "https://gamersnexus.net/index%2Ephp/gpus/nvidia-rtx-5090-pcie-50-vs-40-vs-30-x16-scaling-benchmarks"
 ---
 
-<Model3d swap="card" caption="Vier Karten im selben PC: kurz und schlicht bis lang und schwer. Tausch sie durch und achte auf den Platz." />
-
-<Facts items={[
-["Anteil am Gaming-PC", "30 bis 45 %", "der größte Einzelposten"],
-["Steckplatz", "PCIe x16", "der oberste lange Slot"],
-["Strom", "bis über 300 W", "eigene Kabel vom Netzteil"],
-["Bildausgänge", "DisplayPort und HDMI", "immer an der Karte, nicht am Board"]
-]} />
+Bei 4K sind es 8,3 Millionen Pixel pro Bild, bei 100 FPS also über 800 Millionen Pixel pro Sekunde. Für jeden davon laufen kleine Programme, die Shader. Das ist die Arbeit der Grafikkarte, und sie erklärt, warum sie in einem Gaming-PC meist der größte Einzelposten ist und ihre eigenen Stromkabel vom Netzteil braucht.
 
 ## Aufgabe der GPU {#aufgabe-der-gpu}
 
-Die Grafikkarte berechnet das Bild. Bei 4K sind das 8,3 Millionen Pixel, bei 100 FPS also über 800 Millionen Pixel pro Sekunde. Für jeden davon laufen kleine Programme, die Shader. Weil alle Pixel ähnlich berechnet werden, hat eine <GlossaryTooltip termKey="gpu">GPU</GlossaryTooltip> tausende einfache Recheneinheiten statt weniger schlauer Kerne.
-
-Darum ist sie auch außerhalb von Spielen nützlich: beim Rendern in 3D, bei Effekten im Videoschnitt und bei lokaler KI. Feste Schaltkreise für Raytracing, Videokodierung und Matrixrechnung nehmen ihr dabei Arbeit ab.
+Weil alle Pixel ähnlich berechnet werden, hat eine <GlossaryTooltip termKey="gpu">GPU</GlossaryTooltip> tausende einfache Recheneinheiten statt weniger schlauer Kerne. Darum ist sie auch außerhalb von Spielen nützlich: beim Rendern in 3D, bei Effekten im Videoschnitt und bei lokaler KI. Feste Schaltkreise für Raytracing, Videokodierung und Matrixrechnung nehmen ihr dabei Arbeit ab.
 
 ## Raytracing, Upscaling und Zwischenbilder {#raytracing-upscaling-und-zwischenbilder}
 
@@ -40,23 +31,22 @@ Die Feinheiten stehen unter [Auflösung und Upscaling](/grundlagen/leistung/aufl
 
 ## Speichermenge und Bandbreite {#speichermenge-und-bandbreite}
 
-Beim <GlossaryTooltip termKey="vram">VRAM</GlossaryTooltip> gibt es zwei Fragen:
+Beim <GlossaryTooltip termKey="vram">VRAM</GlossaryTooltip> gibt es zwei Fragen. Wie viel passt hinein? Das entscheidet, ob hohe Texturen überhaupt gehen. Reicht es nicht, ruckelt es oder Texturen werden matschig. Und wie schnell kommt es heraus? Die Bandbreite ergibt sich aus Speichertyp und Breite der Anbindung. Hohe Auflösungen brauchen viel davon.
 
-- **Wie viel passt hinein?** Das entscheidet, ob hohe Texturen überhaupt gehen. Reicht es nicht, ruckelt es oder Texturen werden matschig.
-- **Wie schnell kommt es heraus?** Die Bandbreite ergibt sich aus Speichertyp und Breite der Anbindung. Hohe Auflösungen brauchen viel davon.
+Mehr VRAM macht eine Karte aber nicht schneller. Es verhindert nur, dass sie einbricht. Wie viel du brauchst, kannst du unter [Wie viel VRAM ist genug?](/grundlagen/leistung/vram/) selbst durchspielen.
 
-Ein Trugschluss: Mehr VRAM macht eine Karte nicht schneller. Es verhindert nur, dass sie einbricht. Wie viel du brauchst, kannst du unter [Wie viel VRAM ist genug?](/grundlagen/leistung/vram/) selbst durchspielen.
+## Ein Chip, viele Karten {#referenzdesign-und-herstellermodelle}
 
-## Referenzdesign und Herstellermodelle {#referenzdesign-und-herstellermodelle}
+Nvidia, AMD und Intel entwickeln den Chip. Karten daraus bauen Firmen wie Asus, MSI, Sapphire oder Gigabyte. Der Chip ist derselbe, der Rest unterscheidet sich, und zwar vor allem in der Größe:
 
-Nvidia, AMD und Intel entwickeln den Chip. Karten daraus bauen Firmen wie Asus, MSI, Sapphire oder Gigabyte. Der Chip ist derselbe, der Rest unterscheidet sich:
+<Model3d swap="card" caption="Vier Karten im selben PC: kurz und schlicht bis lang und schwer. Tausch sie durch und achte auf den Platz." />
 
 <Compare sides={[
 ["Günstiges Modell", ["Gleicher Chip, gleiche VRAM-Menge", "Oft kürzer und leichter", "Beim Preis pro FPS meist vorn"], ["Kleinerer Kühler, dadurch lauter", "Einfachere Lüfter"]],
 ["Teures Modell", ["Leiser und kühler unter Last", "Oft zwei BIOS-Varianten", "Wenige Prozent mehr Takt"], ["Braucht drei Slots und viel Länge", "Aufpreis reicht manchmal fast für die nächste Chipklasse"]]
 ]} />
 
-Die Reihenfolge beim Kauf ist deshalb: erst Chip, dann Preis, dann Lautstärke im Test, dann Maße. Das Design kommt zum Schluss.
+Die Reihenfolge beim Kauf ist deshalb: erst Chip, dann Preis, dann Lautstärke im Test, dann Maße. Das Design kommt zum Schluss. Im Datenblatt helfen dir dabei diese Begriffe:
 
 | Bezeichnung | Bedeutung |
 | --- | --- |
@@ -69,7 +59,7 @@ Ob die schmalere Anbindung kleiner Karten stört, klärt [PCIe: Generationen und
 
 ## Anschlüsse am Slotblech {#anschluesse-am-slotblech}
 
-Die meisten Karten haben drei DisplayPort-Buchsen und einen HDMI-Anschluss. Für den Monitor am Schreibtisch ist DisplayPort die sichere Wahl, weil er hohe Bildraten ohne Tricks überträgt. HDMI brauchst du für Fernseher. Welche Version was schafft, steht unter [Stecker und Anschlüsse](/grundlagen/kompatibilitaet/stecker-und-anschluesse/).
+Die meisten Karten haben drei DisplayPort-Buchsen und einen HDMI-Anschluss. Für den Monitor am Schreibtisch ist DisplayPort die sichere Wahl, weil er hohe Bildraten ohne Tricks überträgt. HDMI brauchst du für Fernseher. Das Monitorkabel gehört immer an die Karte, nicht an das Mainboard. Welche Version was schafft, steht unter [Stecker und Anschlüsse](/grundlagen/kompatibilitaet/stecker-und-anschluesse/).
 
 Die Karte hängt nur am Slot und an zwei oder drei Schrauben am Slotblech. Schwere Modelle biegen sich mit der Zeit sichtbar nach unten. Eine kleine Stütze, die vielen Karten beiliegt, nimmt das Gewicht vom Slot.
 
