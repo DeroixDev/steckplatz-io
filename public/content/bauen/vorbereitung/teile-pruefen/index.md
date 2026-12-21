@@ -1,32 +1,31 @@
 ---
 title: "Teile auspacken und prüfen"
 description: "Vollständigkeit, Schäden und Seriennummern vor dem Einbau."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/preise-und-deals/garantie-und-widerruf/
   - /bauen/vorbereitung/bauplan/
   - /fehler/reparatur/rma/
 ---
 
-Zwanzig Minuten vor dem Bau sparen dir die Diskussion danach. Ein Transportschaden, den du beim Auspacken fotografierst, wird ersetzt. Einer, den du nach dem Einbau bemerkst, sieht aus wie dein Fehler.
-
-<Facts items={[
-["Dauer", "20 Minuten", "vor dem ersten Handgriff"],
-["Wichtigster Blick", "In den CPU-Sockel", "mit Licht, ohne Berühren"],
-["Frist", "14 Tage", "für den Widerruf beim Onlinekauf"],
-["Aufheben", "Alle Kartons", "bis der PC stabil läuft"]
-]} />
+Acht Kartons stehen auf dem Tisch, und du willst anfangen. Nimm dir vorher zwanzig Minuten. Ein Transportschaden, den du beim Auspacken fotografierst, wird ersetzt. Derselbe Schaden, nach dem Einbau entdeckt, sieht aus wie dein Fehler.
 
 <Figure scene="pakete" alt="Gelieferte Pakete mit PC-Teilen" />
 
-## Lieferung abgleichen {#lieferung-abgleichen}
+## 1. Kartons von außen ansehen {#kartons-von-aussen}
 
-Vergleich jede Modellnummer auf dem Karton mit deiner Bestellung, Zeichen für Zeichen. Verwechslungen passieren vor allem hier:
+Bevor du irgendetwas öffnest: eingedrückte Ecken, Löcher, Nässe? Dann fotografier den Karton von allen Seiten, erst danach packst du aus. Ohne dieses Foto lässt sich später schwer zeigen, dass der Schaden vom Transport kommt.
 
-- RAM mit 5.600 statt 6.000 MT/s, oder einer statt zwei Riegeln
+## 2. Lieferung abgleichen {#lieferung-abgleichen}
+
+Vergleich jede Modellnummer auf dem Karton mit deiner Bestellung, Zeichen für Zeichen. Die Verwechslungen stecken fast immer in einem einzigen Zeichen:
+
+- RAM mit 5.600 statt 6.000 MT/s, oder ein Riegel statt zwei
 - Grafikkarte mit 8 statt 16 GB
 - Mainboard mit und ohne WiFi
 - SSD mit 1 statt 2 TB
+
+Passt etwas nicht, baust du dieses Teil nicht ein. Ein eingebautes und benutztes Teil zurückzugeben ist mühsamer als eine ungeöffnete Verwechslung.
 
 <Checklist id="zubehoer" title="Liegt das Zubehör bei?" items={[
 "Mainboard: Anschlussblende (oder fest montiert), M.2-Schrauben, WLAN-Antennen, SATA-Kabel",
@@ -37,41 +36,29 @@ Vergleich jede Modellnummer auf dem Karton mit deiner Bestellung, Zeichen für Z
 "Siegel an CPU und SSD unbeschädigt"
 ]} />
 
-## Sichtprüfung {#sichtpruefung}
+Fehlendes Kleinzeug wie ein Montagesatz oder Schrauben schicken Händler und Hersteller meist kostenlos nach. Schau aber vorher unter den Schaumstoff: Der Sockelsatz des Kühlers liegt oft in einer eigenen kleinen Schachtel.
+
+## 3. Sichtprüfung {#sichtpruefung}
 
 <Flow title="Worauf du bei jedem Teil achtest" steps={[
-["Sockel am Mainboard", "Abdeckung anheben, schräg hineinleuchten. Die Federn müssen ein gleichmäßiges Muster bilden. Danach Abdeckung wieder drauf."],
+["Sockel am Mainboard", "Abdeckung anheben, mit der Lampe schräg hineinleuchten. Die Federkontakte bilden ein gleichmäßiges Muster, keiner tanzt aus der Reihe. Abdeckung wieder drauf."],
 ["Prozessor", "Kontakte sauber, keine Kerben an den Kanten."],
 ["Grafikkarte", "Lüfter drehen frei, Platine nicht verbogen, nichts klappert."],
 ["Netzteil", "Beim vorsichtigen Kippen darf nichts rasseln."],
 ["Gehäuse", "Glas ohne Sprünge, Rahmen nicht verzogen."]
 ]} />
 
-Verbogene Federn im Sockel sind ein Reklamationsgrund, aber nur, wenn du sie **vor** dem Einsetzen der CPU fotografierst. Mehr dazu unter [Verbogene Pins](/fehler/reparatur/verbogene-pins/).
+Der Blick in den Sockel ist der wichtigste. Verbogene Kontakte sind ein Reklamationsgrund, aber nur, solange noch keine CPU drin war. Fotografiere sie also **vor** dem Einsetzen. Mehr dazu unter [Verbogene Pins](/fehler/reparatur/verbogene-pins/).
 
-<Causes title="Was bei Lieferungen tatsächlich vorkommt" items={[
-["Falsche Variante geliefert", "manchmal", "Die Modellnummer weicht in einem Zeichen ab: anderer Takt, andere Kapazität, Version ohne WLAN.", "Nicht einbauen. Sofort beim Händler melden und umtauschen."],
-["Zubehör fehlt", "manchmal", "Kein Montagesatz für deinen Sockel, keine Schrauben, kein Stromkabel.", "Händler oder Hersteller schicken Kleinteile meist kostenlos nach."],
-["Ware war schon geöffnet", "manchmal", "Siegel durchtrennt, Folien fehlen, Fingerabdrücke.", "Besonders gründlich prüfen. Bei Kontakten im Sockel im Zweifel zurückgeben."],
-["Transportschaden", "selten", "Eingedrückter Karton, gesprungenes Glas, verbogenes Blech.", "Fotos von Karton und Schaden machen, bevor du weiter auspackst."],
-["Verbogene Kontakte im Sockel", "selten", "Im schrägen Licht tanzt ein Kontakt aus der Reihe.", "Foto machen und reklamieren, solange noch keine CPU eingesetzt war."]
-]} />
+Sind Siegel durchtrennt, fehlen Folien oder sind Fingerabdrücke auf den Kontakten, hast du vermutlich Rückläuferware bekommen. Dann prüfst du doppelt gründlich und schickst im Zweifel zurück.
 
-## Belege und Seriennummern sichern {#belege-und-seriennummern-sichern}
+## 4. Belege und Seriennummern sichern {#belege-und-seriennummern-sichern}
 
 1. Alle Rechnungen als PDF in einen Ordner legen.
-2. Aufkleber mit Seriennummern fotografieren. Später sind sie verdeckt.
-3. Kartons von Grafikkarte, Mainboard und Netzteil aufheben, mindestens bis zum Ende der [Widerrufsfrist](/kaufen/preise-und-deals/garantie-und-widerruf/#widerruf-bei-onlinekauf).
-4. Bei der Grafikkarte und beim Netzteil nachsehen, ob der Hersteller für volle Garantie eine Registrierung verlangt. Manche setzen dafür eine Frist von wenigen Wochen.
+2. Aufkleber mit Seriennummern fotografieren. Nach dem Einbau sind sie verdeckt.
+3. Kartons von Grafikkarte, Mainboard und Netzteil aufheben, mindestens bis zum Ende der [Widerrufsfrist](/kaufen/preise-und-deals/garantie-und-widerruf/#widerruf-bei-onlinekauf) und bis der Stabilitätstest durch ist. Den Karton von Board und Grafikkarte am besten für die ganze Garantiezeit.
+4. Bei Grafikkarte und Netzteil nachsehen, ob der Hersteller für die volle Garantie eine Registrierung verlangt. Manche setzen dafür eine Frist von wenigen Wochen.
 
-Fehlt etwas oder ist etwas beschädigt, melde es sofort und baue das Teil nicht ein.
+Auspacken darfst du alles, auch wenn du es danach zurückschickst. Beim Onlinekauf darfst du Ware so prüfen, wie es im Laden möglich wäre. Pack nur sorgfältig aus und wirf nichts weg.
 
 <Rule text="Fotografier alles, was dir komisch vorkommt, bevor du es anfasst. Ein Foto mit Datum beendet jede Diskussion." />
-
-## Häufige Fragen {#haeufige-fragen}
-
-<Faq items={[
-["Darf ich die Teile auspacken und trotzdem zurückschicken?", "Ja. Beim Onlinekauf darfst du Ware so prüfen, wie es im Laden möglich wäre. Pack sorgfältig aus und heb alles auf."],
-["Soll ich die Schutzkappe vom Sockel abnehmen?", "Nur zum Hineinsehen, wenn sie sich leicht lösen lässt. Bei vielen Boards springt sie beim Schließen des Sockels von selbst ab. Heb sie für eine spätere Reklamation auf."],
-["Wie lange soll ich die Kartons aufbewahren?", "Mindestens bis der Stabilitätstest durch ist. Den Karton des Mainboards und der Grafikkarte am besten für die ganze Garantiezeit."]
-]} />

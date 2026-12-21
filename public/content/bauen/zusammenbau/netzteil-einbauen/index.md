@@ -9,16 +9,15 @@ related:
 sources:
   - title: "ASUS: Fehlersuche bei kein Strom, kein Start, kein Bild"
     url: "https://www.asus.com/us/support/FAQ/1042632/"
+  - title: "Corsair: Sind Netzteilkabel universell?"
+    url: "https://www.corsair.com/explorer/diy-builder/power-supply-units/are-psu-cables-universal/"
 ---
 
-Das Netzteil ist schnell eingebaut. Wichtig sind die Kabel: Alle großen Stecker rasten ein, und zwei davon sehen sich gefährlich ähnlich.
+Das neue Netzteil soll ins alte Gehäuse, und die modularen Kabel des alten liegen schon sauber verlegt hinter dem Board. Die Buchsen am neuen sehen genauso aus, die Stecker passen. Also bleiben die Kabel drin? Das ist der teuerste Fehler, den du beim Netzteil machen kannst.
 
-<Facts items={[
-["Dauer", "15 Minuten", "Kabel vorher auswählen"],
-["Werkzeug", "PH2-Schraubendreher", "vier Schrauben"],
-["Schwierigkeit", "Leicht", "auf die Beschriftung achten"],
-["Eiserne Regel", "Nur eigene Kabel", "nie fremde modulare"]
-]} />
+Der Grund: Auf der Seite der Bauteile ist jeder Stecker genormt, jeder Pin hat überall dieselbe Belegung. Auf der Seite des Netzteils legt jeder Hersteller selbst fest, welche Ader wohin geht. Ein Stecker, der passt, sagt also nichts darüber, ob an seinen Pins das Richtige anliegt. Corsair warnt, dass das für dich und deine Bauteile gefährlich werden kann. Selbst innerhalb einer Marke ist Verlass nicht: Corsair führt eigene Kabeltypen, die nicht untereinander passen.
+
+<Rule text="Am Netzteil stecken nur die Kabel, die in seinem Karton lagen." />
 
 <Alert variant="warning">
 <AlertContent>
@@ -33,9 +32,9 @@ Arbeite nur mit gezogenem Netzkabel. Öffne nie das Netzteil selbst, in den Kond
 
 <BuildStep id="netzteil-einbauen" />
 
-Der Lüfter zieht Luft ins Netzteil und braucht dafür freie Sicht. Sitzt im Gehäuseboden ein Gitter, zeigt er nach unten. So bekommt das Netzteil kühle Luft von außen. Ist der Boden geschlossen oder steht der PC auf hohem Teppich, zeigt er nach oben.
+Der Lüfter saugt Luft ins Netzteil und braucht dafür freie Bahn. Sitzt im Gehäuseboden ein Gitter mit Filter, zeigt er nach unten und holt kühle Luft von außen. Ist der Boden geschlossen oder steht der PC auf hohem Teppich, zeigt er nach oben.
 
-Überleg vorher, welche Kabel du brauchst. Für einen üblichen PC sind es 24-Pin, CPU, Grafikkarte und vielleicht ein SATA-Kabel für Laufwerke oder Lüftersteuerung.
+Bei einem modularen Netzteil steckst du jetzt die Kabel an, die du brauchst, solange du noch gut an die Buchsen kommst: 24-Pin, CPU, Grafikkarte und vielleicht ein SATA-Kabel für Laufwerke oder Lüftersteuerung. Der Rest kommt in den Beutel und zusammen mit der Rechnung in den Karton.
 
 <BuildStep id="netzteil-verschrauben" />
 
@@ -49,9 +48,9 @@ Besteht der Stecker aus 20 und 4 Pins, halt beide Teile zusammen und steck sie g
 
 Hat das Board zwei CPU-Anschlüsse, reicht für die meisten Prozessoren der erste mit acht Pins. Der zweite liefert Reserve für sehr stromhungrige Modelle. ASUS empfiehlt, alle CPU-Anschlüsse zu belegen, wenn das Netzteil die Kabel hat. Was dein Board verlangt, steht im Handbuch.
 
-## CPU oder PCIe? So erkennst du den Unterschied {#cpu-oder-pcie}
+## CPU oder PCIe? {#cpu-oder-pcie}
 
-Beide haben acht Pins, liefern aber an verschiedenen Stellen Plus und Masse. Die Form der einzelnen Pins verhindert normalerweise eine Verwechslung. Mit viel Kraft geht es trotzdem schief, deshalb:
+Beide Stecker haben acht Pins, liefern aber an verschiedenen Stellen Plus und Masse. Die Form der einzelnen Pins verhindert normalerweise eine Verwechslung, mit viel Kraft geht es trotzdem. Lies deshalb die Aufschrift, bevor du drückst:
 
 | Stecker | Teilung | Aufschrift |
 | --- | --- | --- |
@@ -70,22 +69,4 @@ Beide haben acht Pins, liefern aber an verschiedenen Stellen Plus und Masse. Die
 
 Leg das Kabel schon jetzt nach vorne, angeschlossen wird es [nach dem Einbau der Karte](/bauen/zusammenbau/grafikkarte-einbauen/). Braucht sie zwei oder drei 8-Pin-Stecker, nimm für jeden ein eigenes Kabel. An vielen Kabeln hängen zwei Stecker hintereinander, dann fließt der Strom für beide durch dieselben Adern.
 
-<Alert variant="warning">
-<AlertContent>
-<AlertTitle>Kabel nie mischen</AlertTitle>
-
-Auch nicht zwischen zwei Modellen desselben Herstellers, solange er sie nicht ausdrücklich als kompatibel nennt. Auf der Netzteilseite ist die Belegung nicht genormt.
-
-</AlertContent>
-</Alert>
-
-<Rule text="Stecker, die an beiden Enden gleich aussehen, sind es nicht. Lies die Aufschrift am Kabel und am Netzteil." />
-
-## Häufige Fragen {#haeufige-fragen}
-
-<Faq items={[
-["Lüfter nach oben oder nach unten?", "Nach unten, wenn das Gehäuse dort eine Öffnung mit Filter hat. Nach oben nur, wenn der Boden geschlossen ist oder der PC auf Teppich steht."],
-["Der Lüfter des Netzteils dreht sich nicht.", "Viele Modelle lassen ihn bei niedriger Last stehen. Das ist gewollt und oft per Schalter am Netzteil abschaltbar."],
-["Muss ich beide CPU-Stecker anschließen?", "Für die meisten Prozessoren reicht einer. Der zweite ist für sehr hohe Leistungsaufnahme gedacht. Hat dein Netzteil das Kabel, schließ ihn an, so empfehlen es auch Boardhersteller wie ASUS."],
-["Wohin mit den übrigen Kabeln?", "Bei modularen Netzteilen zurück in den Beutel und zusammen mit der Rechnung aufbewahren. Fest angebrachte Kabel im Netzteilschacht verstauen."]
-]} />
+Dreht der Lüfter des Netzteils beim ersten Start nicht, ist das meist kein Defekt. Viele Modelle lassen ihn bei niedriger Last stehen, oft lässt sich das per Schalter am Netzteil abschalten.
