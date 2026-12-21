@@ -60,20 +60,20 @@ Der Speichertest über Nacht fand Fehler. Das Speicherprofil war für die Kombin
 
 ## Häufige Codes {#haeufige-codes}
 
-| Stoppcode | Nummer | Häufigste Ursache | Erster Schritt |
-| --- | --- | --- | --- |
-| WHEA_UNCORRECTABLE_ERROR | 0x124 | Hardware meldet einen Fehler: Hitze, Übertaktung, Speicher, Prozessor | Tuning zurücksetzen, Temperatur prüfen |
-| MEMORY_MANAGEMENT | 0x1A | Arbeitsspeicher, seltener ein Treiber | Profil aus, RAM testen |
-| PAGE_FAULT_IN_NONPAGED_AREA | 0x50 | RAM, Treiber, Virenschutz | RAM testen |
-| IRQL_NOT_LESS_OR_EQUAL | 0xA | Treiber, instabiler RAM | Zuletzt installierten Treiber entfernen |
-| DRIVER_IRQL_NOT_LESS_OR_EQUAL | 0xD1 | Treiber, der Dateiname steht dabei | Diesen Treiber aktualisieren oder zurücksetzen |
-| VIDEO_TDR_FAILURE | 0x116 | Grafiktreiber oder Karte antwortet nicht | Treiber sauber neu installieren |
-| DPC_WATCHDOG_VIOLATION | 0x133 | SSD-Firmware, Chipsatztreiber | Firmware und Treiber aktualisieren |
-| KERNEL_DATA_INPAGE_ERROR | 0x7A | Laufwerk oder Kabel, seltener RAM | Zustand der SSD auslesen, Kabel prüfen |
-| NTFS_FILE_SYSTEM | 0x24 | Dateisystem oder Laufwerk | Erst Daten sichern, dann Laufwerk prüfen |
-| CRITICAL_PROCESS_DIED | 0xEF | Systemdateien, Laufwerk | SMART-Werte lesen, Systemdateien prüfen |
-| INACCESSIBLE_BOOT_DEVICE | 0x7B | Speichercontroller im BIOS umgestellt | Letzte BIOS-Änderung zurücknehmen |
-| CLOCK_WATCHDOG_TIMEOUT | 0x101 | Prozessor, Undervolting, BIOS | Tuning zurücksetzen, BIOS-Update |
+| Stoppcode (Nummer) | Häufigste Ursache | Erster Schritt |
+| --- | --- | --- |
+| WHEA_UNCORRECTABLE_ERROR (0x124) | Hardware meldet einen Fehler: Hitze, Übertaktung, Speicher, Prozessor | Tuning zurücksetzen, Temperatur prüfen |
+| MEMORY_MANAGEMENT (0x1A) | Arbeitsspeicher, seltener ein Treiber | Profil aus, RAM testen |
+| PAGE_FAULT_IN_NONPAGED_AREA (0x50) | RAM, Treiber, Virenschutz | RAM testen |
+| IRQL_NOT_LESS_OR_EQUAL (0xA) | Treiber, instabiler RAM | Zuletzt installierten Treiber entfernen |
+| DRIVER_IRQL_NOT_LESS_OR_EQUAL (0xD1) | Treiber, der Dateiname steht dabei | Diesen Treiber aktualisieren oder zurücksetzen |
+| VIDEO_TDR_FAILURE (0x116) | Grafiktreiber oder Karte antwortet nicht | Treiber sauber neu installieren |
+| DPC_WATCHDOG_VIOLATION (0x133) | SSD-Firmware, Chipsatztreiber | Firmware und Treiber aktualisieren |
+| KERNEL_DATA_INPAGE_ERROR (0x7A) | Laufwerk oder Kabel, seltener RAM | Zustand der SSD auslesen, Kabel prüfen |
+| NTFS_FILE_SYSTEM (0x24) | Dateisystem oder Laufwerk | Erst Daten sichern, dann Laufwerk prüfen |
+| CRITICAL_PROCESS_DIED (0xEF) | Systemdateien, Laufwerk | SMART-Werte lesen, Systemdateien prüfen |
+| INACCESSIBLE_BOOT_DEVICE (0x7B) | Speichercontroller im BIOS umgestellt | Letzte BIOS-Änderung zurücknehmen |
+| CLOCK_WATCHDOG_TIMEOUT (0x101) | Prozessor, Undervolting, BIOS | Tuning zurücksetzen, BIOS-Update |
 
 Steht ein Dateiname dabei, ist er die zweite Spur. Beginnt er mit `nv`, `amd` oder `ig`, gehört er zum Grafiktreiber von Nvidia, AMD oder Intel. Wie du ihn sauber ersetzt, steht unter [Treiber sauber neu installieren](/fehler/abstuerze/grafikfehler/#treiber-sauber-neu-installieren).
 
