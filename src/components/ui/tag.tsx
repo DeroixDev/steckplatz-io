@@ -25,7 +25,7 @@ const tagVariants = cva(
         "accent-c":
           "bg-accent-c/10 dark:bg-accent-c/20 !text-accent-c hover:shadow-accent-c",
         primary:
-          "bg-primary/10 dark:bg-primary/20 !text-primary hover:shadow-primary",
+          "bg-primary/10 dark:bg-primary/20 !text-primary-high-contrast hover:shadow-primary",
         "tag-green":
           "bg-success/10 dark:bg-success-light/10 !text-success dark:!text-green-400 hover:shadow-success",
         "tag-yellow":
