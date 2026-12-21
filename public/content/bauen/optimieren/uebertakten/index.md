@@ -45,7 +45,7 @@ Macht es dir Spaß, ist das Grund genug. Dann aber richtig.
 ["Speichertakt in Schritten von 100 MHz", "Achtung: GDDR korrigiert Fehler. Es stürzt nichts ab, es wird nur langsamer. Deshalb FPS messen."]
 ]} />
 
-**RAM.** Der größte Hebel für CPU-lastige Spiele. Zuerst Datenrate, dann die Haupttimings, dann tRFC und tREFI. Nach jeder Änderung ein Speichertest, denn instabiler RAM beschädigt Dateien, ohne dass du es merkst.
+**RAM.** Der größte Hebel für CPU-lastige Spiele. Zuerst Datenrate, dann die Haupttimings, dann tRFC und tREFI. Nach jeder Änderung ein Speichertest, denn instabiler RAM beschädigt Dateien, ohne dass du es merkst. Wie du dabei Schritt für Schritt vorgehst und Stabilität nachweist, steht in der Vertiefung [Speicher-Timings von Hand einstellen und prüfen](/bauen/optimieren/speicher-timings/).
 
 **CPU.** Bei AMD über Precision Boost Overdrive und Curve Optimizer, nicht mit festem Takt. Prozessoren mit X3D sind empfindlich bei der Spannung, deren Grenzen solltest du nicht anfassen. Bei Intel brauchst du ein Modell mit K und ein Z-Board.
 

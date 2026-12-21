@@ -1274,6 +1274,15 @@ export const BANNERS = {
     ],
     { pitch: 28 }
   ),
+  "bauen-speicher-timings": banner(
+    "bauen",
+    (p) => [
+      p(desk(S.biosExpo), -28, -4),
+      p(kit("DDR5 16 GB"), 10, 2),
+      p(clipboard(S.speichertest), 38, 6),
+    ],
+    { pitch: 30 }
+  ),
   "bauen-reinigen-und-warten": banner(
     "bauen",
     (p) => [

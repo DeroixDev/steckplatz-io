@@ -999,6 +999,20 @@ export const GUIDE: GuideSection[] = [
             ["Lohnt es sich noch?", "RAM, GPU und CPU", "Risiken und Garantie"]
           ),
           a(
+            "speicher-timings",
+            "Speicher-Timings von Hand einstellen und prüfen",
+            "Was die Zahlen bedeuten, in welcher Reihenfolge du vorgehst und wie du Stabilität wirklich nachweist.",
+            V,
+            [
+              "Was Timings sind",
+              "Takt gegen Latenz",
+              "Bevor du anfängst",
+              "Schritt für Schritt",
+              "Stabilität nachweisen",
+              "Wann du aufhören solltest",
+            ]
+          ),
+          a(
             "reinigen-und-warten",
             "PC reinigen und warten",
             "Staub, Filter und Wärmeleitpaste im Jahresrhythmus.",
