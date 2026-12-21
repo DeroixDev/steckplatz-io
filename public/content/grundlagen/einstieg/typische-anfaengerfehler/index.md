@@ -11,7 +11,18 @@ sources:
     url: "https://www.intel.com/content/www/us/en/processors/processor-numbers.html"
 ---
 
-Die meisten Pannen beim ersten PC sind harmlos und in fünf Minuten behoben. Einige wenige kosten richtig Geld. Hier stehen beide, mit dem Trick, wie du sie vermeidest.
+Fast alle Pannen beim ersten PC kosten Zeit und kein Geld. Teuer wird es nur an zwei Stellen: bei verbogenen Kontakten im Sockel und bei vertauschten Netzteilkabeln. Fang deshalb mit diesen beiden an. Der Rest ist meist in fünf Minuten behoben.
+
+<Alert variant="warning">
+<AlertContent>
+<AlertTitle>Der teuerste Fehler auf dieser Seite</AlertTitle>
+
+Kabel modularer Netzteile sind nicht genormt. Die Stecker passen auch an ein anderes Netzteil, die Belegung nicht. Das zerstört Laufwerke und im schlimmsten Fall das Board. Nimm ausschließlich die Kabel, die deinem Netzteil beilagen oder die der Hersteller ausdrücklich für dein Modell freigibt.
+
+</AlertContent>
+</Alert>
+
+Den zweiten teuren Fehler vermeidest du mit Geduld. Beim Sockelhebel und beim 24-poligen Stecker ist etwas Druck normal. Überall sonst gilt: Klemmt es, ist etwas falsch herum. Wenn etwas nicht passt, drück nicht fester, sondern schau nach, warum.
 
 <Figure scene="pakete" alt="Kartons mit PC-Teilen" />
 
@@ -25,20 +36,7 @@ Die meisten Pannen beim ersten PC sind harmlos und in fünf Minuten behoben. Ein
 
 ## Fehler beim Kauf {#fehler-beim-kauf}
 
-- **Ein einzelner RAM-Riegel.** Damit halbierst du die Speicherbandbreite. Kauf immer ein Kit aus zwei Riegeln.
-- **Vier Riegel, weil vier Plätze da sind.** Mit DDR5 läuft das oft nur mit deutlich weniger Takt.
-- **CPU ohne Grafikeinheit und keine Grafikkarte.** Dann bleibt der Bildschirm schwarz.
-- **Netzteil nach Watt pro Euro.** Ein billiges Gerät mit großer Zahl ist schlechter als ein gutes mit kleiner.
-- **Modulare Kabel eines anderen Netzteils weiterverwenden.** Die Stecker passen, die Belegung nicht. Das zerstört Laufwerke und im schlimmsten Fall das Board.
-
-<Alert variant="warning">
-<AlertContent>
-<AlertTitle>Der teuerste Fehler auf dieser Seite</AlertTitle>
-
-Kabel modularer Netzteile sind nicht genormt. Nimm ausschließlich die Kabel, die deinem Netzteil beilagen oder die der Hersteller ausdrücklich für dein Modell freigibt.
-
-</AlertContent>
-</Alert>
+Ein einzelner RAM-Riegel halbiert die Speicherbandbreite. Kauf immer ein Kit aus zwei Riegeln. Vier Riegel, nur weil vier Plätze da sind, laufen mit DDR5 oft nur mit deutlich weniger Takt. Eine CPU ohne Grafikeinheit und keine Grafikkarte dazu ergibt einen schwarzen Bildschirm. Und ein Netzteil nach Watt pro Euro auszusuchen, geht selten gut: Ein billiges Gerät mit großer Zahl ist schlechter als ein gutes mit kleiner.
 
 ## Fehler beim Zusammenbau {#fehler-beim-zusammenbau}
 
@@ -54,19 +52,19 @@ Kabel modularer Netzteile sind nicht genormt. Nimm ausschließlich die Kabel, di
 "Speicherprofil im BIOS eingeschaltet?"
 ]} />
 
-Der zweite Punkt ist der Klassiker. Ohne Strom für die CPU drehen die Lüfter, aber es kommt kein Bild. Passiert dir das, hilft [PC läuft, aber kein Bild](/fehler/startprobleme/kein-bild/) weiter.
+Das Gegenteil von zu viel Kraft ist zu viel Angst. Eine winzige Menge Paste daneben, ein Fingerabdruck auf dem Metalldeckel, ein Kratzer am Gehäuse: alles egal. Wie du dich gegen Entladung schützt, steht unter [Arbeitsplatz und Schutz vor Entladung](/bauen/vorbereitung/arbeitsplatz-und-esd/).
 
-**Zu viel Kraft.** Beim Sockelhebel und beim 24-poligen Stecker ist etwas Druck normal. Überall sonst gilt: Klemmt es, ist etwas falsch herum.
+Bleibt der neue PC beim ersten Start schwarz, liegt es fast immer an einem Punkt der Liste oben:
 
-**Zu viel Angst.** Eine winzige Menge Paste daneben, ein Fingerabdruck auf dem Metalldeckel, ein Kratzer am Gehäuse: alles egal. Wie du dich gegen Entladung schützt, steht unter [Arbeitsplatz und Schutz vor Entladung](/bauen/vorbereitung/arbeitsplatz-und-esd/).
-
-<Causes title="Der neue PC bleibt schwarz: die üblichen Verdächtigen" items={[
+<Causes title="Der neue PC bleibt schwarz" items={[
 ["Stromstecker für die CPU fehlt", "oft", "Lüfter drehen, Beleuchtung an, aber kein Bild. Der Stecker sitzt oben links am Board und wird leicht übersehen.", "4+4-poliges Kabel mit der Aufschrift CPU einstecken, bis die Nase einrastet."],
 ["RAM nicht ganz eingerastet", "oft", "Die RAM-LED auf dem Board leuchtet dauerhaft. Eine Seite des Riegels steht minimal höher.", "Riegel herausnehmen und mit beiden Daumen drücken, bis es deutlich klickt."],
 ["Monitor am Mainboard statt an der Grafikkarte", "oft", "Alles läuft, das Bild bleibt schwarz oder zeigt nur das BIOS.", "Kabel in eine der waagerechten Buchsen weiter unten stecken."],
 ["Schalter am Netzteil steht auf 0", "manchmal", "Es passiert überhaupt nichts, keine LED, kein Lüfter.", "Wippschalter auf der Rückseite auf I stellen."],
 ["Frontpanel-Stecker falsch gesetzt", "manchmal", "Der Taster am Gehäuse tut nichts, das Board selbst hat Strom.", "Im Handbuch die beiden Stifte für den Power-Taster suchen. Die Polung ist beim Taster egal."]
 ]} />
+
+Hilft keiner davon, geht es unter [PC läuft, aber kein Bild](/fehler/startprobleme/kein-bild/) weiter.
 
 ## Fehler nach dem ersten Start {#fehler-nach-dem-ersten-start}
 
@@ -79,7 +77,3 @@ Der PC läuft, Windows ist drauf, alles scheint fertig. Genau hier bleiben die m
 <Path title="Bildwiederholrate in Windows 11 prüfen" steps={["Einstellungen", "System", "Bildschirm", "Erweiterte Anzeige", "Aktualisierungsrate auswählen"]} value="höchster angebotener Wert" note="Steht der Wert nicht zur Auswahl, liegt es meist am Kabel oder am Anschluss." />
 
 **Der Grafiktreiber fehlt.** Windows installiert einen Basistreiber, der ein Bild liefert, aber kaum Leistung. Den richtigen holst du direkt beim Hersteller des Chips. Die Reihenfolge steht unter [Treiber und Updates](/bauen/erster-start/treiber-und-updates/).
-
-<Rule text="Wenn etwas nicht passt, drück nicht fester. Schau nach, warum es nicht passt." />
-
-Die allermeisten Anfängerfehler kosten Zeit und kein Geld. Teuer wird es fast nur an zwei Stellen: bei verbogenen Kontakten im Sockel und bei vertauschten Netzteilkabeln. Beides vermeidest du, indem du dir für diese zwei Handgriffe bewusst Zeit nimmst.
