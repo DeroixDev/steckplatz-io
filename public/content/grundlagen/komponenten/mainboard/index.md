@@ -59,7 +59,7 @@ Zwei unscheinbare Funktionen sind ihr Geld oft wert. **Debug-LEDs** zeigen bei e
 
 Das Netzteil liefert 12 Volt. Die CPU braucht etwas über 1 Volt, dafür bei 140 Watt weit über 100 Ampere. Diese Umwandlung übernehmen die <GlossaryTooltip termKey="vrm">Spannungswandler</GlossaryTooltip>, kurz VRM. Dabei entsteht Wärme, deshalb sitzen Kühlkörper darauf.
 
-Mehr Phasen verteilen den Strom auf mehr Schultern. Eine Zahl wie 14+2+1 ist trotzdem kein Qualitätssiegel, weil Hersteller unterschiedlich zählen. Verlässlich sind Tests, in denen die Temperatur der Wandler unter Last gemessen wird.
+Mehr Phasen verteilen den Strom auf mehr Schultern. Eine Zahl wie 14+2+1 ist trotzdem kein Qualitätssiegel, weil Hersteller unterschiedlich zählen. Verlässlich sind Tests, in denen die Temperatur der Wandler unter Last gemessen wird. Wie Hersteller Phasen zählen und welche Angaben im Datenblatt etwas sagen, steht in der Vertiefung [Spannungswandler auf dem Mainboard](/grundlagen/komponenten/spannungswandler/).
 
 Für einen sparsamen Sechs- oder Achtkerner genügt fast jedes Board ab der Mittelklasse. Erst bei Prozessoren mit 200 Watt und mehr lohnt sich ein genauer Blick. Was du dir sparen kannst, steht unter [Mainboard kaufen](/kaufen/kaufberatung/mainboard-kaufen/).
 
