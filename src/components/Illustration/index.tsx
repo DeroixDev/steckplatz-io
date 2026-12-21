@@ -40,7 +40,13 @@ const Illustration = ({
       // anderen Seite mit ausgeführt. eager reicht für das Bild oben.
       loading={priority ? "eager" : "lazy"}
       decoding="async"
-      className={cn(cover ? "object-cover" : "object-contain", className)}
+      className={cn(
+        cover ? "object-cover" : "object-contain",
+        // Übergangslösung aus dem Gutachten (B09): Im dunklen Design wird das
+        // helle Bild gedämpft, statt eine zweite Fassung zu zeichnen
+        "dark:brightness-50 dark:contrast-115 dark:saturate-90",
+        className
+      )}
     />
   )
 }
