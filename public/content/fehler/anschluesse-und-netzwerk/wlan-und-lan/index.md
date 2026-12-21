@@ -11,41 +11,39 @@ sources:
     url: "https://wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-7"
 ---
 
-Erst messen, dann basteln. "Langsam" kann am PC liegen, am Router, an der Leitung oder an der Seite, die du gerade öffnest.
+Bei neuen PCs liegen die WLAN-Antennen oft noch im Karton des Mainboards. Ohne sie funktioniert das WLAN trotzdem, aber nur schwach und meist nur im selben Zimmer wie der Router. Bevor du Treiber suchst, schau hinten am PC nach, ob zwei kleine Antennen angeschraubt oder ein Antennenfuß angesteckt ist.
 
-<Facts items={[
-["Erste Probe", "Zweites Gerät", "am selben Ort testen"],
-["Bei neuen PCs", "Antennen fehlen", "liegen noch im Karton"],
-["Beste Lösung", "Netzwerkkabel", "wo immer es geht"],
-["Dauer", "15 Minuten", "zum Eingrenzen"]
+Ist das geklärt, mach einen Vergleich, der zwei Minuten dauert: Miss die Geschwindigkeit mit dem Handy an genau demselben Platz.
+
+<Decide question="Was zeigt der Vergleich?" options={[
+["Das Handy ist genauso langsam", "Nicht der PC", "Router neu starten, beim Anbieter nach Störungen sehen. Direkt am Router per Kabel messen: Kommt dort an, was du bezahlst?"],
+["Das Handy ist schnell, der PC nicht", "Der PC", "Antennen, Standort und Treiber, siehe unten.", "#antennen-angeschlossen", "Weiter beim WLAN"],
+["Per Kabel schnell, per WLAN langsam", "Die Funkstrecke", "Antenne frei aufstellen und das Band wechseln.", "#antennen-angeschlossen", "Weiter beim WLAN"],
+["Per Kabel auch langsam", "Kabel oder Aushandlung", "Ein beschädigtes Kabel bremst, ohne einen Fehler zu melden.", "#kabel-und-aushandlung", "Weiter beim Kabel"],
+["Alles schnell, nur Downloads langsam", "Die Gegenstelle", "Spieleplattformen und Server sind zu Stoßzeiten langsamer. In den Einstellungen des Launchers eine andere Downloadregion probieren."]
 ]} />
 
-<Decide question="Teste mit dem Handy am selben Platz. Was passiert?" options={[
-["Handy ist genauso langsam", "Nicht der PC", "Router neu starten, näher herangehen, beim Anbieter nach Störungen sehen."],
-["Handy ist schnell, PC nicht", "Der PC", "Antennen, Treiber oder Kabel. Genau darum geht es hier."],
-["PC per Kabel schnell, per WLAN langsam", "Funk", "Antennen und Standort prüfen, auf 5 oder 6 GHz wechseln."],
-["Alles schnell, nur Downloads langsam", "Die Gegenstelle", "Spieleplattformen drosseln zu Stoßzeiten. In den Einstellungen eine andere Region wählen."]
-]} />
+## WLAN: Antennen und Standort {#antennen-angeschlossen}
 
-## Antennen angeschlossen? {#antennen-angeschlossen}
+- **Beide** Antennen anschließen, nicht nur eine.
+- Sie gehören nicht hinter das Metallgehäuse, sondern oben auf den PC oder mit Fuß auf den Tisch.
+- **Für Reichweite 5 GHz, für Tempo im selben Raum 6 GHz.** 2,4 GHz kommt weit, ist aber langsam und störanfällig. 6 GHz gibt es mit Wi-Fi 6E und Wi-Fi 7, und nur, wenn PC und Router es beide können.
 
-Kein Witz, sondern die häufigste Ursache bei neuen PCs: Die beiden Antennen vom Mainboard liegen noch im Karton. Ohne sie funktioniert WLAN, aber nur im selben Zimmer.
+Volle Balken heißen nicht viel. Hängt der PC an einem Repeater, zeigen sie nur die Verbindung zum Repeater, nicht dessen Verbindung zum Router.
 
-- **Beide** Antennen anschrauben oder aufstecken.
-- Nicht hinter dem Metallgehäuse verstecken, sondern oben auf den PC oder den Tisch stellen.
-- Für Reichweite 5 GHz nehmen, für Tempo im selben Raum 6 GHz.
+<Example title="Volle Balken, zähe Leitung">
 
-<Bars title="Was im Alltag ankommt" unit=" Mbit/s" rows={[["WLAN 2,4 GHz", 80, "Weit, aber langsam und störanfällig"], ["WLAN 5 GHz, ein Raum weiter", 500], ["WLAN 6 GHz, gleicher Raum", 1200], ["LAN 1 Gbit", 940], ["LAN 2,5 Gbit", 2350]]} note="Grobe Richtwerte unter guten Bedingungen." />
+Ein PC im Dachgeschoss hängt an einem WLAN-Repeater und zeigt volle Signalstärke. Trotzdem kommen nur wenige Megabit an, der Ping schwankt stark.
 
-<Tabs title="Was hilft wobei" tabs={[
-["Langsam", ["Tempo direkt am Router per Kabel messen: Kommt dort an, was du bezahlst?", "Im WLAN auf 5 oder 6 GHz wechseln", "Antenne des PCs auf den Tisch stellen statt hinter das Gehäuse", "Bei LAN die ausgehandelte Geschwindigkeit prüfen"]],
-["Abbrüche", ["Treiber für WLAN oder LAN vom Hersteller des Chips installieren", "Energiesparen für den Netzwerkadapter abschalten", "Anderen Funkkanal im Router wählen", "Bei LAN ein anderes Kabel und einen anderen Port am Router probieren"]],
-["Hoher Ping", ["Per Kabel verbinden, das ist der größte Schritt", "Downloads und Streams anderer Geräte im Haushalt beachten", "Repeater vermeiden, sie verdoppeln die Wartezeit", "Bleibt der Ping auch am Kabel hoch, liegt es am Anschluss oder am Spielserver"]]
-]} />
+Der Repeater selbst hatte zwei Stockwerke über dem Router kaum noch Empfang. Ein Repeater gehört auf halbe Strecke, dorthin, wo er selbst noch gut empfängt. Noch besser war hier ein Netzwerkkabel bis unters Dach mit einem Zugangspunkt am Ende.
 
-## Kabel und Aushandlung {#kabel-und-aushandlung}
+</Example>
 
-Ein LAN-Kabel hat acht Adern. Ist eine defekt, einigen sich PC und Router auf 100 Mbit/s, ohne etwas zu melden. So siehst du nach:
+Für Spiele und große Downloads bleibt das Kabel die beste Lösung, auch weil es die Wartezeit, den Ping, stabil hält. Ist Verlegen unmöglich, ist ein Mesh-System meist zuverlässiger als Adapter über die Stromleitung, deren Tempo stark von der Elektroinstallation abhängt. Probier sie mit Rückgaberecht aus und miss nach.
+
+## LAN: Kabel und Aushandlung {#kabel-und-aushandlung}
+
+Ein Netzwerkkabel hat acht Adern. Ist eine beschädigt, einigen sich PC und Router still auf 100 Mbit/s statt auf 1 Gbit/s. So siehst du, was ausgehandelt wurde, in einer PowerShell:
 
 ```powershell
 Get-NetAdapter | Select Name, LinkSpeed, Status
@@ -53,43 +51,20 @@ Get-NetAdapter | Select Name, LinkSpeed, Status
 
 | Anzeige | Bedeutet |
 | --- | --- |
-| 100 Mbps | Kabel oder Dose defekt, anderes Kabel testen |
+| 100 Mbps | Kabel, Stecker oder Dose defekt, anderes Kabel und anderen Port am Router testen |
 | 1 Gbps | In Ordnung |
-| 2.5 Gbps | In Ordnung, Router kann es ebenfalls |
+| 2.5 Gbps | In Ordnung, Router und PC können beide 2,5 Gbit/s |
 
-Cat 5e genügt für 1 und meist auch für 2,5 Gbit/s. Cat 6 reicht zu Hause für alles. Cat 8 ist Geldverschwendung.
-
-<Scale title="Ping einordnen" unit=" ms" max={150} note="Gemessen zum Spielserver. Wichtiger als der Wert ist, dass er stabil bleibt." zones={[
-[20, "sehr gut", "good"],
-[50, "gut, in jedem Spiel unauffällig", "ok"],
-[100, "spürbar in schnellen Spielen", "warn"],
-[150, "störend", "bad"]
-]} />
+Cat 5e genügt für 1 und meist auch für 2,5 Gbit/s. Cat 6 reicht zu Hause für alles. Teurere Kategorien bringen am PC nichts.
 
 ## Treiber und Router {#treiber-und-router}
 
-<Flow steps={[
-["Treiber vom Hersteller", "Intel, Realtek oder MediaTek, über die Supportseite deines Mainboards."],
-["Energiesparen des Adapters aus", "Geräte-Manager, Netzwerkadapter, Energieverwaltung."],
-["Netzwerk zurücksetzen", "Einstellungen, Netzwerk und Internet, Erweiterte Netzwerkeinstellungen, Netzwerk zurücksetzen. WLAN-Kennwort bereithalten."],
-["Zusatzprogramme entfernen", "'Gaming-Netzwerk-Optimierer' vom Mainboard bremsen öfter, als sie helfen."],
-["Router aktualisieren", "Firmware, und beim WLAN einen freien Kanal wählen."]
-]} />
+Gilt der Abbruch oder die Langsamkeit für WLAN und Kabel gleichermaßen, oder hilft nichts von oben:
 
-Wird das Netzwerk gar nicht gefunden, fehlt meist der Treiber. Dann hilft ein zweiter PC oder das Handy per USB, wie unter [Windows installieren](/bauen/erster-start/windows-installieren/) beschrieben. Für Spiele und große Downloads bleibt das Kabel die beste Lösung. Ist Verlegen unmöglich, ist ein Mesh-System meist zuverlässiger als Powerline. Weitere Treiberquellen stehen unter [Treiber und Updates](/bauen/erster-start/treiber-und-updates/).
+1. **Treiber vom Hersteller des Chips,** also Intel, Realtek oder MediaTek, über die Supportseite deines Mainboards.
+2. **Energiesparen des Adapters aus:** Geräte-Manager, Netzwerkadapter, Reiter Energieverwaltung.
+3. **Zusatzprogramme entfernen.** Netzwerk-Optimierer für Spieler, die manche Mainboards mitbringen, bremsen öfter, als sie helfen.
+4. **Netzwerk zurücksetzen:** Einstellungen, Netzwerk und Internet, Erweiterte Netzwerkeinstellungen. WLAN-Kennwort bereithalten.
+5. **Router aktualisieren** und im WLAN einen weniger belegten Kanal wählen.
 
-<Example title="Volle Balken, zähe Leitung">
-
-Ein PC im Dachgeschoss hängt an einem WLAN-Repeater und zeigt volle Signalstärke. Trotzdem kommen nur wenige Megabit an, der Ping schwankt stark.
-
-Die Balken zeigten die Verbindung zum Repeater. Dessen eigene Verbindung zum Router zwei Stockwerke tiefer war schlecht. Ein Repeater gehört auf halbe Strecke, dorthin, wo er selbst noch guten Empfang hat. Noch besser war hier ein Netzwerkkabel bis ins Dachgeschoss mit einem Zugangspunkt am Ende.
-
-</Example>
-
-## Häufige Fragen {#haeufige-fragen}
-
-<Faq items={[
-["Sind Adapter für die Stromleitung eine Alternative?", "Manchmal. Sie hängen stark von der Elektroinstallation ab. Probier sie mit Rückgaberecht aus und miss nach."],
-["Brauche ich für das Spielen das neueste WLAN?", "Nein. Spiele brauchen wenig Datenrate, aber eine stabile Verbindung. Ein Kabel schlägt jedes WLAN."],
-["Der PC findet gar kein WLAN.", "Meist fehlt der Treiber oder die Antennen sind nicht angeschlossen. Lade den Treiber an einem anderen Gerät und übertrag ihn per USB-Stick."]
-]} />
+Findet der PC gar kein Netzwerk, fehlt meist der Treiber. Lade ihn an einem anderen Gerät und übertrag ihn per USB-Stick, oder verbinde das Handy per USB und gib dessen Verbindung frei, wie unter [Windows installieren](/bauen/erster-start/windows-installieren/) beschrieben.
