@@ -41,3 +41,6 @@ corsair-2500x	2500X	Corsair	469	304	376		400		180		225		0	360	240	360	ja	https:/
 corsair-6500x	6500X	Corsair	481	328	496	eatx,atx,matx,itx	400		190		225		0	360	360	360	ja	https://www.corsair.com/us/en/p/pc-cases/cc-9011258-ww/6500x-mid-tower-dual-chamber-pc-case-white-cc-9011258-ww
 fractal-meshify-c	Meshify C	Fractal Design	409	212	453	atx,matx,itx	315		170		175	ATX	360	240				https://www.fractal-design.com/products/cases/meshify/meshify-c/
 be-quiet-pure-base-501	Pure Base 501	be quiet!	450	231	449	atx,matx,itx			178				360	240				https://www.bequiet.com/en-row/products/pure-base-501-airflow-black
+endorfy-arx-500-argb	Arx 500 ARGB	ENDORFY				atx,matx,itx	350		179		300	ATX	360	280				https://endorfy.com/en/product/arx-500-argb/
+endorfy-arx-700-argb	Arx 700 ARGB	ENDORFY				atx,matx,itx	410		179		340	ATX	360	360				https://endorfy.com/en/product/arx-700-argb/
+endorfy-ventum-200-solid	Ventum 200 Solid	ENDORFY				atx,matx,itx	315		161	Beschreibungstext nennt 165 mm, Tabelle 161 mm	180	ATX	360	240				https://endorfy.com/en/product/ventum-200-solid/

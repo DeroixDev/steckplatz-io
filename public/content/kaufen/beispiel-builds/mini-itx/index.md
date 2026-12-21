@@ -1,7 +1,7 @@
 ---
 title: "Build: Mini-ITX"
 description: "Viel Leistung auf wenig Platz und der Preis dafür."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /grundlagen/kompatibilitaet/formfaktoren-und-masse/
   - /bauen/optimieren/undervolting/
@@ -11,8 +11,6 @@ sources:
     url: "https://www.gamestar.de/artikel/der-beste-gaming-pc-selbstbau-zusammenstellung-konfiguration-2026,1955515.html"
   - title: "Caseking: Preisentwicklung RTX 5000 und RX 9000"
     url: "https://www.caseking.de/blog/rx-9000-und-rtx-5000-preisentwicklung"
-  - title: "ComputerBase: Speicherpreise im Check, Dezember 2026"
-    url: "https://www.computerbase.de/news/storage/speicherpreise-im-check-zum-jahresende-gibt-es-neue-hoechststaende.100831/"
   - title: "Wygant: Aufpreis von Mini-ITX 2026"
     url: "https://wygantsci.com/mini-itx-gaming-build-worth-it/"
 ---
@@ -37,16 +35,22 @@ WQHD-Gaming in einem Gehäuse mit 10 bis 20 Litern, das auf dem Tisch stehen ode
 
 ## Teileliste und Begründung {#teileliste-und-begruendung}
 
-<PartsList note="Preise laut GameStar, Caseking und ComputerBase zwischen Oktober und 15. Dezember 2026. Für Board, Netzteil, Kühler und Gehäuse in kleinen Formaten lagen uns keine belegten Euro-Preise vor." rows={[
-["Grafikkarte", "GeForce RTX 5070, Modell mit zwei Lüftern", "Es gibt Ausführungen um 24 bis 26 cm. Länge, Höhe und Dicke mit dem Gehäuse abgleichen.", 827],
-["Arbeitsspeicher", "32 GB DDR5-6000, flache Riegel", "Nur zwei Slots, also gleich die Endmenge kaufen.", 499],
-["SSD", "2 TB NVMe", "Oft ist nur ein M.2-Slot gut erreichbar.", 349],
-["Prozessor", "Ryzen 7 7800X3D", "Sparsam in Spielen, das hilft im kleinen Gehäuse enorm.", 274],
-["Mainboard", "B850 in Mini-ITX mit WLAN", "Auf die Lage der Stecker achten, nicht auf Extras.", null],
-["Netzteil", "750 W im Format SFX, modular", "ATX-Netzteile passen meist nicht. Kurze Kabel sind Gold wert.", null],
-["Kühler", "Flacher Luftkühler oder 240er AiO", "Das Gehäuse entscheidet, was geht.", null],
-["Gehäuse", "Mini-ITX mit 15 bis 18 Litern", "Die ersten Liter Unterschied machen den Bau viel leichter.", null]
+<PartsList note="Ohne Windows, Monitor und Versand. Für Board, Netzteil, Kühler und Gehäuse in kleinen Formaten lag uns kein Preis mit Datum für genau dieses Teil vor, dazu RAM und SSD. Die Teile stehen mit Herstellerangaben in der Teiledatenbank." prices={{ gs: ["GameStar", "https://www.gamestar.de/artikel/der-beste-gaming-pc-selbstbau-zusammenstellung-konfiguration-2026,1955515.html", "2026-11-16"] }} plan={{ cpu: "r7-7800x3d", board: "msi-mpg-b650i-edge-wifi", ram: "kingston-kf560c30bbek2-32", grafik: "msi-5070-12g-ventus-2x", kuehler: "noctua-nh-l12s", gehaeuse: "cooler-master-nr200p", netzteil: "corsair-sf750" }} rows={[
+["Grafikkarte", "MSI GeForce RTX 5070 12G Ventus 2X", "Zwei Lüfter, 236 mm lang. Länge, Höhe und Dicke mit dem Gehäuse abgleichen.", null],
+["Arbeitsspeicher", "Kingston FURY Beast 32 GB (2 x 16 GB), DDR5-6000 CL30", "Nur zwei Slots, also gleich die Endmenge kaufen. Flache 35 mm.", null],
+["SSD", "WD_BLACK SN7100 2 TB", "Oft ist nur ein M.2-Slot gut erreichbar.", null],
+["Prozessor", "AMD Ryzen 7 7800X3D", "Sparsam in Spielen, das hilft im kleinen Gehäuse enorm.", 274, "gs"],
+["Mainboard", "MSI MPG B650I Edge WiFi", "Auf die Lage der Stecker achten, nicht auf Extras.", null],
+["Netzteil", "Corsair SF750, 750 W, SFX", "ATX-Netzteile passen meist nicht. Kurze Kabel sind Gold wert.", null],
+["Kühler", "Noctua NH-L12S", "Flacher Luftkühler mit 86 mm. Das Gehäuse entscheidet, was geht.", null],
+["Gehäuse", "Cooler Master NR200P", "Karten bis 330 mm, Kühler bis 155 mm, Netzteil im Format SFX.", null]
 ]} />
+
+## Zwei Weggabelungen {#weggabelungen}
+
+**RX 9070 XT statt RTX 5070.** Bei Caseking kostete am 8. Dezember eine RTX 5070 ab 827 €, eine RX 9070 XT ab 840 €. Für 13 € mehr gibt es 16 statt 12 GB. Im kleinen Gehäuse kommt es aber auf das Modell an: Die Gigabyte RX 9070 XT Gaming OC ist mit 288 mm kurz genug für das NR200P, braucht aber drei 8-Pin-Stecker. Das SF750 hat nur zwei. Mit der XT musst du also auch das Netzteil tauschen.
+
+**Ryzen 5 7500X3D statt 7800X3D.** Bei GameStar am 16. November 229 € statt 274 €, also 45 € weniger. Sechs statt acht Kerne bei gleichem L3-Cache, und 65 statt 120 W TDP. Im kleinen Gehäuse ist die geringere Abwärme ein echter Vorteil.
 
 ## Besonderheiten beim Einbau {#besonderheiten-beim-einbau}
 

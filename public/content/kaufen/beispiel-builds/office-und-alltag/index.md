@@ -1,7 +1,7 @@
 ---
 title: "Build: Office und Alltag"
 description: "Leise, sparsam und ohne eigene Grafikkarte."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/planung/bedarf-klaeren/
   - /grundlagen/einstieg/selbst-bauen-oder-fertig-kaufen/
@@ -9,8 +9,6 @@ related:
 sources:
   - title: "GameStar: Gaming-PC selbst zusammenstellen, Stand November 2026"
     url: "https://www.gamestar.de/artikel/der-beste-gaming-pc-selbstbau-zusammenstellung-konfiguration-2026,1955515.html"
-  - title: "ComputerBase: Speicherpreise im Check, Dezember 2026"
-    url: "https://www.computerbase.de/news/storage/speicherpreise-im-check-zum-jahresende-gibt-es-neue-hoechststaende.100831/"
   - title: "Geizhals: Komplettsysteme mit Ryzen 5 5600GT"
     url: "https://geizhals.de/komplettsystem-amd-ryzen-5-5600gt-igp-diverse-grafikkarten-a3101747.html"
 ---
@@ -43,14 +41,21 @@ Für diesen Einsatz ist die ältere AM4-Plattform die vernünftigste Wahl, weil 
 
 ## Teileliste und Begründung {#teileliste-und-begruendung}
 
-<PartsList note="Preise für Board, RAM, Netzteil und Gehäuse laut GameStar (Oktober und November 2026), SSD laut ComputerBase (15. Dezember 2026). Für die CPU lag uns kein belegter Einzelpreis vor. Ohne Windows." rows={[
-["Prozessor", "Ryzen 5 5600GT", "Sechs Kerne und Grafikeinheit. Reicht für alles im Alltag und ältere Spiele. Ein brauchbarer Kühler liegt der Boxed-Version bei.", null],
-["Mainboard", "B550-Board in Micro-ATX", "Zwei M.2-Slots, HDMI und DisplayPort. Beide Bildausgänge vorher im Datenblatt prüfen.", 74],
-["Arbeitsspeicher", "16 GB DDR4-3600, 2 x 8 GB", "Zwei Riegel sind hier Pflicht, weil die Grafikeinheit den RAM mitbenutzt.", 143],
-["SSD", "1 TB NVMe, PCIe 4.0", "System, Programme und Dokumente passen bequem auf ein Laufwerk.", 146],
-["Netzteil", "Markengerät mit 550 W", "Viel mehr als nötig. Kleinere gute Geräte sind kaum billiger.", 55],
-["Gehäuse", "Schlichtes mATX-Gehäuse", "Zwei langsame Lüfter genügen.", 39]
+<PartsList note="Ohne Windows. Preise gibt es nur, wo eine Quelle genau dieses Teil mit Datum nennt. Für CPU, RAM und SSD lag uns kein solcher Preis vor." prices={{ gs: ["GameStar", "https://www.gamestar.de/artikel/der-beste-gaming-pc-selbstbau-zusammenstellung-konfiguration-2026,1955515.html", "2026-11-16"] }} plan={{ cpu: "r5-5600gt", board: "asus-prime-b550m-a-wifi-ii", ram: "kingston-kf432c16bbk2-32", grafik: "keine", kuehler: "thermalright-peerless-assassin-120-se", gehaeuse: "endorfy-ventum-200-solid", netzteil: "bq-system-power-11-550" }} rows={[
+["Prozessor", "AMD Ryzen 5 5600GT", "Sechs Kerne und Grafikeinheit. Reicht für alles im Alltag und ältere Spiele.", null],
+["Mainboard", "ASUS Prime B550M-A WiFi II", "Zwei M.2-Slots, HDMI und WLAN. Der Bildausgang am Board ist hier Pflicht.", 74, "gs"],
+["Arbeitsspeicher", "Kingston FURY Beast DDR4 32 GB (2 x 16 GB), DDR4-3200 CL16", "Zwei Riegel sind hier Pflicht, weil die Grafikeinheit den RAM mitbenutzt. GameStar nimmt für seinen günstigen PC 16 GB für 143 €, dieses Kit fehlt in der Datenbank.", null],
+["SSD", "Kingston NV3 1 TB", "System, Programme und Dokumente passen bequem auf ein Laufwerk.", null],
+["Netzteil", "be quiet! System Power 11, 550 W", "Viel mehr als nötig. Kleinere gute Geräte sind kaum billiger.", 55, "gs"],
+["Gehäuse", "ENDORFY Ventum 200 Solid", "Ein langsamer Lüfter ist dabei, ein zweiter vorn macht ihn noch leiser.", 39, "gs"],
+["Kühler", "Thermalright Peerless Assassin 120 SE", "Freiwillig: Der Boxed-Version liegt ein brauchbarer Kühler bei. Der Doppelturm hält den PC auch unter Last fast lautlos.", 35, "gs"]
 ]} />
+
+## Zwei Weggabelungen {#weggabelungen}
+
+**Boxed-Kühler statt Doppelturm.** Der Kühler in der Packung des Prozessors genügt für 65 W. Der Thermalright kostet laut GameStar vom 16. November 35 € extra und lohnt sich, wenn der PC neben dir auf dem Tisch steht.
+
+**Kleine Grafikkarte dazu.** Die ASRock Arc B580 Challenger kostete am selben Tag bei GameStar 459 €. Damit wird aus dem Büro-PC ein Full-HD-Spielerechner. Das Netzteil hat zwei 8-Pin-Stecker, die Karte braucht einen, und sie ist mit 249 mm kurz genug für das Gehäuse. Für 459 € lohnt sie sich aber nur, wenn du wirklich regelmäßig spielst.
 
 <Alert variant="info">
 <AlertContent>
@@ -67,7 +72,6 @@ Ohne Grafikkarte zieht dieser PC am Desktop rund 25 bis 35 Watt. Das macht sich 
 
 ## Sinnvolle Erweiterungen {#sinnvolle-erweiterungen}
 
-- **32 GB RAM**, wenn dauerhaft viele Programme offen sind. Dann gleich als Kit mit 2 x 16 GB.
 - **Zweite SSD** im freien M.2-Slot, statt eine größere von Anfang an.
 - **Kleine Grafikkarte** für gelegentliche Spiele. Das Netzteil reicht dafür bereits.
 - **Leiser machen:** Meist genügt eine flachere [Lüfterkurve](/bauen/optimieren/luefterkurven/).

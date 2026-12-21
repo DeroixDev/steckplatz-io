@@ -1,6 +1,7 @@
-import { Check, X } from "lucide-react"
+import { Check, Wrench, X } from "lucide-react"
 
 import Illustration from "@/components/Illustration"
+import { ButtonLink } from "@/components/ui/buttons/Button"
 import InlineLink, { BaseLink } from "@/components/ui/Link"
 
 import { cn } from "@/lib/utils/cn"
@@ -8,6 +9,8 @@ import { cn } from "@/lib/utils/cn"
 import { ARTICLES } from "@/data/guide"
 
 import Panel from "./Panel"
+
+import { planHref, type PlanParts, unknownParts } from "@/lib/planer-link"
 
 type FlowProps = {
   title?: string
@@ -140,49 +143,139 @@ export const Compare = ({ sides }: CompareProps) => (
   </div>
 )
 
+/** Preisquelle: [Name, Adresse, Datum als JJJJ-MM-TT] */
+type PriceSource = [name: string, url: string, date: string]
+
 type PartsProps = {
-  /** [Teil, Auswahl, Begründung, Preis in Euro], null ohne belegten Preis */
-  rows: [part: string, pick: string, why: string, price: number | null][]
+  /**
+   * [Teil, Auswahl, Begründung, Preis in Euro, Kürzel der Preisquelle].
+   * Ohne belegten Preis `null` und keine Quelle.
+   */
+  rows: [
+    part: string,
+    pick: string,
+    why: string,
+    price: number | null,
+    source?: string,
+  ][]
   note: string
+  /** Preisquellen mit Datum, die Zeilen verweisen über das Kürzel darauf */
+  prices?: Record<string, PriceSource>
+  /** Teile aus der Datenbank für den Knopf „Im Planer öffnen“ */
+  plan?: PlanParts
 }
 
-/** Teileliste eines Beispiel-Builds mit Anteil am Budget */
-export const PartsList = ({ rows, note }: PartsProps) => {
+/** Preise, die älter sind, werden in der Liste markiert */
+const OLD_AFTER_DAYS = 42
+
+const shortDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("de-DE", {
+    day: "numeric",
+    month: "numeric",
+    year: "numeric",
+    timeZone: "Europe/Berlin",
+  })
+
+/**
+ * Teileliste eines Beispiel-Builds mit Anteil am Budget. Jeder Preis hat ein
+ * Datum, die Summe entsteht aus den Zeilen. Preise älter als sechs Wochen,
+ * gerechnet ab dem Bau der Seite, sind markiert.
+ */
+export const PartsList = ({ rows, note, prices = {}, plan }: PartsProps) => {
   const total = rows.reduce((sum, [, , , price]) => sum + (price ?? 0), 0)
   const top = Math.max(...rows.map(([, , , price]) => price ?? 0))
-  const open = rows.some(([, , , price]) => price === null)
+  const open = rows.filter(([, , , price]) => price === null).length
   const euro = (value: number) => `${value.toLocaleString("de-DE")} €`
+  const now = Date.now()
+  const isOld = (date: string) =>
+    now - new Date(`${date}T12:00:00Z`).getTime() > OLD_AFTER_DAYS * 864e5
+
+  // Fehler fallen beim Bauen auf, nicht erst beim Leser
+  for (const [part, , , price, source] of rows) {
+    if (price !== null && !(source && prices[source]))
+      throw new Error(`PartsList: Preis für „${part}“ ohne Quelle`)
+  }
+  if (plan) {
+    const unknown = unknownParts(plan)
+    if (unknown.length)
+      throw new Error(`PartsList: unbekannte Teile ${unknown.join(", ")}`)
+  }
+
   return (
     <Panel note={note}>
       <ul className="m-0 list-none divide-y">
-        {rows.map(([part, pick, why, price]) => (
-          <li key={part} className="m-0 py-4 first:pt-0">
-            <div className="flex items-baseline justify-between gap-4">
-              <p className="m-0 min-w-0 leading-snug">
-                <span className="block text-sm text-body-medium">{part}</span>
-                <span className="font-bold">{pick}</span>
-              </p>
-              <span className="shrink-0 font-bold tabular-nums">
-                {price === null ? "Preis prüfen" : euro(price)}
-              </span>
-            </div>
-            <div
-              aria-hidden
-              className="mt-2 h-1.5 rounded-e-sm bg-background-highlight"
-            >
+        {rows.map(([part, pick, why, price, source]) => {
+          const from = source ? prices[source] : undefined
+          return (
+            <li key={part} className="m-0 py-4 first:pt-0">
+              <div className="flex items-baseline justify-between gap-4">
+                <p className="m-0 min-w-0 leading-snug">
+                  <span className="block text-sm text-body-medium">{part}</span>
+                  <span className="font-bold">{pick}</span>
+                </p>
+                <span className="shrink-0 text-end">
+                  <span className="block font-bold tabular-nums">
+                    {price === null ? "Preis offen" : euro(price)}
+                  </span>
+                  {from && (
+                    <span className="block text-xs text-body-medium">
+                      {shortDate(from[2])}
+                      {isOld(from[2]) && (
+                        <span className="ms-1 font-bold text-error">
+                          älter als 6 Wochen
+                        </span>
+                      )}
+                    </span>
+                  )}
+                </span>
+              </div>
               <div
-                className="h-full rounded-e-sm bg-(--chart-1)"
-                style={{ width: `${((price ?? 0) / top) * 100}%` }}
-              />
-            </div>
-            <p className="m-0 mt-2 text-sm text-body-medium">{why}</p>
-          </li>
-        ))}
+                aria-hidden
+                className="mt-2 h-1.5 rounded-e-sm bg-background-highlight"
+              >
+                <div
+                  className="h-full rounded-e-sm bg-(--chart-1)"
+                  style={{ width: `${((price ?? 0) / top) * 100}%` }}
+                />
+              </div>
+              <p className="m-0 mt-2 text-sm text-body-medium">{why}</p>
+            </li>
+          )
+        })}
       </ul>
       <p className="m-0 flex items-baseline justify-between gap-4 border-t pt-4 text-lg font-black">
-        <span>{open ? "Summe ohne offene Preise" : "Summe"}</span>
-        <span className="tabular-nums">{euro(total)}</span>
+        <span>
+          {open
+            ? `Summe ohne ${open} offene ${open === 1 ? "Zeile" : "Zeilen"}`
+            : "Summe"}
+        </span>
+        <span className="shrink-0 whitespace-nowrap tabular-nums">
+          {euro(total)}
+        </span>
       </p>
+      {Object.keys(prices).length > 0 && (
+        <p className="m-0 mt-3 text-sm text-body-medium">
+          Stand der Preise:{" "}
+          {Object.values(prices).map(([name, url, date], i) => (
+            <span key={url}>
+              {i > 0 && ", "}
+              <InlineLink href={url}>{name}</InlineLink> vom {shortDate(date)}
+            </span>
+          ))}
+          . Die Summe ist die Addition der Zeilen mit Preis.
+        </p>
+      )}
+      {plan && (
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <ButtonLink href={planHref(plan)} variant="outline">
+            <Wrench /> Im Planer öffnen
+          </ButtonLink>
+          <span className="text-sm text-body-medium">
+            Lädt Prozessor, Board, RAM, Grafik, Kühler, Gehäuse und Netzteil aus
+            der Teiledatenbank in die Passprüfung.
+          </span>
+        </div>
+      )}
     </Panel>
   )
 }

@@ -4,7 +4,7 @@ bq-pure-power-12-850	Pure Power 12 850W	be quiet!	850	ATX	160	150	86	3.1	1	3	80 
 bq-pure-power-13-m-1000	Pure Power 13 M 1000W	be quiet!	1000	ATX	160	150	86	3.1	1	4	80 PLUS Gold	voll	https://www.bequiet.com/en-eur/products/pure-power-13-m-1000w
 bq-sfx-l-power-600	SFX L Power 600W	be quiet!	600	SFX	130	125	64		0	4	80 PLUS Gold	ja	https://www.bequiet.com/en/powersupply/1553
 msi-mag-a750gl-pcie5	MAG A750GL PCIE5	MSI	750		140	150	86			3	80 PLUS Gold	voll	https://www.msi.com/Power-Supply/MAG-A750GL-PCIE5/Specification
-msi-mag-a850gl-pcie5	MAG A850GL PCIE5	MSI	850		140	150	86			4	80 PLUS Gold	voll	https://www.msi.com/Power-Supply/MAG-A850GL-PCIE5/Specification
+msi-mag-a850gl-pcie5	MAG A850GL PCIE5	MSI	850		140	150	86	3.1	1	4	80 PLUS Gold	voll	https://www.msi.com/Power-Supply/MAG-A850GL-PCIE5/Specification ; https://storage-asset.msi.com/datasheet/power-supply/au/MAG-A850GL-PCIE5.pdf
 msi-mpg-a1000g-pcie5	MPG A1000G PCIE5	MSI	1000		150	150	86			6	80 PLUS Gold	voll	https://us.msi.com/Power-Supply/MPG-A1000G-PCIE5/Specification
 seasonic-focus-gx-750	Focus GX-750	Seasonic	750	ATX	140	150	86	3.1	1	2	80 PLUS Gold	voll	https://seasonic.com/wp-content/uploads/2024/07/ATX3.1-FOCUS-GX.pdf
 seasonic-focus-gx-850	Focus GX-850	Seasonic	850	ATX	140	150	86	3.1	1	3	80 PLUS Gold	voll	https://seasonic.com/wp-content/uploads/2024/07/ATX3.1-FOCUS-GX.pdf
@@ -25,3 +25,5 @@ nzxt-c850	C850	NZXT	850	ATX	160	150	86	3.1	1	3	80 PLUS Gold	voll	https://nzxt.co
 lian-li-sp850	SP850	Lian Li	850	SFX	100	63.5	125			3	max. 93,53 % (Hersteller)	voll	https://lian-li.com/product/sp850/
 thermaltake-gf-a3-gold-850	TOUGHPOWER GF A3 Gold 850W	Thermaltake	850	ATX	140	150	86	3.0	1	4	80 PLUS Gold	voll	https://thermaltake.com/toughpower-gf-a3-gold-850w-tt-premium-edition.html
 asus-rog-thor-1200p3	ROG Thor 1200W Platinum III	ASUS	1200	ATX	190	150	86	3.1		4	80 PLUS Platinum		https://rog.asus.com/us/power-supply-units/rog-thor/rog-thor-1200p3-gaming/spec/
+msi-mag-a650gl	MAG A650GL	MSI	650	ATX	140	150	86		0	4	80 PLUS Gold	voll	https://storage-asset.msi.com/datasheet/power-supply/hk/MAG-A650GL.pdf
+bq-system-power-11-550	System Power 11 550W	be quiet!	550	ATX	140	150	86	3.1	1	2	80 PLUS Bronze	nein	https://www.bequiet.com/en-eu/products/system-power-11-550w

@@ -1,7 +1,7 @@
 ---
 title: "Build: Gaming in Full HD"
 description: "Der günstige Einstieg ins flüssige Spielen."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/beispiel-builds/gaming-wqhd/
   - /kaufen/kaufberatung/grafikkarte-kaufen/
@@ -36,16 +36,22 @@ Der Trick Ende 2026: **AM4 mit DDR4.** Die Plattform ist alt, aber ein Achtkerne
 
 ## Teileliste und Begründung {#teileliste-und-begruendung}
 
-<PartsList note="Zusammenstellung und Preise angelehnt an GameStar, Stand Oktober und November 2026. Ohne Windows, Monitor und Versand. Preise ändern sich derzeit wöchentlich." rows={[
-["Grafikkarte", "Radeon RX 9060 XT 16 GB", "Stark genug für Full HD, und der große Speicher hält Texturen auf hoher Stufe.", 661],
-["Prozessor", "Ryzen 7 5700X", "Acht Kerne, 65 W. Bremst diese Karte in Full HD selten aus.", 201],
-["SSD", "1 TB NVMe, PCIe 4.0", "Windows und vier bis sechs große Spiele.", 179],
-["Arbeitsspeicher", "16 GB DDR4-3600, 2 x 8 GB", "Der Kompromiss in dieser Liste. Zwei weitere Riegel sind bei DDR4 meist kein Problem.", 143],
-["Mainboard", "B550 in Micro-ATX mit WLAN", "Alles Nötige an Bord.", 74],
-["Netzteil", "550 W, Markengerät", "Rund 330 W Last plus Reserve.", 55],
-["Gehäuse", "Midi-Tower mit offener Front", "Wichtiger als die Optik.", 39],
-["Kühler", "Doppelturm mit zwei Lüftern", "Für diese CPU mehr als genug, dafür leise.", 35]
+<PartsList note="Ohne Windows, Monitor und Versand. Wo ein Teil von GameStar nicht mit Herstellerangaben in unserer Teiledatenbank steht, haben wir ein vergleichbares belegtes Teil gewählt. Dessen Preis bleibt offen, statt geschätzt zu werden." prices={{ gs: ["GameStar", "https://www.gamestar.de/artikel/der-beste-gaming-pc-selbstbau-zusammenstellung-konfiguration-2026,1955515.html", "2026-11-16"] }} plan={{ cpu: "r7-5700x", board: "asus-prime-b550m-a-wifi-ii", ram: "kingston-kf432c16bbk2-32", grafik: "gigabyte-9060-xt-gaming-oc-16g", kuehler: "thermalright-peerless-assassin-120-se", gehaeuse: "endorfy-ventum-200-solid", netzteil: "bq-system-power-11-550" }} rows={[
+["Grafikkarte", "Gigabyte Radeon RX 9060 XT Gaming OC 16G", "Stark genug für Full HD, und der große Speicher hält Texturen auf hoher Stufe. 281 mm lang, ein 8-Pin-Stecker.", 661, "gs"],
+["Prozessor", "AMD Ryzen 7 5700X", "Acht Kerne, 65 W. Bremst diese Karte in Full HD selten aus.", 201, "gs"],
+["Arbeitsspeicher", "Kingston FURY Beast DDR4 32 GB (2 x 16 GB), DDR4-3200 CL16", "Ersatz: GameStar nimmt 16 GB DDR4-3600 von Patriot für 143 €. Für dieses Kit fanden wir keine Herstellerseite. 32 GB reichen auch mit Browser und Chat neben dem Spiel.", null],
+["SSD", "Kingston NV3 1 TB", "Windows und vier bis sechs große Spiele. Ersatz für die Acer Predator GM7 bei GameStar (179 €), die in der Datenbank fehlt.", null],
+["Mainboard", "ASUS Prime B550M-A WiFi II", "Micro-ATX mit WLAN und zwei M.2-Slots. Alles Nötige an Bord.", 74, "gs"],
+["Netzteil", "be quiet! System Power 11, 550 W", "Rund 330 W Last plus Reserve, zwei 8-Pin-Stecker.", 55, "gs"],
+["Gehäuse", "ENDORFY Ventum 200 Solid", "Karten bis 315 mm, Kühler bis 161 mm. Offene Front ist wichtiger als die Optik.", 39, "gs"],
+["Kühler", "Thermalright Peerless Assassin 120 SE", "Doppelturm, 155 mm hoch. Für diese CPU mehr als genug, dafür leise.", 35, "gs"]
 ]} />
+
+## Zwei Weggabelungen {#weggabelungen}
+
+**Arc B580 statt RX 9060 XT.** Die ASRock Arc B580 Challenger kostete bei GameStar am 16. November 459 €, die RX 9060 XT in der Liste 661 €. Das sind 202 € weniger, dafür 12 statt 16 GB Grafikspeicher. Spielst du vor allem Mehrspielertitel, nimm die Arc. Für große Einzelspielertitel der nächsten Jahre bleib bei 16 GB.
+
+**Ryzen 7 5800X3D statt 5700X.** 332 € statt 201 € bei GameStar am selben Tag, also 131 € mehr. Beide haben acht Kerne, der 5800X3D hat 96 statt 32 MB L3-Cache und hebt vor allem die langsamsten Bilder. Er braucht 105 statt 65 W, der Kühler in der Liste schafft das. Lohnt sich, wenn du CPU-lastige Spiele wie Strategie oder Simulationen spielst.
 
 <Compare sides={[
 ["AM4 mit DDR4", ["Mehrere hundert Euro billiger beim RAM", "Ausgereift und unkompliziert"], ["Keine neuen Prozessoren mehr", "Beim nächsten großen Umbau sind Board und RAM fällig"]],
@@ -54,9 +60,8 @@ Der Trick Ende 2026: **AM4 mit DDR4.** Die Plattform ist alt, aber ein Achtkerne
 
 ## Sinnvolle Erweiterungen {#sinnvolle-erweiterungen}
 
-1. **RAM auf 32 GB**, sobald Spiele mit Browser nebenher ruckeln.
-2. **Ryzen 7 5700X3D oder 5800X3D**, falls günstig gebraucht zu finden. Der große Cache hebt vor allem die langsamsten Bilder.
-3. **Zweite SSD** für die Spielesammlung.
+1. **Ryzen 7 5700X3D oder 5800X3D**, falls günstig gebraucht zu finden. Der große Cache hebt vor allem die langsamsten Bilder.
+2. **Zweite SSD** für die Spielesammlung, das Board hat einen zweiten M.2-Slot.
 
 Willst du in ein bis zwei Jahren auf WQHD wechseln, schau dir gleich den [WQHD-Build](/kaufen/beispiel-builds/gaming-wqhd/) an. Ist dein Budget noch knapper, spart eine [gebrauchte Grafikkarte](/kaufen/preise-und-deals/gebraucht-kaufen/) am meisten. Gebaut wird nach der [Bauanleitung in 3D](/bauanleitung/).
 

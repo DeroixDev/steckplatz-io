@@ -670,8 +670,9 @@
     "baseGhz": 3.6,
     "boostGhz": 4.6,
     "tdp": 65,
+    "grafik": "AMD Radeon Graphics",
     "start": "2024-01",
-    "src": "https://ir.amd.com/news-events/press-releases/detail/1177/amd-reveals-next-gen-desktop-processors-for-extreme-pc-gaming-and-creator-performance"
+    "src": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600gt.html"
   },
   {
     "id": "r5-5500gt",

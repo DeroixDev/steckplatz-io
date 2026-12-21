@@ -829,5 +829,36 @@
     "sata": 4,
     "wlan": true,
     "src": "https://www.asrock.com/MB/Intel/B860M%20Pro%20RS%20wifi/index.asp"
+  },
+  {
+    "id": "asus-tuf-gaming-b850-plus-wifi",
+    "name": "TUF GAMING B850-PLUS WIFI",
+    "brand": "ASUS",
+    "sockel": "AM5",
+    "chipsatz": "B850",
+    "format": "atx",
+    "speicher": "DDR5",
+    "ramSlots": 4,
+    "ramMaxGb": 256,
+    "m2": 3,
+    "sata": 4,
+    "wlan": true,
+    "src": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850-plus-wifi/techspec/"
+  },
+  {
+    "id": "asus-prime-b550m-a-wifi-ii",
+    "name": "PRIME B550M-A WIFI II",
+    "brand": "ASUS",
+    "sockel": "AM4",
+    "chipsatz": "B550",
+    "format": "matx",
+    "speicher": "DDR4",
+    "ramSlots": 4,
+    "ramMaxGb": 128,
+    "m2": 2,
+    "pcieX16": 1,
+    "sata": 4,
+    "wlan": true,
+    "src": "https://asus.com/uk/motherboards-components/motherboards/prime/prime-b550m-a-wifi-ii/techspec"
   }
 ]

@@ -1,7 +1,7 @@
 ---
 title: "Build: Gaming in WQHD"
 description: "Der Punkt mit dem besten Verhältnis aus Bild und Preis."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/beispiel-builds/gaming-4k/
   - /kaufen/beispiel-builds/gaming-full-hd/
@@ -28,18 +28,24 @@ sources:
 
 ## Teileliste und Begründung {#teileliste-und-begruendung}
 
-<PartsList note="Zusammenstellung und Preise angelehnt an GameStar, Stand Oktober und November 2026. Ohne Windows, Monitor und Versand. Grafikkarten und RAM sind seither teils teurer geworden." rows={[
-["Grafikkarte", "Radeon RX 9070 GRE 12 GB", "Solide WQHD-Klasse. Preis laut GameStar vom 16. November. Alternative: GeForce RTX 5070, am 8. Dezember bei Caseking ab 827 €.", 792],
-["Arbeitsspeicher", "32 GB DDR5-6000 CL36, 2 x 16 GB", "CL30 bringt kaum mehr und kostet deutlich extra.", 499],
-["SSD", "2 TB NVMe, PCIe 4.0", "Platz für die Spielesammlung. Mit 1 TB sparst du über 100 €.", 311],
-["Prozessor", "Ryzen 7 7800X3D", "Acht Kerne mit großem Cache. Hält auch die nächste Grafikkarte aus.", 274],
-["Mainboard", "B850 mit WLAN", "Drei M.2-Slots, Flashback, genug USB.", 172],
-["Netzteil", "650 W, 80 PLUS Gold, ATX 3.x", "Für die Karte passend. Mit Blick auf später sind 750 W klug.", 101],
-["Gehäuse", "Airflow-Gehäuse mit vier bis fünf Lüftern", "Lüfter schon dabei, das spart Geld.", 80],
-["Kühler", "Guter Turmkühler", "Die CPU bleibt sparsam, der Kühler leise.", 56]
+<PartsList note="Ohne Windows, Monitor und Versand. Wo ein Teil von GameStar nicht mit Herstellerangaben in unserer Teiledatenbank steht, haben wir ein vergleichbares belegtes Teil gewählt. Dessen Preis bleibt offen, statt geschätzt zu werden." prices={{ gs: ["GameStar", "https://www.gamestar.de/artikel/der-beste-gaming-pc-selbstbau-zusammenstellung-konfiguration-2026,1955515.html", "2026-11-16"] }} plan={{ cpu: "r7-7800x3d", board: "asus-tuf-gaming-b850-plus-wifi", ram: "kingston-kf560c36bbeak2-32", grafik: "xfx-swift-9070-gre-triple-fan-gaming-edition", kuehler: "be-quiet-dark-rock-5", gehaeuse: "endorfy-arx-500-argb", netzteil: "msi-mag-a650gl" }} rows={[
+["Grafikkarte", "XFX Swift Radeon RX 9070 GRE Triple Fan", "Solide WQHD-Klasse mit 12 GB. 301 mm lang, zwei 8-Pin-Stecker.", 792, "gs"],
+["Prozessor", "AMD Ryzen 7 7800X3D", "Acht Kerne mit großem Cache. Hält auch die nächste Grafikkarte aus.", 274, "gs"],
+["Arbeitsspeicher", "Kingston FURY Beast 32 GB (2 x 16 GB), DDR5-6000 CL36", "CL30 bringt kaum mehr. Ersatz für das Crucial-Pro-Kit mit denselben Werten bei GameStar (499 €), für das wir keine Herstellerseite fanden.", null],
+["SSD", "Samsung 990 EVO 2 TB", "Platz für die Spielesammlung.", 311, "gs"],
+["Mainboard", "ASUS TUF Gaming B850-Plus WiFi", "Drei M.2-Slots, WLAN, genug USB.", 172, "gs"],
+["Netzteil", "MSI MAG A650GL, 650 W", "Vollmodular, vier 8-Pin-Stecker. Für die Karte passend. Mit Blick auf eine stärkere Karte später sind 750 W klug.", 101, "gs"],
+["Gehäuse", "ENDORFY Arx 500 ARGB", "Vier 140er Lüfter schon dabei, Karten bis 350 mm.", 80, "gs"],
+["Kühler", "be quiet! Dark Rock 5", "Die CPU bleibt sparsam, der Kühler leise.", 56, "gs"]
 ]} />
 
-**Warum nicht die größere Karte?** Der Abstand zur RX 9070 XT mit 16 GB ist geschrumpft: Sie kostete am 8. Dezember bei Caseking ab 840 €, die GRE in dieser Liste stammt mit 792 € von Mitte November. Vergleich vor dem Kauf beide Preise am selben Tag. Liegen sie weniger als 100 Euro auseinander, nimm die XT. Wer Raytracing nutzt oder fünf Jahre plant, ist mit ihr ohnehin besser dran. Das Geld dafür lässt sich bei der CPU teilweise einsparen: Der Ryzen 5 7500X3D hat sechs statt acht Kerne, aber denselben großen Cache wie der 7800X3D. Beide Teile findest du auch im [PC-Planer](/planer/).
+## Zwei Weggabelungen {#weggabelungen}
+
+**RX 9070 statt RX 9070 GRE.** Die Gigabyte RX 9070 Gaming OC kostete bei GameStar am 16. November 807 €, die GRE in der Liste 792 €. Für 15 € mehr gibt es 16 statt 12 GB Grafikspeicher. Bleibt der Abstand so klein, nimm die RX 9070. Netzteil und Gehäuse passen auch dazu, die Karte ist 288 mm lang.
+
+**Ryzen 5 7500X3D statt 7800X3D.** 229 € statt 274 € am selben Tag, also 45 € weniger. Sechs statt acht Kerne, aber derselbe L3-Cache mit 96 MB und 65 statt 120 W. In Spielen liegt er nah dran, bei Streaming oder vielen Programmen nebenher fehlen die zwei Kerne.
+
+Noch eine Stufe höher liegt die RX 9070 XT mit 16 GB: Sie kostete am 8. Dezember bei Caseking ab 840 €. Vergleich vor dem Kauf alle drei Preise am selben Tag. Wer Raytracing nutzt oder fünf Jahre plant, ist mit 16 GB besser dran.
 
 Ob sich der Aufpreis lohnt, rechnest du mit dem Vergleich [FPS pro Euro](/kaufen/kaufberatung/grafikkarte-kaufen/#fps-pro-euro) nach.
 
