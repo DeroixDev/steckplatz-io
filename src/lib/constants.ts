@@ -11,6 +11,9 @@ export const SITE_URL =
 /** Optional: Repo-Adresse blendet "Seite bearbeiten" und den GitHub-Link ein */
 export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL || ""
 
+/** Optional: Adresse für Fehlermeldungen unter jedem Artikel */
+export const KONTAKT_MAIL = process.env.NEXT_PUBLIC_KONTAKT_MAIL || ""
+
 export const LOCALE = "de"
 export const CONTENT_DIR = "public/content"
 export const CONTENT_IMAGES_MAX_WIDTH = 800

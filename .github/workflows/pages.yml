@@ -35,6 +35,9 @@ jobs:
           # Mit eigener Domain zeigen Canonical, Sitemap und llms.txt dorthin,
           # dann zählt für Suchmaschinen nur eine Adresse
           NEXT_PUBLIC_SITE_URL: ${{ vars.DOMAIN && format('https://{0}', vars.DOMAIN) || steps.pages.outputs.base_url }}
+          # Zeile „Fehler gefunden?“ unter jedem Artikel
+          NEXT_PUBLIC_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          NEXT_PUBLIC_KONTAKT_MAIL: ${{ vars.KONTAKT_MAIL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
