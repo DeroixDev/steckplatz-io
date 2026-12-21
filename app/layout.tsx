@@ -3,6 +3,7 @@ import localFont from "next/font/local"
 
 import type { ChildOnlyProp } from "@/lib/types"
 
+import ServiceWorker from "@/components/ServiceWorker"
 import ThemeProvider from "@/components/ThemeProvider"
 
 import { LOCALE } from "@/lib/constants"
@@ -45,6 +46,7 @@ const RootLayout = ({ children }: ChildOnlyProp) => (
       <ThemeProvider>
         <BaseLayout>{children}</BaseLayout>
       </ThemeProvider>
+      <ServiceWorker />
     </body>
   </html>
 )

@@ -19,7 +19,7 @@ const linkClasses =
 
 /** Dunkler Abschluss wie die Rückseite eines Gehäuses, mit Kupferkante oben */
 const Footer = () => (
-  <footer className="mt-8 border-t-4 border-copper-500 bg-brand-900 text-white *:px-page dark:bg-[#071113]">
+  <footer className="mt-8 border-t-4 print:hidden border-copper-500 bg-brand-900 text-white *:px-page dark:bg-[#071113]">
     <div className="flex flex-wrap items-start justify-between gap-6 pt-10 pb-4">
       <div className="flex flex-col gap-3">
         <BaseLink

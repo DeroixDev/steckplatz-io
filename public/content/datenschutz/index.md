@@ -64,6 +64,7 @@ Einige Dinge merkt sich die Seite, damit du beim nächsten Besuch dort weitermac
 - dein Fortschritt in der Bauanleitung
 - deine letzte Einstellung im Sandkasten auf der Seite 3D-PC
 - deine Wahl beim Schalter zur Reichweitenmessung, falls diese Fassung misst
+- eine Kopie der Bauanleitung, der Fehlercodes und des Fehlerfinders, damit sie auch ohne Netz laden
 
 Du kannst alles jederzeit entfernen, indem du in deinem Browser die Websitedaten für diese Seite löschst.
 
