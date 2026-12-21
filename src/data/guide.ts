@@ -403,6 +403,39 @@ export const GUIDE: GuideSection[] = [
             F,
             ["Sockel mit Zukunft", "Netzteilreserve", "Freie Steckplätze"]
           ),
+          a(
+            "windows-lizenz",
+            "Windows-Lizenz",
+            "Welche Lizenz du brauchst, was Billig-Keys riskieren und wie der Umzug klappt.",
+            E,
+            [
+              "Home oder Pro",
+              "Lizenz mitnehmen",
+              "Billige Keys",
+            ]
+          ),
+          a(
+            "lokale-ki",
+            "PC für lokale KI",
+            "Sprachmodelle auf dem eigenen Rechner: warum der Grafikspeicher alles entscheidet.",
+            F,
+            [
+              "Was ein Modell im Speicher braucht",
+              "Grafikspeicher zuerst",
+              "Was der Rest beiträgt",
+            ]
+          ),
+          a(
+            "streaming",
+            "PC zum Streamen",
+            "Spielen und senden auf einem Rechner: Encoder, Bitrate und was der PC dafür braucht.",
+            F,
+            [
+              "Wer kodiert das Bild",
+              "Bitrate und Upload",
+              "Was der PC zusätzlich braucht",
+            ]
+          ),
         ],
       },
       {
@@ -494,6 +527,31 @@ export const GUIDE: GuideSection[] = [
             E,
             ["Auflösung und Größe", "Paneltypen", "Bildrate und Sync"]
           ),
+          a(
+            "luefter-kaufen",
+            "Gehäuselüfter kaufen",
+            "Größe, Anschluss und Bauart: welche Lüfter wohin gehören.",
+            E,
+            [
+              "Druck oder Durchsatz",
+              "Anschluss und Steuerung",
+              "Wie viele und wohin",
+            ]
+          ),
+          a(
+            "tastatur-maus-headset",
+            "Tastatur, Maus und Headset",
+            "Worauf es bei Eingabegeräten ankommt und welche Zahlen nur Werbung sind.",
+            E,
+            ["Tastatur", "Maus", "Headset und Mikrofon"]
+          ),
+          a(
+            "wlan-und-netzwerk",
+            "WLAN und Netzwerk",
+            "Wi-Fi 7, 2,5-Gbit-LAN und wann das Kabel gewinnt.",
+            E,
+            ["Kabel oder Funk", "WLAN-Standards", "Schnelles LAN"]
+          ),
         ],
       },
       {
@@ -545,6 +603,17 @@ export const GUIDE: GuideSection[] = [
               "Was du neu kaufen solltest",
               "Prüfung vor Ort",
               "Betrug erkennen",
+            ]
+          ),
+          a(
+            "gebrauchte-grafikkarte-pruefen",
+            "Gebrauchte Grafikkarte prüfen",
+            "Die Prüfliste für Abholung, Versand und die ersten Tage danach.",
+            E,
+            [
+              "Vor dem Treffen",
+              "Prüfung vor Ort",
+              "Nach dem Kauf",
             ]
           ),
           a(
