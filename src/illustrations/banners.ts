@@ -333,6 +333,24 @@ export const BANNERS = {
     (p) => [p(mainboard(), -10, 0), p(ioBox(), 24, 0)],
     { pitch: 42 }
   ),
+  "grundlagen-spannungswandler": banner(
+    "grundlagen",
+    (p) => [
+      p(mainboard(), -16, 0),
+      p(meter("70", "A", "je Stufe"), 22, 4),
+      p(multimeter(), 44, 6),
+    ],
+    { pitch: 40 }
+  ),
+  "grundlagen-ssd-im-detail": banner(
+    "grundlagen",
+    (p) => [
+      p(desk(S.kopieren), -26, -4),
+      p(big(m2(), 2.4), 14, 4),
+      p(tag("SLC-Cache"), 38, 14),
+    ],
+    { pitch: 32 }
+  ),
   "grundlagen-arbeitsspeicher": banner(
     "grundlagen",
     (p) => [
@@ -377,6 +395,16 @@ export const BANNERS = {
     "grundlagen",
     (p) => [p(cooler(), -34, 2), p(aio(), 4, 0), p(fan(), 44, 2)],
     { pitch: 28 }
+  ),
+  "grundlagen-luefter-im-detail": banner(
+    "grundlagen",
+    (p) => [
+      p(big(fan(), 2.2), -30, 2),
+      p(big(fan(C.white), 2.2), -4, 2),
+      p(meter("+15", "dB", "doppelte Drehzahl"), 26, 4),
+      p(ruler(20), 44, 12),
+    ],
+    { pitch: 30 }
   ),
   "grundlagen-sockel-und-chipsatz": banner(
     "grundlagen",
@@ -1272,6 +1300,25 @@ export const BANNERS = {
       p(desk(S.spannung), -20, -4),
       p(card(), 22, 0),
       p(meter("-60", "Watt", "Ersparnis", C.leaf), 44, 6),
+    ],
+    { pitch: 28 }
+  ),
+  "bauen-curve-optimizer": banner(
+    "bauen",
+    (p) => [
+      p(desk(S.spannung), -22, -4),
+      p(big(cpu(), 3), 16, 8),
+      p(tag("-10"), 36, 14),
+    ],
+    { pitch: 28 }
+  ),
+  "bauen-eigene-wasserkuehlung": banner(
+    "bauen",
+    (p) => [
+      p(aio(), -30, 0),
+      p(big(cpu(), 3), 2, 8),
+      p(tag("24 h Test"), 22, 16),
+      p(meter("12", "Monate", "Wechsel", C.sky), 44, 2),
     ],
     { pitch: 28 }
   ),

@@ -170,6 +170,19 @@ export const GUIDE: GuideSection[] = [
             ]
           ),
           a(
+            "spannungswandler",
+            "Spannungswandler auf dem Mainboard",
+            "Phasen, Leistungsstufen und Kühlung: was die Angaben zur Stromversorgung der CPU wirklich bedeuten.",
+            V,
+            [
+              "Was ein Spannungswandler tut",
+              "Phasen und Leistungsstufen",
+              "Zahlen im Datenblatt",
+              "Wärme und Kühlung",
+              "Wann es darauf ankommt",
+            ]
+          ),
+          a(
             "arbeitsspeicher",
             "Arbeitsspeicher (RAM)",
             "Kapazität, Takt, Latenz und Dual Channel verständlich gemacht.",
@@ -189,6 +202,20 @@ export const GUIDE: GuideSection[] = [
               "Arten von Speicher",
               "NVMe-Generationen im Alltag",
               "Haltbarkeit und TBW",
+            ]
+          ),
+          a(
+            "ssd-im-detail",
+            "SSD im Detail",
+            "Zellen, Controller, Zwischenspeicher und warum eine SSD beim Kopieren plötzlich langsam wird.",
+            V,
+            [
+              "Wie Flash speichert",
+              "Zellarten",
+              "Der SLC-Zwischenspeicher",
+              "Controller und DRAM",
+              "Haltbarkeit",
+              "Was Tests messen sollten",
             ]
           ),
           a(
@@ -233,6 +260,20 @@ export const GUIDE: GuideSection[] = [
               "Der Weg der Wärme",
               "Luftkühler und AiO",
               "Gehäuselüfter und Luftdruck",
+            ]
+          ),
+          a(
+            "luefter-im-detail",
+            "Lüfter im Detail",
+            "Statischer Druck, Fördermenge und Kennlinien: wie Lüfter, Gehäuse und Kühler zusammenspielen.",
+            V,
+            [
+              "Kennlinie des Lüfters",
+              "Widerstand des Systems",
+              "Drehzahl, Druck und Lärm",
+              "Mehrere Lüfter",
+              "Steuerung",
+              "Was Datenblätter verschweigen",
             ]
           ),
         ],
@@ -972,6 +1013,20 @@ export const GUIDE: GuideSection[] = [
             ["PWM und DC", "Eine Kurve bauen", "Hysterese gegen Aufheulen"]
           ),
           a(
+            "eigene-wasserkuehlung",
+            "Eigene Wasserkühlung",
+            "Aufbau, Risiken und Wartung eines selbst gebauten Wasserkreislaufs.",
+            V,
+            [
+              "Was ein Kreislauf braucht",
+              "Materialien und Kühlmittel",
+              "Planung",
+              "Befüllen und Dichtigkeitstest",
+              "Wartung",
+              "Lohnt es sich",
+            ]
+          ),
+          a(
             "undervolting",
             "Undervolting",
             "Weniger Spannung, weniger Wärme, fast gleiche Leistung.",
@@ -981,6 +1036,20 @@ export const GUIDE: GuideSection[] = [
               "GPU undervolten",
               "CPU undervolten",
               "Stabilität prüfen",
+            ]
+          ),
+          a(
+            "curve-optimizer",
+            "Curve Optimizer je Kern",
+            "Die Spannungskurve von Ryzen-Prozessoren gezielt absenken und Instabilität bei wenig Last richtig deuten.",
+            V,
+            [
+              "Was die Kurve ist",
+              "Was Curve Optimizer verändert",
+              "Vorbereitung",
+              "Schritt für Schritt",
+              "Instabilität bei wenig Last",
+              "Wann es sich lohnt",
             ]
           ),
           a(
