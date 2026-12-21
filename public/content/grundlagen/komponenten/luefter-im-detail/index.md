@@ -71,6 +71,8 @@ Beim Lärm wird es noch deutlicher. Laut Same Sky steigt das Geräusch eines Lü
 
 Das ist der Grund, warum leise PCs mit vielen langsam drehenden Lüftern arbeiten und nicht mit wenigen schnellen.
 
+Ein Rechenbeispiel mit diesen Regeln: Ein Lüfter dreht mit 1.500 Umdrehungen pro Minute. Zwei gleiche Lüfter mit je 750 Umdrehungen bewegen zusammen dieselbe Luftmenge. Jeder von ihnen ist nach der Faustregel von Same Sky etwa 15 dB leiser als der schnelle. Zwei gleich laute Quellen addieren sich zu 3 dB mehr. Unterm Strich bleiben die beiden langsamen Lüfter also rund 12 dB leiser als der eine schnelle. Das ist mehr als eine Halbierung der empfundenen Lautstärke.
+
 ## Mehrere Lüfter {#mehrere-luefter}
 
 Zwei Lüfter verhalten sich anders, je nachdem, ob sie nebeneinander oder hintereinander sitzen. Same Sky beschreibt beide Fälle:
@@ -119,3 +121,14 @@ Die neuen Lüfter waren für freie Öffnungen gebaut. Ihre Kennlinie fällt stei
 </Example>
 
 <Rule text="Die Zahl im Datenblatt ist das Ende der Kennlinie. Was im PC ankommt, entscheidet der Arbeitspunkt, und den bestimmt der Widerstand davor." />
+
+## Häufige Fragen {#haeufige-fragen}
+
+<Faq items={[
+["Lohnt sich Push-Pull am Radiator?", "Zwei Lüfter in Reihe erhöhen den größten Druck, nicht die größte Luftmenge. Das hilft vor allem bei dicken Radiatoren mit hohem Widerstand. Bei dünnen Radiatoren ist der Gewinn klein, und du hast zwei Lüfter mehr, die Geräusche machen können."],
+["Soll mehr Luft hinein als hinaus?", "Viele bauen mit etwas mehr Lüftern vorn als hinten. Dann entweicht überschüssige Luft durch Ritzen nach außen, statt ungefiltert hereingezogen zu werden. Das hält Staub eher draußen. Ein großer Unterschied in den Temperaturen entsteht dadurch meist nicht."],
+["Warum laufen meine Lüfter ständig hoch und wieder runter?", "Weil die Kurve direkt der Temperatur des Prozessors folgt, und die springt bei jedem kurzen Lastwechsel. Eine Verzögerung oder Hysterese in der Lüftersteuerung glättet das. Wie das geht, steht unter Lüfterkurven einstellen."],
+["Darf der Lüfter des CPU-Kühlers stehen bleiben?", "Besser nicht. Er sitzt direkt auf den Lamellen, über die die gesamte Wärme des Prozessors abfließt. Gehäuselüfter dürfen im Leerlauf stehen, wenn das Board es anbietet, der Lüfter am Kühler sollte langsam mitdrehen."],
+["Sind größere Lüfter immer leiser?", "Ein größerer Lüfter muss für dieselbe Luftmenge meist langsamer drehen. Weil der Lärm stark mit der Drehzahl steigt, ist er dann oft leiser. Ob er in dein Gehäuse und auf deinen Kühler passt, ist die erste Frage."]
+]} />
+
