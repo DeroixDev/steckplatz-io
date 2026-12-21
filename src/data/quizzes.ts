@@ -987,7 +987,7 @@ export const QUIZZES: Quiz[] = [
         "Bei hoher Bildrate wird das Bild über DisplayPort zwischendurch kurz schwarz. Was verdächtigst du zuerst?",
         [
           "Das Kabel",
-          "Richtig. Für hohe Bildraten sollten DisplayPort-Kabel kurz sein, höchstens etwa zwei Meter.",
+          "Richtig. Für hohe Bildraten zählt ein zertifiziertes Kabel. Längere oder namenlose Kabel sind dann oft der Engpass.",
         ],
         [
           "Die Grafikkarte",
