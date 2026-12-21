@@ -53,7 +53,7 @@ Mehr Bilder, als der Monitor zeigen kann, sind nicht ganz nutzlos. Die Eingabe w
 ["Kurve ansehen", "Eine flache Linie ist gut. Einzelne Nadeln sind Ruckler."]
 ]} />
 
-Kommen die Nadeln regelmäßig, hilft [Ruckler trotz hoher FPS](/fehler/leistung-und-temperatur/ruckler/) bei der Suche.
+Wie du Messläufe sauber aufbaust und 1%-Lows richtig liest, steht in der Vertiefung [Frametimes selbst messen und auswerten](/grundlagen/leistung/frametimes-messen/). Kommen die Nadeln regelmäßig, hilft [Ruckler trotz hoher FPS](/fehler/leistung-und-temperatur/ruckler/) bei der Suche.
 
 ## FPS begrenzen {#fps-begrenzen}
 

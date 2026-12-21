@@ -9,7 +9,12 @@ import type { SceneName } from "@/components/Illustration"
  * vorhandene. Ob ein Artikel als fertig gilt, steht nur im Markdown
  * (`incomplete: true`).
  */
-export type Level = "einsteiger" | "fortgeschritten" | "profi"
+/**
+ * `vertiefung` ist eine eigene Artikelart: 1.500 bis 2.500 Wörter für Leser,
+ * die nach dem Grundartikel weiter wollen. Jede Vertiefung wird von ihrem
+ * Grundartikel aus im Text verlinkt.
+ */
+export type Level = "einsteiger" | "fortgeschritten" | "profi" | "vertiefung"
 
 export type GuideArticle = {
   slug: string
@@ -50,6 +55,7 @@ const a = (
 const E = "einsteiger"
 const F = "fortgeschritten"
 const P = "profi"
+const V = "vertiefung"
 
 export const GUIDE: GuideSection[] = [
   {
@@ -303,6 +309,20 @@ export const GUIDE: GuideSection[] = [
               "Durchschnitt und Perzentile",
               "Frametimes messen",
               "FPS begrenzen",
+            ]
+          ),
+          a(
+            "frametimes-messen",
+            "Frametimes selbst messen und auswerten",
+            "Werkzeuge, saubere Messläufe und was 1%-Lows wirklich bedeuten.",
+            V,
+            [
+              "Was ein Messprogramm sieht",
+              "Werkzeuge",
+              "Eine saubere Messung",
+              "Kennzahlen richtig lesen",
+              "Die Kurve deuten",
+              "Zwei Messungen vergleichen",
             ]
           ),
           a(
@@ -1339,10 +1359,12 @@ export const LEVEL_LABEL: Record<Level, string> = {
   einsteiger: "Einsteiger",
   fortgeschritten: "Fortgeschritten",
   profi: "Profi",
+  vertiefung: "Vertiefung",
 }
 
 export const LEVEL_STATUS = {
   einsteiger: "tag-green",
   fortgeschritten: "tag-yellow",
   profi: "tag-red",
+  vertiefung: "primary",
 } as const

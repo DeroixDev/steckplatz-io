@@ -433,6 +433,15 @@ export const BANNERS = {
     p(desk(S.fps), 24, -4),
     p(gamepad(), -2, 20),
   ]),
+  "grundlagen-frametimes-messen": banner(
+    "grundlagen",
+    (p) => [
+      p(desk(S.frametimes), -24, -4),
+      p(clipboard(S.fps), 22, 4),
+      p(magnifier(), 40, 16),
+    ],
+    { pitch: 30 }
+  ),
   "grundlagen-aufloesung-und-upscaling": banner("grundlagen", (p) => [
     p(desk(S.aufloesung), -16, -4),
     p(card(), 30, 6),
