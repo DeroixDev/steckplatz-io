@@ -86,6 +86,148 @@ export const mix = (hex: string, to: string, share: number) =>
 export const light = (hex: string, share = 0.35) => mix(hex, "#ffffff", share)
 export const dark = (hex: string, share = 0.22) => mix(hex, "#0a3a44", share)
 
+// ---------- Paletten
+/**
+ * Eine Palette übersetzt die Farben der Modelle beim Zeichnen. Die Modelle
+ * kennen nur ihre hellen Farben, die dunkle Fassung entsteht hier, so bleibt
+ * jedes Bild in beiden Designs aus derselben Szene gezeichnet.
+ */
+export type Palette = {
+  /** Flächen, Schrift und farbige Linien */
+  fill: (hex: string) => string
+  /** Konturen, die im Modell in INK stehen, abhängig von der Fläche darin */
+  ink: (fill?: string) => string
+  /** Kranz um Hinweise, trennt sie vom Bild darunter */
+  halo: string
+  /** Farbe der Nummern und Pfeile */
+  accent: string
+  /** Flächen durchscheinender Körper wie Glas, nach `fill` angewandt */
+  veil: (hex: string) => string
+  /** Grundfläche und Raster hinter dem Modell */
+  floor: (hex: string) => string
+  grid: (hex: string) => string
+}
+
+const same = (hex: string) => hex
+
+export const HELL: Palette = {
+  fill: same,
+  ink: () => INK,
+  halo: "#fff",
+  accent: "#e8753a",
+  veil: same,
+  floor: same,
+  grid: same,
+}
+
+// OKLab, damit Helligkeit und Buntheit getrennt und gleichmäßig wirken
+type Lab = [l: number, a: number, b: number]
+
+const toLinear = (c: number) =>
+  c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+const toGamma = (c: number) =>
+  c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055
+
+const toLab = (hex: string): Lab => {
+  const [r, g, b] = [0, 1, 2].map((i) => toLinear(channel(hex, i) / 255))
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
+  return [
+    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+  ]
+}
+
+const fromLab = ([L, A, B]: Lab) => {
+  const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3
+  const m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3
+  const s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3
+  const rgb = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ]
+  return (
+    "#" +
+    rgb
+      .map((c) =>
+        Math.round(Math.min(1, Math.max(0, toGamma(c))) * 255)
+          .toString(16)
+          .padStart(2, "0")
+      )
+      .join("")
+  )
+}
+
+/** Helligkeit und Buntheit neu setzen, der Farbton bleibt */
+const relight = (
+  hex: string,
+  f: (l: number, chroma: number, hue: number) => [number, number]
+) => {
+  if (!hex.startsWith("#")) return hex
+  const [l, a, b] = toLab(hex)
+  const chroma = Math.hypot(a, b)
+  const hue = (Math.atan2(b, a) * 180) / Math.PI
+  const [l2, c2] = f(l, chroma, hue)
+  const k = chroma ? c2 / chroma : 0
+  return fromLab([l2, a * k, b * k])
+}
+
+const memo = (f: (hex: string) => string) => {
+  const seen = new Map<string, string>()
+  return (hex: string) => {
+    let out = seen.get(hex)
+    if (out === undefined) seen.set(hex, (out = f(hex)))
+    return out
+  }
+}
+
+/** Kupfer, Orange, Gold und Rot der Marke: dürfen im Dunkeln leuchten */
+const warm = (chroma: number, hue: number) =>
+  chroma > 0.07 && hue > 15 && hue < 100
+    ? Math.min(1, (chroma - 0.07) / 0.06)
+    : 0
+
+/** Farbton des Bereichs in gegebener Helligkeit, kräftig genug zum Tönen */
+const tint = (hex: string, l: number) =>
+  relight(hex, (_, chroma) => [l, Math.min(0.05, chroma * 1.5)])
+
+const darkInk = memo((fill) =>
+  fill.startsWith("#") && toLab(fill)[0] > 0.6 ? "#33474c" : "#b0c5c8"
+)
+
+/**
+ * Dunkles Design: die Reihenfolge der Helligkeiten bleibt, der Umfang wird
+ * gestaucht. Das hellste Teil endet bei etwa 70 Prozent OKLab, das dunkelste
+ * liegt noch über der Grundfläche. Konturen werden hell, damit die Teile vor
+ * dem dunklen Grund ihre Form behalten. Nur auf hellen Flächen bleiben sie
+ * dunkel, sonst verschwänden Kanten und Lüftungsschlitze darauf.
+ */
+export const DUNKEL: Palette = {
+  fill: memo((hex) =>
+    relight(hex, (l, chroma, hue) => {
+      const glow = warm(chroma, hue)
+      const t = Math.min(1, Math.max(0, (l - 0.3) / 0.7))
+      return [
+        0.3 + 0.42 * t ** 1.5 + 0.05 * glow,
+        chroma * (0.78 + 0.17 * glow),
+      ]
+    })
+  ),
+  ink: (fill = "none") => darkInk(fill),
+  halo: "#162125",
+  accent: "#dd6a30",
+  // Glas wie getöntes Rauchglas: dunkelt ab statt milchig aufzuhellen, sonst
+  // liegt über dem Innenleben des Gehäuses ein heller Schleier
+  veil: memo((hex) => mix(hex, "#1c272a", 0.55)),
+  // Grundfläche im Blaugrau der dunklen Seite, nur leicht in der Farbe des
+  // Bereichs getönt, damit Kaufen und Fehler nicht braun werden
+  floor: memo((hex) => mix("#1c272a", tint(hex, 0.3), 0.24)),
+  grid: memo((hex) => mix("#29373b", tint(hex, 0.36), 0.24)),
+}
+
 // ---------- Vektoren
 const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 const sum = (a: V, b: V): V => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
@@ -612,7 +754,7 @@ export const createView = ({
   return { right, toCamera, scale, dir, project }
 }
 
-type View = ReturnType<typeof createView>
+type View = ReturnType<typeof createView> & { paint: Palette }
 
 const shade = (fill: string, n: V, view: View) => {
   if (!fill.startsWith("#")) return fill
@@ -622,11 +764,21 @@ const shade = (fill: string, n: V, view: View) => {
   return side > 0 ? dark(fill, 0.31 * side) : light(fill, -0.06 * side)
 }
 
-const attrs = (fill: string, { stroke = INK, sw = 1.3, o, dash }: Style) =>
-  `fill="${fill}"` +
-  (stroke === "none" ? "" : ` stroke="${stroke}" stroke-width="${sw}"`) +
-  (o === undefined ? "" : ` opacity="${o}"`) +
-  (dash ? ` stroke-dasharray="${dash}"` : "")
+const attrs = (
+  fill: string,
+  { stroke = INK, sw = 1.3, o, dash }: Style,
+  paint: Palette
+) => {
+  const color = fill === "none" ? fill : paint.fill(fill)
+  return (
+    `fill="${color}"` +
+    (stroke === "none"
+      ? ""
+      : ` stroke="${stroke === INK ? paint.ink(color) : paint.fill(stroke)}" stroke-width="${sw}"`) +
+    (o === undefined ? "" : ` opacity="${o}"`) +
+    (dash ? ` stroke-dasharray="${dash}"` : "")
+  )
+}
 
 const pathOf = (pts: V2[], open = false) =>
   pts.map(([x, y], i) => `${i ? "L" : "M"}${r1(x)} ${r1(y)}`).join("") +
@@ -677,9 +829,9 @@ const escape = (s: string) =>
 
 const drawDecal = (d: Decal, view: View): string => {
   if (d.t === "poly")
-    return `<path d="${pathOf(d.pts.map(view.project), d.open)}" ${attrs(d.fill, { sw: 0.8, ...d })}/>`
+    return `<path d="${pathOf(d.pts.map(view.project), d.open)}" ${attrs(d.fill, { sw: 0.8, ...d }, view.paint)}/>`
   if (d.t === "disc")
-    return `<path d="${ellipse(view.project(d.c), view.dir(d.a), view.dir(d.b))}" ${attrs(d.fill, { sw: 0.8, ...d })}/>`
+    return `<path d="${ellipse(view.project(d.c), view.dir(d.a), view.dir(d.b))}" ${attrs(d.fill, { sw: 0.8, ...d }, view.paint)}/>`
   const [u, up, at] = [view.dir(d.u), view.dir(d.up), view.project(d.at)]
   if (d.glyph) {
     // Umrisse sind 100 hoch, das Zeichen 64
@@ -692,12 +844,12 @@ const drawDecal = (d: Decal, view: View): string => {
       at[0] + g[0] * dx + g[2] * dy,
       at[1] + g[1] * dx + g[3] * dy,
     ].map((n) => Math.round(n * 1000) / 1000)
-    return `<g transform="matrix(${m.join(" ")})">${d.glyph.d.map((data, i) => `<path d="${data}" fill="${d.glyph!.fills[i]}"/>`).join("")}</g>`
+    return `<g transform="matrix(${m.join(" ")})">${d.glyph.d.map((data, i) => `<path d="${data}" fill="${view.paint.fill(d.glyph!.fills[i])}"/>`).join("")}</g>`
   }
   const m = [u[0], u[1], -up[0], -up[1], at[0], at[1]].map(
     (n) => Math.round(n * 100) / 100
   )
-  return `<text transform="matrix(${m.join(" ")})" font-size="${d.size}" y="${Math.round(d.size * 36) / 100}" ${d.start ? "" : 'text-anchor="middle" '}fill="${d.fill}">${escape(d.text)}</text>`
+  return `<text transform="matrix(${m.join(" ")})" font-size="${d.size}" y="${Math.round(d.size * 36) / 100}" ${d.start ? "" : 'text-anchor="middle" '}fill="${view.paint.fill(d.fill)}">${escape(d.text)}</text>`
 }
 
 const drawSolid = (solid: Solid, view: View): string => {
@@ -714,7 +866,7 @@ const drawSolid = (solid: Solid, view: View): string => {
     }
     if (p.length === 2) d += `L${p[1].map(r1).join(" ")}`
     const w = r1(width * view.scale)
-    return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 2.4}"/><path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`
+    return `<path d="${d}" fill="none" stroke="${view.paint.ink()}" stroke-width="${w + 2.4}"/><path d="${d}" fill="none" stroke="${view.paint.fill(color)}" stroke-width="${w}"/>`
   }
   const visible = solid.faces
     .filter(({ n }) => dot(n, view.toCamera) > 0.001)
@@ -727,19 +879,26 @@ const drawSolid = (solid: Solid, view: View): string => {
     }))
     .sort((a, b) => a.cap - b.cap || a.depth - b.depth)
   const { o, ...style } = solid.style ?? {}
+  // Durchscheinende Körper samt ihren Details bekommen die Schleierfarbe
+  const paint: Palette =
+    o === undefined
+      ? view.paint
+      : { ...view.paint, fill: (hex) => view.paint.veil(view.paint.fill(hex)) }
+  const inner = { ...view, paint }
   let out = ""
   if (solid.smooth) {
     const body = hull(visible.flatMap(({ face }) => face.pts.map(view.project)))
     const wall = visible.find(({ cap }) => !cap)?.face ?? visible[0].face
-    out += `<path d="${pathOf(body)}" ${attrs(dark(wall.fill, 0.12), style)}/>`
+    out += `<path d="${pathOf(body)}" ${attrs(dark(wall.fill, 0.12), style, paint)}/>`
   }
   for (const { face, cap } of visible) {
     if (!solid.smooth || cap)
       out += `<path d="${pathOf(face.pts.map(view.project))}" ${attrs(
         face.raw ? face.fill : shade(face.fill, face.n, view),
-        style
+        style,
+        paint
       )}/>`
-    out += face.decals.map((d) => drawDecal(d, view)).join("")
+    out += face.decals.map((d) => drawDecal(d, inner)).join("")
   }
   return o === undefined ? out : `<g opacity="${o}">${out}</g>`
 }
@@ -834,14 +993,14 @@ const sortSolids = (model: Model, view: View): Model => {
 }
 
 // ---------- Hinweise im Bild
-const ACCENT = "#e8753a"
-
 const drawMark = (
   mark: Mark,
   view: View,
   unit: number,
   [w, h]: [number, number]
 ): string => {
+  const { halo, accent } = view.paint
+  const ink = view.paint.ink()
   if (mark.t === "dot") {
     const [x, y] = view.project(mark.at)
     // Nummern nie über den Bildrand ragen lassen
@@ -850,17 +1009,17 @@ const drawMark = (
     const cy = Math.min(Math.max(y + (mark.dy ?? 0) * unit, edge), h - edge)
     const leader =
       mark.dx || mark.dy
-        ? `<path d="M${r1(x)} ${r1(y)}L${r1(cx)} ${r1(cy)}" fill="none" stroke="#fff" stroke-width="${5 * unit}"/><path d="M${r1(x)} ${r1(y)}L${r1(cx)} ${r1(cy)}" fill="none" stroke="${INK}" stroke-width="${2 * unit}"/><circle cx="${r1(x)}" cy="${r1(y)}" r="${4.5 * unit}" fill="${ACCENT}" stroke="${INK}" stroke-width="${1.6 * unit}"/>`
+        ? `<path d="M${r1(x)} ${r1(y)}L${r1(cx)} ${r1(cy)}" fill="none" stroke="${halo}" stroke-width="${5 * unit}"/><path d="M${r1(x)} ${r1(y)}L${r1(cx)} ${r1(cy)}" fill="none" stroke="${ink}" stroke-width="${2 * unit}"/><circle cx="${r1(x)}" cy="${r1(y)}" r="${4.5 * unit}" fill="${accent}" stroke="${ink}" stroke-width="${1.6 * unit}"/>`
         : ""
-    return `${leader}<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${19 * unit}" fill="${ACCENT}" stroke="#fff" stroke-width="${4 * unit}"/><text x="${r1(cx)}" y="${r1(cy + 7.4 * unit)}" font-size="${21 * unit}" text-anchor="middle" fill="#fff">${mark.label}</text>`
+    return `${leader}<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${19 * unit}" fill="${accent}" stroke="${halo}" stroke-width="${4 * unit}"/><text x="${r1(cx)}" y="${r1(cy + 7.4 * unit)}" font-size="${21 * unit}" text-anchor="middle" fill="#fff">${mark.label}</text>`
   }
   if (mark.t === "ring") {
     const [x, y] = view.project(mark.at).map(r1)
-    return `<circle cx="${x}" cy="${y}" r="${17 * unit}" fill="none" stroke="#fff" stroke-width="${8 * unit}"/><circle cx="${x}" cy="${y}" r="${17 * unit}" fill="none" stroke="${ACCENT}" stroke-width="${4.5 * unit}"/>`
+    return `<circle cx="${x}" cy="${y}" r="${17 * unit}" fill="none" stroke="${halo}" stroke-width="${8 * unit}"/><circle cx="${x}" cy="${y}" r="${17 * unit}" fill="none" stroke="${accent}" stroke-width="${4.5 * unit}"/>`
   }
   const [a, b] = [view.project(mark.from), view.project(mark.to)]
   if (mark.t === "guide")
-    return `<path d="${pathOf([a, b], true)}" fill="none" stroke="${INK}" stroke-width="${1.6 * unit}" stroke-dasharray="${6 * unit} ${6 * unit}" opacity=".55"/>`
+    return `<path d="${pathOf([a, b], true)}" fill="none" stroke="${ink}" stroke-width="${1.6 * unit}" stroke-dasharray="${6 * unit} ${6 * unit}" opacity=".55"/>`
   const [dx, dy] = [b[0] - a[0], b[1] - a[1]]
   const len = Math.hypot(dx, dy) || 1
   const [ux, uy] = [dx / len, dy / len]
@@ -878,7 +1037,8 @@ const drawMark = (
     at(len - head, -half),
     at(0, -half),
   ]
-  return `<path d="${pathOf(shape)}" fill="${mark.color ?? ACCENT}" stroke="#fff" stroke-width="${7 * unit}"/><path d="${pathOf(shape)}" fill="${mark.color ?? ACCENT}" stroke="${INK}" stroke-width="${1.8 * unit}"/>`
+  const fill = mark.color ? view.paint.fill(mark.color) : accent
+  return `<path d="${pathOf(shape)}" fill="${fill}" stroke="${halo}" stroke-width="${7 * unit}"/><path d="${pathOf(shape)}" fill="${fill}" stroke="${ink}" stroke-width="${1.8 * unit}"/>`
 }
 
 const drawGrid = (
@@ -917,8 +1077,9 @@ const drawGrid = (
   return `<path d="${lines.join("")}" fill="none" stroke="${color}" stroke-width="1"/>`
 }
 
-export const renderScene = (scene: Scene): string => {
-  const view = createView(scene)
+/** Zeichnet die Szene, ohne Palette in den hellen Farben der Modelle */
+export const renderScene = (scene: Scene, paint: Palette = HELL): string => {
+  const view = { ...createView(scene), paint }
   const [w, h] = scene.size
   // Hinweise skalieren mit dem Bild, damit sie auf dem Handy lesbar bleiben
   const unit = w / 780
@@ -929,7 +1090,7 @@ export const renderScene = (scene: Scene): string => {
     .map((m) => drawMark(m, view, unit, scene.size))
     .join("")
   const backdrop = scene.backdrop
-    ? `<rect width="${w}" height="${h}" fill="${scene.backdrop.floor}"/>${drawGrid(view, scene.size, scene.backdrop.grid, scene.camera.target)}`
+    ? `<rect width="${w}" height="${h}" fill="${paint.floor(scene.backdrop.floor)}"/>${drawGrid(view, scene.size, paint.grid(scene.backdrop.grid), scene.camera.target)}`
     : ""
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" stroke-linejoin="round" stroke-linecap="round" font-family="Inter,Helvetica,Arial,sans-serif" font-weight="800">${backdrop}${body}${marks}</svg>`
 }
