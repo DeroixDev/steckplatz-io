@@ -70,7 +70,7 @@ Die Grundregel ist einfach: vorn und unten hinein, hinten und oben hinaus. Kühl
 
 Mehr Lüfter heißt nicht mehr Lärm, wenn sie langsamer drehen. Das liegt an der Art, wie wir Lautstärke hören. Zwei gleich laute Geräuschquellen ergeben zusammen nur 3 dB mehr als eine. Als doppelt so laut empfinden wir erst 10 dB mehr. Drei Lüfter auf halber Drehzahl sind deshalb oft angenehmer als einer, der am Anschlag kämpft.
 
-Größere Lüfter helfen aus demselben Grund. Ein 140er muss für dieselbe Luftmenge meist langsamer drehen als ein 120er. Passt beides, nimm die größere Größe.
+Größere Lüfter helfen aus demselben Grund. Ein 140er muss für dieselbe Luftmenge meist langsamer drehen als ein 120er. Passt beides, nimm die größere Größe. Warum halbe Drehzahl so viel leiser ist und was vor einem Radiator wirklich ankommt, erklärt die Vertiefung [Lüfter im Detail](/grundlagen/komponenten/luefter-im-detail/).
 
 <Example title="Der neue Lüfter, der nie leiser wird">
 
