@@ -1,10 +1,11 @@
 "use client"
-import { useTranslations } from "next-intl"
 import type { MouseEvent } from "react"
 
 import { scrollIntoView } from "@/lib/utils/scrollIntoView"
 
 import { MAIN_CONTENT_ID } from "@/lib/constants"
+
+import { useTranslations } from "@/i18n/t"
 
 const SkipLink = () => {
   const t = useTranslations("common")

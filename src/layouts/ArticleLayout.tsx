@@ -6,6 +6,7 @@ import { Related, Sources } from "@/components/Article/blocks"
 import Breadcrumbs from "@/components/Breadcrumbs"
 import DocsNav from "@/components/DocsNav"
 import Illustration from "@/components/Illustration"
+import { ReadMarker } from "@/components/Lesestand"
 import MainArticle from "@/components/MainArticle"
 import SideNav from "@/components/SideNav"
 import SideNavMobile from "@/components/SideNavMobile"
@@ -91,6 +92,8 @@ export const ArticleLayout = ({
 
             <TableOfContents items={toc} maxDepth={1} isMobile />
             {children}
+            {/* Ende des Textes: war es im Bild, gilt der Artikel als gelesen */}
+            <ReadMarker href={href} />
             {weiter && (
               <aside
                 className="not-prose mt-10 flex flex-col gap-3 rounded-2xl border-2 border-dashed border-primary bg-background p-5 sm:flex-row sm:items-center sm:justify-between"

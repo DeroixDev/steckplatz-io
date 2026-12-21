@@ -1,8 +1,6 @@
 "use client"
 
-import { forwardRef } from "react"
-import { motion } from "motion/react"
-import { useTranslations } from "next-intl"
+import { type CSSProperties, forwardRef } from "react"
 
 import { cn } from "@/lib/utils/cn"
 
@@ -10,15 +8,12 @@ import { HAMBURGER_BUTTON_ID } from "@/lib/constants"
 
 import { Button, type ButtonProps } from "../../ui/buttons/Button"
 
+import { useTranslations } from "@/i18n/t"
+
 const hamburgerSvg =
   "M 2 13 l 10 0 l 0 0 l 10 0 M 4 19 l 8 0 M 12 19 l 8 0 M 2 25 l 10 0 l 0 0 l 10 0"
 const glyphSvg =
   "M 2 19 l 10 -14 l 0 0 l 10 14 M 2 19 l 10 7 M 12 26 l 10 -7 M 2 22 l 10 15 l 0 0 l 10 -15"
-
-const hamburgerVariants = {
-  closed: { d: hamburgerSvg, transition: { duration: 0.25 } },
-  open: { d: glyphSvg, transition: { duration: 0.25 } },
-}
 
 type HamburgerProps = ButtonProps & {
   isMenuOpen: boolean
@@ -44,10 +39,15 @@ const HamburgerButton = forwardRef<HTMLButtonElement, HamburgerProps>(
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <motion.path
-            variants={hamburgerVariants}
-            initial={false}
-            animate={isMenuOpen ? "open" : "closed"}
+          {/* Übergang per CSS über `d`. Browser ohne das springen einfach um */}
+          <path
+            d={isMenuOpen ? glyphSvg : hamburgerSvg}
+            style={
+              {
+                d: `path("${isMenuOpen ? glyphSvg : hamburgerSvg}")`,
+              } as CSSProperties
+            }
+            className="transition-[d] duration-250 motion-reduce:transition-none"
           />
         </svg>
       </Button>

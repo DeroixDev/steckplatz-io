@@ -204,5 +204,29 @@
     "tbw": 700,
     "height": 7,
     "src": "https://content.crucial.com/content/dam/crucial/ssd-products/mx500/flyer/crucial-mx500-ssd-productflyer-en.pdf"
+  },
+  {
+    "id": "samsung-990-evo-2tb",
+    "name": "990 EVO",
+    "brand": "Samsung",
+    "gb": 2000,
+    "form": "M.2 2280",
+    "anschluss": "PCIe 4.0 x4 / 5.0 x2",
+    "lesen": 5000,
+    "schreiben": 4200,
+    "tbw": 1200,
+    "src": "https://www.samsung.com/uk/memory-storage/nvme-ssd/990-evo-2tb-nvme-pcie-mz-v9e2t0bw"
+  },
+  {
+    "id": "kingston-nv3-1tb",
+    "name": "NV3",
+    "brand": "Kingston",
+    "gb": 1000,
+    "form": "M.2 2280",
+    "anschluss": "PCIe 4.0 x4",
+    "lesen": 6000,
+    "schreiben": 4000,
+    "tbw": 320,
+    "src": "https://kingston.com/datasheets/SNV3S_es.pdf"
   }
 ]

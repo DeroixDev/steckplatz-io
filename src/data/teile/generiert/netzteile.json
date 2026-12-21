@@ -83,6 +83,8 @@
     "length": 140,
     "width": 150,
     "height": 86,
+    "atx": "3.1",
+    "pin12v2x6": 1,
     "pcie8": 4,
     "effizienz": "80 PLUS Gold",
     "modular": "voll",
@@ -391,5 +393,36 @@
     "pcie8": 4,
     "effizienz": "80 PLUS Platinum",
     "src": "https://rog.asus.com/us/power-supply-units/rog-thor/rog-thor-1200p3-gaming/spec/"
+  },
+  {
+    "id": "msi-mag-a650gl",
+    "name": "MAG A650GL",
+    "brand": "MSI",
+    "watt": 650,
+    "form": "ATX",
+    "length": 140,
+    "width": 150,
+    "height": 86,
+    "pin12v2x6": 0,
+    "pcie8": 4,
+    "effizienz": "80 PLUS Gold",
+    "modular": "voll",
+    "src": "https://storage-asset.msi.com/datasheet/power-supply/hk/MAG-A650GL.pdf"
+  },
+  {
+    "id": "bq-system-power-11-550",
+    "name": "System Power 11 550W",
+    "brand": "be quiet!",
+    "watt": 550,
+    "form": "ATX",
+    "length": 140,
+    "width": 150,
+    "height": 86,
+    "atx": "3.1",
+    "pin12v2x6": 1,
+    "pcie8": 2,
+    "effizienz": "80 PLUS Bronze",
+    "modular": "nein",
+    "src": "https://www.bequiet.com/en-eu/products/system-power-11-550w"
   }
 ]

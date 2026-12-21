@@ -1,11 +1,9 @@
 import type { Viewport } from "next"
 import localFont from "next/font/local"
-import { NextIntlClientProvider } from "next-intl"
 
 import type { ChildOnlyProp } from "@/lib/types"
 
 import ThemeProvider from "@/components/ThemeProvider"
-import { TooltipProvider } from "@/components/ui/tooltip"
 
 import { LOCALE } from "@/lib/constants"
 
@@ -43,13 +41,10 @@ const RootLayout = ({ children }: ChildOnlyProp) => (
     suppressHydrationWarning
   >
     <body>
-      <NextIntlClientProvider>
-        <ThemeProvider>
-          <TooltipProvider>
-            <BaseLayout>{children}</BaseLayout>
-          </TooltipProvider>
-        </ThemeProvider>
-      </NextIntlClientProvider>
+      {/* Ohne NextIntlClientProvider: Client-Texte kommen aus src/i18n/t.ts */}
+      <ThemeProvider>
+        <BaseLayout>{children}</BaseLayout>
+      </ThemeProvider>
     </body>
   </html>
 )

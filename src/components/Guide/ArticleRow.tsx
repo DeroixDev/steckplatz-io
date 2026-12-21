@@ -1,5 +1,6 @@
 import { ChevronNext } from "@/components/Chevron"
 import Illustration from "@/components/Illustration"
+import { ReadCheck } from "@/components/Lesestand"
 import { BaseLink } from "@/components/ui/Link"
 import { Tag } from "@/components/ui/tag"
 
@@ -37,11 +38,12 @@ const ArticleRow = ({ article, isFinished, context }: ArticleRowProps) => (
         <span className="mt-1 block text-sm text-body-medium">
           {article.description}
         </span>
-        <span className="mt-2 flex flex-wrap gap-2">
+        <span className="mt-2 flex flex-wrap items-center gap-2">
           <Tag size="small" status={LEVEL_STATUS[article.level]}>
             {LEVEL_LABEL[article.level]}
           </Tag>
           {!isFinished && <Tag size="small">In Arbeit</Tag>}
+          <ReadCheck href={article.href} />
         </span>
       </span>
       <ChevronNext className="size-5 shrink-0 text-body-medium transition-transform group-hover:translate-x-1 group-hover:text-primary motion-reduce:transition-none" />

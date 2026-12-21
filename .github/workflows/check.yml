@@ -19,3 +19,13 @@ jobs:
       - run: pnpm type-check
       - run: pnpm lint
       - run: pnpm build
+      # Inhalt: Platzhalter, Links, Summen, Beispiel-Builds im Planer
+      - run: pnpm pruefen
+      # Playwright und axe-core nur für diesen Lauf, außerhalb von package.json
+      - name: Prüfwerkzeuge installieren
+        run: |
+          npm install --no-save --prefix "$RUNNER_TEMP/pruefwerkzeug" playwright@1 axe-core@4
+          "$RUNNER_TEMP/pruefwerkzeug/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pruefwerkzeug/node_modules" >> "$GITHUB_ENV"
+      # Barrierefreiheit: 15 Seiten, 390 und 1280 px, hell und dunkel
+      - run: pnpm a11y

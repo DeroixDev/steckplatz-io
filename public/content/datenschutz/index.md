@@ -59,8 +59,10 @@ Einige Dinge merkt sich die Seite, damit du beim nächsten Besuch dort weitermac
 - die Wahl zwischen hellem und dunklem Design
 - dein Stand im Quiz
 - abgehakte Punkte in Checklisten
+- welche Artikel du bis zum Ende gelesen hast, als Liste ihrer Adressen
 - deine Auswahl im PC-Planer
 - dein Fortschritt in der Bauanleitung
+- deine letzte Einstellung im Sandkasten auf der Seite 3D-PC
 - deine Wahl beim Schalter zur Reichweitenmessung, falls diese Fassung misst
 
 Du kannst alles jederzeit entfernen, indem du in deinem Browser die Websitedaten für diese Seite löschst.

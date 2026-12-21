@@ -2,7 +2,6 @@
 
 import { AnchorHTMLAttributes, ComponentProps, forwardRef } from "react"
 import { ExternalLink, Mail } from "lucide-react"
-import { useTranslations } from "next-intl"
 
 import { asset } from "@/lib/utils/asset"
 import { cn } from "@/lib/utils/cn"
@@ -13,6 +12,7 @@ import { ArrowNext } from "./arrow"
 
 import { Link as I18nLink } from "@/i18n/navigation"
 import { usePathname } from "@/i18n/navigation"
+import { useTranslations } from "@/i18n/t"
 
 export const ExternalLinkIcon = ({ className }: { className?: string }) => (
   <ExternalLink

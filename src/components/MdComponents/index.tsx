@@ -1,11 +1,8 @@
 import type { HTMLAttributes } from "react"
 
 import { Bars, Compare, Flow, PartsList } from "@/components/Article/blocks"
-import Calc from "@/components/Article/Calc"
 import Checklist from "@/components/Article/Checklist"
 import Decide from "@/components/Article/Decide"
-import Diagram from "@/components/Article/Diagram"
-import Model3d from "@/components/Article/Model3d"
 import {
   Causes,
   Example,
@@ -27,10 +24,8 @@ import BuildStepCard from "@/components/Guide/BuildStepCard"
 import Figure from "@/components/Guide/Figure"
 import IdAnchor from "@/components/IdAnchor"
 import MarkdownImage from "@/components/Image/MarkdownImage"
-import QuizWidget from "@/components/Quiz/QuizWidget"
 import { NurMitStatistik, OhneStatistik } from "@/components/Statistik/Bedingt"
 import StatistikSchalter from "@/components/Statistik/Schalter"
-import GpuPriceChart from "@/components/Tools/GpuPriceChart"
 import * as AlertComponents from "@/components/ui/alert"
 import Blockquote from "@/components/ui/blockquote"
 import { ButtonLink } from "@/components/ui/buttons/Button"
@@ -43,6 +38,8 @@ import { mdxTableComponents } from "@/components/ui/mdx-table-components"
 import { Tag } from "@/components/ui/tag"
 
 import { cn } from "@/lib/utils/cn"
+
+import { Calc, Diagram, GpuPriceChart, Model3d, Quiz } from "./lazy"
 
 type HeadingProps = HTMLAttributes<HTMLHeadingElement>
 
@@ -109,7 +106,7 @@ const MdComponents = {
   Myths,
   PartsList,
   Path,
-  Quiz: QuizWidget,
+  Quiz,
   Rule,
   Scale,
   Tabs,

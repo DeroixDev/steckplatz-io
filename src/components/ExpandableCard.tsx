@@ -1,6 +1,5 @@
 "use client"
 import React, { type ReactNode, useId, useState } from "react"
-import { useTranslations } from "next-intl"
 import type { AccordionContentProps } from "@radix-ui/react-accordion"
 
 import { cn } from "@/lib/utils/cn"
@@ -12,6 +11,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "./ui/accordion"
+
+import { useTranslations } from "@/i18n/t"
 
 export type ExpandableCardProps = {
   children?: ReactNode

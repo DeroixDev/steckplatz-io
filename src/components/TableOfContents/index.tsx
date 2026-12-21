@@ -1,6 +1,5 @@
 "use client"
 
-import { useTranslations } from "next-intl"
 import { tv, type VariantProps } from "tailwind-variants"
 
 import type { ToCItem } from "@/lib/types"
@@ -9,6 +8,7 @@ import ItemsList from "@/components/TableOfContents/ItemsList"
 import Mobile from "@/components/TableOfContents/TableOfContentsMobile"
 
 import { useActiveHash } from "@/hooks/useActiveHash"
+import { useTranslations } from "@/i18n/t"
 
 const toc = tv({
   slots: {

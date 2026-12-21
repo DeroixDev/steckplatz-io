@@ -3726,5 +3726,20 @@
     "plug": "1x8",
     "stecker": "1x 8-pin",
     "src": "https://www.sparkle.com.tw/files/20250821145959612.pdf"
+  },
+  {
+    "id": "msi-5070-ti-16g-ventus-3x-oc",
+    "chip": "rtx5070ti",
+    "name": "GeForce RTX 5070 Ti 16G VENTUS 3X OC",
+    "brand": "MSI",
+    "length": 303,
+    "height": 121,
+    "thickness": 49,
+    "slots": 2.4,
+    "watt": 300,
+    "psu": 750,
+    "plug": "12v-2x6",
+    "stecker": "1x 16-pin",
+    "src": "https://storage-asset.msi.com/datasheet/vga/uk/GeForce-RTX-5070-Ti-16G-VENTUS-3X-OC.pdf"
   }
 ]

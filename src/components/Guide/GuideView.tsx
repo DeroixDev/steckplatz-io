@@ -160,10 +160,65 @@ const GuideView = ({ children }: { children: ReactNode }) => {
     window.setTimeout(() => jumpRef.current?.(label), 60)
   }, [])
 
+  // Am Handy schrumpft die Werkstatt, sobald im Text gescrollt wird, damit
+  // mehr Platz zum Lesen bleibt. Antippen vergrößert sie bis zum nächsten
+  // Scrollen wieder.
+  const [compact, setCompactState] = useState(false)
+  const expandedAt = useRef(0)
+  // Ändert sich die Höhe, verschiebt der Browser die Seite mit (Scroll
+  // Anchoring). Diese Bewegung zählt nicht als Scrollen im Text.
+  const calmUntil = useRef(0)
+  const setCompact = useCallback((next: boolean) => {
+    setCompactState((was) => {
+      if (was !== next) calmUntil.current = Date.now() + 450
+      return next
+    })
+  }, [])
+  useEffect(() => {
+    const narrow = window.matchMedia("(max-width: 639.98px)")
+    let frame = 0
+    const check = () => {
+      frame = 0
+      const el = stage.current
+      if (!el || !narrow.matches) return setCompact(false)
+      if (Date.now() < calmUntil.current) {
+        expandedAt.current = window.scrollY
+        return
+      }
+      // Erst wenn die Werkstatt oben klebt, nicht beim Seitenkopf
+      const stuck =
+        el.getBoundingClientRect().top <=
+        parseFloat(getComputedStyle(el).top) + 1
+      if (!stuck) {
+        expandedAt.current = window.scrollY
+        return setCompact(false)
+      }
+      if (Math.abs(window.scrollY - expandedAt.current) > 48) setCompact(true)
+    }
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(check)
+    }
+    check()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    narrow.addEventListener("change", onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", onScroll)
+      narrow.removeEventListener("change", onScroll)
+    }
+  }, [setCompact])
+  const expand = useCallback(() => {
+    expandedAt.current = window.scrollY
+    setCompact(false)
+  }, [setCompact])
+
   const step = BUILD_STEPS[index]
   return (
     <GuideContext.Provider value={{ id, marks, jump }}>
-      <div className="[--stage:min(36svh,75vw)] lg:grid-cols-[minmax(0,1fr)_minmax(19rem,30rem)]! lg:px-page! lg:py-page! xl:gap-12 split:grid split:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] split:items-start split:gap-8 split:px-4 split:py-6">
+      <div
+        data-compact={compact || undefined}
+        className="guide-flow [--stage:min(36svh,75vw)] data-compact:[--stage:min(21svh,50vw)] lg:grid-cols-[minmax(0,1fr)_minmax(19rem,30rem)]! lg:px-page! lg:py-page! xl:gap-12 split:grid split:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] split:items-start split:gap-8 split:px-4 split:py-6"
+      >
         <div
           ref={stage}
           className="sticky top-19 z-10 bg-background lg:top-24! lg:h-[calc(100dvh-7.5rem)]! split:top-21 split:flex split:h-[calc(100dvh-6rem)] split:flex-col split:overflow-hidden split:rounded-3xl split:border max-split:shadow-md"
@@ -196,10 +251,18 @@ const GuideView = ({ children }: { children: ReactNode }) => {
               legend={step.legend}
               priority
               eager
-              className="aspect-auto! h-(--stage) split:h-auto split:min-h-0 split:flex-1"
+              className="aspect-auto! h-(--stage) transition-[height] duration-300 motion-reduce:transition-none split:h-auto split:min-h-0 split:flex-1"
               onMarks={setMarks}
               jumpRef={jumpRef}
               onStep={(by) => IDS[index + by] && go(IDS[index + by])}
+              compact={
+                compact
+                  ? {
+                      label: `Schritt ${index + 1} von ${IDS.length}`,
+                      onExpand: expand,
+                    }
+                  : undefined
+              }
             />
             <div className="h-1 shrink-0 bg-background-medium">
               <div

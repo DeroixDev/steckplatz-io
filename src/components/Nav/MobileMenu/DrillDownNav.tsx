@@ -1,7 +1,6 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { useTranslations } from "next-intl"
 
 import { ChevronNext } from "@/components/Chevron"
 import { Button } from "@/components/ui/buttons/Button"
@@ -19,6 +18,7 @@ import { NAV_SECTION_ICONS, useNavigation } from "../useNavigation"
 import MenuHeader from "./MenuHeader"
 
 import { usePathname } from "@/i18n/navigation"
+import { useTranslations } from "@/i18n/t"
 import { getNavSectionForPath } from "@/lib/nav"
 
 const rowClasses =

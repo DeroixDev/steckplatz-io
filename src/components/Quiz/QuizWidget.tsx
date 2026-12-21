@@ -7,10 +7,12 @@ import * as RadioGroup from "@radix-ui/react-radio-group"
 import type { QuizAnswer } from "@/lib/types"
 
 import { Button } from "@/components/ui/buttons/Button"
+import { BaseLink } from "@/components/ui/Link"
 
 import { cn } from "@/lib/utils/cn"
 import { numberToPercent } from "@/lib/utils/numbers"
 
+import { getArticle } from "@/data/guide"
 import { getQuiz } from "@/data/quizzes"
 
 import { PASSING_QUIZ_SCORE } from "@/lib/constants"
@@ -46,6 +48,8 @@ const QuizWidget = ({ id, standalone = true, onDone }: QuizWidgetProps) => {
   const [choice, setChoice] = useState("")
   const [isChecked, setIsChecked] = useState(false)
   const [results, setResults] = useState<boolean[]>([])
+  // Fragen, bei denen mindestens einmal falsch geantwortet wurde
+  const [missed, setMissed] = useState<string[]>([])
 
   const total = quiz.questions.length
   const isDone = results.length === total
@@ -69,9 +73,26 @@ const QuizWidget = ({ id, standalone = true, onDone }: QuizWidgetProps) => {
     else save(id, points, total)
   }
 
+  const check = () => {
+    setIsChecked(true)
+    if (!isCorrect && !missed.includes(question.id))
+      setMissed([...missed, question.id])
+  }
+
+  // Zu jeder falsch beantworteten Frage der Artikel, der sie erklärt
+  const toRead = quiz.questions
+    .filter(({ id: key }) => missed.includes(key))
+    .map(({ id: key, prompt, href }) => ({
+      key,
+      prompt,
+      href,
+      title: getArticle(href)?.title ?? href,
+    }))
+
   const restart = () => {
     setIndex(0)
     setResults([])
+    setMissed([])
     setChoice("")
     setIsChecked(false)
   }
@@ -112,6 +133,23 @@ const QuizWidget = ({ id, standalone = true, onDone }: QuizWidgetProps) => {
           <p className="text-lg">
             {correct} von {total} richtig ({numberToPercent(correct / total)})
           </p>
+          {toRead.length > 0 && (
+            <div className="w-full text-start">
+              <h4 className="mb-2 text-lg">Zum Nachlesen</h4>
+              <ul className="m-0 list-none space-y-3 p-0">
+                {toRead.map(({ key, prompt, href, title }) => (
+                  <li key={key} className="m-0">
+                    <span className="block text-sm text-body-medium">
+                      {prompt}
+                    </span>
+                    <BaseLink href={href} className="font-bold">
+                      {title}
+                    </BaseLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <Button variant="outline" onClick={restart}>
             Noch einmal
           </Button>
@@ -120,7 +158,11 @@ const QuizWidget = ({ id, standalone = true, onDone }: QuizWidgetProps) => {
         <div className="space-y-6">
           <p role="status" className="text-center font-bold text-primary">
             {isChecked ? (
-              <span className={isCorrect ? "text-success" : "text-error"}>
+              <span
+                className={
+                  isCorrect ? "text-success" : "text-error dark:text-red-300"
+                }
+              >
                 {isCorrect ? "Richtig" : "Leider falsch"}
               </span>
             ) : (
@@ -202,7 +244,7 @@ const QuizWidget = ({ id, standalone = true, onDone }: QuizWidgetProps) => {
 
           <div className="flex flex-wrap justify-center gap-3">
             {!isChecked ? (
-              <Button disabled={!choice} onClick={() => setIsChecked(true)}>
+              <Button disabled={!choice} onClick={check}>
                 Antwort prüfen
               </Button>
             ) : (

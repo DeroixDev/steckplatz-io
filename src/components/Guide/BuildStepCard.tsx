@@ -1,8 +1,6 @@
 import { Lightbulb, TriangleAlert } from "lucide-react"
 
-import { GuideLegend } from "@/components/Guide/GuideView"
-import StepCheck from "@/components/Guide/StepCheck"
-import StepScene from "@/components/Guide/StepScene"
+import { GuideLegend, StepCheck, StepScene } from "@/components/Guide/lazy"
 import { Alert, AlertContent } from "@/components/ui/alert"
 import { LinkWithArrow } from "@/components/ui/Link"
 

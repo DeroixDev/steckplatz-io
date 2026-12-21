@@ -31,7 +31,7 @@ const tagVariants = cva(
         "tag-yellow":
           "bg-warning/25 dark:bg-warning-light/20 !text-warning-dark dark:!text-yellow-500 hover:shadow-warning",
         "tag-red":
-          "bg-error/10 dark:bg-error-dark/20 !text-error dark:!text-red-300 hover:shadow-error",
+          "bg-error/10 dark:bg-error-dark/20 !text-red-800 dark:!text-red-300 hover:shadow-error",
       },
       variant: {
         subtle: "border-transparent",

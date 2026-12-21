@@ -15,3 +15,5 @@ lexar-nm790-2tb-hs	NM790 with Heatsink	Lexar	2000	M.2 2280	PCIe 4.0 x4	7400	6500
 corsair-mp600-pro-2tb	MP600 PRO	Corsair	2000	M.2 2280	PCIe 4.0 x4	7000		1400	ja		https://www.corsair.com/uk/en/p/data-storage/cssd-f2000gbmp600pro/mp600-pro-2tb-m-2-nvme-pcie-gen-4-x4-ssd-cssd-f2000gbmp600pro
 seagate-firecuda-530-2tb	FireCuda 530	Seagate	2000	M.2 2280	PCIe 4.0 x4	7300	6900	2550		3.58	https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/firecuda-530-ssd/firecuda-530-ssd-DS2059-5-2310-AMER-en_US.pdf
 crucial-mx500-2tb	MX500	Crucial	2000	2,5 Zoll	SATA	560	510	700		7	https://content.crucial.com/content/dam/crucial/ssd-products/mx500/flyer/crucial-mx500-ssd-productflyer-en.pdf
+samsung-990-evo-2tb	990 EVO	Samsung	2000	M.2 2280	PCIe 4.0 x4 / 5.0 x2	5000	4200	1200			https://www.samsung.com/uk/memory-storage/nvme-ssd/990-evo-2tb-nvme-pcie-mz-v9e2t0bw
+kingston-nv3-1tb	NV3	Kingston	1000	M.2 2280	PCIe 4.0 x4	6000	4000	320			https://kingston.com/datasheets/SNV3S_es.pdf

@@ -1,7 +1,7 @@
 ---
 title: "Build: Kreativ-Workstation"
 description: "Für Videoschnitt, 3D, Foto und Softwareentwicklung."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/kaufberatung/prozessor-kaufen/
   - /kaufen/kaufberatung/ssd-kaufen/
@@ -9,8 +9,6 @@ related:
 sources:
   - title: "GameStar: Gaming-PC selbst zusammenstellen, Stand November 2026"
     url: "https://www.gamestar.de/artikel/der-beste-gaming-pc-selbstbau-zusammenstellung-konfiguration-2026,1955515.html"
-  - title: "ComputerBase: Speicherpreise im Check, Dezember 2026"
-    url: "https://www.computerbase.de/news/storage/speicherpreise-im-check-zum-jahresende-gibt-es-neue-hoechststaende.100831/"
   - title: "Genie-PC: PC für Videoschnitt zusammenstellen, Oktober 2026"
     url: "https://genie-pc.de/blog/pc-fuer-videoschnitt-zusammenstellen/"
   - title: "PC Games Hardware: Core Ultra 200S Plus im Test"
@@ -48,16 +46,22 @@ Videoschnitt in 4K, 3D, große Fotobestände, Softwareentwicklung mit virtuellen
 
 ## Teileliste und Begründung {#teileliste-und-begruendung}
 
-<PartsList note="Preise aus mehreren Quellen zwischen Oktober und 15. Dezember 2026, siehe unten. Ohne Windows, Monitor und Versand." rows={[
-["Arbeitsspeicher", "64 GB DDR5, 2 x 32 GB", "Der größte Posten und hier trotzdem richtig. Prüf vorher, ob dir 32 GB reichen.", 1198],
-["Grafikkarte", "GeForce RTX 5070 12 GB", "Viele Kreativprogramme sind auf CUDA ausgelegt. Für GPU-Rendering besser eine Karte mit 16 GB.", 827],
-["SSD", "4 TB NVMe, PCIe 4.0", "Laufende Projekte auf einem schnellen Laufwerk.", 631],
-["Prozessor", "Ryzen 9 9950X", "16 starke Kerne. Intels Core Ultra 7 270K Plus liegt in vielen Anwendungen gleichauf und kostet weniger, braucht aber ein LGA1851-Board.", 499],
-["Mainboard", "B850 mit WLAN", "Drei M.2-Slots. Für USB4 ein X870-Board nehmen.", 172],
-["Netzteil", "850 W, 80 PLUS Gold", "Reserve für eine größere Karte.", 123],
-["Kühler", "Großer Doppelturm", "Dauerlast auf 16 Kernen will gute Kühlung.", 119],
-["Gehäuse", "Midi-Tower mit 140er Lüftern", "Große, langsame Lüfter bleiben leise.", 91]
+<PartsList note="Ohne Windows, Monitor und Versand. Preise gibt es nur, wo eine Quelle genau dieses Teil mit Datum nennt. Für Prozessor, Grafikkarte und RAM lag uns kein solcher Preis vor." prices={{ gs: ["GameStar", "https://www.gamestar.de/artikel/der-beste-gaming-pc-selbstbau-zusammenstellung-konfiguration-2026,1955515.html", "2026-11-16"] }} plan={{ cpu: "r9-9950x", board: "asus-tuf-gaming-b850-plus-wifi", ram: "kingston-kf560c36bbek2-64", grafik: "msi-5070-12g-ventus-2x", kuehler: "noctua-nh-d15", gehaeuse: "endorfy-arx-700-argb", netzteil: "msi-mag-a850gl-pcie5" }} rows={[
+["Arbeitsspeicher", "Kingston FURY Beast 64 GB (2 x 32 GB), DDR5-6000 CL36", "Hier richtig, auch wenn RAM gerade teuer ist. Prüf vorher, ob dir 32 GB reichen. 35 mm hoch.", null],
+["Grafikkarte", "MSI GeForce RTX 5070 12G Ventus 2X", "Viele Kreativprogramme sind auf CUDA ausgelegt. Für GPU-Rendering besser eine Karte mit 16 GB.", null],
+["SSD", "Samsung 9100 PRO 2 TB", "Laufende Projekte auf einem schnellen Laufwerk. Archiv und Zwischendateien auf eine zweite SSD.", 399, "gs"],
+["Prozessor", "AMD Ryzen 9 9950X", "16 starke Kerne. Intels Core Ultra 7 270K Plus liegt in vielen Anwendungen gleichauf, braucht aber ein LGA1851-Board.", null],
+["Mainboard", "ASUS TUF Gaming B850-Plus WiFi", "Drei M.2-Slots. Für USB4 ein X870-Board nehmen.", 172, "gs"],
+["Netzteil", "MSI MAG A850GL PCIE5, 850 W", "Reserve für eine größere Karte.", 123, "gs"],
+["Kühler", "Noctua NH-D15 (bei GameStar als chromax.black)", "Dauerlast auf 16 Kernen will gute Kühlung. Den vorderen Lüfter für den RAM leicht höher setzen.", 119, "gs"],
+["Gehäuse", "ENDORFY Arx 700 ARGB", "Große, langsame 140er Lüfter bleiben leise.", 91, "gs"]
 ]} />
+
+## Zwei Weggabelungen {#weggabelungen}
+
+**RTX 5080 statt RTX 5070.** Bei GameStar kostete am 16. November eine RTX 5080 (MSI Inspire 3X OC) 1.999 €, eine RTX 5070 (ASUS Dual OC) 905 €. Für 1.094 € mehr gibt es 16 statt 12 GB Grafikspeicher und deutlich mehr Rechenleistung. Das lohnt sich nur, wenn dein Programm auf der GPU rendert und die Szenen nicht mehr in 12 GB passen.
+
+**X870E statt B850.** Das MSI MAG X870E Tomahawk WiFi kostete am selben Tag 286 €, das B850-Board in der Liste 172 €. 114 € mehr bringen USB4 und mehr Lanes für zusätzliche SSDs. Wer Material von schnellen externen Laufwerken schneidet, merkt das jeden Tag. Sonst bleib beim B850.
 
 <Alert variant="warning">
 <AlertContent>

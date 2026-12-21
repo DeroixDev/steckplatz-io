@@ -1,12 +1,18 @@
 import type { Question, Quiz } from "@/lib/types"
 
-/** Antworten: [Text, Erklärung], die erste ist die richtige. Gemischt wird im Quiz. */
+/**
+ * Antworten: [Text, Erklärung], die erste ist die richtige. Gemischt wird im
+ * Quiz. `href` ist der Artikel, der die Frage beantwortet. Die Auswertung
+ * verlinkt ihn bei jeder falsch beantworteten Frage.
+ */
 const q = (
   id: string,
+  href: string,
   prompt: string,
   ...answers: [string, string][]
 ): Question => ({
   id,
+  href,
   prompt,
   correctAnswerId: `${id}-0`,
   answers: answers.map(([label, explanation], i) => ({
@@ -24,6 +30,7 @@ export const QUIZZES: Quiz[] = [
     questions: [
       q(
         "g1",
+        "/grundlagen/komponenten/grafikkarte/",
         "Welches Bauteil berechnet in Spielen den größten Teil des Bildes?",
         [
           "Die Grafikkarte",
@@ -37,6 +44,7 @@ export const QUIZZES: Quiz[] = [
       ),
       q(
         "g2",
+        "/grundlagen/komponenten/arbeitsspeicher/",
         "Warum steckt man meist zwei RAM-Riegel statt einen?",
         [
           "Wegen Dual Channel, das verdoppelt die Bandbreite",
@@ -53,6 +61,7 @@ export const QUIZZES: Quiz[] = [
       ),
       q(
         "g3",
+        "/grundlagen/komponenten/ssd-und-hdd/",
         "Was sagt die Bezeichnung M.2 über eine SSD aus?",
         [
           "Nur die Bauform",
@@ -69,6 +78,7 @@ export const QUIZZES: Quiz[] = [
       ),
       q(
         "g4",
+        "/grundlagen/komponenten/netzteil/",
         "Was bewertet das 80-PLUS-Siegel?",
         [
           "Die Effizienz des Netzteils",
@@ -92,6 +102,7 @@ export const QUIZZES: Quiz[] = [
     questions: [
       q(
         "z1",
+        "/bauen/zusammenbau/cpu-einsetzen/",
         "Wie findest du die richtige Ausrichtung der CPU?",
         [
           "Über die Dreiecksmarkierung an CPU und Sockel",
@@ -108,6 +119,7 @@ export const QUIZZES: Quiz[] = [
       ),
       q(
         "z2",
+        "/bauen/zusammenbau/ram-einbauen/",
         "In welche Slots gehören zwei RAM-Riegel bei den meisten Boards?",
         [
           "In den zweiten und vierten, gezählt von der CPU",
@@ -121,6 +133,7 @@ export const QUIZZES: Quiz[] = [
       ),
       q(
         "z3",
+        "/bauen/zusammenbau/cpu-kuehler-montieren/",
         "Wie viel Wärmeleitpaste ist richtig?",
         [
           "Etwa ein erbsengroßer Klecks",
@@ -137,6 +150,7 @@ export const QUIZZES: Quiz[] = [
       ),
       q(
         "z4",
+        "/bauen/zusammenbau/grafikkarte-einbauen/",
         "Wo steckst du das Monitorkabel ein, wenn eine Grafikkarte verbaut ist?",
         [
           "An der Grafikkarte",
@@ -153,6 +167,7 @@ export const QUIZZES: Quiz[] = [
       ),
       q(
         "z5",
+        "/bauen/zusammenbau/netzteil-einbauen/",
         "Darfst du Kabel eines anderen modularen Netzteils verwenden?",
         [
           "Nein, die Belegung kann abweichen und Bauteile zerstören",
@@ -176,6 +191,7 @@ export const QUIZZES: Quiz[] = [
     questions: [
       q(
         "k1",
+        "/kaufen/planung/bedarf-klaeren/",
         "Welche Frage steht am Anfang jeder Teileliste?",
         [
           "Wofür du den PC nutzt und auf welchem Monitor",
@@ -186,6 +202,7 @@ export const QUIZZES: Quiz[] = [
       ),
       q(
         "k2",
+        "/kaufen/preise-und-deals/deals-erkennen/",
         "Was vergleichst du bei einem angeblichen Rabatt?",
         [
           "Den Preisverlauf der letzten Wochen",
@@ -202,6 +219,7 @@ export const QUIZZES: Quiz[] = [
       ),
       q(
         "k3",
+        "/kaufen/preise-und-deals/gebraucht-kaufen/",
         "Welches Teil solltest du eher nicht gebraucht und ungeprüft kaufen?",
         [
           "Das Netzteil",
@@ -212,6 +230,7 @@ export const QUIZZES: Quiz[] = [
       ),
       q(
         "k4",
+        "/kaufen/kaufberatung/ram-kaufen/",
         "DDR5-6000 CL30 oder DDR5-6400 CL32: Welcher reagiert schneller?",
         [
           "Beide gleich schnell",
@@ -235,6 +254,7 @@ export const QUIZZES: Quiz[] = [
     questions: [
       q(
         "f1",
+        "/fehler/startprobleme/kein-bild/",
         "Lüfter drehen, Monitor bleibt schwarz. Was prüfst du zuerst?",
         [
           "Ob das Monitorkabel an der Grafikkarte steckt",
@@ -248,6 +268,7 @@ export const QUIZZES: Quiz[] = [
       ),
       q(
         "f2",
+        "/fehler/diagnose/systematisch-vorgehen/",
         "Warum änderst du bei der Fehlersuche immer nur eine Sache?",
         [
           "Sonst weißt du nicht, was geholfen hat",
@@ -264,6 +285,7 @@ export const QUIZZES: Quiz[] = [
       ),
       q(
         "f3",
+        "/fehler/startprobleme/bootschleife/",
         "Der PC startet ständig neu, nachdem du EXPO oder XMP aktiviert hast. Was nun?",
         [
           "Profil abschalten und prüfen, ob er stabil läuft",
@@ -277,6 +299,7 @@ export const QUIZZES: Quiz[] = [
       ),
       q(
         "f4",
+        "/fehler/abstuerze/absturz-unter-last/",
         "Der PC geht nur beim Spielen schlagartig aus, ohne Bluescreen. Was ist besonders verdächtig?",
         [
           "Stromversorgung oder Überhitzung",

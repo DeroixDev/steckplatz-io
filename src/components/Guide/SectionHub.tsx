@@ -2,6 +2,7 @@ import { ChevronDown } from "lucide-react"
 
 import HubHero from "@/components/Hero/HubHero"
 import Illustration from "@/components/Illustration"
+import { ReadCount } from "@/components/Lesestand"
 import MainArticle from "@/components/MainArticle"
 import {
   Card,
@@ -74,6 +75,10 @@ const SPOTLIGHT: Record<
 }
 
 const SectionHub = ({ section }: { section: GuideSection }) => {
+  const hrefsOf = (category: GuideSection["categories"][number]) =>
+    category.articles.map(
+      ({ slug }) => `${categoryHref(section.key, category.slug)}${slug}/`
+    )
   const artikelListe = (
     category: GuideSection["categories"][number],
     klasse: string
@@ -142,10 +147,11 @@ const SectionHub = ({ section }: { section: GuideSection }) => {
                     <CardTitle>{category.title}</CardTitle>
                     <CardParagraph>{category.description}</CardParagraph>
                   </CardContent>
-                  <CardFooter>
+                  <CardFooter className="flex flex-wrap items-center gap-x-4 gap-y-2">
                     <CardButtonFake>
                       {category.articles.length} Artikel
                     </CardButtonFake>
+                    <ReadCount hrefs={hrefsOf(category)} />
                   </CardFooter>
                 </Card>
               ))}
@@ -185,6 +191,7 @@ const SectionHub = ({ section }: { section: GuideSection }) => {
               <div className="h-fit space-y-2 md:sticky md:top-28">
                 <h2>{category.title}</h2>
                 <p className="text-body-medium">{category.description}</p>
+                <ReadCount hrefs={hrefsOf(category)} />
               </div>
               {/* Am Handy eingeklappt, sonst wird die Seite zwölf Bildschirme lang */}
               <details className="group md:hidden">

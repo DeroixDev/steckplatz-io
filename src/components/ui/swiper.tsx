@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import { cva, VariantProps } from "class-variance-authority"
-import { useTranslations } from "next-intl"
 import {
   EffectCards,
   Grid,
@@ -22,6 +21,8 @@ import { ChevronNext, ChevronPrev } from "@/components/Chevron"
 import { cn } from "@/lib/utils/cn"
 
 import { Button, type ButtonProps } from "./buttons/Button"
+
+import { useTranslations } from "@/i18n/t"
 
 const SwiperContainer = React.forwardRef<
   HTMLDivElement,

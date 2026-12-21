@@ -237,3 +237,19 @@
     @apply mt-space-half;
   }
 }
+
+/* Bauanleitung am Handy: Jedes Sprungziel landet unter Kopfzeile, Werkstatt
+   und Steuerleiste, nicht dahinter. --stage setzt GuideView, auch geschrumpft. */
+@layer base {
+  @media (max-width: 599.98px),
+    (max-width: 63.99rem) and (min-height: 500.02px) {
+    .guide-flow [id] {
+      scroll-margin-top: calc(9.5rem + var(--stage));
+    }
+    /* Schrumpft oder wächst die Werkstatt, bleibt der Text an ihrer Kante.
+       Ohne das schiebt der Browser die Seite nach und das zählt als Scrollen. */
+    html:has(.guide-flow) {
+      overflow-anchor: none;
+    }
+  }
+}

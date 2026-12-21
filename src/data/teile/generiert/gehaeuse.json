@@ -501,5 +501,42 @@
     "radiator": { "vorn": 360, "oben": 240 },
     "size": { "l": 409, "w": 212, "h": 453 },
     "src": "https://www.fractal-design.com/products/cases/meshify/meshify-c/"
+  },
+  {
+    "id": "endorfy-arx-500-argb",
+    "name": "Arx 500 ARGB",
+    "brand": "ENDORFY",
+    "boards": ["atx", "matx", "itx"],
+    "gpuMax": 350,
+    "coolerMax": 179,
+    "psuMax": 300,
+    "psuForm": "ATX",
+    "radiator": { "vorn": 360, "oben": 280 },
+    "src": "https://endorfy.com/en/product/arx-500-argb/"
+  },
+  {
+    "id": "endorfy-arx-700-argb",
+    "name": "Arx 700 ARGB",
+    "brand": "ENDORFY",
+    "boards": ["atx", "matx", "itx"],
+    "gpuMax": 410,
+    "coolerMax": 179,
+    "psuMax": 340,
+    "psuForm": "ATX",
+    "radiator": { "vorn": 360, "oben": 360 },
+    "src": "https://endorfy.com/en/product/arx-700-argb/"
+  },
+  {
+    "id": "endorfy-ventum-200-solid",
+    "name": "Ventum 200 Solid",
+    "brand": "ENDORFY",
+    "boards": ["atx", "matx", "itx"],
+    "gpuMax": 315,
+    "coolerMax": 161,
+    "coolerHinweis": "Beschreibungstext nennt 165 mm, Tabelle 161 mm",
+    "psuMax": 180,
+    "psuForm": "ATX",
+    "radiator": { "vorn": 360, "oben": 240 },
+    "src": "https://endorfy.com/en/product/ventum-200-solid/"
   }
 ]

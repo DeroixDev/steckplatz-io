@@ -1,38 +1,20 @@
 "use client"
 
 import { useState } from "react"
-import {
-  CartesianGrid,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts"
+import dynamic from "next/dynamic"
 
 import { TagButton } from "@/components/ui/tag"
 
 import { formatDate } from "@/lib/utils/date"
-import { formatEuro, numberToPercent } from "@/lib/utils/numbers"
+import { numberToPercent } from "@/lib/utils/numbers"
 
 import { GPU_PRICES } from "@/data/prices"
 
-const COLORS = [
-  "var(--chart-1)",
-  "var(--chart-2)",
-  "var(--chart-3)",
-  "var(--chart-4)",
-]
+import { COLORS } from "./gpu-price-rows"
 
-const rows = GPU_PRICES.series[0].points.map(({ date }, i) => ({
-  time: new Date(date).getTime(),
-  ...Object.fromEntries(
-    GPU_PRICES.series.map(({ name, points }) => [name, points[i].value])
-  ),
-}))
-
-const toIso = (time: number) => new Date(time).toISOString()
+// recharts misst die Breite erst im Browser, auf dem Server entsteht ohnehin
+// nur die leere Fläche. Deshalb kommt der Code erst, wenn das Diagramm steht.
+const GpuPriceLines = dynamic(() => import("./GpuPriceLines"), { ssr: false })
 
 /** Preisverlauf der Grafikkarten, Reihen lassen sich einzeln ausblenden */
 const GpuPriceChart = () => {
@@ -85,68 +67,7 @@ const GpuPriceChart = () => {
         role="img"
         aria-label="Liniendiagramm der Grafikkartenpreise, alle Werte stehen in der Tabelle darunter"
       >
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart
-            data={rows}
-            margin={{ top: 8, right: 12, bottom: 4, left: 0 }}
-          >
-            <CartesianGrid
-              vertical={false}
-              stroke="hsl(var(--border))"
-              strokeOpacity={0.6}
-            />
-            <XAxis
-              dataKey="time"
-              type="number"
-              scale="time"
-              domain={["dataMin", "dataMax"]}
-              ticks={rows.map(({ time }) => time)}
-              tickFormatter={(time) =>
-                formatDate(toIso(time), {
-                  day: undefined,
-                  month: "short",
-                  year: undefined,
-                })
-              }
-              tick={{ fontSize: 12, fill: "hsl(var(--body-medium))" }}
-              tickLine={false}
-              axisLine={false}
-              minTickGap={16}
-            />
-            <YAxis
-              width={64}
-              domain={[0, "auto"]}
-              tickFormatter={(value) => formatEuro(value)}
-              tick={{ fontSize: 12, fill: "hsl(var(--body-medium))" }}
-              tickLine={false}
-              axisLine={false}
-            />
-            <Tooltip
-              labelFormatter={(time) => formatDate(toIso(Number(time)))}
-              formatter={(value, name) => [formatEuro(Number(value)), name]}
-              contentStyle={{
-                background: "hsl(var(--background))",
-                border: "1px solid hsl(var(--border))",
-                borderRadius: 12,
-              }}
-              labelStyle={{ fontWeight: 700 }}
-            />
-            {GPU_PRICES.series.map(
-              ({ name }, i) =>
-                !hidden.includes(name) && (
-                  <Line
-                    key={name}
-                    dataKey={name}
-                    stroke={COLORS[i]}
-                    strokeWidth={2.5}
-                    dot={{ r: 3.5, fill: COLORS[i], strokeWidth: 0 }}
-                    activeDot={{ r: 6 }}
-                    isAnimationActive={false}
-                  />
-                )
-            )}
-          </LineChart>
-        </ResponsiveContainer>
+        <GpuPriceLines hidden={hidden} />
       </div>
     </div>
   )

@@ -1,6 +1,6 @@
 "use client"
 
-import { type ReactNode, useId, useState } from "react"
+import { type ReactNode, useEffect, useId, useState } from "react"
 import {
   ArrowDown,
   Box,
@@ -48,6 +48,17 @@ import {
   powerNeed,
   SOCKETS,
 } from "@/lib/build-check"
+import {
+  buildFromParts,
+  partsFromSearch,
+  withBoard,
+  withCard,
+  withCase,
+  withCooler,
+  withCpu,
+  withPsu,
+  withRam,
+} from "@/lib/planer-link"
 import { encodeRig, rigFromPlan } from "@/lib/sandbox"
 import { zaehle } from "@/lib/statistik"
 
@@ -277,6 +288,17 @@ const Picker = ({
 const PcPlanner = () => {
   const [build, setBuild] = useStored<Build>("pc-planer", EMPTY_BUILD)
   const [copied, setCopied] = useState(false)
+  // Teile aus der Adresse, etwa vom Knopf „Im Planer öffnen“ eines Builds
+  const [fromLink, setFromLink] = useState(false)
+  useEffect(() => {
+    const parts = partsFromSearch(window.location.search)
+    if (!parts) return
+    setBuild(buildFromParts(parts))
+    setFromLink(true)
+    // Danach gehört der Stand wieder dem Leser, ein Neuladen überschreibt nichts
+    window.history.replaceState(null, "", window.location.pathname)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const base = useId()
   const checks = checkBuild(build)
   const need = powerNeed(build)
@@ -314,129 +336,26 @@ const PcPlanner = () => {
   const card = GRAFIKKARTEN.find(({ id }) => id === build.gpuId)
   const box = GEHAEUSE.find(({ id }) => id === build.caseId)
 
-  const pickCard = (id: string) => {
-    const next = GRAFIKKARTEN.find((entry) => entry.id === id)
-    if (!next) return setBuild({ ...EMPTY_BUILD, ...build, gpuId: "" })
-    const chip = GPU_CHIPS.find(({ id: chipId }) => chipId === next.chip)
-    setBuild({
-      ...EMPTY_BUILD,
-      ...build,
-      gpu: "ja",
-      gpuId: next.id,
-      gpuLength: next.length,
-      gpuWatts: next.watt ?? chip?.watt ?? null,
-      gpuPlug: next.plug ?? "",
-    })
-  }
+  const pickCard = (id: string) => setBuild(withCard(build, id))
 
   const cpu = CPUS.find(({ id }) => id === build.cpuId)
   const cooler = KUEHLER.find(({ id }) => id === build.coolerId)
   const psu = NETZTEILE.find(({ id }) => id === build.psuId)
 
-  const pickCpu = (id: string) => {
-    const next = CPUS.find((entry) => entry.id === id)
-    if (!next) return setBuild({ ...EMPTY_BUILD, ...build, cpuId: "" })
-    setBuild({
-      ...EMPTY_BUILD,
-      ...build,
-      cpuId: next.id,
-      cpuSocket:
-        next.sockel in SOCKETS ? (next.sockel as Build["cpuSocket"]) : "",
-      cpuWatts: next.maxWatt ?? next.tdp ?? null,
-      igpu: next.grafik ? "ja" : "nein",
-    })
-  }
+  const pickCpu = (id: string) => setBuild(withCpu(build, id))
 
-  const pickCooler = (id: string) => {
-    const next = KUEHLER.find((entry) => entry.id === id)
-    if (!next)
-      return setBuild({
-        ...EMPTY_BUILD,
-        ...build,
-        coolerId: "",
-        coolerSockets: [],
-        coolerRadiator: null,
-      })
-    setBuild({
-      ...EMPTY_BUILD,
-      ...build,
-      coolerId: next.id,
-      coolerHeight: next.height ?? null,
-      coolerSockets: next.sockets ?? [],
-      coolerRadiator: next.typ === "aio" ? (next.radiator ?? null) : null,
-      coolerRamFree: next.ramFrei ?? null,
-    })
-  }
+  const pickCooler = (id: string) => setBuild(withCooler(build, id))
 
   const board = BOARDS.find(({ id }) => id === build.boardId)
   const ramKit = RAM_KITS.find(({ id }) => id === build.ramId)
 
-  const pickBoard = (id: string) => {
-    const next = BOARDS.find((entry) => entry.id === id)
-    if (!next) return setBuild({ ...EMPTY_BUILD, ...build, boardId: "" })
-    const format = next.format === "eatx" ? "atx" : next.format
-    setBuild({
-      ...EMPTY_BUILD,
-      ...build,
-      boardId: next.id,
-      boardSocket:
-        next.sockel in SOCKETS ? (next.sockel as Build["boardSocket"]) : "",
-      boardRam:
-        next.speicher === "DDR4" || next.speicher === "DDR5"
-          ? next.speicher
-          : "",
-      boardFormat: format ?? "",
-    })
-  }
+  const pickBoard = (id: string) => setBuild(withBoard(build, id))
 
-  const pickRam = (id: string) => {
-    const next = RAM_KITS.find((entry) => entry.id === id)
-    if (!next)
-      return setBuild({ ...EMPTY_BUILD, ...build, ramId: "", ramHeight: null })
-    const sticks = String(next.riegel ?? "")
-    setBuild({
-      ...EMPTY_BUILD,
-      ...build,
-      ramId: next.id,
-      ramType: next.typ,
-      ramSticks: ["1", "2", "4"].includes(sticks)
-        ? (sticks as Build["ramSticks"])
-        : build.ramSticks,
-      ramHeight: next.height ?? null,
-    })
-  }
+  const pickRam = (id: string) => setBuild(withRam(build, id))
 
-  const pickPsu = (id: string) => {
-    const next = NETZTEILE.find((entry) => entry.id === id)
-    if (!next)
-      return setBuild({ ...EMPTY_BUILD, ...build, psuId: "", psuLength: null })
-    setBuild({
-      ...EMPTY_BUILD,
-      ...build,
-      psuId: next.id,
-      psuWatts: next.watt,
-      psu8pin: next.pcie8 ?? null,
-      psu12v:
-        next.pin12v2x6 === undefined ? "" : next.pin12v2x6 > 0 ? "ja" : "nein",
-      psuLength: next.length ?? null,
-    })
-  }
+  const pickPsu = (id: string) => setBuild(withPsu(build, id))
 
-  const pickCase = (id: string) => {
-    const next = GEHAEUSE.find((entry) => entry.id === id)
-    if (!next) return setBuild({ ...EMPTY_BUILD, ...build, caseId: "" })
-    const largest = next.boards[0]
-    setBuild({
-      ...EMPTY_BUILD,
-      ...build,
-      caseId: next.id,
-      caseFormat: largest === "eatx" ? "atx" : largest,
-      caseGpu: next.gpuMax,
-      caseCooler: next.coolerMax,
-      casePsu: next.psuMax ?? null,
-      caseRadiator: Math.max(0, ...Object.values(next.radiator ?? {})),
-    })
-  }
+  const pickCase = (id: string) => setBuild(withCase(build, id))
 
   const verdict = errors
     ? `${errors} ${errors === 1 ? "Punkt passt" : "Punkte passen"} nicht`
@@ -484,6 +403,15 @@ const PcPlanner = () => {
             <RotateCcw /> Leeren
           </Button>
         </div>
+        {fromLink && (
+          <p
+            role="status"
+            className="m-0 rounded-xl border border-primary bg-background p-4 text-sm"
+          >
+            Die Teile aus dem Beispiel-Build sind eingetragen. Ändern geht wie
+            gewohnt, dein vorheriger Stand ist damit ersetzt.
+          </p>
+        )}
         <div className="grid gap-6 md:grid-cols-2">
           {GROUPS.map(({ title, fields }) => (
             <fieldset
