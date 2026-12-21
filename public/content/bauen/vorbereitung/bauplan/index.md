@@ -11,73 +11,58 @@ sources:
     url: "https://www.asus.com/us/support/FAQ/1042632/"
 ---
 
-Hier ist der ganze Bau auf einer Seite. Die Reihenfolge ist nicht Geschmackssache: Sie sorgt dafür, dass du immer an die Stelle herankommst, an der du gerade arbeitest.
+Der Doppelturmkühler sitzt, die Paste ist verteilt, und jetzt fällt auf: Der vordere Lüfter hängt über den ersten beiden RAM-Slots. Die Riegel gehen nicht mehr hinein. Lüfter ab, RAM rein, Lüfter wieder drauf, zehn Minuten Umweg. Solche Sackgassen sind der Grund, warum es beim PC-Bau eine feste Reihenfolge gibt.
 
-<Facts items={[
-["Dauer", "4 bis 6 Stunden", "beim ersten Mal"],
-["Stationen", "11 Schritte", "drei Haltepunkte"],
-["Schwierigste Stelle", "Frontpanel-Stecker", "klein und fummelig"],
-["Empfindlichste Stelle", "CPU-Sockel", "zwei Minuten Ruhe"]
-]} />
+## Zwei Regeln erklären die Reihenfolge {#warum-genau-diese-reihenfolge}
 
-## Reihenfolge im Überblick {#reihenfolge-im-ueberblick}
+Du musst dir die Schritte nicht merken, wenn du die Logik dahinter kennst.
 
-<Flow steps={[
+**Was außerhalb des Gehäuses geht, passiert dort.** Auf dem Karton liegt das Board flach, hat Licht von allen Seiten und wird von unten gestützt, wenn du RAM einrastest. Prozessor, Speicher, SSD und Kühler kommen deshalb aufs Board, bevor es ins Gehäuse wandert.
+
+**Was groß ist, kommt spät.** Jedes große Teil verdeckt etwas. Der Kühler verdeckt RAM-Slots, das Board verdeckt die Kabelwege dahinter, die Grafikkarte verdeckt die kleinen Stecker am unteren Rand. Also geht die Grafikkarte als letztes großes Teil hinein.
+
+<Flow title="Der Bau in neun Stationen" steps={[
 ["CPU, RAM und SSD aufs Board", "Das Board liegt auf seinem Karton. Nie wieder kommst du so gut heran."],
-["Kühler montieren", "Zuerst die Halterung, dann Paste, dann Kühler."],
-["Testlauf auf dem Karton", "Freiwillig, aber beim ersten Bau sehr zu empfehlen."],
+["Kühler montieren", "Erst die Halterung, dann Paste, dann Kühler. Der RAM steckt schon."],
+["Testlauf auf dem Karton", "Freiwillig, beim ersten Bau aber sehr zu empfehlen."],
 ["Gehäuse vorbereiten", "Seitenteile ab, Abstandshalter prüfen, Blende einsetzen, Lüfterrichtung kontrollieren."],
 ["Mainboard einbauen", "Ausrichten, alle Schrauben locker ansetzen, dann handfest."],
 ["Netzteil und Stromkabel", "24 Pin und CPU-Strom zuerst, sie sind später am schlechtesten erreichbar."],
 ["Frontpanel, USB, Audio, Lüfter", "Die kleinen Stecker, bevor die Grafikkarte sie verdeckt."],
-["Grafikkarte", "Immer zuletzt. Sie ist groß und im Weg."],
-["Kabel ordnen und einschalten", "Erst Ordnung schaffen, wenn alles läuft."]
+["Grafikkarte", "Das letzte große Teil."],
+["Kabel ordnen und einschalten", "Grob ordnen, starten, und erst wenn alles läuft, fein ordnen."]
 ]} />
 
-Jeder Schritt hat in der [Bauanleitung](/bauanleitung/) eine eigene Szene in 3D. Du kannst sie Schritt für Schritt neben dem Bauen laufen lassen und abhaken.
+Drei Stellen gehen trotzdem besonders oft schief:
 
-<Model3d explode={1} caption="Alles, was du gleich in der Hand hast." />
-
-## Warum genau diese Reihenfolge {#warum-genau-diese-reihenfolge}
-
-Die Reihenfolge folgt zwei einfachen Regeln. Erstens: Was du außerhalb des Gehäuses erledigen kannst, erledigst du dort, weil du Platz und Licht hast. Deshalb kommen Prozessor, Speicher und SSD auf das Board, bevor es eingebaut wird. Zweitens: Große Teile kommen spät, damit sie nichts verdecken. Die Grafikkarte ist das letzte große Bauteil, weil sie den halben Innenraum füllt.
-
-Drei Stellen werden besonders oft in der falschen Reihenfolge gemacht:
-
-- **Der Stromstecker für die CPU.** Er sitzt in der oberen Ecke des Boards. Ist der Kühler montiert und das Board eingebaut, kommst du kaum noch hin. Führ das Kabel durch, bevor das Board festgeschraubt ist.
-- **Die Blende für die Anschlüsse.** Liegt sie lose bei, muss sie vor dem Board ins Gehäuse. Wer sie vergisst, baut das Board wieder aus.
+- **Der CPU-Stromstecker** sitzt in der oberen Ecke des Boards, direkt unter dem Gehäusedeckel. Mit montiertem Kühler und eingebautem Board kommst du kaum noch hin. Bei einem modularen Netzteil steckst du das Kabel vorher ans Netzteil und fädelst es durch die obere Öffnung, bevor das Board hineinkommt.
+- **Die Anschlussblende.** Liegt sie lose bei, muss sie vor dem Board ins Gehäuse. Wer sie vergisst, baut das Board wieder aus.
 - **Die Kabel hinter dem Board.** Leg sie grob, bevor die Grafikkarte kommt. Danach ist der Weg versperrt.
 
-<Example title="Ein Kühler zu früh">
+Jede Station hat in der [Bauanleitung in 3D](/bauanleitung/) eigene Szenen, die du neben dem Bauen abspielen und abhaken kannst.
 
-Ein großer Doppelturmkühler wird auf dem Board montiert, bevor der RAM steckt. Der vordere Lüfter überdeckt die ersten beiden Speicherslots. Die Riegel lassen sich nicht mehr einsetzen.
-
-Zwei Schrauben lösen, Lüfter abnehmen, RAM einsetzen, Lüfter wieder aufstecken: zehn Minuten Umweg. Die Reihenfolge in der [Bauanleitung in 3D](/bauanleitung/) vermeidet solche Sackgassen.
-
-</Example>
+<Model3d explode={1} caption="Alles, was du gleich in der Hand hast." />
 
 ## Zeitplan {#zeitplan}
 
 <Bars title="Realistische Dauer beim ersten Mal" unit=" Min." rows={[["Auspacken und prüfen", 20], ["Board bestücken", 35], ["Kühler", 25], ["Testlauf", 20], ["Gehäuse und Board", 30], ["Netzteil und Kabel", 45], ["Grafikkarte", 10], ["Kabel ordnen", 25], ["BIOS und Windows", 60]]} note="Zusammen etwa viereinhalb Stunden. Mit Übung halbiert sich das." />
 
-Fang nicht abends um zehn an. Müde wird man ungeduldig, und Ungeduld ist der häufigste Grund für verbogene Pins.
+Fang nicht abends um zehn an. Müde wirst du ungeduldig, und Ungeduld ist der häufigste Grund für verbogene Pins. Unter den Handgriffen braucht „Netzteil und Kabel“ am längsten: viele Stecker, und fast jeder will im Handbuch nachgeschlagen werden.
 
 ## Haltepunkte zum Testen {#haltepunkte-zum-testen}
 
-An drei Stellen lohnt es sich anzuhalten:
-
-<Checklist id="haltepunkte" title="Haltepunkte" items={[
+<Checklist id="haltepunkte" title="Drei Mal anhalten" items={[
 "Nach dem Kühler: Startet das Board auf dem Karton und zeigt es ein Bild?",
 "Vor dem Einschalten: Stecken CPU-Strom, 24 Pin und Grafikkarte, liegt keine Schraube lose herum?",
 "Nach dem ersten Start: Erkennt das BIOS CPU, gesamten RAM und SSD?"
 ]} />
 
-Der erste Haltepunkt spart am meisten Ärger. Findest du einen Fehler dort, musst du nichts wieder ausbauen. Wie er geht: [Testlauf außerhalb des Gehäuses](/bauen/zusammenbau/test-ausserhalb/). Läuft alles, kommt als Nächstes [Das erste Einschalten](/bauen/erster-start/erstes-einschalten/).
+Der erste Haltepunkt spart am meisten Ärger. Ein Fehler, den du dort findest, kostet dich keinen Ausbau. Wie er geht: [Testlauf außerhalb des Gehäuses](/bauen/zusammenbau/test-ausserhalb/). Läuft alles, kommt [Das erste Einschalten](/bauen/erster-start/erstes-einschalten/).
 
 ## Wenn es hakt {#wenn-es-hakt}
 
 <Tabs tabs={[
-["Etwas passt nicht", ["Nicht drücken. Fast alles im PC geht mit wenig Kraft", "Ausrichtung prüfen: Kerbe, Dreieck, Nase am Stecker", "Im Handbuch nachsehen, ob der Stecker an diese Stelle gehört", "Maße vergleichen, wenn Kühler oder Karte anstoßen"]],
+["Etwas passt nicht", ["Nicht drücken. Fast alles im PC geht mit wenig Kraft, die Ausnahme ist der RAM", "Ausrichtung prüfen: Kerbe, Dreieck, Nase am Stecker", "Im Handbuch nachsehen, ob der Stecker an diese Stelle gehört", "Maße vergleichen, wenn Kühler oder Karte anstoßen"]],
 ["Ein Teil fehlt", ["Im Karton des Gehäuses nach dem Schraubenbeutel suchen", "Unter dem Schaumstoff im Karton des Mainboards nachsehen", "Montagesatz für den Sockel liegt oft in einer eigenen Schachtel beim Kühler", "Fehlt wirklich etwas: Pause, beim Händler melden"]],
 ["Der PC startet nicht", ["Ruhe bewahren, das ist beim ersten Bau normal", "Schalter am Netzteil und beide CPU-Stromstecker prüfen", "Debug-LEDs auf dem Board ablesen", "Weiter mit dem Fehlerfinder"]]
 ]} />

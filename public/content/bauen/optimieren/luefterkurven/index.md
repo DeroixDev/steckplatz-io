@@ -11,24 +11,34 @@ sources:
     url: "https://cdn.noctua.at/preview/media/Noctua_PWM_specifications_white_paper.pdf"
 ---
 
-Ab Werk reagieren viele Lüfter hektisch: Die CPU wird für zwei Sekunden warm, und der PC heult auf. Mit einer eigenen Kurve ist das in zehn Minuten behoben, kostenlos und ohne Risiko.
+Du öffnest den Browser, die CPU wird für zwei Sekunden warm, und der PC heult auf. Drei Sekunden später ist wieder Ruhe. Beim nächsten Klick dasselbe. Ab Werk reagieren viele Lüfter so hektisch, weil die Kurve jede kurze Spitze ernst nimmt. Mit einer eigenen Kurve ist das in zwanzig Minuten behoben, kostenlos und ohne Risiko, denn die Schutzabschaltung der CPU bleibt immer aktiv.
 
-<Facts items={[
-["Dauer", "20 Minuten", "einmal einstellen"],
-["Wo", "Im BIOS", "wirkt auch ohne Windows"],
-["Gewinn", "Deutlich leiser", "bei fast gleicher Temperatur"],
-["Risiko", "Keines", "Schutzabschaltung bleibt aktiv"]
+## Was eine Lüfterkurve ist {#was-eine-kurve-ist}
+
+Eine Lüfterkurve ist eine Tabelle, die das Board ständig abfragt: Bei dieser Temperatur so viel Drehzahl. Daraus entsteht ein Regelkreis.
+
+<Flow title="Der Regelkreis" steps={[
+["Sensor", "Das Board liest eine Temperatur, etwa die der CPU."],
+["Kurve", "Es schaut nach, welche Drehzahl zu dieser Temperatur gehört."],
+["Lüfter", "Er dreht hoch oder runter und schiebt mehr oder weniger Luft durch den Kühler."],
+["Temperatur", "Sie ändert sich, der Sensor misst neu, und der Kreis beginnt von vorn."]
 ]} />
 
-## PWM und DC {#pwm-und-dc}
+Zwei Dinge bestimmen, ob dieser Kreis ruhig läuft. Welcher Sensor einen Lüfter steuert, und wie schnell der Lüfter auf Änderungen reagiert. Beides kannst du einstellen.
+
+## PWM oder DC {#pwm-und-dc}
+
+Bevor die Kurve etwas bewirkt, muss das Board wissen, wie es den Lüfter überhaupt regelt.
 
 | | <GlossaryTooltip termKey="pwm">PWM</GlossaryTooltip> | DC |
 | --- | --- | --- |
 | Stecker | 4 Pin | 3 Pin |
-| Regelung | Steuersignal bei vollen 12 Volt | Weniger Spannung |
-| Bereich | sehr langsam bis voll | ab etwa 40 Prozent, sonst bleibt er stehen |
+| Regelung | Ein Steuersignal auf dem vierten Pin | Weniger Spannung |
+| Bereich | sehr langsam bis voll, manche bleiben bei 0 % stehen | ab etwa 40 Prozent, darunter bleibt er stehen |
 
-Im BIOS wählst du je Anschluss den passenden Modus. Läuft ein 3-Pin-Lüfter im PWM-Modus, dreht er immer voll. Das ist die häufigste Ursache für Dauerlärm bei neuen PCs.
+Bei PWM bekommt der Lüfter ein schnelles Rechtecksignal, nach Noctuas Spezifikation 25.000 Takte pro Sekunde. Je größer der Anteil, in dem das Signal eingeschaltet ist, desto schneller dreht er, und zwar ziemlich linear. Fehlt das Signal, läuft ein PWM-Lüfter mit voller Drehzahl. Ein 3-Pin-Lüfter hat dagegen keinen Eingang für das Signal und wird nur über die Spannung gebremst.
+
+Im BIOS wählst du je Anschluss den Modus. Steht ein Anschluss mit einem 3-Pin-Lüfter auf PWM, bekommt der Lüfter die volle Spannung und dreht immer voll. Das ist die häufigste Ursache für Dauerlärm bei neuen PCs.
 
 <Tabs title="So heißt die Lüftersteuerung im BIOS" tabs={[
 ["ASUS", ["Q-Fan Control, auf der Startseite oder mit F6", "Q-Fan Tuning misst die Mindestdrehzahl jedes Lüfters selbst aus"]],
@@ -36,6 +46,19 @@ Im BIOS wählst du je Anschluss den passenden Modus. Läuft ein 3-Pin-Lüfter im
 ["Gigabyte", ["Smart Fan, mit F6 direkt erreichbar", "Temperaturquelle je Anschluss wählbar"]],
 ["ASRock", ["FAN-Tastic Tuning unter H/W Monitor", "Vorgaben wie Silent und Standard als Ausgangspunkt"]]
 ]} />
+
+## Welcher Sensor welchen Lüfter steuert {#welcher-sensor}
+
+Ab Werk hängen fast alle Lüfter an der CPU-Temperatur. Für den CPU-Lüfter ist das richtig, für die anderen meist nicht.
+
+| Lüfter | Sinnvolle Temperaturquelle | Warum |
+| --- | --- | --- |
+| CPU-Kühler | CPU | Er kühlt genau diesen Chip |
+| Gehäuselüfter | Grafikkarte oder eine Mischung | Beim Spielen heizt die Karte das Gehäuse am stärksten |
+| Radiator einer AiO | Wassertemperatur, wenn die AiO sie meldet | Das Wasser ändert sich träge, die Lüfter bleiben ruhig |
+| Pumpe der AiO | keine, feste Drehzahl | Meist zwischen 60 und 100 Prozent, an ihrem eigenen Anschluss |
+
+Manche Boards können Gehäuselüfter nicht nach der Grafikkarte regeln. Das kostenlose Programm FanControl kann es unter Windows und mischt auf Wunsch mehrere Temperaturen. Die BIOS-Kurve bleibt dann als Rückfallebene. Die Lüfter der Grafikkarte selbst haben ihre eigene Kurve, die du in der Software des Herstellers oder mit MSI Afterburner änderst.
 
 ## Eine Kurve bauen {#eine-kurve-bauen}
 
@@ -49,13 +72,11 @@ Im BIOS wählst du je Anschluss den passenden Modus. Läuft ein 3-Pin-Lüfter im
 ["Spielen und nachstellen", "Nach einer halben Stunde zählt, was du hörst und was HWiNFO anzeigt."]
 ]} />
 
-**Gehäuselüfter** richten sich besser nach der Grafikkarte als nach der CPU, denn sie heizt beim Spielen am meisten. Manche Boards können das nicht. Das kostenlose Programm FanControl kann es und mischt auf Wunsch mehrere Temperaturen.
+Klackert ein Lüfter bei niedriger Drehzahl, ist er meist nicht defekt. Manche laufen unterhalb einer bestimmten Drehzahl unrund, dann hebst du den untersten Punkt um ein paar Prozent an. Gehäuselüfter dürfen ganz stehen bleiben, wenn das Board es anbietet. Der CPU-Lüfter sollte immer langsam mitdrehen.
 
-**Die Grafikkarte** hat ihre eigene Kurve. Du änderst sie in der Software des Herstellers oder mit MSI Afterburner.
+### Drei Kurven zum Abschreiben {#drei-kurven-zum-abschreiben}
 
-## Drei Kurven zum Abschreiben {#drei-kurven-zum-abschreiben}
-
-Als Ausgangspunkt für den CPU-Lüfter. Die Werte sind Temperatur und Drehzahl in Prozent. Pass sie an, bis es zu deinem Kühler und deinem Gehör passt.
+Als Ausgangspunkt für den CPU-Lüfter, Temperatur und Drehzahl in Prozent. Pass sie an, bis sie zu deinem Kühler und deinem Gehör passen.
 
 <Tiers pick="Ausgewogen" items={[
 ["Leise", "Großer Kühler, sparsame CPU", ["Bis 50 °C: 25 %", "65 °C: 40 %", "80 °C: 65 %", "90 °C: 100 %"]],
@@ -65,29 +86,13 @@ Als Ausgangspunkt für den CPU-Lüfter. Die Werte sind Temperatur und Drehzahl i
 
 ## Hysterese gegen Aufheulen {#hysterese-gegen-aufheulen}
 
-Moderne CPUs springen in Millisekunden um 20 Grad. Damit der Lüfter nicht jeden Sprung mitmacht, gibt es zwei Einstellungen:
+Das hektische Hochdrehen vom Anfang hat einen Grund: Moderne CPUs springen in Millisekunden um 20 Grad, wenn ein paar Kerne kurz hochtakten. Eine Kurve ohne Dämpfung gibt jeden Sprung an den Lüfter weiter. Dagegen gibt es zwei Einstellungen:
 
 - **Hysterese:** Der Lüfter reagiert erst, wenn sich die Temperatur um zum Beispiel 4 Grad geändert hat.
 - **Verzögerung** (Smoothing, Step Up Time): Er braucht einige Sekunden, um hochzudrehen. Zwei bis fünf sind gut.
 
-Mehr als ein paar Grad kostet das nicht, weil der Kühlkörper kurze Spitzen von allein schluckt.
+Mehr als ein paar Grad kostet das nicht, weil der Kühlkörper kurze Spitzen von allein schluckt. Er hat genug Masse, um eine Wärmespitze von wenigen Sekunden aufzunehmen, ohne dass der Lüfter dafür hochdrehen muss.
 
-<Alert variant="info">
-<AlertContent>
-<AlertTitle>AiO und Pumpe</AlertTitle>
-
-Die Pumpe gehört an einen eigenen Anschluss und läuft mit fester Drehzahl, meist zwischen 60 und 100 Prozent. Die Radiatorlüfter richten sich am besten nach der Wassertemperatur, wenn deine AiO sie meldet.
-
-</AlertContent>
-</Alert>
+Hängen mehrere Lüfter über ein Y-Kabel an einem Anschluss, laufen sie gleich schnell. Achte dann auf die Belastbarkeit des Anschlusses, meist 1 Ampere.
 
 Bleibt der PC trotz sanfter Kurve laut, ist es vielleicht gar kein Lüfter: [PC ist zu laut](/fehler/leistung-und-temperatur/pc-zu-laut/). Weniger Wärme am Ursprung erreichst du mit [Undervolting](/bauen/optimieren/undervolting/).
-
-## Häufige Fragen {#haeufige-fragen}
-
-<Faq items={[
-["Geht das auch unter Windows?", "Ja. Das freie Programm Fan Control steuert alle Lüfter und kann sie nach beliebigen Temperaturen regeln, auch nach der Grafikkarte. Die BIOS-Kurve bleibt als Rückfallebene."],
-["Dürfen Lüfter ganz stehen bleiben?", "Gehäuselüfter ja, wenn das Board es anbietet. Der CPU-Lüfter sollte immer langsam mitdrehen."],
-["Ein Lüfter klackert bei niedriger Drehzahl. Defekt?", "Meist nicht. Manche Lüfter laufen unterhalb einer bestimmten Drehzahl unrund. Heb den untersten Punkt der Kurve um ein paar Prozent an."],
-["Mehrere Lüfter an einem Anschluss?", "Über ein Y-Kabel möglich. Beide laufen dann gleich schnell. Achte auf die Belastbarkeit des Anschlusses, meist 1 Ampere."]
-]} />

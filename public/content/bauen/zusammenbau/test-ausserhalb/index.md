@@ -11,32 +11,25 @@ sources:
     url: "https://www.asus.com/us/support/FAQ/1042632/"
 ---
 
-Bevor alles im Gehäuse verschwindet, kannst du Board, CPU, RAM und Netzteil auf dem Tisch starten. Das kostet eine Viertelstunde und ist freiwillig. Es erspart dir aber, bei einem Fehler alles wieder auszubauen.
-
-<Facts items={[
-["Dauer", "15 Minuten", "spart im Ernstfall Stunden"],
-["Du brauchst", "Karton, Monitor, Schraubendreher", "kein Gehäuse"],
-["Schwierigkeit", "Leicht", "sieht wilder aus, als es ist"],
-["Ziel", "Ein Bild", "mehr muss nicht passieren"]
-]} />
+Ja, ein PC startet auch ohne Gehäuse und ohne Einschalter. Board, CPU, RAM, Kühler und Netzteil auf dem Tisch, ein Schraubendreher statt des Knopfs, und nach einer Viertelstunde weißt du, ob die teuren Teile funktionieren. Der Test ist freiwillig. Beim ersten Bau ist er die beste Viertelstunde des Tages.
 
 ## Warum sich der Test lohnt {#warum-sich-der-test-lohnt}
 
-Startet der Aufbau auf dem Karton und später im Gehäuse nicht mehr, liegt es am Einbau: an einem falschen Abstandshalter, einem lockeren Stecker oder am Frontpanel. Startet er schon auf dem Karton nicht, bleiben nur wenige Teile als Ursache übrig. Du halbierst also die Fehlersuche, bevor sie beginnt.
+Ein PC, der nicht startet, hat zwei Arten möglicher Ursachen: ein defektes oder falsch gestecktes Teil, oder einen Fehler beim Einbau, etwa einen falschen Abstandshalter oder einen lockeren Frontpanel-Stecker. Im fertigen Gehäuse kannst du beides nicht auseinanderhalten.
+
+Der Test auf dem Karton trennt die beiden Gruppen. Startet der Aufbau hier und später im Gehäuse nicht mehr, liegt es am Einbau. Startet er schon hier nicht, kommen nur noch eine Handvoll Teile infrage, und du musst nichts ausbauen, um an sie heranzukommen.
 
 ## Aufbau auf dem Karton {#aufbau-auf-dem-karton}
 
 <Figure step="board-auf-karton" caption="Der Karton isoliert. Die Antistatiktüte gehört nicht unter das Board, ihre Außenseite kann leiten." />
 
-Das brauchst du:
-
-1. Mainboard auf dem Karton, mit CPU, einem RAM-Riegel und montiertem Kühler.
-2. Lüfterkabel auf CPU_FAN.
-3. Netzteil daneben, noch ohne Netzkabel. Der Lüfter des Netzteils muss frei liegen.
-4. 24-Pin-Stecker und CPU-Stecker am Board.
-5. Monitor am Bildausgang des Boards, wenn deine CPU eine integrierte Grafik hat.
-
-Ohne integrierte Grafik brauchst du die Grafikkarte im obersten Slot, samt Stromkabel. Stütz sie ab, denn ohne Gehäuse hält sie nur der Slot.
+<Flow title="So steht der Testaufbau" steps={[
+["Board auf dem Karton", "Mit CPU, montiertem Kühler und einem RAM-Riegel im Slot, den das Handbuch für einen Riegel nennt."],
+["Lüfterkabel auf CPU_FAN", "Ohne Signal dort halten viele Boards an."],
+["Netzteil daneben, noch ohne Netzkabel", "Sein Lüfter muss frei liegen."],
+["24-Pin und CPU-Stecker ans Board", "Beide müssen hörbar einrasten. Der CPU-Stecker ist der, der vergessen wird."],
+["Bild anschließen", "Monitor an den Bildausgang des Boards, wenn die CPU eine integrierte Grafik hat. Sonst die Grafikkarte in den obersten Slot, mit Stromkabel, und abstützen, weil sie ohne Gehäuse nur der Slot hält."]
+]} />
 
 <Alert variant="warning">
 <AlertContent>
@@ -49,7 +42,7 @@ Eine CPU ohne Kühler wird in Sekunden zu heiß. Sie schaltet sich zwar ab, aber
 
 ## Ohne Taster einschalten {#ohne-taster-einschalten}
 
-Der Einschalter am Gehäuse macht nichts anderes, als zwei Pins kurz zu verbinden. Das kannst du auch selbst:
+Der Einschalter am Gehäuse macht nichts anderes, als zwei Pins kurz zu verbinden. Das kannst du selbst:
 
 1. Such im Handbuch die beiden Pins PWR_SW in der Leiste F_PANEL oder JFP1.
 2. Steck das Netzkabel ein und stell den Schalter am Netzteil auf I.
@@ -57,31 +50,24 @@ Der Einschalter am Gehäuse macht nichts anderes, als zwei Pins kurz zu verbinde
 
 <Figure step="frontpanel" caption="Hier sitzen die beiden Pins. Punkt 1 ist der Einschalter." />
 
-Auf der Leiste liegen nur wenige Volt an, für dich ist das ungefährlich. Rutsch aber nicht auf andere Pins ab. Manche Boards haben einen eigenen Startknopf, dann nimm den.
+Auf der Leiste liegen nur wenige Volt an, für dich ist das ungefährlich. Rutsch aber nicht auf andere Pins ab. Hat dein Board einen eigenen Startknopf, nimm den.
 
 ## Was du sehen solltest {#was-du-sehen-solltest}
 
-Der CPU-Lüfter dreht sich, und irgendwann erscheint das BIOS oder eine Meldung, dass kein Laufwerk zum Starten gefunden wurde. Beides ist ein Erfolg. Bis dahin können durch das <GlossaryTooltip termKey="memory-training">Memory Training</GlossaryTooltip> mehrere Minuten vergehen.
+Der CPU-Lüfter dreht, und irgendwann erscheint das BIOS oder die Meldung, dass kein Laufwerk zum Starten gefunden wurde. Beides ist ein Erfolg. Bis dahin können durch das <GlossaryTooltip termKey="memory-training">Memory Training</GlossaryTooltip> mehrere Minuten vergehen, in denen der Bildschirm schwarz bleibt. Warte sie ab, bevor du irgendetwas umsteckst.
 
-Zum Ausschalten hältst du die Pins etwa fünf Sekunden verbunden. Danach Netzteil auf 0, Netzkabel ziehen und erst dann weiterbauen.
+Nutze die Gelegenheit: Steckt die SSD schon, siehst du im BIOS gleich, ob sie erkannt wird. Du kannst in diesem Aufbau auch das BIOS aktualisieren, wenn deine CPU das verlangt.
 
-Bleibt der Bildschirm nach zehn Minuten dunkel, geht es hier weiter:
-
-<ButtonLink href="/fehlerfinder/">Fehlerfinder starten</ButtonLink>
+Zum Ausschalten hältst du die Pins etwa fünf Sekunden verbunden. Danach Netzteil auf 0, Netzkabel ziehen, und erst dann weiterbauen.
 
 <Causes title="Wenn der Aufbau nicht startet" items={[
 ["Schalter am Netzteil steht auf 0", "oft", "Gar keine Reaktion, keine LED auf dem Board.", "Schalter auf I, Netzkabel an beiden Enden fest."],
 ["CPU-Stromstecker fehlt", "oft", "Lüfter drehen, kein Bild, CPU-LED leuchtet.", "Den 4+4-poligen Stecker oben am Board einstecken."],
+["Speicher wird noch ausgemessen", "oft", "Alles läuft, das Bild bleibt minutenlang schwarz.", "Fünf Minuten warten."],
 ["Falsche Pins überbrückt", "manchmal", "Nichts passiert beim Berühren mit dem Schraubendreher.", "Im Handbuch die Lage von PWR_SW nachsehen."],
-["Speicher wird noch ausgemessen", "manchmal", "Alles läuft, das Bild bleibt minutenlang schwarz.", "Fünf Minuten warten."],
 ["Monitor am falschen Eingang", "manchmal", "Der Monitor meldet kein Signal.", "Am Monitor den richtigen Eingang wählen, Kabel an Board oder Karte prüfen."]
 ]} />
 
-## Häufige Fragen {#haeufige-fragen}
+Bleibt der Bildschirm nach zehn Minuten dunkel, lies zuerst die Debug-LEDs auf dem Board ab, sie sagen dir, bei welchem Teil der Start hängt. Dann geht es hier weiter:
 
-<Faq items={[
-["Ist das für das Board riskant?", "Nein, solange es auf einer nicht leitenden Unterlage liegt. Der Karton des Boards ist ideal. Nicht geeignet sind der Antistatikbeutel und Metallflächen."],
-["Muss die SSD schon eingebaut sein?", "Nicht nötig. Für den Test genügt es, das BIOS zu erreichen. Sie darf aber eingebaut sein, dann siehst du gleich, ob sie erkannt wird."],
-["Lohnt sich das auch für Geübte?", "Gerade dann, weil es schnell geht. Ein Fehler, der hier auffällt, ist in einer Minute behoben. Im fertig verkabelten Gehäuse dauert dieselbe Suche eine Stunde."],
-["Darf der PC dabei länger laufen?", "Ja. Du kannst in diesem Aufbau sogar das BIOS aktualisieren und den Speicher testen."]
-]} />
+<ButtonLink href="/fehlerfinder/">Fehlerfinder starten</ButtonLink>

@@ -1,88 +1,56 @@
 ---
 title: "Welches Werkzeug du brauchst"
 description: "Ein guter Schraubendreher und ein paar Kleinigkeiten reichen."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/vorbereitung/arbeitsplatz-und-esd/
   - /bauen/vorbereitung/bauplan/
   - /bauen/vorbereitung/teile-pruefen/
+sources:
+  - title: "Corsair-Forum, Antwort des Herstellers: Schrauben für das Mainboard im 4000D"
+    url: "https://forum.corsair.com/forums/topic/167307-screw-size-for-4000d-case/"
+  - title: "Wikipedia: Computer case screws"
+    url: "https://en.wikipedia.org/wiki/Computer_case_screws"
 ---
+
+Ein Kreuzschlitz-Schraubendreher der Größe **PH2**. Damit baust du den ganzen PC, bis auf eine einzige winzige Schraube. Alles andere auf dieser Seite macht den Bau bequemer, nicht erst möglich.
 
 <Figure scene="werkzeug" alt="Schraubendreher und Kleinteile für den PC-Bau" />
 
-<Facts items={[
-["Pflicht", "1 Schraubendreher", "Kreuzschlitz PH2"],
-["Kosten", "Unter 15 Euro", "für alles Nötige"],
-["Nicht nötig", "Akkuschrauber", "zu viel Kraft"],
-["Oft vergessen", "USB-Stick", "8 GB für Windows"]
-]} />
-
 ## Das Minimum {#das-minimum}
 
-Ein Kreuzschlitz-Schraubendreher der Größe **PH2**, am besten magnetisch und mit einem Schaft von mindestens 15 cm. Damit baust du den ganzen PC. Der Magnet ist für moderne Bauteile ungefährlich, SSDs stört er nicht.
+Nimm den PH2 mit magnetischer Spitze und mindestens 15 cm Schaft. Der Magnet hält Schrauben fest, die sonst hinter das Mainboard fallen, und er schadet keinem Bauteil: SSDs und Chips speichern nichts magnetisch. Der lange Schaft kommt an die Schrauben neben einem großen Kühler heran.
 
-Dazu ein kleiner **PH1 oder PH0** für die winzige Schraube der M.2-SSD. Viele Boards haben dafür inzwischen einen Drehverschluss, dann brauchst du ihn nicht.
+Die Ausnahme ist die M.2-SSD. Ihre Schraube braucht einen kleinen **PH0 oder PH1**. Hat dein Board an dieser Stelle einen Drehriegel, entfällt auch das.
 
-| Schraube | Wo | Größe |
+| Gewinde | Typisch für | Bit |
 | --- | --- | --- |
-| 6-32, grobes Gewinde | Netzteil, Grafikkarte, Seitenteile | PH2 |
-| M3, feines Gewinde | Mainboard, 2,5-Zoll-SSD | PH2 |
-| M2 | M.2-SSD | PH0 oder PH1 |
-| Grobe Blechschrauben | Gehäuselüfter | PH2 |
+| 6-32, grob | Netzteil, Slotblenden, Abstandshalter des Mainboards | PH2 |
+| M3, fein | 2,5-Zoll-SSD, in manchen Gehäusen das Mainboard | PH2 |
+| M2, winzig | M.2-SSD | PH0 oder PH1 |
+| Blechschraube | Gehäuselüfter | PH2 |
 
-Die ersten beiden sehen sich ähnlich. Merkregel: Geht eine Schraube nach der ersten Umdrehung schwer, ist es die falsche. Dreh sie wieder heraus, statt Gewalt anzuwenden.
+6-32 und M3 sehen sich zum Verwechseln ähnlich. Eine M3 dreht sich sogar ein Stück in ein 6-32-Gewinde, hält dort aber nicht und frisst das Gewinde an. Daher die Regel: Geht eine Schraube nach der ersten Umdrehung schwer, dreh sie wieder heraus und nimm die andere Sorte. Welche Schraube wohin gehört, steht in der Anleitung des Gehäuses, meist auf der ersten Seite. Öffne die Tütchen erst, wenn du sie brauchst.
 
-## Nützliche Extras {#nuetzliche-extras}
+## Was den Bau angenehmer macht {#nuetzliche-extras}
 
 <Checklist id="werkzeug" title="Leg bereit" items={[
 "Schraubendreher PH2, magnetisch",
 "Schraubendreher PH1 oder PH0",
-"Kabelbinder und Klettband",
-"Seitenschneider für überstehende Kabelbinder",
-"Kleine Schale für Schrauben, ein Muffinblech sortiert gleich mit",
-"Taschenlampe oder Stirnlampe",
+"Schälchen für Schrauben, ein Muffinblech sortiert gleich mit",
+"Taschenlampe oder Stirnlampe für den Blick in den Sockel",
+"Kabelbinder oder Klettband und einen Seitenschneider",
 "Fusselfreies Tuch und Isopropanol mit mindestens 90 Prozent",
 "USB-Stick mit mindestens 8 GB für Windows",
 "Handy für Fotos, bevor du etwas löst"
 ]} />
 
-Wärmeleitpaste liegt fast jedem Kühler bei, oft schon aufgetragen. Eine eigene Tube lohnt sich, wenn du den Kühler später noch einmal abnimmst.
-
-<Tiers pick="Bequem" items={[
-["Minimum", "Damit geht jeder Bau", ["PH2-Schraubendreher", "Kleiner PH0 oder PH1 für die M.2-Schraube", "Schere für die Verpackung"]],
-["Bequem", "Macht den ersten Bau entspannter", ["Magnetischer Schraubendreher mit langem Schaft", "Schälchen für Schrauben", "Kabelbinder oder Klettband", "Taschenlampe oder Stirnlampe", "Seitenschneider für die Kabelbinder"]],
-["Für Vielschrauber", "Lohnt sich ab dem dritten PC", ["Bitsatz mit Feinmechanik-Einsätzen", "Pinzette für heruntergefallene Schrauben", "Elektro-Gebläse zur Reinigung", "Eigene Tube Wärmeleitpaste"]]
-]} />
+Wärmeleitpaste liegt fast jedem Kühler bei, oft schon aufgetragen. Eine eigene Tube brauchst du erst, wenn du den Kühler später einmal abnimmst.
 
 ## Was du nicht brauchst {#was-du-nicht-brauchst}
 
-- **Akkuschrauber.** Er hat zu viel Kraft und überdreht Gewinde. Elektrische Feinschrauber mit kleiner Kraft sind in Ordnung.
-- **Antistatikmatte.** Ein paar Gewohnheiten ersetzen sie, siehe [Arbeitsplatz und Schutz vor Entladung](/bauen/vorbereitung/arbeitsplatz-und-esd/).
-- **Werkzeugkoffer mit 120 Bits.** Neun davon benutzt du nie.
-- **Druckluft aus der Dose.** Erst später beim [Reinigen](/bauen/optimieren/reinigen-und-warten/) nützlich.
+Keinen **Akkuschrauber**: Er überdreht Gewinde im dünnen Blech, bevor du es merkst. Ein elektrischer Feinschrauber mit wenig Kraft ist in Ordnung. Keine **Antistatikmatte**, zwei Gewohnheiten ersetzen sie, siehe [Arbeitsplatz und Schutz vor Entladung](/bauen/vorbereitung/arbeitsplatz-und-esd/). Keine **Handschuhe**, mit trockenen Händen hast du mehr Gefühl. Und keinen Koffer mit 120 Bits, von denen du zwei benutzt.
 
-<Alert variant="update">
-<AlertContent>
-<AlertTitle>Schrauben verwechseln vermeiden</AlertTitle>
+Fällt dir doch eine Schraube ins Gehäuse, hol sie heraus, bevor Strom fließt. Eine lose Schraube unter dem Board kann einen Kurzschluss auslösen. Gehäuse kippen und schütteln, bis sie herausfällt, die Magnetspitze hilft beim Angeln.
 
-Lass die Schrauben in ihren Tütchen und öffne immer nur eins. Welche wohin gehört, steht in der Anleitung des Gehäuses, meist auf der ersten Seite.
-
-</AlertContent>
-</Alert>
-
-Alles da? Dann schau dir den [Bauplan](/bauen/vorbereitung/bauplan/) an, bevor du loslegst.
-
-<Myths items={[
-["Ein magnetischer Schraubendreher beschädigt Bauteile", "falsch", "Der schwache Magnet an der Spitze stört weder SSDs noch Chips. Er verhindert, dass Schrauben ins Gehäuse fallen."],
-["Ohne Antistatikarmband geht es nicht", "falsch", "Es schadet nicht, nötig ist es nicht. Wer regelmäßig blankes Metall am Gehäuse berührt, ist ausreichend entladen."],
-["Schrauben müssen richtig fest sitzen", "falsch", "Handfest genügt überall. Zu fest angezogene Schrauben verziehen Platinen und zerstören Gewinde im dünnen Blech."],
-["Für die M.2-SSD brauche ich Spezialwerkzeug", "teils", "Die Schraube ist winzig, ein kleiner Kreuzschlitz reicht. Viele neue Boards haben stattdessen einen Drehriegel ganz ohne Werkzeug."]
-]} />
-
-## Häufige Fragen {#haeufige-fragen}
-
-<Faq items={[
-["Welche Schrauben liegen bei?", "Das Gehäuse bringt alle Schrauben für Board, Netzteil und Laufwerke mit, meist in einem kleinen Beutel oder Kästchen. Lüfter und Radiatoren haben ihre eigenen."],
-["Mir ist eine Schraube ins Gehäuse gefallen. Schlimm?", "Nur, wenn sie drinbleibt. Eine lose Schraube kann einen Kurzschluss auslösen. Gehäuse kippen und schütteln, bis sie herausfällt, bevor du Strom anschließt."],
-["Brauche ich Handschuhe?", "Nein. Saubere, trockene Hände sind besser, weil du mehr Gefühl hast. Fass Platinen an den Rändern an."]
-]} />
+Alles da? Dann weiter mit dem [Bauplan](/bauen/vorbereitung/bauplan/).
