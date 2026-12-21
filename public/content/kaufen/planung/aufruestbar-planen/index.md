@@ -1,7 +1,7 @@
 ---
 title: "Aufrüstbar planen"
 description: "Welche Reserven sich lohnen und welche verschenktes Geld sind."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /bauen/optimieren/aufruesten/
   - /grundlagen/kompatibilitaet/sockel-und-chipsatz/
@@ -13,15 +13,15 @@ sources:
     url: "https://www.tomshardware.com/pc-components/cpus/amd-confirms-am5-support-through-2029-zen-4-and-5-platform-will-likely-see-two-more-generations-at-least"
 ---
 
-"Zukunftssicher" gibt es bei PCs nicht. Es gibt nur Reserven, die sich später auszahlen, und solche, die du nie benutzt. Der Unterschied ist erstaunlich gut vorhersehbar.
+„Zukunftssicher“ gibt es bei PCs nicht. Es gibt Reserven, die sich später auszahlen, und solche, die du nie benutzt. Welche das sind, lässt sich erstaunlich gut vorhersagen, wenn du dir eine Frage ehrlich beantwortest: Tauschst du in drei Jahren einzelne Teile, oder baust du dann komplett neu?
 
-<Bars title="So wahrscheinlich nutzt du die Reserve später" note="Einschätzung aus typischen Aufrüstwegen, keine Statistik." max={5} unit=" von 5" rows={[["Freier M.2-Slot", 5, "Die SSD wird immer zu klein"], ["Netzteil eine Stufe größer", 4, "Neue Grafikkarten brauchen oft mehr"], ["Platz für längere Karte", 4, "Kostet beim Gehäuse fast nichts"], ["Sockel mit Zukunft", 3, "Spart beim CPU-Tausch Board und RAM"], ["Vier RAM-Slots", 1, "Vier Riegel DDR5 laufen langsamer"], ["PCIe 5.0 für die Karte", 1, "Heute kaum messbar"]]} />
+Wer alle fünf bis sechs Jahre einen neuen PC baut, braucht fast keine Reserve. Dann zählt nur ein freier M.2-Slot, denn die SSD wird immer zu klein. Wer schrittweise aufrüstet, sollte bei drei Teilen vorausdenken: Sockel, Netzteil und Gehäuse.
 
 ## Sockel mit Zukunft {#sockel-mit-zukunft}
 
-Ein CPU-Tausch ohne neues Board und neuen RAM spart gerade bei den aktuellen Speicherpreisen viel Geld. AMD hat zugesagt, für <GlossaryTooltip termKey="am5">AM5</GlossaryTooltip> bis 2029 neue Prozessoren zu bringen. Intel wechselt den Sockel traditionell häufiger, für die nächste Generation wird LGA1954 erwartet.
+Ein CPU-Tausch ohne neues Board und neuen RAM spart gerade bei den aktuellen Speicherpreisen viel Geld. AMD hat im Mai 2026 angekündigt, den Sockel <GlossaryTooltip termKey="am5">AM5</GlossaryTooltip> bis 2029 zu unterstützen. Intel wechselt den Sockel traditionell häufiger, für die nächste Generation wird LGA1954 erwartet.
 
-Das spricht für AM5, wenn du vorhast, die CPU irgendwann zu tauschen. Viele tun es nie. Wer alle fünf bis sechs Jahre komplett neu baut, muss darauf keine Rücksicht nehmen.
+Das spricht für AM5, wenn du vorhast, die CPU irgendwann zu tauschen. Viele tun es nie. Dann ist der Sockel egal, und ein günstigerer Prozessor auf einer älteren Plattform kann die bessere Wahl sein, siehe [Budget sinnvoll aufteilen](/kaufen/planung/budget-aufteilen/#ddr4-oder-ddr5).
 
 <Timeline title="So kann ein Leben mit demselben PC aussehen" note="Ein Beispiel. Die Abstände hängen von deinen Ansprüchen ab." items={[
 ["Heute", "Der Bau", "Solides Board, Netzteil mit Reserve, 32 GB RAM, Grafikkarte passend zum Monitor."],

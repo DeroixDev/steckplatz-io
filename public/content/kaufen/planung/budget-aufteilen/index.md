@@ -11,17 +11,44 @@ sources:
     url: "https://www.gamestar.de/artikel/der-beste-gaming-pc-selbstbau-zusammenstellung-konfiguration-2026,1955515.html"
   - title: "ComputerBase: Speicherpreise im Check, Dezember 2026"
     url: "https://www.computerbase.de/news/storage/speicherpreise-im-check-zum-jahresende-gibt-es-neue-hoechststaende.100831/"
+  - title: "ComputerBase: Preis-Leistungs-Verhältnis von Grafikkarten, Stand 11.12.2026"
+    url: "https://www.computerbase.de/artikel/grafikkarten/grafikkarten-preis-leistungs-verhaeltnis.87048/"
+  - title: "AMD: AM5 wird bis 2029 unterstützt"
+    url: "https://amd.com/en/blogs/2026/amd-computex-2026-10-years-of-am4-am5-support-through.html"
 ---
 
-Die alte Faustregel "die Hälfte für die Grafikkarte" passt gerade nicht mehr. Arbeitsspeicher und SSDs verschlingen Ende 2026 einen Anteil, der früher undenkbar war. Für die Aufteilung heißt das: Es bleibt weniger übrig, also muss der Rest besser sitzen.
+Bevor du Prozente verteilst, beantworte eine einzige Frage: DDR4 oder DDR5? Ende 2026 verschiebt diese Entscheidung mehr Geld als jede andere auf der Liste. Ein Kit mit 32 GB DDR5 kostete laut ComputerBase am 15. Dezember 2026 mindestens 519 Euro, dasselbe in DDR4 241 Euro. Im September 2025 lag das günstigste DDR5-Kit noch bei 84 Euro. Die alte Faustregel „die Hälfte für die Grafikkarte“ geht deshalb nicht mehr auf. Der Speicher frisst das Geld, das früher in die Grafikkarte floss.
 
-## Aufteilung nach Einsatzzweck {#aufteilung-nach-einsatzzweck}
+## Wohin das Geld bei einem echten PC fließt {#aufteilung-nach-einsatzzweck}
+
+So sieht das an einem konkreten Beispiel aus. GameStar hat im November einen Spiele-PC für WQHD zusammengestellt, den das Magazin als Preis-Leistungs-Tipp führt:
+
+<Bars title="WQHD-PC laut GameStar, Stand November 2026, zusammen 2.332 €" unit=" €" focus="Arbeitsspeicher" rows={[["Grafikkarte", 999, "Radeon RX 9070 XT, 43 % der Summe"], ["Arbeitsspeicher", 499, "32 GB DDR5-6000, 21 %"], ["SSD", 258, "2 TB, PCIe 4.0, 11 %"], ["Prozessor", 229, "Ryzen 5 7500X3D, 10 %"], ["Mainboard", 172, "B850, 7 %"], ["Netzteil", 73, "650 W, 3 %"], ["Gehäuse", 66, "3 %"], ["CPU-Kühler", 36, "2 %"]]} note="Einzelpreise laut GameStar vom 16.11.2026, Anteile selbst ausgerechnet." />
+
+Zwei Dinge fallen auf. Der Arbeitsspeicher ist der zweitgrößte Posten und kostet mehr als doppelt so viel wie der Prozessor. Und Netzteil, Gehäuse und Kühler zusammen machen nicht einmal ein Zehntel aus. Dort zu knausern spart kaum etwas.
+
+Mit dem Rechner unten kannst du dein eigenes Budget aufteilen. Die Werte sind ein Startpunkt. Weicht ein Teil um ein paar Prozentpunkte ab, ist das kein Problem. Weicht es um das Doppelte ab, solltest du wissen, warum.
 
 <Diagram name="budget" />
 
-Betrachte die Werte als Startpunkt. Weicht ein Teil um ein paar Prozentpunkte ab, ist das kein Problem. Weicht es um das Doppelte ab, solltest du wissen, warum.
+Rechne außerdem ein, was gern vergessen wird: Windows, falls keine Lizenz da ist, ein WLAN-Adapter, wenn das Board keinen hat, Monitorkabel, Versand.
 
-Rechne außerdem dazu, was gern vergessen wird: Windows, falls keine Lizenz da ist, ein WLAN-Adapter, wenn das Board keinen hat, Monitorkabel, Versand.
+## Die Weggabelung: DDR4 oder DDR5 {#ddr4-oder-ddr5}
+
+Dieselbe GameStar-Liste zeigt, wie stark die Plattform das Budget verschiebt. Der Full-HD-PC für 1.387 Euro steht auf AM4 mit DDR4. Dort kostet der Arbeitsspeicher mit 143 Euro nur rund ein Zehntel der Summe, und fast die Hälfte geht in die Grafikkarte. Ab dem WQHD-Build setzt GameStar auf AM5 mit DDR5, und der Speicheranteil verdoppelt sich.
+
+<Compare sides={[
+["AM4 mit DDR4", ["32 GB kosten weniger als die Hälfte", "Prozessoren wie der Ryzen 7 5700X reichen für Full HD", "Mehr Geld bleibt für die Grafikkarte"], ["Keine Zusage für künftige Prozessoren", "Der Speicher zieht beim nächsten Plattformwechsel nicht mit um"]],
+["AM5 mit DDR5", ["AMD sagt neue Prozessoren für den Sockel bis 2029 zu", "Die schnellsten Spieleprozessoren gibt es nur hier", "Später reicht ein CPU-Tausch"], ["Der Speicher frisst heute ein Fünftel des Budgets", "Bei knappem Geld bleibt weniger für die Grafikkarte"]]
+]} />
+
+Meine Einschätzung: Für einen Full-HD-PC mit knappem Budget ist DDR4 im Moment die vernünftigere Wahl. Die Grafikkarte bringt dir mehr Bilder als die schnellere Plattform. AM4 bekommt zwar noch vereinzelt Prozessoren, AMD hat 2026 einen neu aufgelegten 5800X3D gebracht, eine Zusage für die Zukunft gibt es aber nur für AM5. Planst du WQHD oder willst du den Prozessor in drei Jahren tauschen, nimm AM5 und spar lieber beim Speicher an der Menge als an der Plattform.
+
+<Bars title="32 GB RAM, Mitte Dezember 2026" unit=" €" rows={[["DDR4-Kit", 241, "G.Skill Aegis, September 2025: 69 €"], ["DDR5-Kit, günstig", 519, "Patriot Viper Venom, September 2025: 87 €"], ["DDR5-Kit, mit Beleuchtung", 679, "G.Skill Trident Z5 Neo RGB, September 2025: 122 €"]]} note="Preise laut ComputerBase vom 15. Dezember 2026. Dieselbe Reihe zeigt die Preisseite." />
+
+Die laufende Entwicklung zeigt die [Preisseite](/preise/), wie ein solcher PC konkret aussieht, der [Build für Full HD](/kaufen/beispiel-builds/gaming-full-hd/).
+
+## Wo Sparen nicht schadet {#wo-sparen-nicht-schadet}
 
 <Matrix title="Was mehr Geld an welcher Stelle bringt" corner="Mehr Geld für" cols={["Mehr FPS", "Leiser", "Länger nutzbar"]} rows={[
 ["Grafikkarte", "ja", "teils", "ja"],
@@ -34,52 +61,40 @@ Rechne außerdem dazu, was gern vergessen wird: Windows, falls keine Lizenz da i
 ["CPU-Kühler", "nein", "ja", "teils"]
 ]} note="Gilt für einen Spiele-PC, bei dem die Grundausstattung schon stimmt." />
 
-Die Tabelle zeigt, warum sich die Aufteilung nach deinem Ziel richtet. Wer vor allem Ruhe will, gibt an anderen Stellen Geld aus als jemand, der jedes Bild mitnehmen möchte.
+Die Tabelle zeigt, warum die Aufteilung von deinem Ziel abhängt. Wer vor allem Ruhe will, gibt an anderen Stellen Geld aus als jemand, der jedes Bild mitnehmen möchte. Ohne Folgen sparen kannst du hier:
 
-## Wo Sparen nicht schadet {#wo-sparen-nicht-schadet}
+- **Mainboard.** Ein solides Board der Mittelklasse liefert dieselben FPS wie eines für den doppelten Preis.
+- **SSD-Generation.** PCIe 4.0 reicht für Spiele, PCIe 5.0 zahlst du dort fast immer umsonst, siehe [SSD kaufen](/kaufen/kaufberatung/ssd-kaufen/).
+- **Beleuchtung.** Zwischen dem günstigen und dem beleuchteten DDR5-Kit oben liegen 160 Euro. Das Licht bringt kein einziges Bild mehr.
+- **CPU-Kühler und Gehäuse.** In den GameStar-Builds kosten gute Turmkühler 35 bis 56 Euro, die Gehäuse liegen in fünf von sechs Zusammenstellungen zwischen 39 und 91 Euro.
 
-- **Mainboard.** Ein solides Mittelklasse-Board liefert dieselben FPS wie eines für den dreifachen Preis.
-- **CPU-Kühler.** Gute Turmkühler gibt es ab rund 35 Euro.
-- **RAM-Takt und Beleuchtung.** DDR5-6000 CL36 statt CL30 merkst du kaum, den Preisunterschied schon.
-- **SSD-Generation.** PCIe 4.0 reicht. PCIe 5.0 zahlst du fast immer umsonst.
-- **Gehäuse.** Für 60 bis 80 Euro gibt es luftige Modelle mit brauchbaren Lüftern.
+<Example title="Board und SSD für die Vitrine">
 
-<Example title="Das Board für die Vitrine">
+Der High-End-Build bei GameStar kombiniert ein X870E-Board für 286 Euro mit einer PCIe-5.0-SSD für 399 Euro. Im WQHD-Build stecken ein B850-Board für 172 Euro und eine PCIe-4.0-SSD mit ebenfalls 2 TB für 258 Euro. Die Differenz: 255 Euro, ohne dass ein Spiel davon ein Bild mehr zeigt.
 
-Eine Liste enthält ein Mainboard der Oberklasse, dazu eine Grafikkarte der unteren Mittelklasse. Begründung: Das Board sei die Grundlage, da dürfe man nicht sparen.
-
-Mit einem soliden Board der Mittelklasse wäre genug Geld für die nächstgrößere Grafikkarte frei geworden, also für rund ein Drittel mehr Bildrate. Das teure Board hätte kein einziges Bild gebracht.
+Das ist fast genau der Abstand zwischen zwei Grafikkarten. Laut ComputerBase kostete die RX 9070 GRE am 11.12.2026 725 Euro und die RX 9070 XT 950 Euro. Rechnet man die dort gemessenen Werte zurück, liefert die XT in WQHD rund 30 Prozent mehr Bilder. Dieselbe Summe, einmal unsichtbar und einmal auf dem Bildschirm.
 
 </Example>
 
 ## Wo Sparen teuer wird {#wo-sparen-teuer-wird}
 
-- **Netzteil.** Es versorgt alles andere. Nimm ein geprüftes Modell mit langer Garantie, siehe [Netzteil kaufen](/kaufen/kaufberatung/netzteil-kaufen/).
-- **RAM als Einzelriegel.** Die gesparten Euro bezahlst du mit Rucklern.
-- **VRAM.** Eine Karte mit 8 GB altert deutlich schneller als dieselbe mit 16 GB.
+- **Netzteil.** Es versorgt alles andere und kostet trotzdem nur wenige Prozent der Summe. Nimm ein geprüftes Modell mit langer Garantie, siehe [Netzteil kaufen](/kaufen/kaufberatung/netzteil-kaufen/).
+- **Grafikspeicher.** ComputerBase rät, Karten mit 8 GB im Jahr 2026 nicht mehr zu kaufen, weil der Speicher schon in Full HD teilweise nicht reicht.
+- **RAM als Einzelriegel.** Ein Riegel statt zwei kostet in vielen Spielen spürbar Leistung. Lieber 2 × 8 GB als 1 × 16 GB, wenn 32 GB nicht drin sind.
 - **SSD-Größe.** Windows, Programme und drei große Spiele füllen 500 GB. Nimm mindestens 1 TB.
 
-<Alert variant="update">
-<AlertContent>
-<AlertTitle>Wenn das Geld nicht reicht</AlertTitle>
+## Wenn das Geld nicht reicht {#drei-budgets-drei-schwerpunkte}
 
-Streich zuerst Beleuchtung und Optik, dann eine Stufe bei der CPU, dann bei der Grafikkarte. Die Grafikkarte lässt sich später am einfachsten tauschen, Netzteil und Board am schwersten.
+Streich in dieser Reihenfolge, und zwar von oben nach unten:
 
-</AlertContent>
-</Alert>
-
-Eine Alternative für kleine Budgets ist eine Plattform mit DDR4. Ein Kit mit 32 GB kostete laut ComputerBase am 15. Dezember 2026 241 Euro statt 519 bis 679 Euro für DDR5. Dieselbe Reihe zeigt auch die [Preisseite](/preise/). Wann sich das lohnt, zeigt der [Build für Full HD](/kaufen/beispiel-builds/gaming-full-hd/).
-
-<Bars title="32 GB RAM, Mitte Dezember 2026" unit=" €" rows={[["DDR4-Kit", 241, "G.Skill Aegis, September 2025: 69 €"], ["DDR5-Kit, günstig", 519, "Patriot Viper Venom, September 2025: 87 €"], ["DDR5-Kit, mit Beleuchtung", 679, "G.Skill Trident Z5 Neo RGB, September 2025: 122 €"]]} note="Preise laut ComputerBase vom 15. Dezember 2026." />
-
-## Drei Budgets, drei Schwerpunkte {#drei-budgets-drei-schwerpunkte}
-
-Feste Eurobeträge veralten in Wochen. Die Logik dahinter bleibt.
-
-<Tiers pick="Mittelklasse" items={[
-["Knappes Budget", "Full HD, mittlere bis hohe Details", ["Sechs Kerne reichen völlig", "Das meiste Geld in die Grafikkarte", "16 GB als zwei Riegel, wenn 32 nicht drin sind", "Einfaches, aber geprüftes Netzteil", "Günstiges Gehäuse mit Gitterfront"]],
-["Mittelklasse", "WQHD mit hoher Bildrate", ["Sechs bis acht Kerne", "Grafikkarte mit mindestens 12 GB", "32 GB RAM", "Netzteil mit Reserve für die nächste Karte", "Leiser Turmkühler"]],
-["Oberklasse", "4K oder sehr hohe Bildraten", ["Prozessor mit viel Cache", "Grafikkarte der Spitzenklasse, sie darf die Hälfte kosten", "Gehäuse und Kühlung für 400 Watt Abwärme", "Der Monitor muss dazu passen, sonst verpufft es"]]
+<Flow steps={[
+["Beleuchtung und Optik", "Glasfront, RGB-Lüfter, beleuchteter Speicher. Kostet Geld, bringt nichts außer Licht."],
+["Speichermenge", "16 statt 32 GB, als zwei Riegel. Für reines Spielen vertretbar. Wenn die Preise fallen, tauschst du gegen ein größeres Kit."],
+["Eine Stufe beim Prozessor", "In WQHD bremst ohnehin meist die Grafikkarte."],
+["Eine Stufe bei der Grafikkarte", "Sie lässt sich später am einfachsten tauschen."],
+["Nie beim Netzteil", "Board und Netzteil bleiben am längsten im PC. Ein Tausch bedeutet, fast alles neu zu verkabeln."]
 ]} />
+
+Fertige Zusammenstellungen für drei Budgets findest du unter den Beispiel-Builds, etwa [Gaming in WQHD](/kaufen/beispiel-builds/gaming-wqhd/). Wie du daraus eine eigene Liste machst, zeigt [Teileliste erstellen und prüfen](/kaufen/planung/teileliste-erstellen/).
 
 <Rule text="Kauf kein Teil, dessen Stärke ein anderes Teil in deinem PC nicht ausnutzen kann." />
