@@ -68,8 +68,8 @@ export const FAULT_TREE: Record<string, FaultNode> = {
     "netzteil-rueckseite",
     [
       ["Nein, überhaupt nichts", "tot-strom"],
-      ["Lüfter zucken kurz, dann ist er wieder aus", "tot-kurz"],
-      ["Er startet immer wieder neu", "schleife"],
+      ["Lüfter zucken kurz, dann ist er wieder aus", "f-kurz"],
+      ["Er startet immer wieder neu", "f-schleife"],
     ],
     "Achte auf LEDs am Mainboard, zuckende Lüfter und Geräusche."
   ),
@@ -115,26 +115,133 @@ export const FAULT_TREE: Record<string, FaultNode> = {
     ["Nichts", "r-kreuztest"],
   ]),
   absturz: ask("Wie sieht der Absturz aus?", "bluescreen", [
-    ["Blauer oder schwarzer Bildschirm mit Fehlercode", "r-bluescreen"],
-    ["PC geht schlagartig aus oder startet neu", "r-last"],
-    ["Bild steht, nichts reagiert", "r-freeze"],
-    ["Streifen, Punkte oder Flackern im Bild", "r-grafik"],
-    ["Nur ein einzelnes Spiel stürzt ab", "r-spiel"],
+    ["Blauer oder schwarzer Bildschirm mit Fehlercode", "f-bluescreen"],
+    ["PC geht schlagartig aus oder startet neu", "f-aus"],
+    ["Bild steht, nichts reagiert", "f-freeze"],
+    ["Streifen, Punkte oder Flackern im Bild", "f-grafik"],
+    ["Nur ein einzelnes Spiel stürzt ab", "f-spiel"],
   ]),
   leistung: ask("Was stört dich am meisten?", "kuehler", [
-    ["Es ruckelt trotz guter FPS", "r-ruckler"],
-    ["Weniger FPS als erwartet", "r-fps"],
-    ["Hohe Temperaturen", "r-heiss"],
-    ["Lärm", "r-laut"],
+    ["Es ruckelt trotz guter FPS", "f-ruckler"],
+    ["Weniger FPS als erwartet", "f-fps"],
+    ["Hohe Temperaturen", "f-heiss"],
+    ["Lärm", "f-laut"],
   ]),
   geraete: ask("Was genau macht Probleme?", "peripherie", [
-    ["Kein Ton", "r-ton"],
-    ["USB-Geräte trennen sich", "r-usb"],
-    ["Monitor läuft nur mit 60 Hz", "r-hertz"],
-    ["WLAN oder LAN ist langsam", "r-netz"],
-    ["Eine SSD fehlt", "r-ssd"],
+    ["Kein Ton", "f-ton"],
+    ["USB-Geräte trennen sich", "f-usb"],
+    ["Monitor läuft nur mit 60 Hz", "f-hertz"],
+    ["WLAN oder LAN ist langsam", "f-netz"],
+    ["Eine SSD fehlt", "f-ssd"],
   ]),
-  schleife: result(
+
+  // Zweite Ebene: jede Frage trennt zwei Ursachen, bevor ein Ergebnis kommt
+  "f-kurz": ask(
+    "Ist der PC neu gebaut oder lief er schon?",
+    "netzteil-rueckseite",
+    [
+      ["Neu gebaut oder gerade umgebaut", "r-kurz-neu"],
+      ["Er lief vorher problemlos", "r-kurz-alt"],
+    ]
+  ),
+  "f-schleife": ask("Kommt zwischendurch ein Bild?", "board", [
+    ["Nein, nie ein Bild", "r-schleife"],
+    ["Ja, Windows lädt kurz und startet dann neu", "r-schleife-windows"],
+    ["Seit einem BIOS-Update oder einer neuen Einstellung", "r-cmos"],
+  ]),
+  "f-bluescreen": ask(
+    "Wann kommt der Bluescreen?",
+    "bluescreen",
+    [
+      ["Beim Spielen oder unter Last", "r-bluescreen"],
+      ["Im Leerlauf, beim Surfen oder über Nacht", "r-bs-leerlauf"],
+      ["Seit einem neuen Treiber, Update oder Gerät", "r-bs-treiber"],
+    ],
+    "Den Stoppcode findest du auf dem Bluescreen oder später in der Ereignisanzeige."
+  ),
+  "f-aus": ask(
+    "Wann geht er aus?",
+    "netzteil-rueckseite",
+    [
+      ["Unter Last, CPU oder Grafikkarte über 90 Grad", "r-aus-hitze"],
+      ["Unter Last, Temperaturen unauffällig", "r-last"],
+      ["Auch im Leerlauf, ohne Muster", "r-aus-leerlauf"],
+    ],
+    "Temperaturen zeigt zum Beispiel HWiNFO. Lass es beim Spielen mitlaufen und schau nach dem Neustart auf die Höchstwerte."
+  ),
+  "f-freeze": ask("Läuft der Ton weiter, wenn das Bild steht?", "bluescreen", [
+    ["Ja, Ton oder Sprachchat laufen weiter", "r-freeze-grafik"],
+    ["Nein, alles steht, auch Maus und Ton", "r-freeze"],
+  ]),
+  "f-grafik": ask(
+    "Siehst du die Fehler auch im BIOS, also vor Windows?",
+    "gpu",
+    [
+      ["Ja, schon im BIOS", "r-grafik-hardware"],
+      ["Nein, nur in Windows oder in Spielen", "r-grafik"],
+    ]
+  ),
+  "f-spiel": ask("Was passiert genau?", "bluescreen", [
+    ["Das Spiel schließt sich ohne Meldung", "r-spiel"],
+    [
+      "Eine Meldung nennt Grafiktreiber, DirectX oder „Gerät entfernt“",
+      "r-spiel-treiber",
+    ],
+  ]),
+  "f-ruckler": ask("Ruckelt es in allen Spielen?", "gpu", [
+    ["Ja, überall, auch in alten oder einfachen Spielen", "r-ruckler-alle"],
+    ["Nur in einzelnen, meist neuen Spielen", "r-ruckler"],
+  ]),
+  "f-fps": ask("War es schon immer so?", "gpu", [
+    ["Ja, von Anfang an", "r-fps"],
+    ["Nein, früher lief es besser", "r-fps-spaeter"],
+  ]),
+  "f-heiss": ask(
+    "Welches Bauteil wird heiß?",
+    "kuehler",
+    [
+      ["Der Prozessor", "r-heiss-cpu"],
+      ["Die Grafikkarte", "r-heiss-gpu"],
+      ["Alles gleichermaßen, auch SSD und Mainboard", "r-heiss"],
+    ],
+    "Die Temperaturen der einzelnen Teile zeigt zum Beispiel HWiNFO."
+  ),
+  "f-laut": ask("Wie und wann ist es laut?", "kuehler", [
+    ["Rauschen schon im Leerlauf", "r-laut-leerlauf"],
+    ["Rauschen oder Fiepen nur unter Last", "r-laut"],
+    ["Klackern, Schleifen oder Brummen", "r-laut-mechanik"],
+  ]),
+  "f-ton": ask("Wo steckt dein Kopfhörer oder Lautsprecher?", "peripherie", [
+    ["Vorne am Gehäuse", "r-ton-front"],
+    ["Hinten am Mainboard, per USB oder über den Monitor", "r-ton"],
+  ]),
+  "f-usb": ask("Betrifft es ein Gerät oder mehrere?", "peripherie", [
+    ["Nur ein bestimmtes Gerät", "r-usb"],
+    ["Mehrere, vor allem an den vorderen Anschlüssen", "r-usb-front"],
+  ]),
+  "f-hertz": ask(
+    "Kannst du in Windows mehr als 60 Hz auswählen?",
+    "peripherie",
+    [
+      ["Nein, die Bildrate fehlt in der Liste", "r-hertz"],
+      ["Ja, aber in Spielen bleibt es bei 60", "r-hertz-spiel"],
+    ],
+    "Einstellungen, System, Anzeige, Erweiterte Anzeige."
+  ),
+  "f-netz": ask("Bist du per Kabel oder per Funk verbunden?", "peripherie", [
+    ["WLAN", "r-netz"],
+    ["LAN-Kabel", "r-netz-lan"],
+  ]),
+  "f-ssd": ask(
+    "Taucht die SSD im BIOS auf?",
+    "board",
+    [
+      ["Ja, nur Windows zeigt sie nicht", "r-ssd-windows"],
+      ["Nein, auch im BIOS fehlt sie", "r-ssd"],
+    ],
+    "Im BIOS steht die Liste meist unter Storage, NVMe oder Boot."
+  ),
+  "r-schleife": result(
     "Bootschleife eingrenzen",
     "Startet der PC immer neu, bevor ein Bild kommt, steckt meist der Arbeitsspeicher dahinter.",
     [
@@ -144,9 +251,9 @@ export const FAULT_TREE: Record<string, FaultNode> = {
     ],
     `${S}/bootschleife/`
   ),
-  "tot-kurz": result(
-    "Kurzschluss oder Schutzschaltung",
-    "Zuckt der PC nur kurz, greift wahrscheinlich eine Schutzschaltung im Netzteil ein.",
+  "r-kurz-neu": result(
+    "Kurzschluss beim Einbau",
+    "Zuckt ein neu gebauter PC nur kurz, schaltet meist das Netzteil wegen eines Kurzschlusses ab.",
     [
       "8-Pin-Stecker der CPU auf festen Sitz prüfen",
       "Auf lose Schrauben und falsch gesetzte Abstandshalter achten",
@@ -434,4 +541,281 @@ export const FAULT_TREE: Record<string, FaultNode> = {
     ],
     `${S}/laufwerk-nicht-erkannt/`
   ),
+  "r-kurz-alt": result(
+    "Netzteil oder ein defektes Teil",
+    "Lief der PC lange und zuckt jetzt nur noch, ist oft das Netzteil am Ende oder ein Teil zieht es mit in den Kurzschluss.",
+    [
+      "Alle Laufwerke, USB-Geräte und die Grafikkarte abziehen und erneut starten",
+      "Startet er so, die Teile einzeln wieder anschließen, bis er wieder zuckt",
+      "Zuckt er auch ohne alles, ein anderes Netzteil testen",
+    ],
+    `${S}/pc-geht-nicht-an/`
+  ),
+  "r-schleife-windows": result(
+    "Windows startet nicht sauber",
+    "Kommt ein Bild und Windows bricht beim Laden ab, ist die Hardware meist in Ordnung. Ein Update, ein Treiber oder das Laufwerk hängen.",
+    [
+      "Nach drei Abbrüchen startet die Windows-Reparatur von selbst: Starthilfe oder Systemwiederherstellung wählen",
+      "Im abgesicherten Modus zuletzt installierte Treiber und Updates entfernen",
+      "SMART-Werte der SSD prüfen, sobald Windows wieder läuft",
+    ],
+    `${S}/bootschleife/`
+  ),
+  "r-bs-leerlauf": result(
+    "Instabil bei wenig Last",
+    "Abstürze im Leerlauf kommen oft von Einstellungen, die unter Last noch reichen: Undervolting, Curve Optimizer oder ein zu scharfes RAM-Profil.",
+    [
+      "Undervolting und Curve Optimizer auf Standard zurücksetzen",
+      "EXPO oder XMP testweise abschalten",
+      "Speichertest laufen lassen, am besten über Nacht",
+    ],
+    `${A}/bluescreen/`
+  ),
+  "r-bs-treiber": result(
+    "Treiber oder Update zurücknehmen",
+    "Hängt der Absturz zeitlich an einer Änderung, ist die Änderung der erste Verdächtige.",
+    [
+      "Im Geräte-Manager beim betroffenen Gerät den vorherigen Treiber wiederherstellen",
+      "Unter Windows Update die letzte Aktualisierung deinstallieren",
+      "Neues Gerät testweise abziehen",
+    ],
+    `${A}/bluescreen/`
+  ),
+  "r-aus-hitze": result(
+    "Überhitzung schaltet ab",
+    "Prozessor und Grafikkarte schalten sich selbst ab, bevor sie Schaden nehmen. Das Problem ist die Kühlung, nicht der Absturz.",
+    [
+      "Kühler auf festen Sitz und abgezogene Schutzfolie prüfen",
+      "Lüfter und Staubfilter reinigen, Lüfterrichtung kontrollieren",
+      "Wärmeleitpaste erneuern, wenn der PC älter als einige Jahre ist",
+    ],
+    `${L}/pc-zu-heiss/`
+  ),
+  "r-aus-leerlauf": result(
+    "Strom von außen oder Netzteil",
+    "Geht der PC auch ohne Last einfach aus, liegt die Ursache oft vor dem Mainboard.",
+    [
+      "Direkt an die Wandsteckdose, ohne Steckdosenleiste oder Überspannungsschutz",
+      "In der Ereignisanzeige nach Kernel-Power 41 suchen: Er bestätigt nur den harten Abbruch, nicht die Ursache",
+      "Ein anderes Netzteil testen, wenn möglich",
+    ],
+    `${A}/absturz-unter-last/`
+  ),
+  "r-freeze-grafik": result(
+    "Die Grafik hängt, nicht das System",
+    "Läuft der Ton weiter, arbeitet der Rest des PCs noch. Das deutet auf Grafiktreiber oder Grafikkarte.",
+    [
+      "Grafiktreiber mit Neuinstallation sauber ersetzen",
+      "Übertaktung oder Undervolting der Grafikkarte zurücknehmen",
+      "Stromstecker der Grafikkarte prüfen, getrennte Kabel statt Doppelstecker",
+    ],
+    `${A}/grafikfehler/`
+  ),
+  "r-grafik-hardware": result(
+    "Wahrscheinlich ein Hardwarefehler",
+    "Sind Streifen oder Punkte schon im BIOS zu sehen, kann es kein Treiber sein. Es bleiben Kabel, Monitor und die Grafikkarte selbst.",
+    [
+      "Anderes Kabel und anderen Monitor testen",
+      "Wenn die CPU eine eigene Grafik hat: Monitor ans Mainboard, Karte ausbauen",
+      "Bleibt der Fehler nur mit der Karte, ist sie ein Fall für Garantie oder Gewährleistung",
+    ],
+    "/fehler/reparatur/rma/",
+    "Zur Reklamation"
+  ),
+  "r-spiel-treiber": result(
+    "Der Grafiktreiber steigt aus",
+    "Meldungen wie „Gerät entfernt“ heißen: Windows hat den Grafiktreiber neu gestartet, weil er nicht mehr reagierte.",
+    [
+      "Übertaktung und Undervolting der Grafikkarte zurücknehmen",
+      "Grafiktreiber sauber neu installieren, notfalls eine ältere Version",
+      "Leistungslimit der Karte testweise um zehn Prozent senken",
+    ],
+    `${A}/spiele-stuerzen-ab/`
+  ),
+  "r-ruckler-alle": result(
+    "Systemweite Bremse",
+    "Ruckelt es überall, liegt es selten am Spiel. Meist bremst etwas im Hintergrund oder eine Einstellung.",
+    [
+      "Energiesparplan auf Ausbalanciert oder Höchstleistung stellen",
+      "Programme im Hintergrund schließen, Overlays abschalten",
+      "Bildschirmfrequenz und variable Bildrate (G-Sync, FreeSync) prüfen",
+    ],
+    `${L}/ruckler/`
+  ),
+  "r-fps-spaeter": result(
+    "Etwas bremst inzwischen",
+    "Wird ein PC langsamer, drosselt er sich oft wegen Hitze, oder ein Treiber und eine Einstellung haben sich geändert.",
+    [
+      "Temperaturen unter Last prüfen, Staub entfernen",
+      "Grafiktreiber aktualisieren oder zurücksetzen",
+      "Energiesparplan und BIOS-Einstellungen nach einem Update kontrollieren",
+    ],
+    `${L}/weniger-leistung-als-erwartet/`
+  ),
+  "r-heiss-cpu": result(
+    "Wärme kommt nicht vom Prozessor weg",
+    "Ein heißer Prozessor bei gutem Luftstrom deutet fast immer auf den Kühler selbst.",
+    [
+      "Schutzfolie am Kühlerboden entfernt?",
+      "Kühler über Kreuz gleichmäßig festgezogen?",
+      "Wärmeleitpaste erneuern, im BIOS das Leistungslimit prüfen",
+    ],
+    "/bauen/zusammenbau/cpu-kuehler-montieren/"
+  ),
+  "r-heiss-gpu": result(
+    "Grafikkarte braucht Luft",
+    "Grafikkarten ziehen ihre Luft von unten. Steht sie zu dicht über dem Netzteil oder fehlt Frischluft, steigt die Temperatur.",
+    [
+      "Lüfter der Karte drehen sie unter Last? Kurve in der Software prüfen",
+      "Mehr Frischluft von vorn, Staubfilter reinigen",
+      "Undervolting senkt die Temperatur deutlich bei kaum weniger Leistung",
+    ],
+    `${L}/pc-zu-heiss/`
+  ),
+  "r-laut-leerlauf": result(
+    "Lüfter drehen zu schnell",
+    "Laut ohne Last ist fast immer eine Einstellung, kein Defekt.",
+    [
+      "Lüfterkurven im BIOS flacher einstellen",
+      "Bei einer AIO: Pumpe nicht auf volle Drehzahl, wenn das Handbuch es erlaubt",
+      "Programme im Hintergrund suchen, die den Prozessor beschäftigen",
+    ],
+    `${L}/pc-zu-laut/`
+  ),
+  "r-laut-mechanik": result(
+    "Etwas berührt oder schwingt",
+    "Klackern und Schleifen haben eine mechanische Ursache und lassen sich meist schnell finden.",
+    [
+      "Kabel prüfen, die einen Lüfter berühren",
+      "Lüfter einzeln kurz mit dem Finger am Rahmen anhalten, nie an den Blättern",
+      "Festplatten und Gehäuseteile auf Vibration prüfen, Schrauben nachziehen",
+    ],
+    `${L}/pc-zu-laut/`
+  ),
+  "r-ton-front": result(
+    "Front-Audio prüfen",
+    "Vorn kommt der Ton über ein eigenes Kabel vom Gehäuse zum Mainboard.",
+    [
+      "Stecker HD_AUDIO unten am Mainboard fest eingesteckt?",
+      "Audiotreiber des Mainboard-Herstellers installieren, nicht nur den von Windows",
+      "In der Audio-Software die Erkennung der vorderen Buchsen einschalten",
+    ],
+    `${N}/kein-ton/`
+  ),
+  "r-usb-front": result(
+    "Front-USB oder Stromversorgung",
+    "Fallen mehrere Geräte vorne aus, liegt es oft am Verbindungskabel im Gehäuse oder an zu wenig Strom.",
+    [
+      "Kabel der Front-USB-Anschlüsse am Mainboard nachdrücken",
+      "Stromhungrige Geräte hinten anschließen oder an einen Hub mit Netzteil",
+      "BIOS und Chipsatztreiber aktualisieren",
+    ],
+    `${N}/usb-probleme/`
+  ),
+  "r-hertz-spiel": result(
+    "Einstellung im Spiel",
+    "Kann Windows mehr als 60 Hz, liegt die Grenze im Spiel oder im Treiber.",
+    [
+      "Im Spiel die Bildwiederholrate und Vollbild wählen",
+      "Bildratenbegrenzung und V-Sync im Spiel prüfen",
+      "Im Treiber der Grafikkarte keine Bildratengrenze für das Spiel gesetzt?",
+    ],
+    `${N}/monitor-hertz/`
+  ),
+  "r-netz-lan": result(
+    "Kabel und Aushandlung",
+    "Langsames LAN liegt erstaunlich oft am Kabel. Ein beschädigtes Kabel handelt nur 100 Mbit/s aus.",
+    [
+      "In den Netzwerkeinstellungen die Geschwindigkeit ablesen: 100 Mbit/s heißt meist Kabel tauschen",
+      "Anderes Kabel und anderen Port am Router testen",
+      "Netzwerktreiber vom Mainboard-Hersteller installieren",
+    ],
+    `${N}/wlan-und-lan/`
+  ),
+  "r-ssd-windows": result(
+    "Neue SSD einrichten",
+    "Zeigt das BIOS die SSD, fehlt in Windows meist nur die Einrichtung.",
+    [
+      "Datenträgerverwaltung öffnen: Windows-Taste und X, dann Datenträgerverwaltung",
+      "Neue SSD initialisieren, GPT wählen",
+      "Neues einfaches Volume anlegen, dann taucht sie im Explorer auf",
+    ],
+    `${S}/laufwerk-nicht-erkannt/`
+  ),
+}
+
+/** Kürzester Weg vom Start zu jedem Knoten, ohne "start" selbst */
+const wege = (() => {
+  const weg: Record<string, string[]> = { start: [] }
+  const schlange = ["start"]
+  while (schlange.length) {
+    const id = schlange.shift()!
+    const node = FAULT_TREE[id]
+    if (node.type !== "question") continue
+    for (const { next } of node.options)
+      if (!(next in weg)) {
+        weg[next] = [...weg[id], next]
+        schlange.push(next)
+      }
+  }
+  return weg
+})()
+
+/** Adresse des Fehlerfinders, die den Weg bis zu diesem Knoten vorbelegt */
+export const faultFinderHref = (id: string) => {
+  const weg = wege[id]
+  return weg?.length ? `/fehlerfinder/#weg=${weg.join(".")}` : "/fehlerfinder/"
+}
+
+/**
+ * Für einen Fehlerartikel: die Frage im Fehlerfinder, die zu ihm führt. Wer
+ * mit dem Artikel nicht weiterkommt, setzt dort wieder ein und kann eine
+ * andere Antwort wählen.
+ */
+/** Wo mehrere Fragen gleich weit vom Start zum Artikel führen, gilt diese */
+const RUECKWEG: Record<string, string> = {
+  [`${A}/grafikfehler/`]: "f-grafik",
+  [`${L}/pc-zu-heiss/`]: "f-heiss",
+}
+
+export const faultQuestionFor = (articleHref: string) => {
+  if (!articleHref.startsWith("/fehler/")) return undefined
+  const kandidaten = Object.entries(FAULT_TREE).flatMap(([id, node]) =>
+    node.type === "question"
+      ? node.options
+          .filter(({ next }) => {
+            const ziel = FAULT_TREE[next]
+            return ziel.type === "result" && ziel.href === articleHref
+          })
+          .map(() => id)
+      : []
+  )
+  const beste =
+    RUECKWEG[articleHref] ??
+    kandidaten.sort(
+      (a, b) => (wege[a]?.length ?? 99) - (wege[b]?.length ?? 99)
+    )[0]
+  if (!beste) return undefined
+  const frage = FAULT_TREE[beste]
+  return {
+    href: faultFinderHref(beste),
+    frage: frage.type === "question" ? frage.question : "",
+  }
+}
+
+/** Liest einen Weg aus der Adresse und prüft ihn Schritt für Schritt */
+export const parseFaultPath = (hash: string): string[] => {
+  const match = /(?:^|[#&])weg=([^&]+)/.exec(hash)
+  if (!match) return ["start"]
+  const path = ["start"]
+  for (const id of decodeURIComponent(match[1]).split(".")) {
+    const node = FAULT_TREE[path[path.length - 1]]
+    if (
+      node.type !== "question" ||
+      !node.options.some(({ next }) => next === id)
+    )
+      break
+    path.push(id)
+  }
+  return path
 }

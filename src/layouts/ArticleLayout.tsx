@@ -1,4 +1,4 @@
-import { Construction, Gauge, Timer } from "lucide-react"
+import { Construction, Gauge, Route, Timer } from "lucide-react"
 
 import type { ChildOnlyProp, Frontmatter, ToCItem } from "@/lib/types"
 
@@ -11,10 +11,12 @@ import SideNav from "@/components/SideNav"
 import SideNavMobile from "@/components/SideNavMobile"
 import TableOfContents from "@/components/TableOfContents"
 import { Alert, AlertContent, AlertTitle } from "@/components/ui/alert"
+import { ButtonLink } from "@/components/ui/buttons/Button"
 import { Tag } from "@/components/ui/tag"
 
 import { formatDate } from "@/lib/utils/date"
 
+import { faultQuestionFor } from "@/data/fault-finder"
 import { type FlatArticle, LEVEL_LABEL, LEVEL_STATUS } from "@/data/guide"
 
 type ArticleLayoutProps = ChildOnlyProp & {
@@ -33,6 +35,8 @@ export const ArticleLayout = ({
   minutes,
 }: ArticleLayoutProps) => {
   const { href, section, level } = article
+  // Fehlerartikel führen zurück in den Fehlerfinder, an die passende Frage
+  const weiter = faultQuestionFor(href)
 
   return (
     <div className="flex w-full flex-col border-b">
@@ -87,6 +91,28 @@ export const ArticleLayout = ({
 
             <TableOfContents items={toc} maxDepth={1} isMobile />
             {children}
+            {weiter && (
+              <aside
+                className="not-prose mt-10 flex flex-col gap-3 rounded-2xl border-2 border-dashed border-primary bg-background p-5 sm:flex-row sm:items-center sm:justify-between"
+                aria-label="Weiter im Fehlerfinder"
+                data-flow="skip"
+              >
+                <div>
+                  <p className="m-0 font-bold">Nicht gelöst?</p>
+                  <p className="m-0 text-sm text-body-medium">
+                    Zurück zur Frage „{weiter.frage}“ und eine andere Antwort
+                    wählen.
+                  </p>
+                </div>
+                <ButtonLink
+                  href={weiter.href}
+                  variant="outline"
+                  className="shrink-0"
+                >
+                  <Route /> Weiter im Fehlerfinder
+                </ButtonLink>
+              </aside>
+            )}
             {!!frontmatter.sources?.length && (
               <Sources sources={frontmatter.sources} />
             )}

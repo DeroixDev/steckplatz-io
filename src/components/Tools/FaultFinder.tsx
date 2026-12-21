@@ -1,14 +1,14 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { ArrowLeft, Check, RotateCcw } from "lucide-react"
+import { ArrowLeft, Check, Link2, RotateCcw } from "lucide-react"
 
 import Illustration from "@/components/Illustration"
 import { Button, ButtonLink } from "@/components/ui/buttons/Button"
 
 import { cn } from "@/lib/utils/cn"
 
-import { FAULT_TREE } from "@/data/fault-finder"
+import { FAULT_TREE, parseFaultPath } from "@/data/fault-finder"
 
 import { zaehle } from "@/lib/statistik"
 
@@ -20,8 +20,40 @@ const depthFrom = (id: string): number => {
     : 1 + Math.max(...node.options.map(({ next }) => depthFrom(next)))
 }
 
+const hashOf = (path: string[]) =>
+  path.length > 1 ? `#weg=${path.slice(1).join(".")}` : " "
+
 const FaultFinder = () => {
-  const [path, setPath] = useState<string[]>(["start"])
+  const [path, setPathState] = useState<string[]>(["start"])
+  const [copied, setCopied] = useState(false)
+
+  // Der Weg steht in der Adresse: Neuladen und Teilen zeigen dieselbe Frage,
+  // die Zurück-Taste des Browsers geht eine Antwort zurück
+  const setPath = (next: string[]) => {
+    setPathState(next)
+    setCopied(false)
+    const hash = hashOf(next)
+    if (hash.trim() !== location.hash)
+      history.pushState(null, "", hash.trim() ? hash : location.pathname)
+  }
+  useEffect(() => {
+    const lesen = () => setPathState(parseFaultPath(location.hash))
+    lesen()
+    window.addEventListener("popstate", lesen)
+    window.addEventListener("hashchange", lesen)
+    return () => {
+      window.removeEventListener("popstate", lesen)
+      window.removeEventListener("hashchange", lesen)
+    }
+  }, [])
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(location.href)
+      setCopied(true)
+    } catch {
+      setCopied(false)
+    }
+  }
   const headingRef = useRef<HTMLHeadingElement>(null)
   const isFirstRender = useRef(true)
   const id = path[path.length - 1]
@@ -152,6 +184,9 @@ const FaultFinder = () => {
                     Code nachschlagen
                   </ButtonLink>
                 )}
+                <Button variant="outline" isSecondary onClick={copyLink}>
+                  <Link2 /> {copied ? "Link kopiert" : "Link kopieren"}
+                </Button>
                 <Button
                   variant="outline"
                   isSecondary
