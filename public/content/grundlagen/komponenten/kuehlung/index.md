@@ -1,7 +1,7 @@
 ---
 title: "Kühlung"
 description: "Luft, Wasser und Gehäuselüfter: wie Wärme aus dem PC kommt."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/kaufberatung/kuehler-kaufen/
   - /bauen/optimieren/luefterkurven/
@@ -39,7 +39,7 @@ Wichtiger als ein paar Grad ist die Lautstärke, bei der sie erreicht werden. Ei
 
 <Model3d swap="cooler" air caption="Flacher Kühler, Doppelturm und Wasserkühlung im selben Gehäuse. Achte darauf, wohin die warme Luft geht." />
 
-Eine <GlossaryTooltip termKey="aio">AiO</GlossaryTooltip> kühlt nicht besser, weil Wasser im Spiel ist. Sie verlegt den Wärmetauscher an den Gehäuserand, wo mehr Platz für Lamellen ist. Ein großer Doppelturm hält mit einer kleinen AiO mit, kostet weniger und hat keine Pumpe, die ausfallen kann.
+Eine <GlossaryTooltip termKey="aio">AiO</GlossaryTooltip> kühlt nicht besser, weil Wasser im Spiel ist. Sie verlegt den Wärmetauscher an den Gehäuserand, wo mehr Platz für Lamellen ist. Wer den Kreislauf selbst baut, findet Aufbau, Risiken und Wartung in der Vertiefung [Eigene Wasserkühlung](/bauen/optimieren/eigene-wasserkuehlung/). Ein großer Doppelturm hält mit einer kleinen AiO mit, kostet weniger und hat keine Pumpe, die ausfallen kann.
 
 | | Turmkühler | AiO |
 | --- | --- | --- |

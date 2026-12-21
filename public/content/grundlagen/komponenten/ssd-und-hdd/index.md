@@ -1,7 +1,7 @@
 ---
 title: "SSD und Festplatte"
 description: "NVMe, SATA und HDD: wo der Unterschied spürbar ist und wo nicht."
-updated: 2026-12-20
+updated: 2026-12-21
 related:
   - /kaufen/kaufberatung/ssd-kaufen/
   - /bauen/zusammenbau/m2-ssd-einbauen/
@@ -40,7 +40,7 @@ Zwei SSDs mit derselben Zahl auf der Packung können sich im Alltag sehr untersc
 
 **Die Zellen.** TLC speichert drei Bit pro Zelle, QLC vier. QLC ist günstiger und reicht für Spiele und Daten. Bei großen Schreibvorgängen bricht es aber stärker ein.
 
-**Der Zwischenspeicher.** Jede SSD schreibt zunächst in einen schnellen Pufferbereich. Ist der voll, fällt die Schreibrate auf das wahre Tempo der Zellen. Bei günstigen QLC-Modellen kann das unter das Niveau einer Festplatte sinken. Im Alltag merkst du es nur, wenn du hundert Gigabyte und mehr am Stück kopierst.
+**Der Zwischenspeicher.** Jede SSD schreibt zunächst in einen schnellen Pufferbereich. Ist der voll, fällt die Schreibrate auf das wahre Tempo der Zellen. Bei günstigen QLC-Modellen kann das unter das Niveau einer Festplatte sinken. Wie Zwischenspeicher, Zellen und Controller zusammenspielen, erklärt die Vertiefung [SSD im Detail](/grundlagen/komponenten/ssd-im-detail/). Im Alltag merkst du es nur, wenn du hundert Gigabyte und mehr am Stück kopierst.
 
 **Der DRAM.** Bessere SSDs haben einen eigenen kleinen Arbeitsspeicher für ihr Inhaltsverzeichnis. Modelle ohne ihn sind bei vielen kleinen Zugriffen etwas langsamer, als Systemlaufwerk aber trotzdem brauchbar.
 

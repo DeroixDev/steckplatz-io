@@ -47,7 +47,7 @@ Am einfachsten ist ein **Leistungslimit von 80 Prozent**. Das ist kein echtes Un
 
 ## CPU undervolten {#cpu-undervolten}
 
-**AMD Ryzen:** Im BIOS unter Precision Boost Overdrive den **Curve Optimizer** auf "All Cores" und "Negative" stellen. Beginne bei 10, viele Exemplare schaffen 20 oder mehr. Alternativ begrenzt der Eco-Modus die Leistungsaufnahme mit einem Klick.
+**AMD Ryzen:** Im BIOS unter Precision Boost Overdrive den **Curve Optimizer** auf "All Cores" und "Negative" stellen. Beginne bei 10, viele Exemplare schaffen 20 oder mehr. Alternativ begrenzt der Eco-Modus die Leistungsaufnahme mit einem Klick. Wie du Werte je Kern findest und warum zu viel Absenkung oft erst bei wenig Last auffällt, steht in der Vertiefung [Curve Optimizer je Kern](/bauen/optimieren/curve-optimizer/).
 
 **Intel Core Ultra:** Ein Spannungsversatz im BIOS, je nach Board in kleinen Schritten von 25 mV. Nicht jedes Board bietet das an.
 
